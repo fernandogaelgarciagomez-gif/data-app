@@ -65,4 +65,6 @@
 | 2026-10-29 | El generador de partituras acepta `armadura` y `posicion: 'sol'`; las notas se escriben siempre con su altura real | La armadura solo cambia qué alteraciones se dibujan; así no hay notas ambiguas |
 | 2026-10-29 | Minueto en Sol solo para la mano derecha y sin corcheas: de cada par queda la primera como negra | La corchea llega en la Unidad 7; la versión completa puede volver ahí |
 | 2026-10-29 | La escala de Sol mayor de 6.2 es el primer ejercicio en modo tiempo de una lección | El modo tiempo ya existe y la escala es un buen primer reto de pulso |
+| 2026-10-29 | El clic del metrónomo suena por el teclado por defecto (canal 10, notas 34 y 33 del mapa XG/GM2), con opción de laptop o ambos; reemplaza la decisión de "solo laptop" | Pedido de Fer; el sonido va principalmente por el teclado |
+| 2026-10-29 | El clic por MIDI se agenda con la marca de tiempo de Web MIDI, en el mismo momento en que se oiría en la laptop | Suena a tiempo aunque la página esté ocupada y no cambia el reloj con que se califica |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

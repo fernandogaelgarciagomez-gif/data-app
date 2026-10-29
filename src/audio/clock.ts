@@ -1,8 +1,11 @@
 // Reloj de la app (docs/modulos/04-metronomo.md): metrónomo y eventos programados con Tone.Transport,
 // que agenda en el reloj de audio y no se desfasa como setInterval.
 import * as Tone from 'tone';
-import type { Subdivision } from '../practice/metronome';
+import { hasMidiOutput, sendDrumToKeyboard } from '../midi/connection';
+import { clickToMidi, type ClickKind, type Subdivision } from '../practice/metronome';
+import { useSettingsStore } from '../state/settingsStore';
 import { unlockAudio } from './piano';
+import { soundTargets } from './routing';
 
 export type ClockPlan = {
   /** Pulsos por minuto. */
@@ -12,6 +15,8 @@ export type ClockPlan = {
   subdivision?: Subdivision;
   /** Llamado cuando suena cada pulso; `perfTime` está en el reloj de performance.now(). */
   onClick?: (click: number, perfTime: number) => void;
+  /** El reloj corre pero el clic no suena (la práctica con el metrónomo apagado). */
+  muted?: boolean;
 };
 
 export type ClockStart = {
@@ -30,7 +35,6 @@ const timers = new Set<number>();
 function ensureClick(): Tone.Synth {
   if (!clickSynth) {
     clickVolume = new Tone.Volume(percentToDb(volumePercent)).toDestination();
-    clickVolume.mute = muted;
     clickSynth = new Tone.Synth({
       oscillator: { type: 'square' },
       envelope: { attack: 0.001, decay: 0.045, sustain: 0, release: 0.01 },
@@ -47,15 +51,28 @@ export function setClickVolume(percent: number): void {
   if (clickVolume) clickVolume.volume.value = percentToDb(percent);
 }
 
-/** Silencia el clic sin parar el reloj (la práctica sigue con su tiempo). */
-export function setClickMuted(value: boolean): void {
-  muted = value;
-  if (clickVolume) clickVolume.mute = value;
+function playClick(time: number, kind: ClickKind): void {
+  if (muted) return;
+  // El clic sigue la salida elegida para el metrónomo; si el teclado no está conectado, suena en la laptop.
+  const targets = soundTargets('mouse', useSettingsStore.getState().metronome.output, hasMidiOutput());
+  if (targets.laptop) {
+    const note = kind === 'accent' ? 'C7' : kind === 'beat' ? 'G6' : 'C6';
+    ensureClick().triggerAttackRelease(note, 0.03, time, kind === 'sub' ? 0.35 : kind === 'beat' ? 0.7 : 1);
+  }
+  if (targets.keyboard) {
+    const hit = clickToMidi(kind, volumePercent);
+    // Se agenda en el mismo momento en que se oiría en la laptop, para que el reloj de la práctica no cambie.
+    if (hit) sendDrumToKeyboard(hit.note, hit.velocity, clockPerf(time));
+  }
 }
 
-function playClick(time: number, kind: 'accent' | 'beat' | 'sub'): void {
-  const note = kind === 'accent' ? 'C7' : kind === 'beat' ? 'G6' : 'C6';
-  ensureClick().triggerAttackRelease(note, 0.03, time, kind === 'sub' ? 0.35 : kind === 'beat' ? 0.7 : 1);
+// Ancla del reloj: la conversión se mide una vez al arrancar y de ahí se cuenta. Medirla en cada pulso
+// mete unos milisegundos de variación, porque getOutputTimestamp() se actualiza por bloques de audio.
+let anchor = { audio: 0, perf: 0 };
+
+/** Momento de audio → reloj de performance.now(), contado desde el ancla del reloj que está corriendo. */
+function clockPerf(audioTime: number): number {
+  return anchor.perf + (audioTime - anchor.audio) * 1000;
 }
 
 /** Convierte un momento del reloj de audio al reloj de performance.now(), contando la latencia de salida. */
@@ -84,6 +101,7 @@ const SUBDIVISION_NOTATION: Record<Subdivision, string> = { 1: '4n', 2: '8n', 3:
 export async function startClock(plan: ClockPlan): Promise<ClockStart> {
   await unlockAudio();
   stopClock();
+  muted = plan.muted ?? false;
   const transport = Tone.getTransport();
   const subdivision = plan.subdivision ?? 1;
   transport.bpm.value = plan.bpm;
@@ -95,7 +113,7 @@ export async function startClock(plan: ClockPlan): Promise<ClockStart> {
       if (tick % subdivision === 0) {
         playClick(time, click % plan.clicksPerBar === 0 ? 'accent' : 'beat');
         if (plan.onClick) {
-          const perfTime = audioToPerf(time);
+          const perfTime = clockPerf(time);
           atAudioTime(time, () => plan.onClick?.(click, perfTime));
         }
       } else {
@@ -108,8 +126,9 @@ export async function startClock(plan: ClockPlan): Promise<ClockStart> {
   );
 
   const startAudio = Tone.now() + 0.1;
+  anchor = { audio: startAudio, perf: audioToPerf(startAudio) };
   transport.start(startAudio);
-  return { startAudio, startPerf: audioToPerf(startAudio) };
+  return { startAudio, startPerf: anchor.perf };
 }
 
 /** Cambia el tempo sin detener el metrónomo. */

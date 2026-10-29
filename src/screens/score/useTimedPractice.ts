@@ -1,7 +1,7 @@
 // Modo tiempo (docs/modulos/03-practica.md): conteo previo, metrónomo, cursor que avanza solo,
 // la otra mano la toca la app y al final se califica con el motor de src/practice/grader.ts.
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { atAudioTime, scheduleAt, setClickMuted, setClickVolume, startClock, stopClock } from '../../audio/clock';
+import { atAudioTime, scheduleAt, setClickVolume, startClock, stopClock } from '../../audio/clock';
 import { playNote } from '../../audio/output';
 import { midiBus } from '../../midi/bus';
 import { gradePerformance, windowsFor, type GradeResult, type PlayedNote } from '../../practice/grader';
@@ -112,9 +112,8 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
     setPhase(countInBeats > 0 ? 'count-in' : 'playing');
     viewer.current?.seek(runPlan.offsetBeats);
     setClickVolume(settings.metronome.volume);
-    setClickMuted(!opts.clickOn);
 
-    const clock = await startClock({ bpm: bpm / beatsPerClick, clicksPerBar: perBar, onClick: setClick });
+    const clock = await startClock({ bpm: bpm / beatsPerClick, clicksPerBar: perBar, onClick: setClick, muted: !opts.clickOn });
     const isFullRun =
       opts.hands === 'both' && runPlan.measures.length === opts.score.measures.length;
     const current: Run = {

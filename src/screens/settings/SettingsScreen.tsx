@@ -9,6 +9,7 @@ import { useMidiStore } from '../../state/midiStore';
 import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
+import { ClickOutputToggle } from '../../ui/Metronome';
 import { Toggle } from '../../ui/Toggle';
 
 const PIANO_TEXT: Record<PianoStatus, string> = {
@@ -106,6 +107,9 @@ export function SettingsScreen() {
               className="accent-primario"
             />
           </label>
+          <div className="mt-4">
+            <ClickOutputToggle />
+          </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button variant="secondary" onClick={testSound}>
               ▶ Probar sonido

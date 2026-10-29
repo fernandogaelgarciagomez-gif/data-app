@@ -14,8 +14,8 @@ type SettingsState = {
   soundOutput: SoundOutput;
   /** Volumen de la laptop, 0–100. */
   laptopVolume: number;
-  /** Metrónomo suelto de Herramientas; el volumen también se usa en la práctica. */
-  metronome: { bpm: number; meter: Meter; subdivision: Subdivision; volume: number };
+  /** Metrónomo suelto de Herramientas; el volumen y la salida también se usan en la práctica y la calibración. */
+  metronome: { bpm: number; meter: Meter; subdivision: Subdivision; volume: number; output: SoundOutput };
   /** Exigencia del modo tiempo: ventanas de docs/modulos/03-practica.md. */
   level: Level;
   /** Compases de conteo antes de empezar, 0–2. */
@@ -41,7 +41,7 @@ export const useSettingsStore = create<SettingsState>()(
       showKeyLabels: true,
       soundOutput: 'keyboard',
       laptopVolume: 80,
-      metronome: { bpm: 80, meter: '4/4', subdivision: 1, volume: 70 },
+      metronome: { bpm: 80, meter: '4/4', subdivision: 1, volume: 70, output: 'keyboard' },
       level: 'beginner',
       countInBars: 1,
       latencyMs: 0,
@@ -55,6 +55,14 @@ export const useSettingsStore = create<SettingsState>()(
       setCountInBars: (countInBars) => set({ countInBars }),
       setLatencyMs: (latencyMs) => set({ latencyMs }),
     }),
-    { name: 'data.ajustes', storage: createJSONStorage(() => safeStorage) },
+    {
+      name: 'data.ajustes',
+      storage: createJSONStorage(() => safeStorage),
+      // Los ajustes guardados antes de que existiera un campo del metrónomo toman el valor por defecto.
+      merge: (persisted, current) => {
+        const saved = (persisted ?? {}) as Partial<SettingsState>;
+        return { ...current, ...saved, metronome: { ...current.metronome, ...saved.metronome } };
+      },
+    },
   ),
 );

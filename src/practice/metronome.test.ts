@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BPM_MAX, BPM_MIN, clampBpm, clicksPerBar, meterFrom, naturalSubdivision, tapTempo } from './metronome';
+import { BPM_MAX, BPM_MIN, clampBpm, clicksPerBar, clickToMidi, meterFrom, naturalSubdivision, tapTempo } from './metronome';
 
 describe('metrónomo', () => {
   it('limita el tempo a 40–200 BPM y lo redondea', () => {
@@ -28,6 +28,14 @@ describe('metrónomo', () => {
     expect(tapTempo([0, 500, 1000, 1500])).toBe(120);
     // Solo cuentan los últimos 4: los primeros toques lentos no afectan
     expect(tapTempo([0, 1000, 2000, 2500, 3000, 3500])).toBe(120);
+  });
+
+  it('el clic por MIDI usa la campana en el tiempo 1 y el clic en los demás, con la fuerza del volumen', () => {
+    expect(clickToMidi('accent', 100)).toEqual({ note: 34, velocity: 120 });
+    expect(clickToMidi('beat', 100)).toEqual({ note: 33, velocity: 100 });
+    expect(clickToMidi('beat', 50)).toEqual({ note: 33, velocity: 50 });
+    expect(clickToMidi('sub', 1)?.velocity).toBe(1);
+    expect(clickToMidi('accent', 0)).toBeNull();
   });
 
   it('una pausa de más de 2 s reinicia el tap tempo', () => {

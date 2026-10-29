@@ -1,7 +1,7 @@
 # 10. Pruebas
 
 ## Estado (29 de octubre de 2026)
-`pnpm test` corre **129 pruebas unitarias** y todas pasan:
+`pnpm test` corre **130 pruebas unitarias** y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -14,7 +14,7 @@
 | `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 42 partituras del contenido** |
 | `src/practice/grader.test.ts` | Motor de calificación: perfecta, ±50/150/300 ms, extras, omitidas, equivocadas, acordes, latencia, otros tempos |
 | `src/practice/latency.test.ts` | Calibración de latencia: emparejar toques con clics, mediana, toques sueltos, rechazos (pocos, dispersos, fuera de rango) |
-| `src/practice/metronome.test.ts` | Metrónomo: límites de tempo, pulsos por compás, compás del MusicXML, tap tempo |
+| `src/practice/metronome.test.ts` | Metrónomo: límites de tempo, pulsos por compás, compás del MusicXML, tap tempo, nota y fuerza del clic por MIDI |
 | `src/practice/session.test.ts` | Sesión del modo tiempo: tramo de compases, una mano (la otra la toca la app), mapa de compases, tramo más débil, subida automática, compases y fracción de compás del MusicXML |
 | `src/practice/waitMode.test.ts` | Modo espera: aciertos, errores, acordes, resultado |
 | `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |

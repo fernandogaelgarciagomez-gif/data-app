@@ -1,6 +1,6 @@
 import { emitNote, midiBus } from './bus';
 import { createEchoFilter } from './echo';
-import { STUDENT_CHANNEL, channelOf, parseMidiMessage } from './messages';
+import { DRUM_CHANNEL, STUDENT_CHANNEL, channelOf, parseMidiMessage } from './messages';
 import { useMidiStore } from '../state/midiStore';
 import { readStored, writeStored } from '../state/storage';
 
@@ -27,6 +27,17 @@ export function sendNoteToKeyboard(midi: number, velocity: number, on: boolean):
   const status = (on ? 0x90 : 0x80) | (STUDENT_CHANNEL - 1);
   currentOutput!.send([status, midi, on ? velocity : 0]);
   echo.remember(midi, on, performance.now());
+}
+
+/**
+ * Manda un golpe de batería al teclado por el canal 10 (para el metrónomo).
+ * `at` está en el reloj de performance.now(): Web MIDI lo agenda y suena justo a tiempo; si ya pasó, suena enseguida.
+ */
+export function sendDrumToKeyboard(note: number, velocity: number, at = performance.now()): void {
+  if (!hasMidiOutput()) return;
+  const channel = DRUM_CHANNEL - 1;
+  currentOutput!.send([0x90 | channel, note, velocity], at);
+  currentOutput!.send([0x80 | channel, note, 0], at + 60);
 }
 
 export function isMidiSupported(): boolean {

@@ -3,6 +3,8 @@ import type { InputEvent } from './types';
 // En el PSR-E383 las teclas salen por el canal 1; el acompañamiento automático
 // sale por otros canales (9 y 10 confirmados) y no debe calificarse.
 export const STUDENT_CHANNEL = 1;
+/** Canal de batería (GM/XG): por ahí la app manda el clic del metrónomo al teclado. */
+export const DRUM_CHANNEL = 10;
 
 /** Canal 1–16 de un mensaje de canal, o null si es un mensaje de sistema (0xF0–0xFF). */
 export function channelOf(data: ArrayLike<number>): number | null {

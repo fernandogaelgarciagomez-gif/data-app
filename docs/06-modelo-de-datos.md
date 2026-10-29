@@ -85,7 +85,7 @@ Hoy la app guarda dos cosas en `localStorage` (si el navegador lo bloquea, duran
 
 | Clave | Contenido |
 |---|---|
-| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`) |
+| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`) |
 | `data.practica` | mejor intento por partitura `{precision, stars, at}` (partitura completa con ambas manos, modo tiempo) |
 
 En la semana 5 los ajustes pasan a `perfil` y los intentos a `intentos`.

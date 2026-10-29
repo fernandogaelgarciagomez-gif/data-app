@@ -29,6 +29,19 @@ export function meterFrom(beats: number, beatType: number): Meter {
   return (METERS as string[]).includes(meter) ? (meter as Meter) : '4/4';
 }
 
+export type ClickKind = 'accent' | 'beat' | 'sub';
+
+// Clic por el teclado: notas de batería del canal 10. En el mapa XG/GM2 del PSR-E383,
+// 34 es la campana del metrónomo y 33 el clic del metrónomo.
+const CLICK_NOTES: Record<ClickKind, number> = { accent: 34, beat: 33, sub: 33 };
+const CLICK_VELOCITY: Record<ClickKind, number> = { accent: 120, beat: 100, sub: 55 };
+
+/** Nota y fuerza del clic para el teclado, según el volumen del metrónomo (0–100). null si está en 0. */
+export function clickToMidi(kind: ClickKind, volumePercent: number): { note: number; velocity: number } | null {
+  if (volumePercent <= 0) return null;
+  return { note: CLICK_NOTES[kind], velocity: Math.max(1, Math.round((CLICK_VELOCITY[kind] * Math.min(100, volumePercent)) / 100)) };
+}
+
 export const TAP_RESET_MS = 2000;
 
 /**

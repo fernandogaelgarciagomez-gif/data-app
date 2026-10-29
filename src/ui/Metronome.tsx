@@ -1,10 +1,35 @@
 import { useEffect, useRef, useState } from 'react';
 import { setClickVolume, setClockBpm, startClock, stopClock } from '../audio/clock';
 import { clampBpm, clicksPerBar, METERS, tapTempo, type Subdivision } from '../practice/metronome';
+import { useMidiStore } from '../state/midiStore';
 import { useSettingsStore } from '../state/settingsStore';
 import { BeatLights } from './BeatLights';
 import { Button } from './Button';
 import { Toggle } from './Toggle';
+
+/** Por dónde suena el clic: por el teclado (batería del canal 10), por la laptop o por los dos. */
+export function ClickOutputToggle() {
+  const output = useSettingsStore((state) => state.metronome.output);
+  const setMetronome = useSettingsStore((state) => state.setMetronome);
+  const hasOutput = useMidiStore((state) => state.outputId !== null);
+  return (
+    <div>
+      <Toggle
+        label="Sonido del clic"
+        value={output}
+        options={[
+          { value: 'keyboard', text: 'Teclado' },
+          { value: 'laptop', text: 'Laptop' },
+          { value: 'both', text: 'Ambos' },
+        ]}
+        onChange={(value) => setMetronome({ output: value })}
+      />
+      {output !== 'laptop' && !hasOutput && (
+        <p className="mt-2 text-xs text-tarde">El teclado no está conectado: mientras tanto, el clic suena en la laptop.</p>
+      )}
+    </div>
+  );
+}
 
 /** Metrónomo suelto (docs/modulos/04-metronomo.md). */
 export function Metronome() {
@@ -105,7 +130,8 @@ export function Metronome() {
             className="accent-primario"
           />
         </label>
-        <p className="text-xs text-texto-2">El tiempo 1 suena más agudo. El clic sale por la laptop, aparte del volumen de la música.</p>
+        <ClickOutputToggle />
+        <p className="text-xs text-texto-2">El tiempo 1 suena distinto: en el teclado es una campana. El volumen del clic va aparte del de la música.</p>
       </div>
     </div>
   );

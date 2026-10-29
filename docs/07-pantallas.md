@@ -43,8 +43,8 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 | Mi teclado | `/conexion` | Pestañas internas: Estado, Última nota, Canales, Historial, Latencia (`?vista=nota`, `?vista=latencia`, etc.). Debajo, siempre visibles, los haces de luz y el teclado virtual |
 | Tocar libre | `/libre` | Pentagrama en vivo con lo que tocas (modo libre) |
 | Partituras | `/partituras` y `/partituras/:id` | Biblioteca por unidad y visor con cursor. Modos espera, tiempo y "solo ver". En modo tiempo, segunda fila de herramientas: velocidad, manos, desde/hasta, repetir, subir sola, metrónomo. Resultados con estrellas y, en modo tiempo, mapa de compases y sugerencia. La partitura abierta cabe completa en la pantalla, sin scroll de página (ver abajo) |
-| Herramientas | `/herramientas` | Metrónomo suelto (semana 4). Las demás herramientas llegan en la semana 7 |
-| Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, exigencia y conteo previo del modo tiempo, latencia guardada con enlace a calibrar, tocar sin teclado |
+| Herramientas | `/herramientas` | Metrónomo suelto (semana 4), con el sonido del clic por el teclado, la laptop o ambos. Las demás herramientas llegan en la semana 7 |
+| Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, sonido del clic del metrónomo, exigencia y conteo previo del modo tiempo, latencia guardada con enlace a calibrar, tocar sin teclado |
 
 Todavía no existen: Bienvenida, Cuenta, Perfiles, Ruta de lecciones, Lección, Resultados como pantalla aparte (por ahora aparecen encima de la partitura), Importar y Progreso. Herramientas existe solo con el metrónomo. La calibración de latencia está en Mi teclado → Latencia.
 
