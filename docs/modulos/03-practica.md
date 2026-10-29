@@ -56,9 +56,14 @@
 - Pista amable al equivocarse: "Esa fue Re4. Busca Mi4."
 
 ## Estado (29 de octubre de 2026)
-- **Motor de calificación:** hecho y probado en `src/practice/grader.ts` (14 pruebas). Todavía no está conectado a una pantalla: se usa en la semana 4 con el modo tiempo.
-- **Modo espera:** hecho en la pantalla de Partituras (`src/practice/waitMode.ts`, 6 pruebas).
-- **Modo tiempo, escuchar, una mano, loop, velocidad, conteo previo y pantalla de resultados completa:** semana 4.
+- **Motor de calificación:** `src/practice/grader.ts` (14 pruebas), conectado al modo tiempo.
+- **Modo espera:** en la pantalla de Partituras (`src/practice/waitMode.ts`, 6 pruebas).
+- **Modo tiempo (hecho):** botón ▶ Empezar o Espacio; conteo previo con luces amarillas ("Prepárate… 4, 3, 2, 1"); metrónomo con acento (se puede apagar); el cursor avanza solo y llega a cada nota 0.25 tiempos antes para que se vea qué sigue; el teclado ilumina las notas de la posición; cada nota se califica al momento (contadores A tiempo, Tarde, Errores y tecla roja si no era). Al final se califica con el motor y salen los resultados. R vuelve a empezar.
+- **Herramientas (hechas, solo en modo tiempo):** velocidad 50–120 % en pasos de 5 %; manos (ambas, derecha, izquierda; solo aparece si la partitura usa las dos), la otra mano la toca la app por la salida de sonido elegida; loop A–B con "Desde" y "Hasta" (compases); "Repetir" vuelve a empezar el tramo con su conteo y muestra la precisión de cada pasada; "Subir sola" sube 5 % cuando la pasada sale con ≥ 90 %, sin pasar del 100 %.
+- **Resultados (hechos):** aparecen encima de la partitura con precisión, estrellas, a tiempo / fuera de tiempo / equivocadas / omitidas / extra, mapa de compases coloreado (clic en un compás → practicarlo en loop), sugerencia con el tramo más débil ("Fallaste más en los compases 5–6. ¿Practicamos solo esos al 70 %?") y comparación con el mejor intento de la partitura completa con ambas manos (se guarda en el navegador, `data.practica`).
+- **Ajustes:** exigencia (principiante, intermedio, avanzado) y conteo previo (0, 1 o 2 compases) en la pestaña Ajustes.
+- **Código:** `src/practice/session.ts` (tramo, manos, mapa de compases, sugerencia, subida automática; 9 pruebas) y `src/screens/score/useTimedPractice.ts` (reloj, cursor, calificación en vivo). El reloj es el del metrónomo (`src/audio/clock.ts`).
+- **Pendiente:** modo escuchar, calificación de duración y dinámica, colorear las notas en la partitura, y probar todo con el PSR-E383 (en el navegador integrado solo se probó con el teclado de la PC).
 
 ## Criterios de aceptación
 - [ ] Tocando con un MIDI grabado perfecto, la precisión es 100 %.

@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { SoundOutput } from '../audio/routing';
 import type { KeyboardSize, Naming } from '../music/notes';
+import type { Level } from '../practice/grader';
 import type { Meter, Subdivision } from '../practice/metronome';
 import { safeStorage } from './storage';
 
@@ -15,12 +16,21 @@ type SettingsState = {
   laptopVolume: number;
   /** Metrónomo suelto de Herramientas; el volumen también se usa en la práctica. */
   metronome: { bpm: number; meter: Meter; subdivision: Subdivision; volume: number };
+  /** Exigencia del modo tiempo: ventanas de docs/modulos/03-practica.md. */
+  level: Level;
+  /** Compases de conteo antes de empezar, 0–2. */
+  countInBars: number;
+  /** Latencia calibrada en ms: se resta a cada nota tocada al calificar. */
+  latencyMs: number;
   setNaming: (naming: Naming) => void;
   setKeyboardSize: (size: KeyboardSize) => void;
   setShowKeyLabels: (show: boolean) => void;
   setSoundOutput: (output: SoundOutput) => void;
   setLaptopVolume: (volume: number) => void;
   setMetronome: (changes: Partial<SettingsState['metronome']>) => void;
+  setLevel: (level: Level) => void;
+  setCountInBars: (bars: number) => void;
+  setLatencyMs: (ms: number) => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -32,12 +42,18 @@ export const useSettingsStore = create<SettingsState>()(
       soundOutput: 'keyboard',
       laptopVolume: 80,
       metronome: { bpm: 80, meter: '4/4', subdivision: 1, volume: 70 },
+      level: 'beginner',
+      countInBars: 1,
+      latencyMs: 0,
       setNaming: (naming) => set({ naming }),
       setKeyboardSize: (keyboardSize) => set({ keyboardSize }),
       setShowKeyLabels: (showKeyLabels) => set({ showKeyLabels }),
       setSoundOutput: (soundOutput) => set({ soundOutput }),
       setLaptopVolume: (laptopVolume) => set({ laptopVolume }),
       setMetronome: (changes) => set((state) => ({ metronome: { ...state.metronome, ...changes } })),
+      setLevel: (level) => set({ level }),
+      setCountInBars: (countInBars) => set({ countInBars }),
+      setLatencyMs: (latencyMs) => set({ latencyMs }),
     }),
     { name: 'data.ajustes', storage: createJSONStorage(() => safeStorage) },
   ),

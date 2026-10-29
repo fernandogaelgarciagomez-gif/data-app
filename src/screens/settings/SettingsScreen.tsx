@@ -1,6 +1,7 @@
 import { playNote } from '../../audio/output';
 import { unlockAudio } from '../../audio/piano';
 import { noteName } from '../../music/notes';
+import { WINDOWS } from '../../practice/grader';
 import { useAudioStore, type PianoStatus } from '../../state/audioStore';
 import { useKeysStore } from '../../state/keysStore';
 import { useMidiStore } from '../../state/midiStore';
@@ -110,6 +111,34 @@ export function SettingsScreen() {
             </Button>
             <p className="text-xs text-texto-2">{PIANO_TEXT[piano]}</p>
           </div>
+        </Card>
+
+        <Card title="Práctica en modo tiempo" delay={120}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Toggle
+              label="Exigencia"
+              value={settings.level}
+              options={[
+                { value: 'beginner', text: 'Principiante' },
+                { value: 'intermediate', text: 'Intermedio' },
+                { value: 'advanced', text: 'Avanzado' },
+              ]}
+              onChange={settings.setLevel}
+            />
+            <Toggle
+              label="Conteo previo"
+              value={settings.countInBars}
+              options={[
+                { value: 0, text: 'No' },
+                { value: 1, text: '1 compás' },
+                { value: 2, text: '2' },
+              ]}
+              onChange={settings.setCountInBars}
+            />
+          </div>
+          <p className="mt-3 text-xs text-texto-2">
+            A tiempo: ±{WINDOWS[settings.level].onTime} ms. Fuera de tiempo: hasta ±{WINDOWS[settings.level].late} ms; más allá, la nota no cuenta.
+          </p>
         </Card>
 
         <Card title="Tocar sin teclado" delay={160} className="lg:col-span-2">

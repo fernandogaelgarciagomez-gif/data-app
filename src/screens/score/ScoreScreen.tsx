@@ -2,19 +2,27 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { midiBus } from '../../midi/bus';
 import { noteName } from '../../music/notes';
+import { clicksPerBar, meterFrom } from '../../practice/metronome';
+import { handsIn, SPEEDS, type Hands } from '../../practice/session';
 import { createWaitState, finishWait, waitNoteOn, waitResult, type WaitState } from '../../practice/waitMode';
 import { loadLibrary, scoreUrl, type ScoreEntry } from '../../score/library';
 import { ScoreViewer, type CursorState, type ScoreViewerHandle } from '../../score/ScoreViewer';
+import { parseScore, type ParsedScore } from '../../score/timeline';
 import { useKeysStore } from '../../state/keysStore';
 import { useSettingsStore } from '../../state/settingsStore';
+import { BeatLights } from '../../ui/BeatLights';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Toggle } from '../../ui/Toggle';
+import { ResultsPanel, type Stat } from './ResultsPanel';
+import { useTimedPractice } from './useTimedPractice';
 
-type Mode = 'espera' | 'ver';
+type Mode = 'espera' | 'tiempo' | 'ver';
 
-const START: CursorState = { expected: [], atStart: true, atEnd: false };
+const START: CursorState = { expected: [], atStart: true, atEnd: false, beat: 0 };
 const WRONG_FLASH_MS = 450;
+
+const HANDS_TEXT: Record<Hands, string> = { both: 'Ambas', right: 'Derecha', left: 'Izquierda' };
 
 function formatTime(ms: number): string {
   const seconds = Math.max(0, Math.round(ms / 1000));
@@ -34,31 +42,97 @@ function Elapsed({ wait }: { wait: WaitState }) {
   return <>{formatTime((wait.finishedAt ?? now) - wait.startedAt)}</>;
 }
 
-function Stars({ count }: { count: number }) {
+/** Selector compacto para la barra de herramientas de la práctica. */
+function Picker<T extends string | number>({
+  label,
+  value,
+  options,
+  onChange,
+  disabled,
+}: {
+  label: string;
+  value: T;
+  options: { value: T; text: string }[];
+  onChange: (value: T) => void;
+  disabled?: boolean;
+}) {
   return (
-    <span className="font-datos text-3xl tracking-widest" aria-label={`${count} de 3 estrellas`}>
-      {[0, 1, 2].map((i) => (
-        <span key={i} className={i < count ? 'text-tarde drop-shadow-[0_0_8px_var(--color-tarde)]' : 'text-linea'}>
-          ★
-        </span>
-      ))}
-    </span>
+    <label className="flex items-center gap-2 text-sm">
+      <span className="etiqueta">{label}</span>
+      <select
+        className="rounded-md border border-linea bg-superficie-2 px-2 py-1 text-texto disabled:opacity-50"
+        value={value}
+        disabled={disabled}
+        onChange={(event) => {
+          const picked = options.find((option) => String(option.value) === event.target.value);
+          if (picked) onChange(picked.value);
+        }}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.text}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function Check({ label, checked, onChange, disabled }: { label: string; checked: boolean; onChange: (value: boolean) => void; disabled?: boolean }) {
+  return (
+    <label className={`flex items-center gap-1.5 text-sm ${disabled ? 'opacity-50' : ''}`}>
+      <input type="checkbox" className="accent-primario" checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
+      {label}
+    </label>
   );
 }
 
 export function ScoreScreen() {
   const { id } = useParams();
   const [entry, setEntry] = useState<ScoreEntry | null | undefined>(undefined);
+  const [score, setScore] = useState<ParsedScore | null>(null);
   const [cursor, setCursor] = useState<CursorState>(START);
   const [mode, setMode] = useState<Mode>('espera');
   const [wait, setWait] = useState<WaitState>(createWaitState);
   const [wrongKey, setWrongKey] = useState<number | null>(null);
+  // Herramientas del modo tiempo
+  const [speed, setSpeed] = useState(100);
+  const [hands, setHands] = useState<Hands>('both');
+  const [from, setFrom] = useState(1);
+  const [to, setTo] = useState(1);
+  const [repeat, setRepeat] = useState(false);
+  const [autoSpeed, setAutoSpeed] = useState(false);
+  const [clickOn, setClickOn] = useState(true);
+  const [pendingStart, setPendingStart] = useState(false);
   const viewer = useRef<ScoreViewerHandle>(null);
   const naming = useSettingsStore((state) => state.naming);
 
+  const flashWrong = (midi: number) => {
+    setWrongKey(midi);
+    window.setTimeout(() => setWrongKey((key) => (key === midi ? null : key)), WRONG_FLASH_MS);
+  };
+
+  const timed = useTimedPractice(
+    {
+      scoreId: entry?.id ?? '',
+      score,
+      tempo: entry?.tempo ?? 60,
+      speed,
+      hands,
+      from,
+      to,
+      repeat,
+      autoSpeed,
+      clickOn,
+      onSpeedChange: setSpeed,
+      onWrong: flashWrong,
+    },
+    viewer,
+  );
+
   // Valores actuales para los listeners del bus
-  const latest = useRef({ cursor, mode, wait });
-  latest.current = { cursor, mode, wait };
+  const latest = useRef({ cursor, mode, wait, timed });
+  latest.current = { cursor, mode, wait, timed };
 
   useEffect(() => {
     loadLibrary().then(
@@ -67,10 +141,46 @@ export function ScoreScreen() {
     );
   }, [id]);
 
+  // La línea de tiempo (notas, compases, compás) para el modo tiempo
+  useEffect(() => {
+    if (!entry) return;
+    let cancelled = false;
+    fetch(scoreUrl(entry))
+      .then((response) => response.text())
+      .then((xml) => {
+        if (cancelled) return;
+        const parsed = parseScore(xml);
+        setScore(parsed);
+        setFrom(parsed.measures[0]?.number ?? 1);
+        setTo(parsed.measures[parsed.measures.length - 1]?.number ?? 1);
+      })
+      .catch(() => setScore(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [entry]);
+
   const restart = () => {
+    timed.stop();
     viewer.current?.reset();
     setWait(createWaitState());
     setWrongKey(null);
+  };
+
+  // Desde los resultados: practicar un tramo en loop (se arranca después de aplicar los cambios)
+  useEffect(() => {
+    if (!pendingStart) return;
+    setPendingStart(false);
+    void timed.start();
+  }, [pendingStart, timed]);
+
+  const practiceSpan = (spanFrom: number, spanTo: number, spanSpeed?: number) => {
+    setFrom(spanFrom);
+    setTo(spanTo);
+    setRepeat(true);
+    if (spanSpeed) setSpeed(spanSpeed);
+    timed.dismiss();
+    setPendingStart(true);
   };
 
   // En modo espera los silencios se saltan solos, y al llegar al final se detiene el cronómetro.
@@ -89,19 +199,25 @@ export function ScoreScreen() {
         const step = waitNoteOn(state, current.expected, held, event.midi, event.t);
         latest.current.wait = step.state;
         setWait(step.state);
-        if (step.wrong) {
-          setWrongKey(event.midi);
-          window.setTimeout(() => setWrongKey((key) => (key === event.midi ? null : key)), WRONG_FLASH_MS);
-        }
+        if (step.wrong) flashWrong(event.midi);
         if (step.advance) viewer.current?.next();
       }),
     [],
   );
 
-  // Flechas izquierda/derecha para mover el cursor
+  // Atajos: flechas para mover el cursor; en modo tiempo, Espacio empieza o detiene y R vuelve a empezar.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName)) return;
+      if (event.target instanceof HTMLElement && ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(event.target.tagName)) return;
+      const { mode: currentMode, timed: practice } = latest.current;
+      if (currentMode === 'tiempo') {
+        if (event.code === 'Space') {
+          event.preventDefault();
+          if (practice.running) practice.stop();
+          else void practice.start();
+        } else if (event.key === 'r' || event.key === 'R') void practice.start();
+        return;
+      }
       if (event.key === 'ArrowRight') viewer.current?.next();
       if (event.key === 'ArrowLeft') viewer.current?.previous();
     };
@@ -121,24 +237,85 @@ export function ScoreScreen() {
     );
   }
 
-  const finished = mode === 'espera' && wait.finishedAt !== null;
-  const result = finished ? waitResult(wait) : null;
-  const expectedNames = cursor.expected.map((midi) => noteName(midi, naming)).join(' + ');
+  const timedMode = mode === 'tiempo';
+  const waitFinished = mode === 'espera' && wait.finishedAt !== null;
+  const waitScore = waitFinished ? waitResult(wait) : null;
+  const timedResult = timedMode ? timed.result : null;
+
+  const meter = score ? meterFrom(score.timeSignature.beats, score.timeSignature.beatType) : '4/4';
+  const perBar = clicksPerBar(meter);
+  const measureOptions = (score?.measures ?? []).map((measure) => ({ value: measure.number, text: String(measure.number) }));
+  const bothHands = score ? handsIn(score.notes).size > 1 : false;
+
+  const highlighted = cursor.atEnd ? [] : timedMode && timed.running ? timed.expectedAt(cursor.beat) : cursor.expected;
+  const expectedNames = highlighted.map((midi) => noteName(midi, naming)).join(' + ');
 
   let hint: ReactNode = null;
-  if (mode === 'espera' && !cursor.atEnd && wait.lastWrong) {
+  if (timedMode && timed.phase === 'count-in') {
+    hint = <span className="text-tarde">Prepárate… {timed.click !== null ? perBar - (timed.click % perBar) : ''}</span>;
+  } else if (mode === 'espera' && !cursor.atEnd && wait.lastWrong) {
     hint = (
       <>
         <span className="text-error">Esa fue {noteName(wait.lastWrong.midi, naming)}.</span>{' '}
         <span className="text-texto-2">Busca</span> <span className="text-acento">{expectedNames}</span>
       </>
     );
-  } else if (!cursor.atEnd && cursor.expected.length > 0) {
+  } else if (!cursor.atEnd && highlighted.length > 0) {
     hint = (
       <>
         <span className="text-texto-2">Toca: </span>
         <span className="text-acento">{expectedNames}</span>
       </>
+    );
+  } else if (timedMode && !timed.running && !timedResult) {
+    hint = <span className="text-texto-2">Espacio para empezar</span>;
+  }
+
+  const live = timed.live?.counts;
+
+  let results: ReactNode = null;
+  if (waitScore) {
+    results = (
+      <ResultsPanel
+        passed={waitScore.passed}
+        stars={waitScore.stars}
+        precision={waitScore.precision}
+        stats={[
+          { label: 'Correctas', value: waitScore.correct, className: 'text-ok' },
+          { label: 'Errores', value: waitScore.errors, className: 'text-error' },
+          { label: 'Tiempo', value: formatTime(waitScore.totalMs) },
+        ]}
+        onRetry={restart}
+        onClose={restart}
+      />
+    );
+  } else if (timedResult) {
+    const { grade, previousBest } = timedResult;
+    const stats: Stat[] = [
+      { label: 'A tiempo', value: grade.counts.onTime, className: 'text-ok' },
+      { label: 'Fuera de tiempo', value: grade.counts.late, className: 'text-tarde' },
+      { label: 'Equivocadas', value: grade.counts.wrong, className: 'text-error' },
+      { label: 'Omitidas', value: grade.counts.missed, className: 'text-omitida' },
+      { label: 'Extra', value: grade.counts.extra },
+    ];
+    let best: ReactNode;
+    if (!timedResult.isFullRun) best = `Tramo ${from}–${to} · ${timedResult.speed} %`;
+    else if (!previousBest) best = 'Primer intento guardado';
+    else if (grade.precision > previousBest.precision) best = `¡Nuevo récord! Antes: ${Math.round(previousBest.precision * 100)} %`;
+    else best = `Tu mejor: ${Math.round(previousBest.precision * 100)} %`;
+    results = (
+      <ResultsPanel
+        passed={grade.passed}
+        stars={grade.stars}
+        precision={grade.precision}
+        stats={stats}
+        map={timedResult.map}
+        span={timedResult.span}
+        best={best}
+        onRetry={() => void timed.start()}
+        onClose={timed.dismiss}
+        onPractice={practiceSpan}
+      />
     );
   }
 
@@ -152,57 +329,122 @@ export function ScoreScreen() {
         <h1 className="texto-neon font-titulo text-2xl font-bold">{entry.titulo}</h1>
         <p className="text-sm text-texto-2">
           {entry.compositor === 'Data' ? 'Ejercicio original de Data' : entry.compositor} · Unidad {entry.unidad} · {entry.tempo} BPM
+          {timedMode && speed !== 100 && <span className="text-acento"> → {Math.round((entry.tempo * speed) / 100)} BPM</span>}
         </p>
       </header>
 
       <section className="tarjeta">
-        <div className="tarjeta-cuerpo flex flex-wrap items-end gap-x-6 gap-y-3 px-4 py-3">
-          <div className="w-60">
-            <Toggle
-              label="Modo"
-              value={mode}
-              options={[
-                { value: 'espera', text: 'Espera' },
-                { value: 'ver', text: 'Solo ver' },
-              ]}
-              onChange={(value) => {
-                setMode(value);
-                restart();
-              }}
-            />
+        <div className="tarjeta-cuerpo space-y-3 px-4 py-3">
+          <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+            <div className="w-72">
+              <Toggle
+                label="Modo"
+                value={mode}
+                options={[
+                  { value: 'espera', text: 'Espera' },
+                  { value: 'tiempo', text: 'Tiempo' },
+                  { value: 'ver', text: 'Solo ver' },
+                ]}
+                onChange={(value) => {
+                  setMode(value);
+                  restart();
+                }}
+              />
+            </div>
+
+            {timedMode ? (
+              <>
+                <Button onClick={timed.running ? timed.stop : () => void timed.start()} disabled={!score} className="min-w-32">
+                  {timed.running ? '⏹ Detener' : '▶ Empezar'}
+                </Button>
+                <div className="flex h-10 items-center">
+                  <BeatLights perBar={perBar} click={timed.click} countIn={timed.phase === 'count-in'} />
+                </div>
+                <dl className="flex gap-5 font-datos">
+                  <div>
+                    <dt className="etiqueta">A tiempo</dt>
+                    <dd className="text-xl text-ok">{live?.onTime ?? 0}</dd>
+                  </div>
+                  <div>
+                    <dt className="etiqueta">Tarde</dt>
+                    <dd className="text-xl text-tarde">{live?.late ?? 0}</dd>
+                  </div>
+                  <div>
+                    <dt className="etiqueta">Errores</dt>
+                    <dd className="text-xl text-error">{(live?.wrong ?? 0) + (live?.extra ?? 0)}</dd>
+                  </div>
+                  {timed.lastPass && (
+                    <div>
+                      <dt className="etiqueta">Pasada {timed.lastPass.count}</dt>
+                      <dd className="text-xl">{Math.round(timed.lastPass.precision * 100)}%</dd>
+                    </div>
+                  )}
+                </dl>
+              </>
+            ) : (
+              <>
+                <div className="flex gap-2">
+                  <Button variant="secondary" onClick={restart} disabled={cursor.atStart && wait.startedAt === null} aria-label="Volver al inicio">
+                    ⏮
+                  </Button>
+                  <Button variant="secondary" onClick={() => viewer.current?.previous()} disabled={cursor.atStart}>
+                    ◀
+                  </Button>
+                  <Button variant="secondary" onClick={() => viewer.current?.next()} disabled={cursor.atEnd}>
+                    ▶
+                  </Button>
+                </div>
+                {mode === 'espera' && (
+                  <dl className="flex gap-6 font-datos">
+                    <div>
+                      <dt className="etiqueta">Correctas</dt>
+                      <dd className="text-xl text-ok">{wait.correct}</dd>
+                    </div>
+                    <div>
+                      <dt className="etiqueta">Errores</dt>
+                      <dd className="text-xl text-error">{wait.errors}</dd>
+                    </div>
+                    <div>
+                      <dt className="etiqueta">Tiempo</dt>
+                      <dd className="text-xl">
+                        <Elapsed wait={wait} />
+                      </dd>
+                    </div>
+                  </dl>
+                )}
+              </>
+            )}
+
+            <p className="ml-auto min-h-6 font-datos text-sm" aria-live="polite">
+              {hint}
+            </p>
           </div>
-          <div className="flex gap-2">
-            <Button variant="secondary" onClick={restart} disabled={cursor.atStart && wait.startedAt === null} aria-label="Volver al inicio">
-              ⏮
-            </Button>
-            <Button variant="secondary" onClick={() => viewer.current?.previous()} disabled={cursor.atStart}>
-              ◀
-            </Button>
-            <Button variant="secondary" onClick={() => viewer.current?.next()} disabled={cursor.atEnd}>
-              ▶
-            </Button>
-          </div>
-          {mode === 'espera' && (
-            <dl className="flex gap-6 font-datos">
-              <div>
-                <dt className="etiqueta">Correctas</dt>
-                <dd className="text-xl text-ok">{wait.correct}</dd>
-              </div>
-              <div>
-                <dt className="etiqueta">Errores</dt>
-                <dd className="text-xl text-error">{wait.errors}</dd>
-              </div>
-              <div>
-                <dt className="etiqueta">Tiempo</dt>
-                <dd className="text-xl">
-                  <Elapsed wait={wait} />
-                </dd>
-              </div>
-            </dl>
+
+          {timedMode && (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-linea/60 pt-3">
+              <Picker
+                label="Velocidad"
+                value={speed}
+                options={SPEEDS.map((value) => ({ value, text: `${value} %` }))}
+                onChange={setSpeed}
+                disabled={timed.running}
+              />
+              {bothHands && (
+                <Picker
+                  label="Manos"
+                  value={hands}
+                  options={(['both', 'right', 'left'] as Hands[]).map((value) => ({ value, text: HANDS_TEXT[value] }))}
+                  onChange={setHands}
+                  disabled={timed.running}
+                />
+              )}
+              <Picker label="Desde" value={from} options={measureOptions} onChange={setFrom} disabled={timed.running} />
+              <Picker label="Hasta" value={to} options={measureOptions} onChange={setTo} disabled={timed.running} />
+              <Check label="Repetir" checked={repeat} onChange={setRepeat} disabled={timed.running} />
+              {repeat && <Check label="Subir sola" checked={autoSpeed} onChange={setAutoSpeed} disabled={timed.running} />}
+              <Check label="Metrónomo" checked={clickOn} onChange={setClickOn} disabled={timed.running} />
+            </div>
           )}
-          <p className="ml-auto min-h-6 font-datos text-sm" aria-live="polite">
-            {hint}
-          </p>
         </div>
       </section>
 
@@ -212,42 +454,15 @@ export function ScoreScreen() {
             <ScoreViewer ref={viewer} url={scoreUrl(entry)} onCursorChange={setCursor} />
           </div>
 
-          {result && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center bg-fondo/70 p-4 backdrop-blur-sm">
-              <section className="tarjeta" aria-labelledby="resultado">
-                <div className="tarjeta-cuerpo flex flex-wrap items-center gap-8 p-6">
-                  <div>
-                    <p className="etiqueta">Resultado</p>
-                    <h2 id="resultado" className="font-titulo text-2xl font-bold">
-                      {result.passed ? '¡Lo lograste!' : 'Casi. Vamos otra vez, sin prisa.'}
-                    </h2>
-                    <Stars count={result.stars} />
-                  </div>
-                  <dl className="flex gap-8 font-datos">
-                    <div>
-                      <dt className="etiqueta">Precisión</dt>
-                      <dd className="texto-neon text-4xl">{Math.round(result.precision * 100)}%</dd>
-                    </div>
-                    <div>
-                      <dt className="etiqueta">Errores</dt>
-                      <dd className="text-4xl">{result.errors}</dd>
-                    </div>
-                    <div>
-                      <dt className="etiqueta">Tiempo</dt>
-                      <dd className="text-4xl">{formatTime(result.totalMs)}</dd>
-                    </div>
-                  </dl>
-                  <Button className="ml-auto" onClick={restart}>
-                    Otra vez
-                  </Button>
-                </div>
-              </section>
+          {results && (
+            <div className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto bg-fondo/70 p-4 backdrop-blur-sm">
+              {results}
             </div>
           )}
         </div>
       </section>
 
-      <LiveKeyboard compact expected={cursor.atEnd ? [] : cursor.expected} wrong={wrongKey !== null ? [wrongKey] : []} />
+      <LiveKeyboard compact expected={highlighted} wrong={wrongKey !== null ? [wrongKey] : []} />
     </div>
   );
 }

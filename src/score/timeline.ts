@@ -15,6 +15,21 @@ export type ExpectedNote = {
   chordId?: string;
 };
 
+export type Measure = {
+  number: number;
+  startBeats: number;
+  /** Duración del compás en negras. */
+  beats: number;
+};
+
+export type ParsedScore = {
+  notes: ExpectedNote[];
+  /** Compases de la primera parte (todas las partes comparten compases). */
+  measures: Measure[];
+  /** Fracción de compás del inicio; 4/4 si el archivo no la trae. */
+  timeSignature: { beats: number; beatType: number };
+};
+
 const STEP_TO_PITCH: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 
 const text = (parent: Element, selector: string) => parent.querySelector(selector)?.textContent?.trim() ?? null;
@@ -33,14 +48,25 @@ function pitchToMidi(pitch: Element): number | null {
 
 /** Lee un MusicXML (partwise) y devuelve las notas esperadas ordenadas por tiempo. */
 export function parseTimeline(xml: string): ExpectedNote[] {
+  return parseScore(xml).notes;
+}
+
+/** Lee un MusicXML (partwise): notas esperadas, compases y fracción de compás. */
+export function parseScore(xml: string): ParsedScore {
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
   if (doc.querySelector('parsererror')) throw new Error('El archivo no es un MusicXML válido.');
 
   const notes: ExpectedNote[] = [];
+  const measures: Measure[] = [];
+  const timeElement = doc.querySelector('part measure attributes time');
+  const timeSignature = {
+    beats: timeElement ? number(timeElement, 'beats', 4) : 4,
+    beatType: timeElement ? number(timeElement, 'beat-type', 4) : 4,
+  };
   // Ligaduras de valor abiertas: la nota siguiente con la misma altura suma su duración a esta.
   const openTies = new Map<string, ExpectedNote>();
 
-  for (const part of doc.querySelectorAll('part')) {
+  for (const [partIndex, part] of [...doc.querySelectorAll('part')].entries()) {
     let divisions = 1;
     let measureStart = 0; // en divisiones, inicio del compás actual
     let measureIndex = 0;
@@ -102,7 +128,9 @@ export function parseTimeline(xml: string): ExpectedNote[] {
           if (tieTypes.includes('start')) openTies.set(tieKey, note);
         }
       }
-      measureStart += Math.max(cursor, longest);
+      const length = Math.max(cursor, longest);
+      if (partIndex === 0) measures.push({ number: measureNumber, startBeats: measureStart / divisions, beats: length / divisions });
+      measureStart += length;
     }
   }
 
@@ -114,5 +142,5 @@ export function parseTimeline(xml: string): ExpectedNote[] {
   for (const [start, group] of byStart) {
     if (group.length > 1) for (const note of group) note.chordId = `acorde-${start}`;
   }
-  return notes;
+  return { notes, measures, timeSignature };
 }

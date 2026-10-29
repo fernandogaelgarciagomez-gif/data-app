@@ -53,4 +53,10 @@
 | 2026-10-29 | Nueva pestaña **Herramientas** con el metrónomo suelto; las demás herramientas se agregan ahí en la semana 7 | El mapa de navegación ya tenía Herramientas y el metrónomo es útil desde ahora |
 | 2026-10-29 | Un solo reloj (`src/audio/clock.ts`) para el metrónomo, la práctica en modo tiempo y la calibración | Todo lo que se califica debe medir el tiempo con el mismo reloj |
 | 2026-10-29 | El clic del metrónomo suena por ahora solo en la laptop | La nota percusiva por MIDI necesita probarse con el PSR-E383 |
+| 2026-10-29 | Los resultados del modo tiempo aparecen encima de la partitura, no en una pantalla aparte | La pantalla aparte llega con el motor de lecciones (semana 5); así el alumno puede repetir al momento |
+| 2026-10-29 | Loop, velocidad y manos solo en modo tiempo | En modo espera no hay tempo que ajustar |
+| 2026-10-29 | "Repetir" vuelve a hacer el conteo previo en cada pasada | Da un respiro y vuelve a marcar el tempo, sobre todo si sube la velocidad |
+| 2026-10-29 | "Subir sola" no pasa del 100 % del tempo original | El 105–120 % es para quien lo elige a propósito |
+| 2026-10-29 | El cursor del modo tiempo llega a cada nota 0.25 tiempos antes | Si llega justo a tiempo, el alumno ve la nota cuando ya debía tocarla |
+| 2026-10-29 | El mejor intento solo cuenta la partitura completa con ambas manos, a cualquier velocidad, y se guarda en `localStorage` | Comparar tramos o una mano no dice si mejoraste la pieza; pasa a IndexedDB en la semana 5 |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

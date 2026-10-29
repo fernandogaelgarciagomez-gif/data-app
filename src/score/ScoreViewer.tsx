@@ -9,12 +9,16 @@ export type CursorState = {
   expected: number[];
   atStart: boolean;
   atEnd: boolean;
+  /** Tiempo de la posición del cursor en la partitura, en negras. */
+  beat: number;
 };
 
 export type ScoreViewerHandle = {
   next: () => void;
   previous: () => void;
   reset: () => void;
+  /** Lleva el cursor a la última posición que empieza en `beats` o antes (para el modo tiempo y el loop). */
+  seek: (beats: number) => void;
 };
 
 type ScoreViewerProps = {
@@ -30,6 +34,8 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
   const [loading, setLoading] = useState(true);
   // Pasos desde el inicio, para saber si el cursor está al principio
   const position = useRef(0);
+  // Tiempo (en negras) de cada posición del cursor
+  const stamps = useRef<number[]>([]);
   const onChange = useRef(onCursorChange);
   onChange.current = onCursorChange;
 
@@ -44,6 +50,7 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       expected: [...new Set(expected)].sort((a, b) => a - b),
       atStart: position.current === 0,
       atEnd: cursor.Iterator.EndReached,
+      beat: stamps.current[position.current] ?? stamps.current[stamps.current.length - 1] ?? 0,
     });
     // Mantiene el cursor a la vista dentro del contenedor con scroll
     cursor.cursorElement?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
@@ -66,6 +73,21 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
     reset: () => {
       osmd.current?.cursor.reset();
       position.current = 0;
+      report();
+    },
+    seek: (beats) => {
+      const cursor = osmd.current?.cursor;
+      if (!cursor) return;
+      const target = Math.max(0, stamps.current.findLastIndex((stamp) => stamp <= beats + 1e-6));
+      if (target === position.current) return;
+      if (target < position.current) {
+        cursor.reset();
+        position.current = 0;
+      }
+      while (position.current < target && !cursor.Iterator.EndReached) {
+        cursor.next();
+        position.current++;
+      }
       report();
     },
   }));
@@ -100,6 +122,14 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
         if (cancelled) return;
         display.render();
         display.cursor.show();
+        // Recorre una copia del iterador igual que cursor.next(), sin mover el cursor visible
+        const walker = display.cursor.Iterator.clone();
+        const found: number[] = [];
+        while (!walker.EndReached) {
+          found.push(walker.currentTimeStamp.RealValue * 4);
+          walker.moveToNextVisibleVoiceEntry(false);
+        }
+        stamps.current = found;
         position.current = 0;
         setLoading(false);
         report();

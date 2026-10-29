@@ -80,6 +80,16 @@ Cualquier paso acepta `"repaso": true` para marcar que repasa lecciones anterior
 | logros | id | fecha |
 | sesiones | fecha (AAAA-MM-DD) | minutos |
 
+### Mientras llega IndexedDB (semana 5)
+Hoy la app guarda dos cosas en `localStorage` (si el navegador lo bloquea, duran solo la sesión):
+
+| Clave | Contenido |
+|---|---|
+| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`) |
+| `data.practica` | mejor intento por partitura `{precision, stars, at}` (partitura completa con ambas manos, modo tiempo) |
+
+En la semana 5 los ajustes pasan a `perfil` y los intentos a `intentos`.
+
 ## API del servidor
 | Método y ruta | Entrada | Salida |
 |---|---|---|

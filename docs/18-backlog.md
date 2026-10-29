@@ -43,9 +43,9 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 
 ## Semana 4
 - [x] Metrónomo suelto con `Tone.Transport`: tempo, tap tempo, compases, subdivisión, acento, volumen (pestaña Herramientas, 2026-10-29). Falta el clic por MIDI y medir el desfase de 5 minutos.
-- [ ] Modo tiempo con metrónomo y conteo previo.
-- [ ] Loop A–B, velocidad, manos separadas.
-- [ ] Pantalla de resultados con mapa de compases.
+- [x] Modo tiempo con metrónomo y conteo previo (2026-10-29). Probado con el teclado de la PC; falta con el PSR-E383.
+- [x] Loop A–B, velocidad, manos separadas, repetir y subida automática (2026-10-29).
+- [x] Resultados con mapa de compases, sugerencia del tramo más débil y mejor intento (2026-10-29). Aparecen encima de la partitura; la pantalla aparte llega con el motor de lecciones.
 - [ ] Calibración de latencia.
 - [ ] Contenido: Unidad 6. **Demo interna.**
 

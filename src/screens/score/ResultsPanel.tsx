@@ -1,0 +1,112 @@
+import type { ReactNode } from 'react';
+import { describeSpan, SUGGESTED_SPEED, type MeasureScore } from '../../practice/session';
+import { Button } from '../../ui/Button';
+
+export function Stars({ count }: { count: number }) {
+  return (
+    <span className="font-datos text-3xl tracking-widest" aria-label={`${count} de 3 estrellas`}>
+      {[0, 1, 2].map((i) => (
+        <span key={i} className={i < count ? 'text-tarde drop-shadow-[0_0_8px_var(--color-tarde)]' : 'text-linea'}>
+          ★
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export type Stat = { label: string; value: ReactNode; className?: string };
+
+function measureColor(score: number | null): string {
+  if (score === null) return 'border-linea bg-fondo/40 text-texto-2';
+  if (score >= 0.95) return 'border-ok/70 bg-ok/20 text-ok';
+  if (score >= 0.8) return 'border-acento/60 bg-acento/15 text-acento';
+  if (score >= 0.5) return 'border-tarde/70 bg-tarde/15 text-tarde';
+  return 'border-error/70 bg-error/20 text-error';
+}
+
+/** Mapa de compases: un cuadro por compás coloreado por aciertos; clic → practicar ese compás en loop. */
+function MeasureMap({ map, onPractice }: { map: MeasureScore[]; onPractice: (from: number, to: number) => void }) {
+  return (
+    <div>
+      <p className="etiqueta mb-2">Mapa de compases · clic para practicar uno</p>
+      <div className="flex flex-wrap gap-1.5">
+        {map.map((measure) => (
+          <button
+            key={measure.number}
+            type="button"
+            onClick={() => onPractice(measure.number, measure.number)}
+            title={measure.score === null ? `Compás ${measure.number}: sin notas` : `Compás ${measure.number}: ${Math.round(measure.score * 100)} %`}
+            className={`flex size-10 flex-col items-center justify-center rounded border font-datos text-xs transition hover:scale-110 ${measureColor(measure.score)}`}
+          >
+            <span className="text-[9px] opacity-70">{measure.number}</span>
+            <span>{measure.score === null ? '–' : Math.round(measure.score * 100)}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+type ResultsPanelProps = {
+  passed: boolean;
+  stars: number;
+  precision: number;
+  stats: Stat[];
+  map?: MeasureScore[];
+  span?: { from: number; to: number } | null;
+  /** Línea de comparación con el mejor intento. */
+  best?: ReactNode;
+  onRetry: () => void;
+  onClose: () => void;
+  onPractice?: (from: number, to: number, speed?: number) => void;
+};
+
+export function ResultsPanel({ passed, stars, precision, stats, map, span, best, onRetry, onClose, onPractice }: ResultsPanelProps) {
+  return (
+    <section className="tarjeta w-full max-w-3xl" aria-labelledby="resultado">
+      <div className="tarjeta-cuerpo space-y-4 p-5">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <div>
+            <p className="etiqueta">Resultado</p>
+            <h2 id="resultado" className="font-titulo text-2xl font-bold">
+              {passed ? '¡Lo lograste!' : 'Casi. Vamos otra vez, sin prisa.'}
+            </h2>
+            <Stars count={stars} />
+          </div>
+          <div>
+            <p className="etiqueta">Precisión</p>
+            <p className="texto-neon font-datos text-4xl">{Math.round(precision * 100)}%</p>
+            {best && <p className="font-datos text-xs text-texto-2">{best}</p>}
+          </div>
+          <dl className="flex flex-wrap gap-x-6 gap-y-2 font-datos">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <dt className="etiqueta">{stat.label}</dt>
+                <dd className={`text-2xl ${stat.className ?? ''}`}>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {map && onPractice && <MeasureMap map={map} onPractice={onPractice} />}
+
+        {span && onPractice && (
+          <p className="text-sm">
+            Fallaste más en <span className="text-acento">{describeSpan(span)}</span>. ¿Practicamos solo{' '}
+            {span.from === span.to ? 'ese' : 'esos'} al {SUGGESTED_SPEED} %?{' '}
+            <button type="button" className="text-primario underline-offset-2 hover:underline" onClick={() => onPractice(span.from, span.to, SUGGESTED_SPEED)}>
+              Sí, practicar en loop
+            </button>
+          </p>
+        )}
+
+        <div className="flex flex-wrap gap-2">
+          <Button onClick={onRetry}>Otra vez</Button>
+          <Button variant="secondary" onClick={onClose}>
+            Cerrar
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}
