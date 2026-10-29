@@ -1,7 +1,7 @@
 # 10. Pruebas
 
 ## Estado (29 de octubre de 2026)
-`pnpm test` corre **102 pruebas unitarias** y todas pasan:
+`pnpm test` corre **107 pruebas unitarias** y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -13,6 +13,7 @@
 | `src/score/liveNotes.test.ts` | Pentagrama en vivo: acordes, claves, formato de VexFlow, octavas de OSMD |
 | `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 33 partituras del contenido** |
 | `src/practice/grader.test.ts` | Motor de calificación: perfecta, ±50/150/300 ms, extras, omitidas, equivocadas, acordes, latencia, otros tempos |
+| `src/practice/metronome.test.ts` | Metrónomo: límites de tempo, pulsos por compás, compás del MusicXML, tap tempo |
 | `src/practice/waitMode.test.ts` | Modo espera: aciertos, errores, acordes, resultado |
 | `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |
 

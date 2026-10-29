@@ -50,4 +50,7 @@
 | 2026-10-29 | Martinillo con "Sol La Sol Fa" en negras | La corchea llega en la Unidad 7 |
 | 2026-10-29 | Escalas mayores de la Unidad 5 a dos manos (tetracordios: izquierda Do–Fa, derecha Sol–Do) | El paso del pulgar llega en la Unidad 6 |
 | 2026-10-29 | La partitura abierta cabe en la pantalla sin scroll; la partitura se desplaza por dentro y el cursor la arrastra | Pedido de Fer: había que bajar para ver el teclado |
+| 2026-10-29 | Nueva pestaña **Herramientas** con el metrónomo suelto; las demás herramientas se agregan ahí en la semana 7 | El mapa de navegación ya tenía Herramientas y el metrónomo es útil desde ahora |
+| 2026-10-29 | Un solo reloj (`src/audio/clock.ts`) para el metrónomo, la práctica en modo tiempo y la calibración | Todo lo que se califica debe medir el tiempo con el mismo reloj |
+| 2026-10-29 | El clic del metrónomo suena por ahora solo en la laptop | La nota percusiva por MIDI necesita probarse con el PSR-E383 |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

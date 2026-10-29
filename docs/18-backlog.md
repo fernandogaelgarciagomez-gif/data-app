@@ -42,6 +42,7 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] La partitura abierta se ve completa sin bajar: partitura, controles y teclado en una sola pantalla (pedido de Fer, 2026-10-29). Falta ver en Chrome que el desplazamiento suave siga al cursor.
 
 ## Semana 4
+- [x] Metrónomo suelto con `Tone.Transport`: tempo, tap tempo, compases, subdivisión, acento, volumen (pestaña Herramientas, 2026-10-29). Falta el clic por MIDI y medir el desfase de 5 minutos.
 - [ ] Modo tiempo con metrónomo y conteo previo.
 - [ ] Loop A–B, velocidad, manos separadas.
 - [ ] Pantalla de resultados con mapa de compases.

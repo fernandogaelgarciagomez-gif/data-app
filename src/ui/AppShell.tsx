@@ -8,6 +8,7 @@ const SECTIONS = [
   { to: '/conexion', label: 'Mi teclado' },
   { to: '/libre', label: 'Tocar libre' },
   { to: '/partituras', label: 'Partituras' },
+  { to: '/herramientas', label: 'Herramientas' },
   { to: '/ajustes', label: 'Ajustes' },
 ];
 

@@ -43,9 +43,10 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 | Mi teclado | `/conexion` | Pestañas internas: Estado, Última nota, Canales, Historial (`?vista=nota`, etc.). Debajo, siempre visibles, los haces de luz y el teclado virtual |
 | Tocar libre | `/libre` | Pentagrama en vivo con lo que tocas (modo libre) |
 | Partituras | `/partituras` y `/partituras/:id` | Biblioteca por unidad y visor con cursor, modo espera o "solo ver", resultado con estrellas. La partitura abierta cabe completa en la pantalla, sin scroll de página (ver abajo) |
+| Herramientas | `/herramientas` | Metrónomo suelto (semana 4). Las demás herramientas llegan en la semana 7 |
 | Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, tocar sin teclado |
 
-Todavía no existen: Bienvenida, Cuenta, Perfiles, Ruta de lecciones, Lección, Resultados (como pantalla aparte), Importar, Herramientas y Progreso. La calibración de latencia llega en la semana 4.
+Todavía no existen: Bienvenida, Cuenta, Perfiles, Ruta de lecciones, Lección, Resultados (como pantalla aparte), Importar y Progreso. Herramientas existe solo con el metrónomo. La calibración de latencia llega en la semana 4.
 
 ## Pantalla de práctica (de arriba abajo)
 1. Barra: ← volver, título, BPM, modo, ▶/⏸, reiniciar.
