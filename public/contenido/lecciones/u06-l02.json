@@ -1,0 +1,83 @@
+{
+  "id": "u06-l02",
+  "unidad": 6,
+  "titulo": "La escala de Sol mayor",
+  "duracionMin": 15,
+  "objetivos": [
+    "Construir la escala de Sol mayor con el patrón de la escala mayor",
+    "Entender qué es la armadura",
+    "Tocar la escala con el paso del pulgar"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "¿Recuerdas la receta de la escala mayor? Tono, tono, semitono, tono, tono, tono, semitono. Hoy la usamos desde Sol."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca solo teclas blancas, del Sol de arriba del Do central al siguiente Sol.",
+      "esperado": ["G4", "A4", "B4", "C5", "D5", "E5", "F5", "G5"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Escucha el final. De Mi a Fa hay un semitono, pero la receta pide un tono. Y de Fa a Sol pide un semitono. La solución es **Fa sostenido**. Con él, la escala suena como una escala mayor.",
+      "imagen": "escala-sol.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora toca la escala de Sol mayor, con Fa sostenido.",
+      "esperado": ["G4", "A4", "B4", "C5", "D5", "E5", "F#5", "G5"],
+      "pista": "Fa sostenido es la tecla negra justo antes del último Sol."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Escribir el sostenido en cada Fa sería mucho trabajo. Por eso se pone una vez al principio, junto a la clave. Eso se llama **armadura**. Mira el sostenido en la línea de Fa. Quiere decir que todos los Fa son Fa sostenido.",
+      "imagen": "armadura-sol.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "La armadura tiene un sostenido en la línea de Fa. ¿Qué tocas cuando ves un Fa?",
+      "opciones": ["Fa sostenido, la tecla negra", "Fa natural, la tecla blanca", "Sol"],
+      "correcta": 0
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La escala tiene ocho notas y tu mano tiene cinco dedos. El truco es el **paso del pulgar**. Toca Sol, La y Si con los dedos 1, 2 y 3. Luego pasa el pulgar por debajo de la mano y toca Do.",
+      "imagen": "paso-pulgar.svg"
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u06-l02-paso-pulgar.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Después del pulgar siguen Re, Mi, Fa sostenido y Sol. Tócalos con los dedos 2, 3, 4 y 5. De bajada es al revés. El dedo 3 cruza por encima del pulgar para llegar al Si."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u06-l02-escala-sol.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u06-l02-escala-sol.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Tocaste tu primera escala completa con una sola mano! En la siguiente lección vas a mover una melodía de Do a Sol."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u06-l03"
+}

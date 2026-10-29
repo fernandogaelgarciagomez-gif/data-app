@@ -1,8 +1,8 @@
 # Data — Documentación del proyecto
 
-> Versión 1.2 · 29 de octubre de 2026 · Autor: Fer
-> **Código:** semanas 1 a 3 del plan programadas: conexión MIDI, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación y modo espera (avance por semana en `08-plan-de-trabajo.md`). 102 pruebas unitarias.
-> **Contenido:** borrador de las Unidades 1 a 5 (20 lecciones, 33 partituras) en `../public/contenido/`; guion para probarlas en `../revision/guion-lecciones.md`.
+> Versión 1.3 · 29 de octubre de 2026 · Autor: Fer
+> **Código:** semanas 1 a 4 del plan programadas: conexión MIDI, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación, modo espera, metrónomo, modo tiempo con loop, velocidad y manos, resultados por compás y calibración de latencia (avance por semana en `08-plan-de-trabajo.md`). 129 pruebas unitarias.
+> **Contenido:** borrador de las Unidades 1 a 6 (24 lecciones, 42 partituras) en `../public/contenido/`; guion para probarlas en `../revision/guion-lecciones.md`.
 > **Pendiente:** datos del concurso, licencia, revisión del maestro, prueba con ACMP encendido (`12-preguntas-abiertas.md`) y pruebas con el PSR-E383 de lo programado.
 
 **Data** es una app web para aprender piano desde cero. Su guía es **Bit**, un oso androide original.

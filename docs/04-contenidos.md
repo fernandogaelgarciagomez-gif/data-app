@@ -20,7 +20,8 @@
 | Unidades | Estado |
 |---|---|
 | 1–5 | Borrador listo: 20 lecciones en `public/contenido/lecciones/`, 33 partituras y 5 cápsulas. Pasan la revisión automática de redacción. Falta la prueba de Fer, la revisión del maestro, las imágenes y los videos |
-| 6–10 | Por escribir |
+| 6 | Borrador listo (2026-10-29): 4 lecciones, 9 partituras y la cápsula del Barroco. Pasa la revisión automática de redacción. Falta lo mismo que en las Unidades 1–5 |
+| 7–10 | Por escribir |
 
 ## Unidades y lecciones
 
@@ -83,6 +84,8 @@ Fuentes: Teoría IV · Aaron p. 22–28
 | 6.3 Transportar | Misma melodía en Do y en Sol | Transportar Oda a la alegría |
 | 6.4 Repaso | Mezcla de unidades 4–6 | Lectura a primera vista |
 Canción: Minueto en Sol (Petzold), versión simplificada. Cultura: Bach y el Barroco.
+
+*Borrador:* la posición de Sol es Sol4–Re5 para la derecha y Sol2–Re3 para la izquierda. La escala de 6.2 usa el paso del pulgar en una octava con la mano derecha y es el primer ejercicio en modo tiempo. En 6.3 se transporta "Subir y bajar" (Unidad 2) y la Oda a la alegría. La lectura a primera vista de 6.4 son pasos de `lectura` en la posición de Sol. El Minueto va solo para la mano derecha y sin corcheas, que llegan en la Unidad 7: de cada par de corcheas queda la primera como negra. Sale de la posición en los compases 3–4, 7 y 11–12; la digitación la revisa el maestro.
 
 ### Unidad 7 · Corcheas y puntillos
 Fuentes: Teoría I–III · Aaron p. 26–30

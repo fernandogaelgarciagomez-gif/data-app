@@ -1,0 +1,77 @@
+{
+  "id": "u06-l03",
+  "unidad": 6,
+  "titulo": "Transportar",
+  "duracionMin": 12,
+  "objetivos": [
+    "Entender qué es transportar",
+    "Tocar la misma melodía en Do y en Sol",
+    "Tocar la Oda a la alegría en Sol"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "**Transportar** es tocar la misma melodía empezando en otra nota. La melodía sube y baja igual. Solo cambia la altura: suena más aguda o más grave."
+    },
+    {
+      "tipo": "ejercicio",
+      "repaso": true,
+      "partitura": "u02-l04-melodia-1.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora pon la mano en la posición de Sol. Usa los mismos dedos que en Do. La melodía es la misma, pero empieza en Sol."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u06-l03-subir-y-bajar-sol.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Si transportas una melodía de Do a Sol, ¿qué cambia?",
+      "opciones": ["La altura: suena más aguda", "El ritmo", "La forma de la melodía"],
+      "correcta": 0
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Cada nota sube lo mismo. Do se vuelve Sol, Re se vuelve La y Mi se vuelve Si. Fa se vuelve Do, y Sol se vuelve Re. Es como subir toda la melodía por una escalera.",
+      "imagen": "transportar.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "La Oda a la alegría empieza Mi, Mi, Fa, Sol. Transpórtala a Sol y toca esas cuatro notas.",
+      "esperado": ["B4", "B4", "C5", "D5"],
+      "pista": "Mi se vuelve Si, Fa se vuelve Do y Sol se vuelve Re."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u06-l03-oda-en-sol.musicxml",
+      "tempo": 72,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u06-l03-oda-en-sol.musicxml",
+      "tempo": 72,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya sabes transportar! En la siguiente lección repasamos todo. Y vas a tocar un minueto famoso."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u06-l04"
+}

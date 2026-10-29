@@ -61,4 +61,8 @@
 | 2026-10-29 | El mejor intento solo cuenta la partitura completa con ambas manos, a cualquier velocidad, y se guarda en `localStorage` | Comparar tramos o una mano no dice si mejoraste la pieza; pasa a IndexedDB en la semana 5 |
 | 2026-10-29 | Calibración con 12 clics (4 para escuchar, 8 para tocar) y la mediana de las diferencias, no el promedio | Un toque distraído no debe mover el resultado |
 | 2026-10-29 | La calibración vive en Mi teclado → Latencia, con enlace desde Ajustes | Es parte de preparar el teclado, como la pantalla de Conexión de `07-pantallas.md` |
+| 2026-10-29 | Posición de Sol: derecha Sol4–Re5, izquierda Sol2–Re3 | Es la posición de Sol habitual de los métodos; la izquierda practica la parte baja de la clave de Fa |
+| 2026-10-29 | El generador de partituras acepta `armadura` y `posicion: 'sol'`; las notas se escriben siempre con su altura real | La armadura solo cambia qué alteraciones se dibujan; así no hay notas ambiguas |
+| 2026-10-29 | Minueto en Sol solo para la mano derecha y sin corcheas: de cada par queda la primera como negra | La corchea llega en la Unidad 7; la versión completa puede volver ahí |
+| 2026-10-29 | La escala de Sol mayor de 6.2 es el primer ejercicio en modo tiempo de una lección | El modo tiempo ya existe y la escala es un buen primer reto de pulso |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

@@ -1,0 +1,81 @@
+{
+  "id": "u06-l04",
+  "unidad": 6,
+  "titulo": "Repaso y Minueto en Sol",
+  "duracionMin": 18,
+  "objetivos": [
+    "Repasar legato, ligaduras, acentos y alteraciones",
+    "Leer a primera vista en la posición de Sol",
+    "Tocar el Minueto en Sol"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Hoy repasamos las Unidades 4, 5 y 6. Primero, una pieza a dos manos con legato, ligadura de valor y acentos. Las dos manos están en la posición de Sol."
+    },
+    {
+      "tipo": "ejercicio",
+      "repaso": true,
+      "partitura": "u06-l04-repaso.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "quiz",
+      "repaso": true,
+      "pregunta": "¿Qué hace un becuadro?",
+      "opciones": ["Quita el sostenido o el bemol", "Sube la nota un semitono", "Alarga la nota"],
+      "correcta": 0
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora, **lectura a primera vista**: leer una partitura que nunca has visto. El secreto es no detenerse. Mira la nota que sigue antes de tocar la que toca."
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Primera vista con la derecha",
+      "rango": ["G4", "D5"],
+      "clave": "sol",
+      "aciertos": 15
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Primera vista con la izquierda",
+      "rango": ["G2", "D3"],
+      "clave": "fa",
+      "aciertos": 10
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora, la canción de la unidad: el **Minueto en Sol**. Un **minueto** es un baile elegante en tres tiempos. En esta versión la mano sale un poco de la posición. Sigue los números de los dedos."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "minueto-en-sol.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "minueto-en-sol.musicxml",
+      "tempo": 72,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/bach-y-el-barroco.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la Unidad 6! Mira mi insignia: ahora tiene una clave de Sol dorada. En la Unidad 7 vas a conocer notas más rápidas: las corcheas."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u07-l01"
+}

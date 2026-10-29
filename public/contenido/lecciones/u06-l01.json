@@ -1,0 +1,85 @@
+{
+  "id": "u06-l01",
+  "unidad": 6,
+  "titulo": "La posición de Sol",
+  "duracionMin": 12,
+  "objetivos": [
+    "Colocar la mano derecha en la posición de Sol",
+    "Colocar la mano izquierda en la posición de Sol",
+    "Tocar una melodía en la nueva posición"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Hasta ahora tu mano derecha vivía en Do. Hoy se muda. Pon el pulgar derecho en el **Sol** que está arriba del Do central. Los otros dedos caen en La, Si, Do y Re. Esta es la **posición de Sol**.",
+      "imagen": "posicion-sol-derecha.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca las cinco notas de la posición de Sol, del pulgar al meñique.",
+      "esperado": ["G4", "A4", "B4", "C5", "D5"],
+      "pista": "El Sol está cuatro teclas blancas a la derecha del Do central."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "En el pentagrama, este Sol está en la segunda línea. Ya lo conoces: es el Sol que le da nombre a la clave. Arriba siguen La, Si y Do. El Re está en la cuarta línea.",
+      "imagen": "sol-a-re-clave-sol.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca estas notas en orden.",
+      "esperado": ["G4", "B4", "D5", "C5", "A4"],
+      "pentagrama": { "clave": "sol", "notas": ["G4/w", "B4/w", "D5/w", "C5/w", "A4/w"] },
+      "pista": "Sol está en la segunda línea. Cada línea o espacio hacia arriba es la nota siguiente."
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Lee de Sol a Re",
+      "rango": ["G4", "D5"],
+      "clave": "sol",
+      "aciertos": 10
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u06-l01-escalera-sol.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La mano izquierda también se muda. Busca el segundo Sol a la izquierda del Do central. Pon ahí el meñique. Tus dedos caen en Sol, La, Si, Do y Re. En clave de Fa, ese Sol está en la primera línea.",
+      "imagen": "posicion-sol-izquierda.svg"
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u06-l01-escalera-sol-izq.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u06-l01-melodia-sol.musicxml",
+      "tempo": 66,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "pruebalo",
+      "repaso": true,
+      "instruccion": "Repaso: toca el Fa sostenido que está a la izquierda de tu pulgar.",
+      "esperado": ["F#4"],
+      "pista": "Es la tecla negra pegada al Sol, del lado izquierdo."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Tu mano ya conoce su nueva casa! En la siguiente lección vas a tocar una escala completa. Y vas a aprender un truco nuevo para el pulgar."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u06-l02"
+}

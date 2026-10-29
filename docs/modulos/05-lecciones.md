@@ -23,7 +23,7 @@ Duración objetivo: 10–15 minutos por lección.
 | `capsula` | Texto de cultura | "Siguiente" |
 
 ## Estado
-El motor de lecciones se programa en la semana 5. El formato de cada paso está en `06-modelo-de-datos.md` y ya hay 20 lecciones escritas con él (Unidades 1 a 5).
+El motor de lecciones se programa en la semana 5. El formato de cada paso está en `06-modelo-de-datos.md` y ya hay 24 lecciones escritas con él (Unidades 1 a 6).
 
 ## Reglas
 - La siguiente lección se desbloquea al completar todos los pasos obligatorios.

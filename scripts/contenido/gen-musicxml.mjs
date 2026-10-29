@@ -9,6 +9,10 @@
 //   ~       ligadura de valor con la nota siguiente
 //   >       acento
 //   ( )     inicio y fin de ligadura de expresión
+//
+// Opciones de cada partitura: compas [4, 4], clave 'fa', dedos (digitación de la posición), posicion 'sol'
+// (si no, la de Do) y armadura (número de sostenidos; negativo = bemoles). Las notas se escriben siempre
+// con su altura real (F#4 en Sol mayor); la armadura solo decide qué alteraciones se dibujan.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -19,6 +23,14 @@ const FIGURAS = { w: [4, 'whole'], h: [2, 'half'], q: [1, 'quarter'], 8: [0.5, '
 // Posición de Do: mano derecha Do4–Sol4 con los dedos 1–5; mano izquierda Do3–Sol3 con los dedos 5–1.
 const DEDOS_DERECHA = { C4: 1, D4: 2, E4: 3, F4: 4, 'F#4': 4, G4: 5 };
 const DEDOS_IZQUIERDA = { C3: 5, D3: 4, E3: 3, F3: 2, G3: 1 };
+// Posición de Sol: mano derecha Sol4–Re5; mano izquierda Sol2–Re3.
+const DEDOS_DERECHA_SOL = { G4: 1, A4: 2, B4: 3, C5: 4, D5: 5 };
+const DEDOS_IZQUIERDA_SOL = { G2: 5, A2: 4, B2: 3, C3: 2, D3: 1 };
+// Orden en que aparecen los sostenidos y los bemoles en la armadura
+const ORDEN_SOSTENIDOS = 'FCGDAEB';
+const ORDEN_BEMOLES = 'BEADGCF';
+const alteracionDeArmadura = (step, armadura) =>
+  armadura > 0 && ORDEN_SOSTENIDOS.indexOf(step) < armadura ? 1 : armadura < 0 && ORDEN_BEMOLES.indexOf(step) < -armadura ? -1 : 0;
 const ALTERACION = { '#': [1, 'sharp'], b: [-1, 'flat'], n: [0, 'natural'] };
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -83,7 +95,7 @@ function notaXml(n, { divisiones, voz, pentagrama, mapaDedos, ligadoAntes, mostr
 }
 
 function score(def) {
-  const { titulo, compositor, arreglo, derechos, tempo, dedos, compas = [4, 4] } = def;
+  const { titulo, compositor, arreglo, derechos, tempo, dedos, compas = [4, 4], posicion = 'do', armadura = 0 } = def;
   const [beats, beatType] = compas;
   const tiemposPorCompas = beats * (4 / beatType);
 
@@ -96,7 +108,8 @@ function score(def) {
       ];
   for (const mano of manos) {
     mano.compases = enCompases(leerNotas(mano.notas, titulo), tiemposPorCompas, titulo);
-    mano.mapaDedos = dedos ? (mano.clave === 'fa' ? DEDOS_IZQUIERDA : DEDOS_DERECHA) : null;
+    const [izquierda, derecha] = posicion === 'sol' ? [DEDOS_IZQUIERDA_SOL, DEDOS_DERECHA_SOL] : [DEDOS_IZQUIERDA, DEDOS_DERECHA];
+    mano.mapaDedos = dedos ? (mano.clave === 'fa' ? izquierda : derecha) : null;
   }
   const totalCompases = manos[0].compases.length;
   if (manos.some((mano) => mano.compases.length !== totalCompases)) throw new Error(`${titulo}: las dos manos no tienen los mismos compases`);
@@ -114,7 +127,7 @@ function score(def) {
       partes.push(
         '      <attributes>',
         `        <divisions>${divisiones}</divisions>`,
-        '        <key><fifths>0</fifths></key>',
+        `        <key><fifths>${armadura}</fifths></key>`,
         `        <time><beats>${beats}</beats><beat-type>${beatType}</beat-type></time>`,
         ...(dosManos ? ['        <staves>2</staves>', clefXml('sol', 1), clefXml('fa', 2)] : [clefXml(manos[0].clave)]),
         '      </attributes>',
@@ -133,7 +146,7 @@ function score(def) {
         if (n.nota) {
           const clave = `${n.step}${n.octave}`;
           const valor = n.alter && n.alter !== 'n' ? ALTERACION[n.alter][0] : 0;
-          if (n.alter === 'n' || valor !== (vigentes.get(clave) ?? 0)) {
+          if (n.alter === 'n' || valor !== (vigentes.get(clave) ?? alteracionDeArmadura(n.step, armadura))) {
             mostrarAlteracion = valor === 1 ? 'sharp' : valor === -1 ? 'flat' : 'natural';
           }
           vigentes.set(clave, valor);
@@ -250,10 +263,31 @@ const partituras = {
     notas: 'D4@5 E4@4 F#4@3 G4@2 | A4@1 B4@2 C#5@3 D5@4 | D5@4 C#5@3 B4@2 A4@1 | G4@2 F#4@3 E4@4 D4@5' },
   'para-elisa-inicio': { titulo: 'Para Elisa (inicio)', compositor: 'Ludwig van Beethoven', arreglo: 'Data', derechos: DOMINIO_PUBLICO, tempo: 66,
     notas: 'E4@5 D#4@4 E4@5 D#4@4 | E4@5 B3@2 D4@4 C4@3 | A3/w@1 | E4@5 D#4@4 E4@5 D#4@4 | E4@5 B3@2 D4@4 C4@3 | A3/w@1' },
+
+  // ---------- Unidad 6 ----------
+  'u06-l01-escalera-sol': { titulo: 'Escalera en la posición de Sol', compositor: 'Data', derechos: PROPIA, tempo: 60, dedos: true, posicion: 'sol',
+    notas: 'G4/w A4/w B4/w C5/w D5/w C5/w B4/w A4/w G4/w' },
+  'u06-l01-escalera-sol-izq': { titulo: 'Escalera de Sol con la izquierda', compositor: 'Data', derechos: PROPIA, tempo: 60, dedos: true, posicion: 'sol', clave: 'fa',
+    notas: 'G2/w A2/w B2/w C3/w D3/w C3/w B2/w A2/w G2/w' },
+  'u06-l01-melodia-sol': { titulo: 'Paseo en Sol', compositor: 'Data', derechos: PROPIA, tempo: 66, dedos: true, posicion: 'sol',
+    notas: 'G4 B4 A4 C5 | B4/h D5/h | C5 A4 B4 G4 | A4/h G4/h' },
+  'u06-l02-paso-pulgar': { titulo: 'El paso del pulgar', compositor: 'Data', derechos: PROPIA, tempo: 60, armadura: 1,
+    notas: 'G4@1 A4@2 B4@3 C5@1 | D5/w@2 | D5@2 C5@1 B4@3 A4@2 | G4/w@1' },
+  'u06-l02-escala-sol': { titulo: 'Escala de Sol mayor', compositor: 'Data', derechos: PROPIA, tempo: 60, armadura: 1,
+    notas: 'G4@1 A4@2 B4@3 C5@1 | D5@2 E5@3 F#5@4 G5@5 | G5@5 F#5@4 E5@3 D5@2 | C5@1 B4@3 A4@2 G4@1' },
+  'u06-l03-subir-y-bajar-sol': { titulo: 'Subir y bajar, en Sol', compositor: 'Data', derechos: PROPIA, tempo: 60, dedos: true, posicion: 'sol', armadura: 1,
+    notas: 'G4 A4 B4 C5 | D5/h B4/h | C5 B4 A4 B4 | G4/w' },
+  'u06-l03-oda-en-sol': { titulo: 'Oda a la alegría en Sol', compositor: 'Ludwig van Beethoven', arreglo: 'Data', derechos: DOMINIO_PUBLICO, tempo: 72, dedos: true, posicion: 'sol', armadura: 1,
+    notas: 'B4 B4 C5 D5 | D5 C5 B4 A4 | G4 G4 A4 B4 | B4 A4 A4/h | B4 B4 C5 D5 | D5 C5 B4 A4 | G4 G4 A4 B4 | A4 G4 G4/h' },
+  'u06-l04-repaso': { titulo: 'Repaso a dos manos', compositor: 'Data', derechos: PROPIA, tempo: 60, dedos: true, posicion: 'sol', armadura: 1,
+    derecha: '(G4 A4 B4 C5 | D5/h B4/h) | (C5 B4 A4 B4 | G4/w) | D5> C5 B4 A4 | B4/h A4/h~ | A4/h (B4 A4 | G4/w)',
+    izquierda: 'G2/w | G2/h D3/h | C3/h D3/h | G2/w | B2/w | C3/h D3/h | C3/h D3/h | G2/w' },
+  'minueto-en-sol': { titulo: 'Minueto en Sol', compositor: 'Christian Petzold', arreglo: 'Data', derechos: DOMINIO_PUBLICO, tempo: 72, compas: [3, 4], dedos: true, posicion: 'sol', armadura: 1,
+    notas: 'D5 G4 B4 | D5 G4 G4 | E5@3 C5@1 E5@3 | G5@5 G4@1 G4 | C5 D5 B4 | B4 C5 A4 | F#4@1 G4@2 B4@4 | A4/h.@3 | D5 G4 B4 | D5 G4 G4 | E5@3 C5@1 E5@3 | G5@5 G4@1 G4 | C5 D5 B4 | B4 C5 A4 | A4 B4 G4 | G4/h.' },
 };
 
 // Unidad de las canciones que no llevan el prefijo uNN en el nombre del archivo
-const UNIDAD_CANCION = { 'oda-alegria-facil': 2, 'vals-de-bit': 3, martinillo: 4, 'para-elisa-inicio': 5 };
+const UNIDAD_CANCION = { 'oda-alegria-facil': 2, 'vals-de-bit': 3, martinillo: 4, 'para-elisa-inicio': 5, 'minueto-en-sol': 6 };
 
 const indice = [];
 for (const [nombre, def] of Object.entries(partituras)) {

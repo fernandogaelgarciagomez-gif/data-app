@@ -1,7 +1,7 @@
 # 10. Pruebas
 
 ## Estado (29 de octubre de 2026)
-`pnpm test` corre **120 pruebas unitarias** y todas pasan:
+`pnpm test` corre **129 pruebas unitarias** y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -11,7 +11,7 @@
 | `src/music/notes.test.ts` | Nombres de notas, teclas negras, lectura de "C4" / "F#4" / "Bb3" |
 | `src/audio/routing.test.ts` | Por dónde suena cada nota (teclado, laptop o ambos) |
 | `src/score/liveNotes.test.ts` | Pentagrama en vivo: acordes, claves, formato de VexFlow, octavas de OSMD |
-| `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 33 partituras del contenido** |
+| `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 42 partituras del contenido** |
 | `src/practice/grader.test.ts` | Motor de calificación: perfecta, ±50/150/300 ms, extras, omitidas, equivocadas, acordes, latencia, otros tempos |
 | `src/practice/latency.test.ts` | Calibración de latencia: emparejar toques con clics, mediana, toques sueltos, rechazos (pocos, dispersos, fuera de rango) |
 | `src/practice/metronome.test.ts` | Metrónomo: límites de tempo, pulsos por compás, compás del MusicXML, tap tempo |

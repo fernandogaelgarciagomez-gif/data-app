@@ -1,4 +1,4 @@
-# Guion de revisión · Unidades 1, 2, 3, 4 y 5
+# Guion de revisión · Unidades 1, 2, 3, 4, 5 y 6
 
 > Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado antes de que exista la app y para la revisión del maestro.
 > Si cambias algo, cámbialo en el JSON: este archivo se vuelve a generar.
@@ -386,11 +386,82 @@
 13. **Cápsula:** `capsulas/doce-teclas.md` (212 palabras)
 14. **Bit:** ¡Terminaste la Unidad 5! Mira mi insignia: el sostenido ahora brilla. En la Unidad 6 vas a mover tu mano a una nueva posición.
 
+## Unidad 6 · Sol mayor y transporte
+
+### u06-l01 · La posición de Sol (12 min)
+
+**Objetivos:** Colocar la mano derecha en la posición de Sol; Colocar la mano izquierda en la posición de Sol; Tocar una melodía en la nueva posición.
+
+1. **Bit:** Hasta ahora tu mano derecha vivía en Do. Hoy se muda. Pon el pulgar derecho en el **Sol** que está arriba del Do central. Los otros dedos caen en La, Si, Do y Re. Esta es la **posición de Sol**. _[imagen: posicion-sol-derecha.svg]_
+2. **Pruébalo:** Toca las cinco notas de la posición de Sol, del pulgar al meñique. → _en orden: Sol4, La4, Si4, Do5, Re5_  
+   Pista: El Sol está cuatro teclas blancas a la derecha del Do central.
+3. **Bit:** En el pentagrama, este Sol está en la segunda línea. Ya lo conoces: es el Sol que le da nombre a la clave. Arriba siguen La, Si y Do. El Re está en la cuarta línea. _[imagen: sol-a-re-clave-sol.svg]_
+4. **Pruébalo:** Toca estas notas en orden. → _en orden: Sol4, Si4, Re5, Do5, La4 · pentagrama en clave sol: Sol4, Si4, Re5, Do5, La4_  
+   Pista: Sol está en la segunda línea. Cada línea o espacio hacia arriba es la nota siguiente.
+5. **Lee de Sol a Re:** notas al azar en clave de sol, de Sol4, Re5; 10 aciertos seguidos
+6. **Ejercicio:** `u06-l01-escalera-sol.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+7. **Bit:** La mano izquierda también se muda. Busca el segundo Sol a la izquierda del Do central. Pon ahí el meñique. Tus dedos caen en Sol, La, Si, Do y Re. En clave de Fa, ese Sol está en la primera línea. _[imagen: posicion-sol-izquierda.svg]_
+8. **Ejercicio:** `u06-l01-escalera-sol-izq.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+9. **Ejercicio:** `u06-l01-melodia-sol.musicxml` a 66 BPM, modo espera, mano der, mínimo 80 %
+10. **Pruébalo *(repaso)*:** Repaso: toca el Fa sostenido que está a la izquierda de tu pulgar. → _en orden: Fa♯4_  
+   Pista: Es la tecla negra pegada al Sol, del lado izquierdo.
+11. **Bit:** ¡Tu mano ya conoce su nueva casa! En la siguiente lección vas a tocar una escala completa. Y vas a aprender un truco nuevo para el pulgar.
+
+### u06-l02 · La escala de Sol mayor (15 min)
+
+**Objetivos:** Construir la escala de Sol mayor con el patrón de la escala mayor; Entender qué es la armadura; Tocar la escala con el paso del pulgar.
+
+1. **Bit:** ¿Recuerdas la receta de la escala mayor? Tono, tono, semitono, tono, tono, tono, semitono. Hoy la usamos desde Sol.
+2. **Pruébalo:** Toca solo teclas blancas, del Sol de arriba del Do central al siguiente Sol. → _en orden: Sol4, La4, Si4, Do5, Re5, Mi5, Fa5, Sol5_
+3. **Bit:** Escucha el final. De Mi a Fa hay un semitono, pero la receta pide un tono. Y de Fa a Sol pide un semitono. La solución es **Fa sostenido**. Con él, la escala suena como una escala mayor. _[imagen: escala-sol.svg]_
+4. **Pruébalo:** Ahora toca la escala de Sol mayor, con Fa sostenido. → _en orden: Sol4, La4, Si4, Do5, Re5, Mi5, Fa♯5, Sol5_  
+   Pista: Fa sostenido es la tecla negra justo antes del último Sol.
+5. **Bit:** Escribir el sostenido en cada Fa sería mucho trabajo. Por eso se pone una vez al principio, junto a la clave. Eso se llama **armadura**. Mira el sostenido en la línea de Fa. Quiere decir que todos los Fa son Fa sostenido. _[imagen: armadura-sol.svg]_
+6. **Quiz:** La armadura tiene un sostenido en la línea de Fa. ¿Qué tocas cuando ves un Fa? → **Fa sostenido, la tecla negra** ✓ / Fa natural, la tecla blanca / Sol
+7. **Bit:** La escala tiene ocho notas y tu mano tiene cinco dedos. El truco es el **paso del pulgar**. Toca Sol, La y Si con los dedos 1, 2 y 3. Luego pasa el pulgar por debajo de la mano y toca Do. _[imagen: paso-pulgar.svg]_
+8. **Ejercicio:** `u06-l02-paso-pulgar.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+9. **Bit:** Después del pulgar siguen Re, Mi, Fa sostenido y Sol. Tócalos con los dedos 2, 3, 4 y 5. De bajada es al revés. El dedo 3 cruza por encima del pulgar para llegar al Si.
+10. **Ejercicio:** `u06-l02-escala-sol.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+11. **Ejercicio:** `u06-l02-escala-sol.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+12. **Bit:** ¡Tocaste tu primera escala completa con una sola mano! En la siguiente lección vas a mover una melodía de Do a Sol.
+
+### u06-l03 · Transportar (12 min)
+
+**Objetivos:** Entender qué es transportar; Tocar la misma melodía en Do y en Sol; Tocar la Oda a la alegría en Sol.
+
+1. **Bit:** **Transportar** es tocar la misma melodía empezando en otra nota. La melodía sube y baja igual. Solo cambia la altura: suena más aguda o más grave.
+2. **Ejercicio:** `u02-l04-melodia-1.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+3. **Bit:** Ahora pon la mano en la posición de Sol. Usa los mismos dedos que en Do. La melodía es la misma, pero empieza en Sol.
+4. **Ejercicio:** `u06-l03-subir-y-bajar-sol.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+5. **Quiz:** Si transportas una melodía de Do a Sol, ¿qué cambia? → **La altura: suena más aguda** ✓ / El ritmo / La forma de la melodía
+6. **Bit:** Cada nota sube lo mismo. Do se vuelve Sol, Re se vuelve La y Mi se vuelve Si. Fa se vuelve Do, y Sol se vuelve Re. Es como subir toda la melodía por una escalera. _[imagen: transportar.svg]_
+7. **Pruébalo:** La Oda a la alegría empieza Mi, Mi, Fa, Sol. Transpórtala a Sol y toca esas cuatro notas. → _en orden: Si4, Si4, Do5, Re5_  
+   Pista: Mi se vuelve Si, Fa se vuelve Do y Sol se vuelve Re.
+8. **Ejercicio:** `u06-l03-oda-en-sol.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
+9. **Ejercicio:** `u06-l03-oda-en-sol.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+10. **Bit:** ¡Ya sabes transportar! En la siguiente lección repasamos todo. Y vas a tocar un minueto famoso.
+
+### u06-l04 · Repaso y Minueto en Sol (18 min)
+
+**Objetivos:** Repasar legato, ligaduras, acentos y alteraciones; Leer a primera vista en la posición de Sol; Tocar el Minueto en Sol.
+
+1. **Bit:** Hoy repasamos las Unidades 4, 5 y 6. Primero, una pieza a dos manos con legato, ligadura de valor y acentos. Las dos manos están en la posición de Sol.
+2. **Ejercicio:** `u06-l04-repaso.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+3. **Quiz:** ¿Qué hace un becuadro? → **Quita el sostenido o el bemol** ✓ / Sube la nota un semitono / Alarga la nota
+4. **Bit:** Ahora, **lectura a primera vista**: leer una partitura que nunca has visto. El secreto es no detenerse. Mira la nota que sigue antes de tocar la que toca.
+5. **Primera vista con la derecha:** notas al azar en clave de sol, de Sol4, Re5; 15 aciertos seguidos
+6. **Primera vista con la izquierda:** notas al azar en clave de fa, de Sol2, Re3; 10 aciertos seguidos
+7. **Bit:** Ahora, la canción de la unidad: el **Minueto en Sol**. Un **minueto** es un baile elegante en tres tiempos. En esta versión la mano sale un poco de la posición. Sigue los números de los dedos.
+8. **Ejercicio:** `minueto-en-sol.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+9. **Canción:** `minueto-en-sol.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+10. **Cápsula:** `capsulas/bach-y-el-barroco.md` (222 palabras)
+11. **Bit:** ¡Terminaste la Unidad 6! Mira mi insignia: ahora tiene una clave de Sol dorada. En la Unidad 7 vas a conocer notas más rápidas: las corcheas.
+
 ## Material pendiente
 
 Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientras falten, la app debe mostrar el texto sin imagen.
 
-**Imágenes SVG** (`contenido/imagenes/`, 49):
+**Imágenes SVG** (`contenido/imagenes/`, 56):
 
 - [ ] teclado-blancas-negras.svg
 - [ ] teclado-grupos.svg
@@ -441,6 +512,13 @@ Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientr
 - [ ] escala-do.svg
 - [ ] patron-escala.svg
 - [ ] escala-re.svg
+- [ ] posicion-sol-derecha.svg
+- [ ] sol-a-re-clave-sol.svg
+- [ ] posicion-sol-izquierda.svg
+- [ ] escala-sol.svg
+- [ ] armadura-sol.svg
+- [ ] paso-pulgar.svg
+- [ ] transportar.svg
 
 **Videos de manos** (`contenido/videos/`, de la lista de `modulos/11-mascota-y-narracion.md`):
 

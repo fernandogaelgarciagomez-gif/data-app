@@ -30,4 +30,4 @@ pnpm build   # revisión de tipos y versión de producción
 
 ## Estado
 
-Semanas 1 a 3 del plan de 8 semanas (`docs/08-plan-de-trabajo.md`): conexión del teclado, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación y modo espera. Contenido: borrador de las Unidades 1 a 5.
+Semanas 1 a 4 del plan de 8 semanas (`docs/08-plan-de-trabajo.md`): conexión del teclado, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación, modo espera, metrónomo (pestaña Herramientas), modo tiempo con loop, velocidad y manos, resultados por compás y calibración de latencia (Mi teclado → Latencia). Contenido: borrador de las Unidades 1 a 6.

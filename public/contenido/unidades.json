@@ -28,5 +28,11 @@
     "titulo": "Sostenidos, bemoles y medios tonos",
     "lecciones": ["u05-l01", "u05-l02", "u05-l03", "u05-l04"],
     "icono": "sostenido"
+  },
+  {
+    "id": 6,
+    "titulo": "Sol mayor y transporte",
+    "lecciones": ["u06-l01", "u06-l02", "u06-l03", "u06-l04"],
+    "icono": "sol-mayor"
   }
 ]

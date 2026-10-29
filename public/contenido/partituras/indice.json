@@ -295,5 +295,86 @@
     "unidad": 5,
     "tipo": "cancion",
     "tempo": 66
+  },
+  {
+    "id": "u06-l01-escalera-sol",
+    "archivo": "u06-l01-escalera-sol.musicxml",
+    "titulo": "Escalera en la posición de Sol",
+    "compositor": "Data",
+    "unidad": 6,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u06-l01-escalera-sol-izq",
+    "archivo": "u06-l01-escalera-sol-izq.musicxml",
+    "titulo": "Escalera de Sol con la izquierda",
+    "compositor": "Data",
+    "unidad": 6,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u06-l01-melodia-sol",
+    "archivo": "u06-l01-melodia-sol.musicxml",
+    "titulo": "Paseo en Sol",
+    "compositor": "Data",
+    "unidad": 6,
+    "tipo": "ejercicio",
+    "tempo": 66
+  },
+  {
+    "id": "u06-l02-paso-pulgar",
+    "archivo": "u06-l02-paso-pulgar.musicxml",
+    "titulo": "El paso del pulgar",
+    "compositor": "Data",
+    "unidad": 6,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u06-l02-escala-sol",
+    "archivo": "u06-l02-escala-sol.musicxml",
+    "titulo": "Escala de Sol mayor",
+    "compositor": "Data",
+    "unidad": 6,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u06-l03-subir-y-bajar-sol",
+    "archivo": "u06-l03-subir-y-bajar-sol.musicxml",
+    "titulo": "Subir y bajar, en Sol",
+    "compositor": "Data",
+    "unidad": 6,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u06-l03-oda-en-sol",
+    "archivo": "u06-l03-oda-en-sol.musicxml",
+    "titulo": "Oda a la alegría en Sol",
+    "compositor": "Ludwig van Beethoven",
+    "unidad": 6,
+    "tipo": "cancion",
+    "tempo": 72
+  },
+  {
+    "id": "u06-l04-repaso",
+    "archivo": "u06-l04-repaso.musicxml",
+    "titulo": "Repaso a dos manos",
+    "compositor": "Data",
+    "unidad": 6,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "minueto-en-sol",
+    "archivo": "minueto-en-sol.musicxml",
+    "titulo": "Minueto en Sol",
+    "compositor": "Christian Petzold",
+    "unidad": 6,
+    "tipo": "cancion",
+    "tempo": 72
   }
 ]

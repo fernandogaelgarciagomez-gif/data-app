@@ -8,15 +8,16 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] **Descargar e instalar Python 3.11.** Descargado el 2026-10-28 desde python.org, con firma y SHA256 verificados. Fer lo instaló con doble clic el 2026-10-29. La instalación silenciosa que lanzó Claude había fallado con el error 0x80070003.
 - [x] Instalar pnpm: 12.16.1, el 2026-10-29.
 
-### Contenido de las Unidades 1–5
-- [ ] Fer prueba las 20 lecciones en el teclado con `revision/guion-lecciones.md` y anota dudas.
-- [ ] Abrir las 33 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
+### Contenido de las Unidades 1–6
+- [ ] Fer prueba las 24 lecciones en el teclado con `revision/guion-lecciones.md` y anota dudas.
+- [ ] Abrir las 42 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
 - [ ] Ajustar los límites de fuerza (suave ≤ 55, fuerte ≥ 85) con el PSR-E383.
 - [ ] Verificar la melodía de "Los pollitos dicen" y si cabe en Do–Sol; si sí, agregarla a la Unidad 2.
 - [ ] Revisar las decisiones nuevas: canción y cápsula solo al final de cada unidad, y los campos nuevos de lección (`06-modelo-de-datos.md`).
 - [ ] Decidir con el maestro dónde va la Canción de cuna de Brahms (no cabe en la posición de Do).
 - [ ] Transcribir un ejercicio de Beyer Op. 101 desde una edición de dominio público (IMSLP) para la lección 4.4.
-- [ ] Hacer las 49 imágenes SVG (lista en `revision/guion-lecciones.md`).
+- [ ] Revisar con el maestro la versión simplificada del Minueto en Sol y su digitación (Unidad 6).
+- [ ] Hacer las 56 imágenes SVG (lista en `revision/guion-lecciones.md`).
 - [ ] Hacer los 4 videos de manos: postura, mano curva, posición de Do y legato.
 - [ ] Revisión del maestro de música.
 
@@ -47,7 +48,8 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Loop A–B, velocidad, manos separadas, repetir y subida automática (2026-10-29).
 - [x] Resultados con mapa de compases, sugerencia del tramo más débil y mejor intento (2026-10-29). Aparecen encima de la partitura; la pantalla aparte llega con el motor de lecciones.
 - [x] Calibración de latencia en Mi teclado → Latencia (2026-10-29). Probada con toques simulados (60 ms tarde → 52 ms ±2); falta calibrar con el PSR-E383.
-- [ ] Contenido: Unidad 6. **Demo interna.**
+- [x] Contenido: borrador de la Unidad 6, con 4 lecciones, 9 partituras y la cápsula "Un minueto con el autor equivocado" (2026-10-29). Falta la prueba de Fer.
+- [ ] **Demo interna:** tocar y calificar una canción con el PSR-E383 en modo tiempo.
 
 ## Semana 5
 - [ ] Motor de lecciones (todos los tipos de paso).

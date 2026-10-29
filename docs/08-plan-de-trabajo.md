@@ -21,7 +21,8 @@ Cuentas y perfiles (Supabase) entran en la semana 5, junto al motor de lecciones
 | 1 | ✅ Proyecto base, Web MIDI, teclado virtual, ratón y teclado de PC, pantalla "Mi teclado". Falta: publicar en Vercel y probar con el PSR-E383 | ✅ Borrador Unidades 1–2 |
 | 2 | ✅ Pentagrama en vivo (VexFlow), partituras con cursor (OSMD), sonido de piano y salida MIDI. Extra: rediseño morado y navegación por pestañas. Falta: probar la salida MIDI con el teclado | ✅ Borrador Unidad 3 |
 | 3 | ✅ Lectura de MusicXML, motor de calificación con pruebas, modo espera en Partituras | ✅ Borrador Unidades 4–5 |
-| 4 | En curso. ✅ Metrónomo (pestaña Herramientas). ✅ Modo tiempo con conteo previo, loop A–B, velocidad, manos y resultados con mapa de compases. ✅ Calibración de latencia. Sigue: contenido de la Unidad 6 | Unidad 6 |
+| 4 | ✅ Metrónomo (pestaña Herramientas), modo tiempo con conteo previo, loop A–B, velocidad, manos, resultados con mapa de compases y calibración de latencia. Extra: la partitura abierta cabe en la pantalla. Falta: probar todo con el PSR-E383 (demo interna) | ✅ Borrador Unidad 6 |
+| 5 | Siguiente: motor de lecciones, ruta, progreso, IndexedDB, cuentas | Unidades 7–8 |
 
 En todas las unidades falta la prueba de Fer en el teclado y la revisión del maestro (`18-backlog.md`).
 
