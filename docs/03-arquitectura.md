@@ -97,18 +97,18 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /state         estado global con Zustand (MIDI, teclas, ajustes)            ← semana 1
   /ui            componentes comunes, teclado virtual, haces, pestañas        ← semanas 1–2
   /screens       una carpeta por pantalla (home, connection, free-play,
-                 library, score, tools, settings)                             ← semanas 1–4
+                 library, score, lesson, lessons, progress, tools, settings)  ← semanas 1–5
   /audio         Tone.js: piano Salamander, salida de sonido (teclado/laptop),
                  reloj y clic del metrónomo (clock.ts)                        ← semanas 2 y 4
   /score         VexFlow (pentagrama en vivo), OSMD (partitura con cursor),
                  biblioteca                                                   ← semana 2
   /practice      motor de calificación, modo espera, reglas del metrónomo,
                  sesión del modo tiempo (tramo, manos, mapa de compases)      ← semanas 3–4
-  /lessons       motor de pasos, render de cada tipo
+  /lessons       formato y carga del contenido, comparar notas de los pasos   ← semana 5
   /import        MusicXML, MIDI, cliente del servidor OMR
   /mp3           Basic Pitch, limpieza, arreglista
   /tools         oído, lectura, acordes, composición
-  /progress      Dexie, logros, rachas
+  /progress      IndexedDB (Dexie), perfiles, intentos, logros, racha, minutos ← semana 5
 /public/contenido   lecciones JSON, MusicXML, cápsulas .md, imágenes
 /scripts/contenido  generar partituras y revisar lecciones (pnpm contenido:*)
 /revision           guion legible de las lecciones para probarlas y para el maestro

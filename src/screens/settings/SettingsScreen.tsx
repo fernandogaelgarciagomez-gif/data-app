@@ -10,6 +10,7 @@ import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { ClickOutputToggle } from '../../ui/Metronome';
+import { ProfilesCard } from './ProfilesCard';
 import { Toggle } from '../../ui/Toggle';
 
 const PIANO_TEXT: Record<PianoStatus, string> = {
@@ -153,6 +154,8 @@ export function SettingsScreen() {
             </Link>
           </p>
         </Card>
+
+        <ProfilesCard />
 
         <Card title="Tocar sin teclado" delay={160} className="lg:col-span-2">
           <p className="text-sm text-texto-2">

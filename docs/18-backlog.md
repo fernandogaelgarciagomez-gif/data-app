@@ -52,11 +52,14 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] **Demo interna:** tocar y calificar una canción con el PSR-E383 en modo tiempo.
 
 ## Semana 5
-- [ ] Motor de lecciones (todos los tipos de paso).
-- [ ] Ruta de unidades con candados y estrellas.
-- [ ] Cuentas y perfiles (Supabase), sincronización.
-- [ ] Logros, racha y evolución de Bit (2D).
-- [ ] Contenido: Unidades 7–8; narración generada para 1–6.
+- [x] Motor de lecciones con todos los tipos de paso menos `oido` (2026-10-29). Lección 1.1 completada de principio a fin en el navegador y paso de ritmo de la 2.3 aprobado en modo tiempo.
+- [x] Ruta de unidades con candados y estrellas (2026-10-29).
+- [x] Progreso en IndexedDB: lecciones, intentos, minutos por día, respaldo JSON (2026-10-29).
+- [x] Perfiles locales con selector al abrir (2026-10-29).
+- [ ] Cuentas con Supabase y sincronización. *Falta que Fer cree el proyecto y pase las llaves a `.env.local`.*
+- [x] Logros, racha y evolución de Bit en 2D (2026-10-29).
+- [x] Narración con `speechSynthesis` (2026-10-29). Los audios de Piper quedan pendientes.
+- [ ] Contenido: Unidades 7–8.
 
 ## Semana 6
 - [ ] Importar MusicXML y MIDI.

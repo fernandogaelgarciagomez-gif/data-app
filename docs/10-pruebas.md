@@ -1,7 +1,7 @@
 # 10. Pruebas
 
 ## Estado (29 de octubre de 2026)
-`pnpm test` corre **130 pruebas unitarias** y todas pasan:
+`pnpm test` corre **160 pruebas unitarias** y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -17,6 +17,9 @@
 | `src/practice/metronome.test.ts` | Metrónomo: límites de tempo, pulsos por compás, compás del MusicXML, tap tempo, nota y fuerza del clic por MIDI |
 | `src/practice/session.test.ts` | Sesión del modo tiempo: tramo de compases, una mano (la otra la toca la app), mapa de compases, tramo más débil, subida automática, compases y fracción de compás del MusicXML |
 | `src/practice/waitMode.test.ts` | Modo espera: aciertos, errores, acordes, resultado |
+| `src/lessons/notes.test.ts` | Pasos Pruébalo (en orden, alguna, todas en 61 teclas, rango, acorde, fuerza, octava equivocada), juego de lectura y que todas las notas de las 24 lecciones se puedan leer |
+| `src/progress/rules.test.ts` | Racha (días seguidos, riesgo, cambio de mes), últimos 7 días, tiempo de práctica, candados, estrellas de la lección, unidades completas, logros |
+| `src/progress/progress.test.ts` | IndexedDB con `fake-indexeddb`: primer perfil (sin duplicados al abrir dos veces), intentos y mejor intento, lecciones, logros con aviso, minutos, perfiles separados y borrado, exportar e importar |
 | `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |
 
 Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. Pendientes: detector de acordes, cuantización, integración con grabaciones reales, Playwright y pruebas con personas.

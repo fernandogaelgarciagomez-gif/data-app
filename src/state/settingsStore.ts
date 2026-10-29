@@ -22,6 +22,8 @@ type SettingsState = {
   countInBars: number;
   /** Latencia calibrada en ms: se resta a cada nota tocada al calificar. */
   latencyMs: number;
+  /** Bit lee en voz alta las explicaciones de las lecciones. */
+  narration: boolean;
   setNaming: (naming: Naming) => void;
   setKeyboardSize: (size: KeyboardSize) => void;
   setShowKeyLabels: (show: boolean) => void;
@@ -31,6 +33,7 @@ type SettingsState = {
   setLevel: (level: Level) => void;
   setCountInBars: (bars: number) => void;
   setLatencyMs: (ms: number) => void;
+  setNarration: (on: boolean) => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -45,6 +48,7 @@ export const useSettingsStore = create<SettingsState>()(
       level: 'beginner',
       countInBars: 1,
       latencyMs: 0,
+      narration: true,
       setNaming: (naming) => set({ naming }),
       setKeyboardSize: (keyboardSize) => set({ keyboardSize }),
       setShowKeyLabels: (showKeyLabels) => set({ showKeyLabels }),
@@ -54,6 +58,7 @@ export const useSettingsStore = create<SettingsState>()(
       setLevel: (level) => set({ level }),
       setCountInBars: (countInBars) => set({ countInBars }),
       setLatencyMs: (latencyMs) => set({ latencyMs }),
+      setNarration: (narration) => set({ narration }),
     }),
     {
       name: 'data.ajustes',

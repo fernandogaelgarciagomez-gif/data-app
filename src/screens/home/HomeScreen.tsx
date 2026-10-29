@@ -1,73 +1,57 @@
+import { useEffect, useMemo, useState } from 'react';
+import { lessonNumber, lessonOrder, loadLesson, loadUnits, type Unit } from '../../lessons/content';
+import { useProgressStore } from '../../progress/progress';
+import { completedUnits, localDay, nextLesson, streakAtRisk, streakDays } from '../../progress/rules';
+import { Bit } from '../../ui/Bit';
 import { ButtonLink } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 
-const COMING_SOON = [
-  { title: 'Partitura en vivo', text: 'Lo que tocas aparece en el pentagrama al instante.', tag: 'Ya disponible · Tocar libre' },
-  { title: 'Práctica calificada', text: 'Verde, amarillo o rojo en cada nota, a tiempo y con fuerza.', tag: 'Semana 3' },
-  { title: 'Ruta de lecciones', text: '10 unidades desde cero, guiadas por Bit.', tag: 'Semana 5' },
-];
-
-const STATS = [
-  { value: '61', label: 'teclas' },
-  { value: '<50', label: 'ms de respuesta' },
-  { value: '10', label: 'unidades' },
-  { value: '$0', label: 'para siempre' },
-];
-
 const EQ_BARS = [0.6, 1, 0.75, 0.9, 0.5, 0.85, 0.65, 1, 0.7, 0.55, 0.95, 0.6];
+const SLEEP_DAYS = 3;
 
-/** Boceto animado de Bit, el oso androide guía (el diseño final está pendiente). */
-function BitSketch() {
-  return (
-    <div className="relative mx-auto flex size-72 items-center justify-center sm:size-80" aria-hidden="true">
-      {/* Órbitas */}
-      <div
-        className="absolute inset-0 rounded-full border border-primario/30"
-        style={{ animation: 'orbita 18s linear infinite' }}
-      >
-        <span className="absolute -top-1.5 left-1/2 size-3 rounded-full bg-secundario shadow-[0_0_12px_var(--color-secundario)]" />
-      </div>
-      <div
-        className="absolute inset-8 rounded-full border border-dashed border-acento/30"
-        style={{ animation: 'orbita 12s linear infinite reverse' }}
-      >
-        <span className="absolute -bottom-1 left-1/3 size-2 rounded-full bg-acento shadow-[0_0_10px_var(--color-acento)]" />
-      </div>
-      <div className="absolute inset-16 rounded-full bg-primario/20 blur-2xl" />
-
-      {/* Cabeza */}
-      <div className="relative animate-flotar">
-        {/* Antena */}
-        <div className="absolute -top-9 left-1/2 h-8 w-0.5 -translate-x-1/2 bg-linea">
-          <span className="absolute -top-2 left-1/2 size-3 -translate-x-1/2 rounded-full bg-acento shadow-[0_0_12px_var(--color-acento)] animate-parpadeo" />
-        </div>
-        {/* Orejas con audífonos */}
-        <span className="absolute -left-5 -top-3 size-12 rounded-full border-2 border-primario/60 bg-superficie-2" />
-        <span className="absolute -right-5 -top-3 size-12 rounded-full border-2 border-primario/60 bg-superficie-2" />
-        <div className="relative flex size-36 flex-col items-center justify-center rounded-[42%] border-2 border-primario/70 bg-gradient-to-b from-[#2a2140] to-[#120c22] shadow-[0_0_40px_rgb(180_108_255/0.45)]">
-          {/* Visor */}
-          <div className="relative h-9 w-28 overflow-hidden rounded-full border border-acento/50 bg-fondo">
-            <span className="absolute left-5 top-1/2 h-1.5 w-6 -translate-y-1/2 rounded-full bg-acento shadow-[0_0_10px_var(--color-acento)]" />
-            <span className="absolute right-5 top-1/2 h-1.5 w-6 -translate-y-1/2 rounded-full bg-acento shadow-[0_0_10px_var(--color-acento)]" />
-            <span
-              className="absolute inset-y-0 w-6 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-              style={{ animation: 'barrido-horizontal 2.6s ease-in-out infinite' }}
-            />
-          </div>
-          {/* Insignia ♯ */}
-          <span className="mt-3 font-datos text-lg text-secundario drop-shadow-[0_0_6px_var(--color-secundario)]">♯</span>
-        </div>
-      </div>
-    </div>
-  );
+/** Días desde la última práctica (null si nunca). */
+function daysSinceLastPractice(days: { fecha: string; minutos: number }[], today: string): number | null {
+  const practiced = days.filter((day) => day.minutos > 0).map((day) => day.fecha).sort();
+  const last = practiced[practiced.length - 1];
+  if (!last) return null;
+  const toDate = (day: string) => {
+    const [year, month, date] = day.split('-').map(Number);
+    return new Date(year, month - 1, date).getTime();
+  };
+  return Math.round((toDate(today) - toDate(last)) / 86_400_000);
 }
 
 export function HomeScreen() {
+  const progress = useProgressStore();
+  const [units, setUnits] = useState<Unit[]>([]);
+  const [nextTitle, setNextTitle] = useState<string | null>(null);
+
+  const order = useMemo(() => lessonOrder(units), [units]);
+  const completed = useMemo(
+    () => new Set(Object.values(progress.lessons).filter((item) => item.completada).map((item) => item.leccionId)),
+    [progress.lessons],
+  );
+  const next = nextLesson(order, completed);
+
+  useEffect(() => {
+    loadUnits().then(setUnits, () => setUnits([]));
+  }, []);
+  useEffect(() => {
+    if (next) loadLesson(next).then((lesson) => setNextTitle(lesson.titulo), () => setNextTitle(null));
+  }, [next]);
+
+  const today = localDay(Date.now());
+  const streak = streakDays(progress.days, today);
+  const minutesToday = Math.round(progress.days.find((day) => day.fecha === today)?.minutos ?? 0);
+  const away = daysSinceLastPractice(progress.days, today);
+  const sleeping = away !== null && away >= SLEEP_DAYS;
+  const level = completedUnits(units, completed).length;
+
   return (
-    <div className="space-y-14">
+    <div className="space-y-12">
       <section className="grid items-center gap-10 pt-4 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-6">
-          <p className="etiqueta">Prototipo v0.2 · semana 2</p>
+          <p className="etiqueta">Prototipo v0.3 · semana 5</p>
           <h1 className="resplandor">
             <span className="texto-neon block font-titulo text-7xl font-bold tracking-[0.25em] sm:text-8xl">DATA</span>
           </h1>
@@ -75,11 +59,14 @@ export function HomeScreen() {
             Un maestro de piano gratuito que <span className="text-secundario">escucha</span> lo que tocas.
           </p>
           <p className="max-w-xl text-texto-2">
-            Conecta tu teclado por USB y aprende desde cero: Data reconoce cada tecla, la dibuja en la partitura y te
-            dice si fue la nota correcta, a tiempo y con la fuerza indicada.
+            Conecta tu teclado por USB y aprende desde cero: Data reconoce cada tecla, la dibuja en la partitura y te dice si fue la nota
+            correcta, a tiempo y con la fuerza indicada.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <ButtonLink to="/conexion">Probar mi teclado →</ButtonLink>
+            {next && <ButtonLink to={`/lecciones/${next}`}>{completed.size === 0 ? 'Empezar la Lección 1.1' : `Continuar: Lección ${lessonNumber(next)}`} →</ButtonLink>}
+            <ButtonLink to="/conexion" variant="secondary">
+              Probar mi teclado
+            </ButtonLink>
             <div className="flex h-8 items-end gap-1" aria-hidden="true">
               {EQ_BARS.map((peak, i) => (
                 <span
@@ -94,35 +81,37 @@ export function HomeScreen() {
             </div>
           </div>
         </div>
-        <BitSketch />
+        <Bit level={level} mood={sleeping ? 'sleep' : 'normal'} />
       </section>
 
-      <section className="grid grid-cols-2 gap-4 sm:grid-cols-4" aria-label="Datos del prototipo">
-        {STATS.map((stat, i) => (
-          <div
-            key={stat.label}
-            className="animate-entrar border-l-2 border-primario/60 pl-4"
-            style={{ animationDelay: `${200 + i * 90}ms` }}
-          >
-            <p className="font-datos text-3xl text-texto">{stat.value}</p>
-            <p className="etiqueta mt-1">{stat.label}</p>
-          </div>
-        ))}
-      </section>
-
-      <section aria-labelledby="proximamente">
-        <h2 id="proximamente" className="etiqueta mb-4">
-          Próximamente
-        </h2>
-        <div className="grid gap-5 sm:grid-cols-3">
-          {COMING_SOON.map((item, i) => (
-            <Card key={item.title} delay={400 + i * 120}>
-              <p className="font-datos text-[11px] uppercase tracking-[0.18em] text-secundario">{item.tag}</p>
-              <h3 className="mt-2 font-titulo text-lg font-semibold">{item.title}</h3>
-              <p className="mt-1 text-sm text-texto-2">{item.text}</p>
-            </Card>
-          ))}
-        </div>
+      <section className="grid gap-5 sm:grid-cols-3" aria-label="Hoy">
+        <Card>
+          <p className="etiqueta">Sigue</p>
+          <h2 className="mt-2 font-titulo text-lg font-semibold">{next ? `Lección ${lessonNumber(next)}` : '…'}</h2>
+          <p className="mt-1 text-sm text-texto-2">{nextTitle ?? ''}</p>
+        </Card>
+        <Card delay={80}>
+          <p className="etiqueta">Racha</p>
+          <p className="mt-2 font-datos text-3xl">
+            {streak} <span className="text-base text-texto-2">{streak === 1 ? 'día' : 'días'}</span>
+          </p>
+          <p className="mt-1 text-sm text-texto-2">
+            {streakAtRisk(progress.days, today)
+              ? `Te faltan ${Math.max(0, 5 - minutesToday)} minutos hoy para no perderla.`
+              : sleeping
+                ? 'Bit se quedó dormido. ¡Despiértalo con unas notas!'
+                : 'Un día cuenta con 5 minutos tocando.'}
+          </p>
+        </Card>
+        <Card delay={160}>
+          <p className="etiqueta">Hoy</p>
+          <p className="mt-2 font-datos text-3xl">
+            {minutesToday} <span className="text-base text-texto-2">min</span>
+          </p>
+          <p className="mt-1 text-sm text-texto-2">
+            {completed.size} lecciones completadas · {Object.keys(progress.achievements).length} logros
+          </p>
+        </Card>
       </section>
     </div>
   );

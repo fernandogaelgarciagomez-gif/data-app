@@ -22,8 +22,13 @@ Duración objetivo: 10–15 minutos por lección.
 | `ritmo` | Tocar un ritmo con una sola tecla | Alcanza el mínimo |
 | `capsula` | Texto de cultura | "Siguiente" |
 
-## Estado
-El motor de lecciones se programa en la semana 5. El formato de cada paso está en `06-modelo-de-datos.md` y ya hay 24 lecciones escritas con él (Unidades 1 a 6).
+## Estado (29 de octubre de 2026)
+- **Motor de lecciones (hecho):** pestaña **Lecciones** (`/lecciones`, la ruta) y `/lecciones/:id` (la lección). Las 24 lecciones de las Unidades 1–6 se pueden jugar completas.
+- **Pasos:** `explicacion` (texto con negritas, botón 🔊 y metrónomo de fondo si lo pide), `pruebalo` (`esperado` en orden, `algunaDe`, `todas` según el teclado de 61 u 88, `acorde`, `rango`, `fuerza`, pentagrama dibujado con VexFlow y pista después de dos errores; si tocas el nombre correcto en otra octava, avisa de la transposición), `quiz` (se puede reintentar), `ejercicio` y `cancion` (la misma práctica de Partituras con el modo, el tempo, la mano y el mínimo del paso), `ritmo` (modo tiempo; las partituras de ritmo ya usan la tecla del paso), `lectura` (notas blancas al azar del rango, en clave de Sol, de Fa o solo el nombre; N aciertos seguidos) y `capsula` (markdown). `oido` muestra un aviso y deja seguir: llega con las herramientas de la semana 7.
+- **Reglas:** la lección se abre si la anterior está completada; "Siguiente" se habilita al resolver el paso; se puede volver a pasos ya hechos; las estrellas de la lección son las del paso calificado más bajo (3 si no tiene). Al completar una unidad, Bit consigue su mejora.
+- **Narración:** Bit lee cada explicación con `speechSynthesis` del navegador (voz en español de México si existe); se apaga con "🔊 Voz de Bit". Los audios de Piper TTS siguen pendientes.
+- **Código:** `src/lessons/content.ts` (formato y carga), `src/lessons/notes.ts` (comparar notas, pasos Pruébalo y lectura; 10 pruebas, una revisa todas las notas de las 24 lecciones), `src/screens/lesson/` y `src/screens/lessons/RouteScreen.tsx`.
+- **Pendiente:** imágenes SVG y videos (mientras no existan, el paso muestra solo el texto), "Saltar unidad" con prueba de nivel, el paso `oido` y la pantalla de resultados aparte.
 
 ## Reglas
 - La siguiente lección se desbloquea al completar todos los pasos obligatorios.

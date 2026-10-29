@@ -67,4 +67,12 @@
 | 2026-10-29 | La escala de Sol mayor de 6.2 es el primer ejercicio en modo tiempo de una lección | El modo tiempo ya existe y la escala es un buen primer reto de pulso |
 | 2026-10-29 | El clic del metrónomo suena por el teclado por defecto (canal 10, notas 34 y 33 del mapa XG/GM2), con opción de laptop o ambos; reemplaza la decisión de "solo laptop" | Pedido de Fer; el sonido va principalmente por el teclado |
 | 2026-10-29 | El clic por MIDI se agenda con la marca de tiempo de Web MIDI, en el mismo momento en que se oiría en la laptop | Suena a tiempo aunque la página esté ocupada y no cambia el reloj con que se califica |
+| 2026-10-29 | Perfiles locales en IndexedDB antes que Supabase; la sincronización llega cuando exista el proyecto | Supabase necesita la cuenta de Fer; así el progreso funciona desde ya y sin internet |
+| 2026-10-29 | Los ajustes siguen en `localStorage` y son de la computadora, no del perfil | El teclado, el sonido y la latencia dependen del equipo, no del alumno |
+| 2026-10-29 | El mejor intento solo cuenta la pieza completa con ambas manos **al 100 % del tempo**; reemplaza "a cualquier velocidad" | Al 70 % la pieza es otra; comparar intentos a distinta velocidad confunde |
+| 2026-10-29 | Las estrellas de una lección son las del paso calificado más bajo | Las tres estrellas deben significar que todo salió bien |
+| 2026-10-29 | En los pasos con partitura de una lección no hay velocidad, manos ni tramo: se aprueba al tempo, con la mano y el mínimo del paso | El paso define qué se califica; las herramientas siguen en Partituras |
+| 2026-10-29 | Narración con `speechSynthesis` mientras no haya audios de Piper; encendida por defecto | Ya se oye la voz de Bit sin descargar programas ni voces |
+| 2026-10-29 | Pestañas Lecciones y Progreso; las 8 pestañas se compactan y el perfil se muestra solo con su avatar | Que todo quepa en una laptop de 1366 px |
+| 2026-10-29 | El paso `oido` se puede saltar hasta que existan las herramientas de oído (semana 7) | Ninguna lección de las Unidades 1–6 lo usa todavía |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

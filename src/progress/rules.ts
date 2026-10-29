@@ -1,0 +1,124 @@
+// Reglas del progreso (docs/modulos/09-progreso.md y 05-lecciones.md), sin base de datos para poder probarlas.
+
+/** Días con al menos estos minutos cuentan para la racha. */
+export const STREAK_MINUTES = 5;
+/** Entre dos notas, una pausa mayor a esta no cuenta como tiempo de práctica. */
+export const MAX_ACTIVITY_GAP_MS = 60_000;
+
+/** Fecha local AAAA-MM-DD. */
+export function localDay(time: number | Date): string {
+  const date = new Date(time);
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function previousDay(day: string): string {
+  const [year, month, date] = day.split('-').map(Number);
+  return localDay(new Date(year, month - 1, date - 1));
+}
+
+/**
+ * Racha: días seguidos con ≥ 5 minutos. Si hoy todavía no llegas a 5, la racha sigue viva desde ayer.
+ * `today` en formato AAAA-MM-DD.
+ */
+export function streakDays(days: { fecha: string; minutos: number }[], today: string): number {
+  const practiced = new Set(days.filter((day) => day.minutos >= STREAK_MINUTES).map((day) => day.fecha));
+  let cursor = practiced.has(today) ? today : previousDay(today);
+  let count = 0;
+  while (practiced.has(cursor)) {
+    count++;
+    cursor = previousDay(cursor);
+  }
+  return count;
+}
+
+/** La racha está por romperse: ayer contó pero hoy todavía no. */
+export function streakAtRisk(days: { fecha: string; minutos: number }[], today: string): boolean {
+  const minutesToday = days.find((day) => day.fecha === today)?.minutos ?? 0;
+  return minutesToday < STREAK_MINUTES && streakDays(days, today) > 0;
+}
+
+/** Tiempo de práctica que suma una nota nueva: la pausa desde la nota anterior, si fue corta. */
+export function activityGap(lastNoteAt: number | null, now: number): number {
+  if (lastNoteAt === null || now <= lastNoteAt) return 0;
+  const gap = now - lastNoteAt;
+  return gap <= MAX_ACTIVITY_GAP_MS ? gap : 0;
+}
+
+/** Una lección está abierta si es la primera o si la anterior está completada. */
+export function isUnlocked(lessonId: string, order: string[], completed: Set<string>): boolean {
+  const index = order.indexOf(lessonId);
+  if (index <= 0) return index === 0;
+  return completed.has(order[index - 1]) || completed.has(lessonId);
+}
+
+/** La siguiente lección por hacer: la primera abierta sin completar (o la última si ya acabaste todo). */
+export function nextLesson(order: string[], completed: Set<string>): string | null {
+  return order.find((id) => !completed.has(id)) ?? order[order.length - 1] ?? null;
+}
+
+/** Estrellas de una lección: las del paso calificado más bajo; 3 si no tiene pasos calificados. */
+export function lessonStars(stepStars: number[]): number {
+  return stepStars.length === 0 ? 3 : Math.min(...stepStars);
+}
+
+export type UnitInfo = { id: number; lecciones: string[] };
+
+/** Unidades con todas sus lecciones completadas. */
+export function completedUnits(units: UnitInfo[], completed: Set<string>): number[] {
+  return units.filter((unit) => unit.lecciones.length > 0 && unit.lecciones.every((id) => completed.has(id))).map((unit) => unit.id);
+}
+
+export type AchievementId = 'primera-nota' | 'primera-cancion' | 'manos-juntas' | 'semana-musical' | 'perfecto';
+
+export const ACHIEVEMENTS: { id: AchievementId; titulo: string; condicion: string }[] = [
+  { id: 'primera-nota', titulo: 'Primera nota', condicion: 'Toca tu primera nota' },
+  { id: 'primera-cancion', titulo: 'Primera canción', condicion: 'Completa una canción con 80 % o más' },
+  { id: 'manos-juntas', titulo: 'Manos juntas', condicion: 'Completa la Unidad 4' },
+  { id: 'semana-musical', titulo: 'Semana musical', condicion: 'Practica 7 días seguidos' },
+  { id: 'perfecto', titulo: 'Perfecto', condicion: '100 % en cualquier pieza en modo tiempo' },
+];
+
+export type AchievementContext = {
+  notesPlayed: boolean;
+  attempts: { cancion: boolean; precision: number; modo: 'espera' | 'tiempo' }[];
+  unitsDone: number[];
+  streak: number;
+};
+
+/** Logros que se cumplen con el contexto actual. */
+export function earnedAchievements(context: AchievementContext): AchievementId[] {
+  const earned: AchievementId[] = [];
+  if (context.notesPlayed) earned.push('primera-nota');
+  if (context.attempts.some((attempt) => attempt.cancion && attempt.precision >= 0.8)) earned.push('primera-cancion');
+  if (context.unitsDone.includes(4)) earned.push('manos-juntas');
+  if (context.streak >= 7) earned.push('semana-musical');
+  if (context.attempts.some((attempt) => attempt.modo === 'tiempo' && attempt.precision >= 1)) earned.push('perfecto');
+  return earned;
+}
+
+/** Mejoras de Bit por unidad completada (docs/modulos/09-progreso.md). */
+export const BIT_UPGRADES = [
+  'Antena con luz',
+  'Visor con expresiones nuevas',
+  'Placas de color en los brazos',
+  'Audífonos con luz',
+  'Insignia ♯ brillante',
+  'Chaqueta',
+  'Botas con luces al ritmo',
+  'Estela holográfica',
+  'Teclado flotante propio',
+  'Bit v10: versión completa',
+];
+
+/** Minutos por día de los últimos `count` días, del más viejo a hoy. */
+export function lastDays(days: { fecha: string; minutos: number }[], today: string, count = 7): { fecha: string; minutos: number }[] {
+  const byDay = new Map(days.map((day) => [day.fecha, day.minutos]));
+  const result: { fecha: string; minutos: number }[] = [];
+  let cursor = today;
+  for (let i = 0; i < count; i++) {
+    result.unshift({ fecha: cursor, minutos: byDay.get(cursor) ?? 0 });
+    cursor = previousDay(cursor);
+  }
+  return result;
+}

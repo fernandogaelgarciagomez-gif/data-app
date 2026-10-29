@@ -70,25 +70,33 @@ Cualquier paso acepta `"repaso": true` para marcar que repasa lecciones anterior
 - En un `pruebalo` que espera `C4`, si el alumno toca otro Do, la app sospecha transposición del teclado (ver `modulos/01-midi.md`).
 
 ## IndexedDB (Dexie)
+Base `data`, versión 1 (`src/progress/db.ts`). Todas las tablas van por perfil.
+
 | Tabla | Clave | Campos |
 |---|---|---|
-| perfil | id=1 | nombre, nivel, manoDominante, dispositivoMidi, salidaSonido, latenciaMs, nomenclatura, tema |
-| progreso | leccionId | completada, mejorPrecision, estrellas, intentos, fechaPrimera, fechaUltima |
-| intentos | ++id | partituraId, leccionId?, fecha, bpm, modo, manos, precision, conteos{ok,tarde,error,omitida,extra}, erroresPorCompas[] |
+| perfiles | ++id | nombre, avatar, creado |
+| progreso | [perfilId+leccionId] | completada, mejorPrecision, estrellas, intentos, fechaPrimera, fechaUltima |
+| intentos | ++id (índices perfilId, [perfilId+partituraId]) | partituraId, leccionId?, fecha, bpm, modo, manos, completa, cancion, precision, estrellas, conteos{ok,tarde,error,omitida,extra}?, compases[]? |
+| logros | [perfilId+logroId] | fecha |
+| sesiones | [perfilId+fecha] | minutos (fecha local AAAA-MM-DD) |
+
+Todavía no existen (llegan con su función): `biblioteca` (semana 6) y `grabaciones` (semana 7). El diseño original también tenía:
+
+| Tabla | Clave | Campos |
+|---|---|---|
 | biblioteca | ++id | titulo, autor, origen(pdf/midi/mp3/musicxml/propia), musicxml, archivoOriginal(Blob), nivel, fechaImportada, favoritos |
 | grabaciones | ++id | titulo, fecha, eventos[], bpm, musicxml |
-| logros | id | fecha |
-| sesiones | fecha (AAAA-MM-DD) | minutos |
 
-### Mientras llega IndexedDB (semana 5)
-Hoy la app guarda dos cosas en `localStorage` (si el navegador lo bloquea, duran solo la sesión):
+### localStorage
+Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la sesión) y son de la computadora, no del perfil:
 
 | Clave | Contenido |
 |---|---|
-| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`) |
-| `data.practica` | mejor intento por partitura `{precision, stars, at}` (partitura completa con ambas manos, modo tiempo) |
+| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`) |
+| `data.perfil` | id del perfil activo |
+| `data.midi.entrada` | último teclado MIDI elegido |
 
-En la semana 5 los ajustes pasan a `perfil` y los intentos a `intentos`.
+`data.practica` (el mejor intento antes de IndexedDB) ya no se usa.
 
 ## API del servidor
 | Método y ruta | Entrada | Salida |

@@ -1,0 +1,237 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
+import { stopNarration } from '../../audio/narration';
+import { lessonNumber, lessonOrder, loadLesson, loadUnits, type Lesson, type Step, type Unit } from '../../lessons/content';
+import type { Hands } from '../../practice/session';
+import { completeLesson, useProgressStore } from '../../progress/progress';
+import { BIT_UPGRADES, completedUnits, isUnlocked, lessonStars } from '../../progress/rules';
+import { loadLibrary, type ScoreEntry } from '../../score/library';
+import { useSettingsStore } from '../../state/settingsStore';
+import { Button } from '../../ui/Button';
+import { LiveKeyboard } from '../../ui/LiveKeyboard';
+import { Stars } from '../score/ResultsPanel';
+import { ScorePractice } from '../score/ScorePractice';
+import { CapsuleStep, ExplanationStep, PendingStep, PruebaloStep, QuizStep, ReadingStep } from './Steps';
+
+const HANDS: Record<string, Hands> = { der: 'right', izq: 'left', ambas: 'both' };
+
+const isScoreStep = (step: Step): step is Extract<Step, { tipo: 'ejercicio' | 'cancion' | 'ritmo' }> =>
+  step.tipo === 'ejercicio' || step.tipo === 'cancion' || step.tipo === 'ritmo';
+
+type StepResult = { stars?: number; precision?: number };
+
+export function LessonScreen() {
+  const { id = '' } = useParams();
+  const navigate = useNavigate();
+  const [lesson, setLesson] = useState<Lesson | null | undefined>(undefined);
+  const [units, setUnits] = useState<Unit[]>([]);
+  const [library, setLibrary] = useState<ScoreEntry[]>([]);
+  const [index, setIndex] = useState(0);
+  const [results, setResults] = useState<Record<number, StepResult>>({});
+  const [finished, setFinished] = useState<{ stars: number; upgrade?: string } | null>(null);
+  const progress = useProgressStore();
+  const narration = useSettingsStore((state) => state.narration);
+  const setNarration = useSettingsStore((state) => state.setNarration);
+
+  useEffect(() => {
+    setLesson(undefined);
+    setIndex(0);
+    setResults({});
+    setFinished(null);
+    loadLesson(id).then(setLesson, () => setLesson(null));
+    loadUnits().then(setUnits, () => setUnits([]));
+    loadLibrary().then(setLibrary, () => setLibrary([]));
+  }, [id]);
+
+  useEffect(() => stopNarration, []);
+
+  const order = useMemo(() => lessonOrder(units), [units]);
+  const completed = useMemo(
+    () => new Set(Object.values(progress.lessons).filter((item) => item.completada).map((item) => item.leccionId)),
+    [progress.lessons],
+  );
+
+  if (lesson === undefined || !progress.ready || units.length === 0) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
+  if (lesson === null) {
+    return (
+      <div className="space-y-4">
+        <p className="text-error">No encontramos esa lección.</p>
+        <Link to="/lecciones" className="text-primario hover:underline">
+          ← Volver a las lecciones
+        </Link>
+      </div>
+    );
+  }
+  if (!isUnlocked(lesson.id, order, completed)) {
+    return (
+      <div className="space-y-4">
+        <p className="font-titulo text-2xl">Esta lección todavía tiene candado.</p>
+        <p className="text-texto-2">Termina la lección anterior para abrirla.</p>
+        <Link to="/lecciones" className="text-primario hover:underline">
+          ← Volver a las lecciones
+        </Link>
+      </div>
+    );
+  }
+
+  const step = lesson.pasos[index];
+  const done = index in results;
+  const last = index === lesson.pasos.length - 1;
+  const markDone = (result: StepResult = {}) => setResults((current) => (index in current && !result.stars ? current : { ...current, [index]: result }));
+  const nextId = order[order.indexOf(lesson.id) + 1];
+
+  const finish = async () => {
+    const graded = Object.values(results).filter((result) => result.stars !== undefined);
+    const stars = lessonStars(graded.map((result) => result.stars!));
+    const precision = graded.length ? graded.reduce((sum, result) => sum + (result.precision ?? 0), 0) / graded.length : 1;
+    const unitsBefore = completedUnits(units, completed);
+    await completeLesson(lesson.id, stars, precision);
+    const unitsAfter = completedUnits(units, new Set([...completed, lesson.id]));
+    const newUnit = unitsAfter.find((unit) => !unitsBefore.includes(unit));
+    setFinished({ stars, upgrade: newUnit ? BIT_UPGRADES[newUnit - 1] : undefined });
+  };
+
+  const header = (
+    <header className="space-y-2">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <Link to="/lecciones" className="font-datos text-xs uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
+          ← Lecciones
+        </Link>
+        <h1 className="font-titulo text-2xl font-bold">
+          <span className="texto-neon">Lección {lessonNumber(lesson.id)}</span> · {lesson.titulo}
+        </h1>
+        <button
+          type="button"
+          onClick={() => {
+            if (narration) stopNarration();
+            setNarration(!narration);
+          }}
+          className="ml-auto font-datos text-xs text-texto-2 hover:text-primario"
+          aria-pressed={narration}
+        >
+          {narration ? '🔊 Voz de Bit' : '🔇 Voz apagada'}
+        </button>
+      </div>
+      <div className="flex items-center gap-3">
+        <div className="flex h-1.5 flex-1 gap-1">
+          {lesson.pasos.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Paso ${i + 1}`}
+              disabled={!(i in results) && i !== index}
+              onClick={() => setIndex(i)}
+              className={`flex-1 rounded-full transition ${i === index ? 'bg-acento shadow-[0_0_8px_var(--color-acento)]' : i in results ? 'bg-primario' : 'bg-linea'}`}
+            />
+          ))}
+        </div>
+        <span className="font-datos text-xs text-texto-2">
+          Paso {index + 1} de {lesson.pasos.length}
+        </span>
+      </div>
+    </header>
+  );
+
+  if (finished) {
+    return (
+      <div className="flex min-h-0 flex-1 items-center justify-center">
+        <section className="tarjeta w-full max-w-xl text-center">
+          <div className="tarjeta-cuerpo space-y-5 p-8">
+            <p className="etiqueta">Lección {lessonNumber(lesson.id)} completada</p>
+            <h1 className="texto-neon font-titulo text-3xl font-bold">¡Terminaste {lesson.titulo}!</h1>
+            <Stars count={finished.stars} />
+            {finished.upgrade && (
+              <p className="text-acento">
+                ¡Completaste la unidad! Bit consiguió una mejora: <strong>{finished.upgrade}</strong>.
+              </p>
+            )}
+            <div className="flex flex-wrap justify-center gap-3">
+              {nextId && <Button onClick={() => navigate(`/lecciones/${nextId}`)}>Siguiente lección: {lessonNumber(nextId)} →</Button>}
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setIndex(0);
+                  setResults({});
+                  setFinished(null);
+                }}
+              >
+                Repetir
+              </Button>
+              <Button variant="secondary" onClick={() => navigate('/lecciones')}>
+                Volver a las lecciones
+              </Button>
+            </div>
+          </div>
+        </section>
+      </div>
+    );
+  }
+
+  const footer = (
+    <div className="flex items-center justify-between gap-3">
+      <Button variant="secondary" onClick={() => setIndex(index - 1)} disabled={index === 0}>
+        ◀ Anterior
+      </Button>
+      {last ? (
+        <Button onClick={() => void finish()} disabled={!done}>
+          Terminar lección ✓
+        </Button>
+      ) : (
+        <Button onClick={() => setIndex(index + 1)} disabled={!done}>
+          Siguiente ▶
+        </Button>
+      )}
+    </div>
+  );
+
+  if (isScoreStep(step)) {
+    const entry = library.find((item) => item.archivo === step.partitura);
+    return (
+      <div className="flex min-h-0 flex-1 flex-col gap-3">
+        {header}
+        {entry ? (
+          <ScorePractice
+            key={`${lesson.id}-${index}`}
+            entry={entry}
+            tempo={step.tempo}
+            lockedMode={step.tipo === 'ritmo' ? 'tiempo' : step.modo}
+            hands={step.tipo === 'ritmo' ? 'both' : HANDS[step.manos ?? 'ambas']}
+            minimo={step.minimo ?? 80}
+            leccionId={lesson.id}
+            cancion={step.tipo === 'cancion'}
+            onResult={(outcome) => outcome.passed && markDone({ stars: outcome.stars, precision: outcome.precision })}
+            header={
+              <p className="text-sm text-texto-2">
+                <span className="etiqueta mr-2">{step.tipo === 'cancion' ? 'Canción' : step.tipo === 'ritmo' ? 'Ritmo' : 'Ejercicio'}</span>
+                {entry.titulo} · necesitas {step.minimo ?? 80} %{done && results[index].stars !== undefined && <span className="ml-2 text-ok">✓ Superado</span>}
+              </p>
+            }
+          />
+        ) : (
+          <p className="text-error">Falta la partitura {step.partitura}.</p>
+        )}
+        {footer}
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      {header}
+      <section className="tarjeta min-h-0 flex-1">
+        <div className="tarjeta-cuerpo overflow-y-auto">
+          <div key={index} className="mx-auto max-w-2xl animate-entrar px-6 py-8">
+            {step.tipo === 'explicacion' && <ExplanationStep step={step} done={done} onComplete={markDone} />}
+            {step.tipo === 'pruebalo' && <PruebaloStep step={step} done={done} onComplete={markDone} />}
+            {step.tipo === 'quiz' && <QuizStep step={step} done={done} onComplete={markDone} />}
+            {step.tipo === 'lectura' && <ReadingStep step={step} done={done} onComplete={markDone} />}
+            {step.tipo === 'capsula' && <CapsuleStep step={step} done={done} onComplete={markDone} />}
+            {step.tipo === 'oido' && <PendingStep onComplete={markDone} />}
+          </div>
+        </div>
+      </section>
+      <LiveKeyboard compact />
+      {footer}
+    </div>
+  );
+}

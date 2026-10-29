@@ -1,0 +1,279 @@
+// Progreso del alumno: perfiles, lecciones, intentos, minutos por día y logros, guardados en IndexedDB.
+// La pantalla lee el estado de useProgressStore; las funciones de aquí escriben en la base y lo refrescan.
+import { create } from 'zustand';
+import { readStored, writeStored } from '../state/storage';
+import { db, type Attempt, type LessonProgress, type PracticeDay, type Profile } from './db';
+import { ACHIEVEMENTS, activityGap, completedUnits, earnedAchievements, localDay, streakDays, type UnitInfo } from './rules';
+
+const ACTIVE_PROFILE_KEY = 'data.perfil';
+const FLUSH_MS = 15_000;
+
+export const AVATARS = ['oso', 'estrella', 'cohete', 'nota', 'rayo', 'luna'] as const;
+export type Avatar = (typeof AVATARS)[number];
+
+type Toast = { id: number; text: string };
+
+type ProgressState = {
+  ready: boolean;
+  profiles: Profile[];
+  profileId: number | null;
+  /** Hay varios perfiles y todavía no se eligió uno en esta visita. */
+  needsPicker: boolean;
+  lessons: Record<string, LessonProgress>;
+  days: PracticeDay[];
+  /** logroId → fecha */
+  achievements: Record<string, number>;
+  /** Mejor precisión de la partitura completa con ambas manos, en modo tiempo. */
+  best: Record<string, number>;
+  notesPlayed: boolean;
+  toasts: Toast[];
+};
+
+export const useProgressStore = create<ProgressState>(() => ({
+  ready: false,
+  profiles: [],
+  profileId: null,
+  needsPicker: false,
+  lessons: {},
+  days: [],
+  achievements: {},
+  best: {},
+  notesPlayed: false,
+  toasts: [],
+}));
+
+const set = useProgressStore.setState;
+const get = useProgressStore.getState;
+
+// Las unidades las da el contenido (unidades.json); se registran al cargar la ruta.
+let units: UnitInfo[] = [];
+export function setUnits(list: UnitInfo[]): void {
+  units = list;
+}
+
+let nextToast = 0;
+export function pushToast(text: string): void {
+  const id = nextToast++;
+  set((state) => ({ toasts: [...state.toasts, { id, text }] }));
+  window.setTimeout(() => set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) })), 4500);
+}
+
+function requireProfile(): number {
+  const id = get().profileId;
+  if (id === null) throw new Error('No hay un perfil activo');
+  return id;
+}
+
+let starting: Promise<void> | null = null;
+
+/** Abre la base, crea el primer perfil si no hay ninguno y carga el activo. Se puede llamar varias veces. */
+export function initProgress(): Promise<void> {
+  starting ??= openProgress().finally(() => {
+    starting = null;
+  });
+  return starting;
+}
+
+async function openProgress(): Promise<void> {
+  // Dentro de una transacción: si dos pestañas abren a la vez, solo una crea el primer perfil.
+  const profiles = await db.transaction('rw', db.perfiles, async () => {
+    if ((await db.perfiles.count()) === 0) await db.perfiles.add({ nombre: 'Alumno', avatar: 'oso', creado: Date.now() });
+    return db.perfiles.toArray();
+  });
+  const saved = Number(readStored(ACTIVE_PROFILE_KEY));
+  const active = profiles.find((profile) => profile.id === saved) ?? profiles[0];
+  set({ profiles, needsPicker: profiles.length > 1 });
+  await loadProfile(active.id!);
+}
+
+export async function loadProfile(id: number): Promise<void> {
+  flushActivity();
+  writeStored(ACTIVE_PROFILE_KEY, String(id));
+  const [lessons, days, earned, attempts] = await Promise.all([
+    db.progreso.where('perfilId').equals(id).toArray(),
+    db.sesiones.where('perfilId').equals(id).toArray(),
+    db.logros.where('perfilId').equals(id).toArray(),
+    db.intentos.where('perfilId').equals(id).toArray(),
+  ]);
+  const best: Record<string, number> = {};
+  for (const attempt of attempts) {
+    if (attempt.completa && attempt.modo === 'tiempo') best[attempt.partituraId] = Math.max(best[attempt.partituraId] ?? 0, attempt.precision);
+  }
+  set({
+    ready: true,
+    profileId: id,
+    lessons: Object.fromEntries(lessons.map((lesson) => [lesson.leccionId, lesson])),
+    days,
+    achievements: Object.fromEntries(earned.map((item) => [item.logroId, item.fecha])),
+    best,
+    notesPlayed: earned.some((item) => item.logroId === 'primera-nota'),
+  });
+}
+
+export async function chooseProfile(id: number): Promise<void> {
+  await loadProfile(id);
+  set({ needsPicker: false });
+}
+
+export async function createProfile(nombre: string, avatar: Avatar): Promise<number> {
+  const id = await db.perfiles.add({ nombre: nombre.trim() || 'Alumno', avatar, creado: Date.now() });
+  set({ profiles: await db.perfiles.toArray() });
+  return id;
+}
+
+export async function renameProfile(id: number, nombre: string, avatar: Avatar): Promise<void> {
+  await db.perfiles.update(id, { nombre: nombre.trim() || 'Alumno', avatar });
+  set({ profiles: await db.perfiles.toArray() });
+}
+
+/** Borra un perfil con todo su progreso. No deja borrar el último. */
+export async function deleteProfile(id: number): Promise<void> {
+  const profiles = await db.perfiles.toArray();
+  if (profiles.length <= 1) return;
+  await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones], async () => {
+    await db.perfiles.delete(id);
+    await db.progreso.where('perfilId').equals(id).delete();
+    await db.intentos.where('perfilId').equals(id).delete();
+    await db.logros.where('perfilId').equals(id).delete();
+    await db.sesiones.where('perfilId').equals(id).delete();
+  });
+  const remaining = await db.perfiles.toArray();
+  set({ profiles: remaining, needsPicker: false });
+  if (get().profileId === id) await loadProfile(remaining[0].id!);
+}
+
+export type NewAttempt = Omit<Attempt, 'id' | 'perfilId' | 'fecha'>;
+
+/** Guarda un intento. Devuelve el mejor anterior de la partitura completa (si este intento lo es). */
+export async function recordAttempt(attempt: NewAttempt): Promise<number | undefined> {
+  const perfilId = requireProfile();
+  const previous = attempt.completa && attempt.modo === 'tiempo' ? get().best[attempt.partituraId] : undefined;
+  await db.intentos.add({ ...attempt, perfilId, fecha: Date.now() });
+  if (attempt.completa && attempt.modo === 'tiempo' && attempt.precision > (previous ?? -1)) {
+    set((state) => ({ best: { ...state.best, [attempt.partituraId]: attempt.precision } }));
+  }
+  await checkAchievements();
+  return previous;
+}
+
+/** Marca una lección como completada y guarda su mejor resultado. */
+export async function completeLesson(leccionId: string, estrellas: number, precision: number): Promise<void> {
+  const perfilId = requireProfile();
+  const now = Date.now();
+  const current = await db.progreso.get([perfilId, leccionId]);
+  const better = !current || precision > current.mejorPrecision;
+  const saved: LessonProgress = {
+    perfilId,
+    leccionId,
+    completada: true,
+    mejorPrecision: better ? precision : current!.mejorPrecision,
+    estrellas: Math.max(estrellas, current?.estrellas ?? 0),
+    intentos: (current?.intentos ?? 0) + 1,
+    fechaPrimera: current?.fechaPrimera ?? now,
+    fechaUltima: now,
+  };
+  await db.progreso.put(saved);
+  set((state) => ({ lessons: { ...state.lessons, [leccionId]: saved } }));
+  await checkAchievements();
+}
+
+/** Revisa los logros y guarda los nuevos, con un aviso en pantalla. */
+export async function checkAchievements(): Promise<void> {
+  const perfilId = requireProfile();
+  const state = get();
+  const attempts = await db.intentos.where('perfilId').equals(perfilId).toArray();
+  const completed = new Set(Object.values(state.lessons).filter((lesson) => lesson.completada).map((lesson) => lesson.leccionId));
+  const earned = earnedAchievements({
+    notesPlayed: state.notesPlayed,
+    attempts,
+    unitsDone: completedUnits(units, completed),
+    streak: streakDays(state.days, localDay(Date.now())),
+  });
+  const fresh = earned.filter((id) => !(id in state.achievements));
+  if (fresh.length === 0) return;
+  const fecha = Date.now();
+  await db.logros.bulkPut(fresh.map((logroId) => ({ perfilId, logroId, fecha })));
+  set((current) => ({ achievements: { ...current.achievements, ...Object.fromEntries(fresh.map((id) => [id, fecha])) } }));
+  for (const id of fresh) pushToast(`Logro desbloqueado: ${ACHIEVEMENTS.find((item) => item.id === id)?.titulo ?? id}`);
+}
+
+// ---------- Tiempo de práctica ----------
+let lastNoteAt: number | null = null;
+let pendingMs = 0;
+let flushTimer = 0;
+
+/** Cada nota tocada suma la pausa desde la anterior (si fue de un minuto o menos) a los minutos de hoy. */
+export function trackNote(t: number): void {
+  if (get().profileId === null) return;
+  pendingMs += activityGap(lastNoteAt, t);
+  lastNoteAt = t;
+  if (!get().notesPlayed) {
+    set({ notesPlayed: true });
+    void checkAchievements();
+  }
+  if (!flushTimer) flushTimer = window.setTimeout(flushActivity, FLUSH_MS);
+}
+
+/** Pasa el tiempo acumulado a la base. Se llama cada 15 s, al cambiar de perfil y al ocultar la página. */
+export function flushActivity(): void {
+  window.clearTimeout(flushTimer);
+  flushTimer = 0;
+  const perfilId = get().profileId;
+  if (perfilId === null || pendingMs <= 0) return;
+  const minutes = pendingMs / 60_000;
+  pendingMs = 0;
+  const fecha = localDay(Date.now());
+  void (async () => {
+    const current = await db.sesiones.get([perfilId, fecha]);
+    const saved = { perfilId, fecha, minutos: (current?.minutos ?? 0) + minutes };
+    await db.sesiones.put(saved);
+    set((state) => ({ days: [...state.days.filter((day) => day.fecha !== fecha), saved] }));
+    await checkAchievements();
+  })();
+}
+
+// ---------- Respaldo ----------
+type Backup = {
+  app: 'data';
+  version: 1;
+  perfil: Pick<Profile, 'nombre' | 'avatar'>;
+  progreso: Omit<LessonProgress, 'perfilId'>[];
+  intentos: Omit<Attempt, 'perfilId' | 'id'>[];
+  logros: { logroId: string; fecha: number }[];
+  sesiones: Omit<PracticeDay, 'perfilId'>[];
+};
+
+/** El progreso del perfil activo como JSON, para "Exportar mi progreso". */
+export async function exportProgress(): Promise<string> {
+  const perfilId = requireProfile();
+  const profile = await db.perfiles.get(perfilId);
+  const strip = <T extends { perfilId: number; id?: number }>({ perfilId: _p, id: _i, ...rest }: T) => rest;
+  const backup: Backup = {
+    app: 'data',
+    version: 1,
+    perfil: { nombre: profile?.nombre ?? 'Alumno', avatar: profile?.avatar ?? 'oso' },
+    progreso: (await db.progreso.where('perfilId').equals(perfilId).toArray()).map(strip),
+    intentos: (await db.intentos.where('perfilId').equals(perfilId).toArray()).map(strip),
+    logros: (await db.logros.where('perfilId').equals(perfilId).toArray()).map(strip),
+    sesiones: (await db.sesiones.where('perfilId').equals(perfilId).toArray()).map(strip),
+  };
+  return JSON.stringify(backup, null, 2);
+}
+
+/** Reemplaza el progreso del perfil activo con un respaldo. */
+export async function importProgress(json: string): Promise<void> {
+  const backup = JSON.parse(json) as Backup;
+  if (backup.app !== 'data' || backup.version !== 1) throw new Error('El archivo no es un respaldo de Data.');
+  const perfilId = requireProfile();
+  await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones], async () => {
+    await db.progreso.where('perfilId').equals(perfilId).delete();
+    await db.intentos.where('perfilId').equals(perfilId).delete();
+    await db.logros.where('perfilId').equals(perfilId).delete();
+    await db.sesiones.where('perfilId').equals(perfilId).delete();
+    await db.progreso.bulkAdd(backup.progreso.map((item) => ({ ...item, perfilId })));
+    await db.intentos.bulkAdd(backup.intentos.map((item) => ({ ...item, perfilId })));
+    await db.logros.bulkAdd(backup.logros.map((item) => ({ ...item, perfilId })));
+    await db.sesiones.bulkAdd(backup.sesiones.map((item) => ({ ...item, perfilId })));
+  });
+  await loadProfile(perfilId);
+}

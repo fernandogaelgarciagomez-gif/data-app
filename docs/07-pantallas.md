@@ -35,18 +35,20 @@ Bienvenida ─► Cuenta ─► Elegir perfil ─► Conexión ─► Inicio
 | Acerca de | Créditos, licencias, libros guía |
 
 ## Lo que ya existe en el prototipo (29 de octubre de 2026)
-Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña por sección, más el indicador de conexión del teclado.
+Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña por sección, más el avatar del perfil activo y el indicador de conexión del teclado. Desde la semana 5 son 8 pestañas, más compactas para que quepan a 1366 px.
 
 | Pestaña | Ruta | Contenido |
 |---|---|---|
-| Inicio | `/` | Portada con Bit animado, cifras del prototipo y lo que viene |
+| Inicio | `/` | Bit con sus mejoras (dormido si llevas 3 días sin practicar), botón para continuar la lección que sigue, racha con recordatorio, minutos de hoy, lecciones y logros |
+| Lecciones | `/lecciones` y `/lecciones/:id` | Ruta por unidad con candados, estrellas y "Continuar". La lección: barra de pasos, el paso en el centro, teclado abajo y Anterior / Siguiente; cabe en la pantalla. Al terminar, estrellas y mejora de Bit si completaste la unidad |
 | Mi teclado | `/conexion` | Pestañas internas: Estado, Última nota, Canales, Historial, Latencia (`?vista=nota`, `?vista=latencia`, etc.). Debajo, siempre visibles, los haces de luz y el teclado virtual |
 | Tocar libre | `/libre` | Pentagrama en vivo con lo que tocas (modo libre) |
 | Partituras | `/partituras` y `/partituras/:id` | Biblioteca por unidad y visor con cursor. Modos espera, tiempo y "solo ver". En modo tiempo, segunda fila de herramientas: velocidad, manos, desde/hasta, repetir, subir sola, metrónomo. Resultados con estrellas y, en modo tiempo, mapa de compases y sugerencia. La partitura abierta cabe completa en la pantalla, sin scroll de página (ver abajo) |
+| Progreso | `/progreso` | Racha, minutos por día de la semana, lecciones, estrellas, Bit, logros y respaldo (exportar e importar) |
 | Herramientas | `/herramientas` | Metrónomo suelto (semana 4), con el sonido del clic por el teclado, la laptop o ambos. Las demás herramientas llegan en la semana 7 |
-| Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, sonido del clic del metrónomo, exigencia y conteo previo del modo tiempo, latencia guardada con enlace a calibrar, tocar sin teclado |
+| Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, sonido del clic del metrónomo, exigencia y conteo previo del modo tiempo, latencia guardada con enlace a calibrar, perfiles (crear, editar, usar, borrar), tocar sin teclado |
 
-Todavía no existen: Bienvenida, Cuenta, Perfiles, Ruta de lecciones, Lección, Resultados como pantalla aparte (por ahora aparecen encima de la partitura), Importar y Progreso. Herramientas existe solo con el metrónomo. La calibración de latencia está en Mi teclado → Latencia.
+Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), Resultados como pantalla aparte (por ahora aparecen encima de la partitura) e Importar. El selector de perfil sale al abrir la app si hay más de un perfil. Herramientas existe solo con el metrónomo. La calibración de latencia está en Mi teclado → Latencia.
 
 ## Pantalla de práctica (de arriba abajo)
 1. Barra: ← volver, título, BPM, modo, ▶/⏸, reiniciar.

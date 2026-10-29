@@ -9,7 +9,7 @@ import { clicksPerBar, meterFrom } from '../../practice/metronome';
 import { measureMap, nextSpeed, planRun, weakestSpan, type Hands, type MeasureScore, type RunPlan } from '../../practice/session';
 import type { ScoreViewerHandle } from '../../score/ScoreViewer';
 import type { ParsedScore } from '../../score/timeline';
-import { usePracticeStore, type BestAttempt } from '../../state/practiceStore';
+import { recordAttempt } from '../../progress/progress';
 import { useSettingsStore } from '../../state/settingsStore';
 
 export type TimedPhase = 'idle' | 'count-in' | 'playing' | 'done';
@@ -28,14 +28,22 @@ export type TimedOptions = {
   clickOn: boolean;
   onSpeedChange: (speed: number) => void;
   onWrong: (midi: number) => void;
+  /** Para guardar el intento: si es una canción y de qué lección viene. */
+  cancion: boolean;
+  leccionId?: string;
+  /** Precisión mínima (%) para aprobar el paso de una lección. */
+  minimo: number;
+  onResult?: (outcome: PracticeOutcome) => void;
 };
+
+export type PracticeOutcome = { precision: number; stars: number; passed: boolean };
 
 export type TimedResult = {
   grade: GradeResult;
   map: MeasureScore[];
   span: { from: number; to: number } | null;
   /** Récord anterior de la partitura completa (solo si esta pasada fue la partitura completa con ambas manos). */
-  previousBest?: BestAttempt;
+  previousBest?: number;
   isFullRun: boolean;
   speed: number;
 };
@@ -172,10 +180,23 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
     }
 
     const map = measureMap(final, current.plan.measures);
-    const previousBest = current.isFullRun
-      ? usePracticeStore.getState().record(opts.scoreId, { precision: final.precision, stars: final.stars, at: Date.now() })
-      : undefined;
-    setResult({ grade: final, map, span: weakestSpan(map), previousBest, isFullRun: current.isFullRun, speed: current.speed });
+    const show = (previousBest?: number) =>
+      setResult({ grade: final, map, span: weakestSpan(map), previousBest, isFullRun: current.isFullRun, speed: current.speed });
+    recordAttempt({
+      partituraId: opts.scoreId,
+      leccionId: opts.leccionId,
+      bpm: current.bpm,
+      modo: 'tiempo',
+      manos: opts.hands,
+      // Solo cuenta como la pieza completa si fue entera, con ambas manos y al tempo original
+      completa: current.isFullRun && current.speed === 100,
+      cancion: opts.cancion,
+      precision: final.precision,
+      estrellas: final.stars,
+      conteos: { ok: final.counts.onTime, tarde: final.counts.late, error: final.counts.wrong, omitida: final.counts.missed, extra: final.counts.extra },
+      compases: map.map((measure) => measure.score),
+    }).then(show, () => show());
+    opts.onResult?.({ precision: final.precision, stars: final.stars, passed: final.precision * 100 >= opts.minimo });
     setPhase('done');
   };
 

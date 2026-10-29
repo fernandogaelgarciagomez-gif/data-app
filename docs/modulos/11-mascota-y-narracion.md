@@ -28,6 +28,8 @@
 - Pre-generada con Piper TTS (open source, offline) y guardada como audio por paso; respaldo: `speechSynthesis` del navegador.
 - Es la "voz de Bit". Subtítulos siempre visibles; botón para silenciar o repetir.
 - El texto narrado es el mismo de la explicación (una sola fuente).
+- **Estado (2026-10-29):** las lecciones ya narran con `speechSynthesis` (`src/audio/narration.ts`): voz en español de México, Estados Unidos o latinoamericano si el sistema la tiene, a 0.95 de velocidad, sin leer los asteriscos del formato. Botón "🔊 Escuchar" en cada explicación y "🔊 Voz de Bit" para apagarla (se guarda en los ajustes). Los audios de Piper siguen pendientes; no se descargó el programa ni las voces.
+- **Bit 2D (2026-10-29):** `src/ui/Bit.tsx` dibuja el boceto con las mejoras por unidad y el estado "duerme" (visor apagado y zzz). Lo usan Inicio y Progreso.
 
 ## 3D
 | Pieza | Herramienta | Prioridad |
