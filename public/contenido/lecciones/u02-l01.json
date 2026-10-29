@@ -1,0 +1,93 @@
+{
+  "id": "u02-l01",
+  "unidad": 2,
+  "titulo": "El pentagrama",
+  "duracionMin": 10,
+  "objetivos": [
+    "Reconocer el pentagrama y sus partes",
+    "Distinguir notas en línea y en espacio",
+    "Saber qué es una línea adicional"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "La música se escribe en el **pentagrama**. Son cinco líneas paralelas, una arriba de otra. Sobre ellas se dibujan las notas, como bolitas.",
+      "imagen": "pentagrama.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Las líneas se cuentan de abajo hacia arriba. La de abajo es la primera. La de arriba es la quinta. Si una línea cruza la bolita por en medio, la nota está **en línea**.",
+      "imagen": "pentagrama-lineas.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Entre las líneas hay cuatro **espacios**. Una nota en espacio queda entre dos líneas, sin que ninguna la cruce. Los espacios también se cuentan de abajo hacia arriba.",
+      "imagen": "pentagrama-espacios.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Esta nota está en línea o en espacio?",
+      "opciones": ["En línea", "En espacio"],
+      "correcta": 0,
+      "pentagrama": { "clave": "ninguna", "notas": ["E4/w"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Y esta?",
+      "opciones": ["En línea", "En espacio"],
+      "correcta": 1,
+      "pentagrama": { "clave": "ninguna", "notas": ["A4/w"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Y esta?",
+      "opciones": ["En línea", "En espacio"],
+      "correcta": 0,
+      "pentagrama": { "clave": "ninguna", "notas": ["D5/w"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Y esta otra?",
+      "opciones": ["En línea", "En espacio"],
+      "correcta": 1,
+      "pentagrama": { "clave": "ninguna", "notas": ["C5/w"] }
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Mientras más arriba está una nota en el pentagrama, más aguda suena. Mientras más abajo, más grave. Es como en tu teclado: subir en el papel es ir a la derecha.",
+      "imagen": "pentagrama-altura.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Cuál de las dos notas suena más aguda?",
+      "opciones": ["La primera", "La segunda"],
+      "correcta": 1,
+      "pentagrama": { "clave": "ninguna", "notas": ["F4/w", "D5/w"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Y ahora? ¿Cuál suena más aguda?",
+      "opciones": ["La primera", "La segunda"],
+      "correcta": 0,
+      "pentagrama": { "clave": "ninguna", "notas": ["E5/w", "G4/w"] }
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¿Y si una nota no cabe en las cinco líneas? Se le dibuja una rayita corta, solo para ella. Esa rayita se llama **línea adicional**. Puede ir arriba o abajo del pentagrama. Pronto conocerás una nota que vive ahí.",
+      "imagen": "linea-adicional.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Dónde está esta nota?",
+      "opciones": ["Dentro del pentagrama", "En una línea adicional"],
+      "correcta": 1,
+      "pentagrama": { "clave": "ninguna", "notas": ["C4/w"] }
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya sabes leer el mapa del pentagrama! En la siguiente lección vas a descubrir qué nota corresponde a cada lugar."
+    }
+  ],
+  "ayudas": { "nombresNotas": false, "colores": true, "dedos": false },
+  "desbloquea": "u02-l02"
+}

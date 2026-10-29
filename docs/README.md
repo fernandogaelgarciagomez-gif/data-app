@@ -1,0 +1,44 @@
+# Data — Documentación del proyecto
+
+> Versión 1.1 · 28 de octubre de 2026 · Autor: Fer
+> Estado: documentación completa del prototipo. El teclado PSR-E383 ya se probó con Web MIDI (`modulos/01-midi.md`). Solo quedan pendientes los datos del concurso, la licencia, la fecha de revisión del maestro y una prueba con ACMP encendido (`12-preguntas-abiertas.md`).
+> Contenido: borrador de las Unidades 1–2 en `../public/contenido/` y guion para probarlas en `../revision/u01-u02.md`.
+
+**Data** es una app web para aprender piano desde cero. Su guía es **Bit**, un oso androide original.
+
+Una app web gratuita y en español que enseña piano desde cero con un teclado real conectado por USB: escucha lo que tocas, lo escribe en la partitura y te dice si fue la nota correcta y a tiempo.
+
+## Índice
+
+| Archivo | Contenido |
+|---|---|
+| `01-vision.md` | Qué es, para quién, problema, diferenciadores, pitch del concurso |
+| `02-alcance.md` | Funciones, prioridades, qué entra al prototipo y qué no |
+| `03-arquitectura.md` | Stack, componentes, flujo de datos, estructura de carpetas del código |
+| `modulos/01-midi.md` | Conexión del teclado (entrada y salida MIDI) |
+| `modulos/02-partitura.md` | Partitura, teclado virtual, modo libre |
+| `modulos/03-practica.md` | Modo práctica calificado, modo espera, loop, velocidad, manos |
+| `modulos/04-metronomo.md` | Metrónomo y reloj de la app |
+| `modulos/05-lecciones.md` | Motor de lecciones y tipos de paso |
+| `modulos/06-importar.md` | Importar MusicXML, MIDI, PDF y fotos (OMR) |
+| `modulos/07-mp3-a-piano.md` | Convertir un MP3 en arreglo para piano |
+| `modulos/08-herramientas.md` | Oído, lectura, detector de acordes, composición |
+| `modulos/09-progreso.md` | Progreso, rachas y logros |
+| `modulos/10-fase-2.md` | Modo maestro, guitarra, improvisación |
+| `04-contenidos.md` | Temario: 10 unidades y ~40 lecciones |
+| `05-derechos-de-autor.md` | Qué material se puede usar y cómo |
+| `06-modelo-de-datos.md` | Formato de lecciones, IndexedDB, API del servidor |
+| `07-pantallas.md` | Pantallas, navegación y diseño |
+| `08-plan-de-trabajo.md` | Plan de 8 semanas con entregables |
+| `09-riesgos.md` | Riesgos y planes B |
+| `10-pruebas.md` | Cómo se prueba cada parte |
+| `11-concurso.md` | Presentación, demo y materiales del concurso |
+| `12-preguntas-abiertas.md` | Todo lo que falta decidir |
+| `13-glosario.md` | Términos musicales y técnicos |
+| `14-decisiones.md` | Registro de decisiones tomadas |
+| `15-diseno-visual.md` | Estilo sci-fi: colores, tipografía, componentes, pantallas |
+| `16-guia-de-redaccion.md` | Cómo se escriben las lecciones y los textos |
+| `17-entorno-de-desarrollo.md` | Repositorio, herramientas, variables, despliegue |
+| `18-backlog.md` | Historias de usuario y tareas por semana |
+| `modulos/11-mascota-y-narracion.md` | Bit, narración y 3D |
+| `modulos/12-cuentas.md` | Cuentas y perfiles |

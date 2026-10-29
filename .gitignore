@@ -1,0 +1,18 @@
+node_modules/
+dist/
+coverage/
+*.local
+.env
+.env.*
+!.env.example
+
+# Libros de referencia con derechos de autor: solo para uso personal, nunca en el repositorio
+referencias/
+
+# Archivos temporales de Word y del sistema
+~$*
+Thumbs.db
+.DS_Store
+
+# Configuración local de Claude Code
+.claude/

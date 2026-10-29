@@ -1,0 +1,90 @@
+# 6. Modelo de datos
+
+Lecciones = archivos del proyecto (JSON + MusicXML + Markdown). Datos del usuario = IndexedDB. No hay base de datos en línea en el prototipo.
+
+## Contenido
+```
+/public/contenido
+  unidades.json
+  /lecciones/u02-l01.json
+  /partituras/u02-ej1.musicxml
+  /partituras/oda-alegria-facil.musicxml
+  /capsulas/guido-de-arezzo.md
+  /imagenes/pentagrama.svg
+```
+
+### unidades.json
+```json
+[
+  { "id": 2, "titulo": "Pentagrama y clave de Sol", "lecciones": ["u02-l01","u02-l02","u02-l03","u02-l04"], "icono": "pentagrama" }
+]
+```
+
+### Lección
+```json
+{
+  "id": "u02-l01",
+  "unidad": 2,
+  "titulo": "El pentagrama y la clave de Sol",
+  "duracionMin": 12,
+  "objetivos": ["Leer Do a Sol en clave de Sol"],
+  "pasos": [
+    { "tipo": "explicacion", "texto": "La música se escribe en el **pentagrama**…", "imagen": "pentagrama.svg" },
+    { "tipo": "pruebalo", "instruccion": "Toca el Do central", "esperado": ["C4"] },
+    { "tipo": "quiz", "pregunta": "¿Esta nota está en línea o espacio?", "opciones": ["Línea","Espacio"], "correcta": 0, "imagen": "q1.svg" },
+    { "tipo": "ejercicio", "partitura": "u02-ej1.musicxml", "tempo": 60, "modo": "espera", "manos": "der", "minimo": 80 },
+    { "tipo": "ejercicio", "partitura": "u02-ej2.musicxml", "tempo": 70, "modo": "tiempo", "minimo": 80 },
+    { "tipo": "cancion", "partitura": "oda-alegria-facil.musicxml", "tempo": 80 },
+    { "tipo": "capsula", "markdown": "capsulas/guido-de-arezzo.md" }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u02-l02"
+}
+```
+
+Tipos adicionales: `oido` (`{ "modo": "intervalo", "opciones": ["2M","3M","5J","8J"], "rondas": 10 }`), `lectura` (`{ "rango": ["C4","G4"], "clave": "sol", "aciertos": 10 }`), `ritmo` (`{ "partitura": "...", "tecla": "C4" }`).
+
+### Campos de cada paso
+| Tipo | Campos (`?` = opcional) |
+|---|---|
+| `explicacion` | `texto` (markdown, máx. 60 palabras; es también lo que se narra), `imagen?`, `video?`, `metronomo?` (BPM: suena el clic mientras se muestra) |
+| `pruebalo` | `instruccion` y **uno** de: `esperado` (notas en orden), `algunaDe` (basta tocar una), `todas` (todas las teclas con esos nombres, en cualquier orden). Además: `rango?`, `fuerza?`, `pentagrama?`, `pista?` |
+| `quiz` | `pregunta`, `opciones`, `correcta` (índice desde 0), `imagen?` o `pentagrama?` |
+| `ejercicio`, `cancion` | `partitura`, `tempo`, `modo` (`espera` o `tiempo`), `manos?` (`der`, `izq`, `ambas`), `minimo?` (80 por defecto) |
+| `lectura` | `rango`, `clave` (`sol`, `fa` o `ninguna`), `aciertos`, `titulo?` |
+| `ritmo` | `partitura`, `tecla`, `tempo`, `minimo?` |
+| `capsula` | `markdown` |
+
+Cualquier paso acepta `"repaso": true` para marcar que repasa lecciones anteriores.
+
+### Cómo se escriben las notas
+- Nombre en inglés con número de octava: `C4` = Do central = MIDI 60. Sostenido con `#`: `F#4`.
+- Sin octava (`"C"`), vale cualquier octava. `"*"` = cualquier tecla.
+- `todas` cubre el rango del teclado del perfil (61 u 88 teclas).
+- `rango: ["A0","B2"]` limita qué teclas cuentan; sirve para "toca una tecla grave" en teclados de 61 y de 88.
+- `fuerza`: `suave` = velocidad MIDI ≤ 55; `fuerte` = ≥ 85. Son valores iniciales: ajustarlos al probar (el PSR-E383 dio entre 30 y 124).
+- `pentagrama`: `{ "clave": "sol" | "fa" | "ninguna", "notas": ["E4/w", "D5/w"] }`. La app lo dibuja con VexFlow. Después de la barra va la figura: `w` redonda, `h` blanca, `q` negra (por defecto), `8` corchea. `ninguna` dibuja el pentagrama sin clave, con las posiciones de la clave de Sol.
+- `lectura` con `clave: "ninguna"`: muestra el nombre de la nota ("Re") en vez del pentagrama y acepta cualquier octava. Es el juego "encuentra la nota".
+- En un `pruebalo` que espera `C4`, si el alumno toca otro Do, la app sospecha transposición del teclado (ver `modulos/01-midi.md`).
+
+## IndexedDB (Dexie)
+| Tabla | Clave | Campos |
+|---|---|---|
+| perfil | id=1 | nombre, nivel, manoDominante, dispositivoMidi, salidaSonido, latenciaMs, nomenclatura, tema |
+| progreso | leccionId | completada, mejorPrecision, estrellas, intentos, fechaPrimera, fechaUltima |
+| intentos | ++id | partituraId, leccionId?, fecha, bpm, modo, manos, precision, conteos{ok,tarde,error,omitida,extra}, erroresPorCompas[] |
+| biblioteca | ++id | titulo, autor, origen(pdf/midi/mp3/musicxml/propia), musicxml, archivoOriginal(Blob), nivel, fechaImportada, favoritos |
+| grabaciones | ++id | titulo, fecha, eventos[], bpm, musicxml |
+| logros | id | fecha |
+| sesiones | fecha (AAAA-MM-DD) | minutos |
+
+## API del servidor
+| Método y ruta | Entrada | Salida |
+|---|---|---|
+| POST /omr | multipart: archivo, paginas | `{ tareaId }` |
+| POST /separar | multipart: audio | `{ tareaId }` |
+| GET /estado/{tareaId} | — | `{ estado: "en_cola"|"procesando"|"listo"|"error", progreso: 0-100 }` |
+| GET /resultado/{tareaId} | — | MusicXML (omr) o ZIP con WAVs (separar) + `confianza` |
+| GET /salud | — | `{ ok: true, audiveris: "x.y", demucs: "x.y" }` |
+
+Límites: 20 MB por archivo, 1 tarea pesada a la vez, borrar archivos tras 1 hora.

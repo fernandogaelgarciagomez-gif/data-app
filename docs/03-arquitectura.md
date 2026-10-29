@@ -1,0 +1,127 @@
+# 3. Arquitectura y stack
+
+Casi todo corre en el navegador. Solo leer PDFs (OMR) y separar la voz de un MP3 van a un servidor Python, que puede correr en la misma laptop con Docker.
+
+## Diagrama general
+```
+ Teclado PSR-E383 ──USB──► Navegador (Chrome/Edge/Brave)
+                              │
+     ┌────────────────────────┼─────────────────────────┐
+     │  Web MIDI  ─► Bus de eventos de notas            │
+     │                 │                                │
+     │   Motor de práctica ◄── Partitura (MusicXML) ◄── Biblioteca / Lecciones
+     │        │                     │                   │
+     │   Resultados          OSMD / VexFlow (dibujo)    │
+     │        │                                          │
+     │   IndexedDB (progreso, biblioteca)                │
+     │   Tone.js (sonido, metrónomo, reloj)              │
+     │   Basic Pitch (MP3 → notas)                       │
+     └──────────────┬───────────────────────────────────┘
+                    │ HTTP (solo PDF y MP3)
+            Servidor FastAPI (Docker)
+              ├─ Audiveris / oemer  (PDF → MusicXML)
+              └─ Demucs             (MP3 → pistas)
+```
+
+## Stack
+| Capa | Herramienta | Uso | Licencia |
+|---|---|---|---|
+| Lenguaje | TypeScript | Todo el frontend | — |
+| Framework | React 19 + Vite 8 | Estructura y build | MIT |
+| Estado | Zustand | Estado global simple (MIDI, ajustes, sesión) | MIT |
+| Rutas | React Router | Navegación entre pantallas | MIT |
+| Estilos | Tailwind CSS | Diseño | MIT |
+| MIDI | Web MIDI API | Entrada y salida con el teclado | Estándar |
+| Partitura completa | OpenSheetMusicDisplay (OSMD) | Render de MusicXML + cursor | BSD-3 |
+| Partitura en vivo | VexFlow | Notas sueltas al tocar | MIT |
+| Audio | Tone.js | Reloj, metrónomo, reproducción | MIT |
+| Muestras | Salamander Grand Piano | Sonido de piano | CC-BY 3.0 |
+| Teoría | tonal.js | Escalas, intervalos, acordes | MIT |
+| MIDI archivos | @tonejs/midi | Leer/escribir .mid | MIT |
+| Audio → notas | @spotify/basic-pitch | Transcripción en navegador | Apache-2.0 |
+| Base local | Dexie (IndexedDB) | Progreso, biblioteca | Apache-2.0 |
+| Offline | vite-plugin-pwa | Instalable y offline | MIT |
+| Markdown | react-markdown | Texto de lecciones | MIT |
+| Pruebas | Vitest + Playwright | Unitarias y de interfaz | MIT / Apache-2.0 |
+| Servidor | Python 3.11 + FastAPI | API de OMR y separación | MIT |
+| OMR | Audiveris (Java) | PDF → MusicXML | AGPL-3.0 |
+| OMR respaldo | oemer | Fotos/escaneos | MIT |
+| Separación | Demucs | Voz, bajo, batería, resto | MIT |
+| Contenedores | Docker Compose | Levantar el servidor con un comando | Apache-2.0 |
+| Cuentas y datos en línea | Supabase (Auth + Postgres) | Cuentas, perfiles, progreso sincronizado | Apache-2.0 (servicio con plan gratuito) |
+| Hosting frontend | Vercel | Publicar la app | Servicio, plan gratuito |
+| Hosting servidor pesado | Hugging Face Spaces (Docker, CPU gratuita) | OMR y Demucs | Servicio, plan gratuito |
+| Voz | Piper TTS (pre-generado) | Narración masculina en español | MIT |
+| 3D en la app | Three.js / React Three Fiber | Teclado 3D y vistas de manos | MIT |
+| 3D videos | Blender | Animaciones de manos renderizadas | GPL (herramienta) |
+
+**Licencia del proyecto:** repositorio privado por ahora (sin licencia = todos los derechos reservados). Se elige licencia antes de publicarlo. **[PENDIENTE]**
+
+## Dónde corre cada parte
+| Parte | Dónde | Por qué |
+|---|---|---|
+| App (frontend) | Vercel | Gratis, despliegue automático desde GitHub privado |
+| Cuentas, perfiles, progreso | Supabase | Auth + base de datos gratis; funciona con Vercel |
+| OMR (Audiveris) y Demucs | Hugging Face Spaces con Docker | CPU gratis con bastante RAM; la laptop (Ryzen, 8 GB) se queda corta para Demucs |
+| Respaldo para la demo | Docker en la laptop de Fer | Si no hay internet en la sede |
+
+La app funciona offline: el progreso se guarda en IndexedDB y se sincroniza con Supabase al haber conexión.
+
+## Equipo de desarrollo
+HP 15, AMD Ryzen, 8 GB RAM. Suficiente para el frontend y Audiveris; Demucs local es lento (varios minutos por canción) y justo de memoria.
+
+## Formato interno: MusicXML
+Todo lo que entra (lecciones, PDF, MIDI, MP3) se convierte a MusicXML. Así la partitura, la práctica y la calificación funcionan igual sin importar el origen.
+
+Internamente, al cargar una partitura se genera una **línea de tiempo de notas esperadas**:
+```ts
+type NotaEsperada = {
+  id: string;
+  midi: number;        // 60 = Do central (C4; el manual de Yamaha lo llama C3)
+  inicioBeats: number; // posición en tiempos desde el inicio
+  duracionBeats: number;
+  mano: 'der' | 'izq';
+  dedo?: 1|2|3|4|5;
+  compas: number;
+  dinamica?: 'pp'|'p'|'mp'|'mf'|'f'|'ff';
+  acordeId?: string;   // notas que suenan juntas comparten acordeId
+};
+```
+
+## Estructura de carpetas del código
+El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y archivos de código van en inglés (decisión del 2026-10-28); los textos de la app y el formato de las lecciones, en español.
+```
+/src
+  /midi          conexión Web MIDI, mensajes, bus de eventos, teclado de PC   ← semana 1
+  /music         nombres de notas, rangos de teclado                          ← semana 1
+  /state         estado global con Zustand (MIDI, teclas, ajustes)            ← semana 1
+  /ui            componentes comunes, teclado virtual                         ← semana 1
+  /screens       una carpeta por pantalla (home, connection…)                 ← semana 1
+  /audio         Tone.js, metrónomo, sampler
+  /score         OSMD, VexFlow, conversión MusicXML ↔ línea de tiempo
+  /practice      motor de calificación, modo espera, loop
+  /lessons       motor de pasos, render de cada tipo
+  /import        MusicXML, MIDI, cliente del servidor OMR
+  /mp3           Basic Pitch, limpieza, arreglista
+  /tools         oído, lectura, acordes, composición
+  /progress      Dexie, logros, rachas
+/public/contenido   lecciones JSON, MusicXML, cápsulas .md, imágenes
+/scripts/contenido  generar partituras y revisar lecciones (pnpm contenido:*)
+/revision           guion legible de las lecciones para probarlas y para el maestro
+/docs               esta documentación
+```
+El servidor (FastAPI, Audiveris, Demucs) va en otro repositorio, `data-servidor`.
+
+## Navegadores
+| Navegador | Soporte |
+|---|---|
+| Chrome / Edge escritorio | Completo (objetivo). Chrome probado con el PSR-E383 el 2026-10-28 |
+| Brave escritorio | Completo (usa Chromium). Probado con el PSR-E383 el 2026-10-28 |
+| Navegador integrado de apps (por ejemplo, el panel de Claude) | Puede bloquear el permiso de Web MIDI; no sirve para probar |
+| Firefox | Web MIDI con permiso de complemento; no se garantiza |
+| Safari | Sin Web MIDI; solo modo con ratón/teclado de PC |
+
+## Latencia
+- Web MIDI entrega `event.timeStamp` en alta resolución: se usa ese tiempo, no el momento en que React procesa el evento.
+- Tone.js corre su reloj con `Tone.now()`; se mapea `performance.now()` ↔ reloj de audio al iniciar.
+- Ajuste de calibración en Configuración: el usuario toca 8 veces con el metrónomo y la app calcula el desfase promedio.

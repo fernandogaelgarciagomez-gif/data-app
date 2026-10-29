@@ -1,0 +1,42 @@
+# 14. Registro de decisiones
+
+| Fecha | Decisión | Motivo |
+|---|---|---|
+| 2026-10-28 | Cambiar la idea del concurso: de app de mecánica de motos a app para aprender piano | Interés personal de Fer y su teclado PSR-E383 |
+| 2026-10-28 | App web en laptop (no Android) | Web MIDI nativo en Chrome, desarrollo más rápido |
+| 2026-10-28 | Sin fines de lucro | Enfoque de impacto social |
+| 2026-10-28 | Libros guía: Aaron Libro 1, Cordantonopulos, Beyer Op. 101 | Complementan práctica, teoría y repertorio |
+| 2026-10-28 | Lecciones escritas con palabras propias; no copiar ejercicios de los libros | Derechos de autor |
+| 2026-10-28 | Incluir importar PDF, MP3 a piano y todas las ideas extra | Pedido de Fer |
+| 2026-10-28 | Guitarra en fase 2 | No manda MIDI; requiere detección por audio |
+| 2026-10-28 | MusicXML como formato interno único | Todo funciona igual sin importar el origen |
+| 2026-10-28 | Documentar todo antes de programar | Pedido de Fer |
+| 2026-10-28 | Público: principiantes en general, sin edad mínima; lecciones desde cero absoluto | Respuesta de Fer |
+| 2026-10-28 | Tono amigable; oso mascota original como guía | Respuesta de Fer |
+| 2026-10-28 | Do-Re-Mi por defecto, A-B-C opcional; teclado de 61 teclas, 88 opcional | Respuesta de Fer |
+| 2026-10-28 | Se puede usar sin teclado físico | Respuesta de Fer |
+| 2026-10-28 | Cuentas de usuario con varios perfiles (Supabase) | Respuesta de Fer |
+| 2026-10-28 | Narración sintética masculina; videos 3D de manos | Respuesta de Fer |
+| 2026-10-28 | Canciones mexicanas tradicionales; lecciones de acordes; cápsulas conectadas con la cuenta de historia de la música | Respuesta de Fer |
+| 2026-10-28 | React + TypeScript; Vercel; repositorio privado | Respuesta de Fer |
+| 2026-10-28 | Servidor pesado en Hugging Face Spaces, respaldo local en Docker | Laptop de 8 GB se queda corta para Demucs |
+| 2026-10-28 | Sonido principalmente por el teclado | Respuesta de Fer |
+| 2026-10-28 | Nombre: **Data** | Respuesta de Fer |
+| 2026-10-28 | Guía: **Bit**, oso androide original (no basado en el oso de *Graduation*, que es un personaje protegido) | Derechos de autor |
+| 2026-10-28 | Gamificación discreta: estrellas, racha, logros, evolución de Bit | Respuesta de Fer |
+| 2026-10-28 | Piezas elegidas por Claude, todas de dominio público | Respuesta de Fer |
+| 2026-10-28 | Estilo visual sci-fi oscuro, inspirado en la estética del álbum *DATA* de Tainy, sin copiar su arte | Respuesta de Fer |
+| 2026-10-28 | Dedicación de 3–4 h diarias | Respuesta de Fer |
+| 2026-10-28 | Código en inglés, textos de la app en español | Convención habitual |
+| 2026-10-28 | Calificar solo las notas del canal MIDI 1; ignorar los demás canales | El PSR-E383 manda el ritmo del acompañamiento por los canales 9 y 10 (prueba real) |
+| 2026-10-28 | Identificar el teclado por el nombre del puerto ("Digital Keyboard"), no por el fabricante | En Windows 11 el fabricante aparece como "Microsoft Corporation" |
+| 2026-10-28 | Node 24 LTS en lugar de Node 20 | Es la versión instalada en la laptop y también es LTS |
+| 2026-10-28 | El texto de cada explicación va dentro del JSON de la lección (campo `texto`), no en un archivo aparte | Son textos de 60 palabras o menos; una sola fuente para la pantalla y la narración |
+| 2026-10-28 | Canción y cápsula solo en la última lección de cada unidad | El temario tiene una canción y una cápsula por unidad |
+| 2026-10-28 | El contenido vive en `contenido/` (después pasa a `public/contenido` de `data-app`); el guion legible para probar y revisar está en `revision/` | Fer y el maestro pueden revisar sin que exista la app |
+| 2026-10-28 | "Los pollitos dicen" queda fuera de la Unidad 2 por ahora | Falta verificar la melodía y si cabe en Do–Sol |
+| 2026-10-29 | La carpeta `Data` es el repositorio `data-app`: app en la raíz, contenido en `public/contenido`, documentación en `docs/` | Un solo lugar para código, contenido y documentación |
+| 2026-10-29 | Versiones actuales: React 19, Vite 8, React Router 8, Tailwind 4, TypeScript 7, Vitest 5 | Son las que instaló pnpm al crear el proyecto; el plan decía React 18 |
+| 2026-10-29 | Fuentes tipográficas instaladas como paquetes (`@fontsource`), no desde Google Fonts | La app debe funcionar sin internet |
+| 2026-10-29 | El acceso MIDI se pide en la pantalla "Mi teclado"; al abrir la app solo se conecta si ya había permiso | No mostrar el aviso de permisos del navegador sin explicar para qué es |
+| 2026-10-29 | Los PDF de `referencias/` no se suben al repositorio | Son libros con derechos de autor, solo para uso personal |

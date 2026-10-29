@@ -1,0 +1,109 @@
+{
+  "id": "u01-l03",
+  "unidad": 1,
+  "titulo": "Agudo y grave",
+  "duracionMin": 12,
+  "objetivos": [
+    "Distinguir sonidos agudos y graves",
+    "Reconocer una octava",
+    "Conocer las cuatro propiedades del sonido"
+  ],
+  "pasos": [
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca una tecla del extremo izquierdo de tu teclado.",
+      "algunaDe": ["*"],
+      "rango": ["A0", "B2"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora toca una del extremo derecho.",
+      "algunaDe": ["*"],
+      "rango": ["C6", "C8"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¿Notaste la diferencia? A la izquierda el sonido es **grave**, grueso como la voz de un oso. A la derecha es **agudo**, delgado como el canto de un pajarito. Qué tan agudo o grave es un sonido se llama **altura**.",
+      "imagen": "grave-agudo.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Si avanzas hacia la derecha del teclado, ¿cómo se vuelve el sonido?",
+      "opciones": ["Más grave", "Más agudo"],
+      "correcta": 1
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca el Do central. Luego, el siguiente Do hacia la derecha.",
+      "esperado": ["C4", "C5"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Suenan parecido, ¿verdad? Es la misma nota, solo que más aguda. De un Do al siguiente Do hay una **octava**. El teclado es una fila de octavas, una tras otra.",
+      "imagen": "octava.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora toca el Do central y luego el Do una octava más grave.",
+      "esperado": ["C4", "C3"],
+      "pista": "Una octava más grave es el Do anterior, hacia la izquierda."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca cuatro Do seguidos, de grave a agudo. Empieza una octava abajo del Do central.",
+      "esperado": ["C3", "C4", "C5", "C6"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Toca el Do central y suéltalo enseguida. Ahora tócalo y déjalo presionado mientras cuentas hasta cuatro. La primera vez sonó poco tiempo. La segunda, mucho más. Cuánto tiempo suena una nota se llama **duración**."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca el Do central muy suave, como si acariciaras la tecla.",
+      "esperado": ["C4"],
+      "fuerza": "suave",
+      "pista": "Más suave todavía. Baja el dedo despacio."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora tócalo fuerte, con energía, pero sin golpear.",
+      "esperado": ["C4"],
+      "fuerza": "fuerte",
+      "pista": "Un poco más fuerte. Deja caer el peso de tu brazo sobre el dedo."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Tu teclado sabe con qué fuerza tocas. Qué tan fuerte o suave suena una nota se llama **intensidad**. En música, suave se dice **piano** y fuerte se dice **forte**. ¿Te suena? Ahí hay una pista del nombre de tu instrumento."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Una guitarra y un piano pueden tocar la misma nota. Aun así, distingues cuál es cuál. Esa diferencia se llama **timbre**: es como el color del sonido. Altura, duración, intensidad y timbre son las cuatro propiedades del sonido.",
+      "imagen": "propiedades-sonido.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Cómo se dice «suave» en música?",
+      "opciones": ["Forte", "Piano"],
+      "correcta": 1
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "De un Do al siguiente Do hacia la derecha hay una…",
+      "opciones": ["Octava", "Duración", "Timbre"],
+      "correcta": 0
+    },
+    {
+      "tipo": "pruebalo",
+      "repaso": true,
+      "instruccion": "Repaso: encuentra todos los Mi de tu teclado.",
+      "todas": ["E"],
+      "pista": "Mi está a la derecha de cada grupo de dos negras."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Qué buen oído! Ya conoces las cuatro propiedades del sonido. En la siguiente lección vas a aprender a sentarte y a colocar tus manos."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": false },
+  "desbloquea": "u01-l04"
+}

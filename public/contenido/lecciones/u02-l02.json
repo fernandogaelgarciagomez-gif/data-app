@@ -1,0 +1,84 @@
+{
+  "id": "u02-l02",
+  "unidad": 2,
+  "titulo": "La clave de Sol",
+  "duracionMin": 12,
+  "objetivos": [
+    "Reconocer la clave de Sol",
+    "Leer las notas del Do central al Sol en el pentagrama"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Al inicio del pentagrama hay un signo llamado **clave**. La clave indica qué nota corresponde a cada línea. La que más usa la mano derecha es la **clave de Sol**.",
+      "imagen": "clave-sol.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La clave de Sol se enrolla alrededor de la segunda línea. Así marca que esa línea es **Sol**. Toda nota en la segunda línea es un Sol.",
+      "imagen": "clave-sol-segunda-linea.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Esta nota está en la segunda línea. Toca el Sol que está a la derecha del Do central.",
+      "esperado": ["G4"],
+      "pentagrama": { "clave": "sol", "notas": ["G4/w"] },
+      "pista": "Desde el Do central, cuenta cinco teclas blancas: Do, Re, Mi, Fa, Sol."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¿Recuerdas el Do central? En clave de Sol vive abajo del pentagrama, en su propia línea adicional. Lo reconoces porque parece una bolita cruzada por una rayita.",
+      "imagen": "do-central-pentagrama.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca esta nota.",
+      "esperado": ["C4"],
+      "pentagrama": { "clave": "sol", "notas": ["C4/w"] },
+      "pista": "Es el Do central."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Desde el Do central, cada nota sube un escalón en el pentagrama. Re cuelga debajo de la primera línea. Mi está en la primera línea. Fa, en el primer espacio. Y Sol, en la segunda línea.",
+      "imagen": "do-a-sol-pentagrama.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca estas cinco notas en orden. Usa la posición de Do: dedos 1, 2, 3, 4 y 5.",
+      "esperado": ["C4", "D4", "E4", "F4", "G4"],
+      "pentagrama": { "clave": "sol", "notas": ["C4/w", "D4/w", "E4/w", "F4/w", "G4/w"] }
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Fíjate en el patrón: línea, espacio, línea, espacio. Si la nota sube un escalón, en el teclado subes una tecla blanca."
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Lee y toca",
+      "rango": ["C4", "G4"],
+      "clave": "sol",
+      "aciertos": 10
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u02-l02-escalera.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "pruebalo",
+      "repaso": true,
+      "instruccion": "Repaso: encuentra todos los Sol de tu teclado.",
+      "todas": ["G"],
+      "pista": "Sol está entre la primera y la segunda negra de cada grupo de tres."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya lees cinco notas! Ahora sabes qué tecla tocar. En la siguiente lección vas a aprender cuánto tiempo dura cada una."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u02-l03"
+}

@@ -1,0 +1,92 @@
+{
+  "id": "u01-l02",
+  "unidad": 1,
+  "titulo": "Los nombres de las notas",
+  "duracionMin": 12,
+  "objetivos": [
+    "Nombrar las siete notas de las teclas blancas",
+    "Encontrar Do y Fa en cualquier parte del teclado",
+    "Ubicar el Do central"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Las teclas blancas tienen nombre. Son solo siete nombres, y se repiten. Vamos a descubrirlos uno por uno, empezando por el más importante."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Busca un grupo de dos negras. Toca la tecla blanca que está justo a su izquierda.",
+      "algunaDe": ["C"],
+      "pista": "Es la blanca pegada a la primera negra del grupo de dos."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Esa tecla se llama **Do**! A la izquierda de cada grupo de dos negras hay un Do. Por eso tu teclado tiene varios Do, de un extremo al otro.",
+      "imagen": "do-grupo-dos.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Encuentra todos los Do de tu teclado.",
+      "todas": ["C"],
+      "pista": "Busca cada grupo de dos negras. El Do está a su izquierda."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Hay un Do especial: el **Do central**. Queda cerca de la mitad del teclado. En un teclado de 61 teclas, es el tercer Do desde la izquierda. En uno de 88, es el cuarto. Es tu punto de partida en casi todo.",
+      "imagen": "do-central.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca el Do central.",
+      "esperado": ["C4"],
+      "pista": "Cuenta los Do desde la izquierda: uno, dos, tres. El tercero es el Do central."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Después de Do vienen **Re** y **Mi**. Re queda entre las dos negras. Mi queda a la derecha del grupo. Do, Re y Mi rodean al grupo de dos.",
+      "imagen": "do-re-mi.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca Do, Re y Mi, empezando en el Do central.",
+      "esperado": ["C4", "D4", "E4"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora busca un grupo de tres negras. Toca la blanca que está justo a su izquierda.",
+      "algunaDe": ["F"],
+      "pista": "Es la blanca pegada a la primera negra del grupo de tres."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Esa es **Fa**! Después vienen **Sol**, **La** y **Si**. Fa, Sol, La y Si rodean al grupo de tres negras. Y después de Si, otra vez Do.",
+      "imagen": "fa-sol-la-si.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Busca el Fa que está a la derecha del Do central. Desde ahí, toca Fa, Sol, La, Si y Do.",
+      "esperado": ["F4", "G4", "A4", "B4", "C5"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Encuentra todos los Fa de tu teclado.",
+      "todas": ["F"],
+      "pista": "Busca cada grupo de tres negras. El Fa está a su izquierda."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Los siete nombres son Do, Re, Mi, Fa, Sol, La y Si. Luego vuelven a empezar, como los días de la semana. Después del domingo sigue el lunes. Después de Si sigue Do."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca las ocho teclas blancas, del Do central al siguiente Do. Di cada nombre en voz alta.",
+      "esperado": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya sabes el nombre de cada tecla blanca! En la siguiente lección descubrirás por qué unos Do suenan distinto."
+    }
+  ],
+  "ayudas": { "nombresNotas": false, "colores": true, "dedos": false },
+  "desbloquea": "u01-l03"
+}

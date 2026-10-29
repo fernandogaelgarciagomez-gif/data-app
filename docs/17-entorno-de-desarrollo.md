@@ -1,0 +1,58 @@
+# 17. Entorno de desarrollo
+
+## Equipo
+HP 15, AMD Ryzen, 8 GB RAM, Windows 11. Chrome y Brave actualizados. Yamaha PSR-E383 por cable USB A-B (conexión probada el 2026-10-28; ver `modulos/01-midi.md`).
+
+En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services) y no necesita nada más. La parte de **audio USB** del teclado marca error (código 10) sin el driver de Yamaha ("Yamaha Steinberg USB Driver"); Data no la usa. Solo haría falta para grabar el sonido del teclado en la laptop.
+
+## Repositorios (GitHub, privados)
+| Repo | Contenido |
+|---|---|
+| `data-app` | Frontend (React + Vite + TS) y `/docs` |
+| `data-servidor` | FastAPI + Audiveris + Demucs (Docker) |
+| `data-contenido` (opcional) | Lecciones, MusicXML, audios de narración, renders |
+
+## Herramientas
+Node 24 LTS, pnpm, Git, Docker Desktop, VS Code (ESLint, Prettier, Tailwind IntelliSense), MuseScore 4 (para escribir y revisar MusicXML), Blender 4, Python 3.11, Piper TTS.
+
+Estado en la laptop (revisado el 2026-10-28):
+
+| Herramienta | Estado |
+|---|---|
+| Node | ✅ 24.15 instalado |
+| Git | ✅ 2.54 instalado |
+| Docker | ✅ 29.6 instalado |
+| Python 3.11 | ✅ 3.11.9 instalado el 2026-10-29, solo para el usuario, con pip 24.0. Está en el PATH antes que el alias de la Microsoft Store, así que `python` abre el Python real |
+| pnpm | ✅ 12.16.1 instalado el 2026-10-29. En Windows hay que usar `npm install -g --allow-scripts=pnpm pnpm`: sin su script de instalación, el comando `pnpm.cmd` no funciona |
+
+## Comandos
+```
+pnpm install
+pnpm dev                   # app en localhost:5173
+pnpm test                  # Vitest
+pnpm build                 # revisa tipos y genera dist/
+pnpm contenido:revisar     # revisa las lecciones y regenera revision/u01-u02.md
+pnpm contenido:partituras  # regenera las partituras MusicXML de los ejercicios
+pnpm e2e                   # Playwright (todavía no configurado)
+docker compose up          # servidor en localhost:8000 (repositorio data-servidor)
+```
+Web MIDI no funciona en el navegador integrado de la app de Claude: para probar con el teclado, abre `localhost:5173` en Chrome o Brave.
+
+## Variables de entorno
+| Variable | Uso |
+|---|---|
+| `VITE_SUPABASE_URL` | Proyecto Supabase |
+| `VITE_SUPABASE_ANON_KEY` | Llave pública de Supabase |
+| `VITE_SERVIDOR_URL` | URL del servidor OMR/Demucs |
+
+## Despliegue
+- Frontend: Vercel conectado a `data-app` (rama `main` = producción, ramas = previews).
+- Servidor: Hugging Face Space (Docker) desde `data-servidor`; respaldo local con `docker compose`.
+- Base de datos: Supabase (migraciones SQL en `data-app/supabase/`).
+
+## Convenciones
+- Ramas: `feat/…`, `fix/…`, `contenido/…`.
+- Commits en español, en presente: "agrega metrónomo".
+- Código en inglés o español **[decisión: código en inglés, textos de la app en español]**.
+- Pull request a `main` aunque trabajes solo (sirve de bitácora).
+- Tareas en GitHub Issues + Projects con las columnas: Pendiente, En curso, Probar en teclado, Hecho.

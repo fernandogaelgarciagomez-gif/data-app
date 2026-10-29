@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "titulo": "El teclado y el sonido",
+    "lecciones": ["u01-l01", "u01-l02", "u01-l03", "u01-l04"],
+    "icono": "teclado"
+  },
+  {
+    "id": 2,
+    "titulo": "Pentagrama y clave de Sol",
+    "lecciones": ["u02-l01", "u02-l02", "u02-l03", "u02-l04"],
+    "icono": "pentagrama"
+  }
+]

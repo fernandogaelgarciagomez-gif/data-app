@@ -1,0 +1,103 @@
+{
+  "id": "u01-l04",
+  "unidad": 1,
+  "titulo": "Postura y dedos",
+  "duracionMin": 13,
+  "objetivos": [
+    "Sentarse con buena postura frente al teclado",
+    "Conocer el número de cada dedo",
+    "Colocar la mano derecha en posición de Do"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Siéntate en la orilla de la silla, con la espalda derecha. Apoya los pies en el piso. Tus codos deben quedar a la altura del teclado, o un poco más arriba. Suelta los hombros. No los subas.",
+      "video": "manos/01-postura.webm"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Deja caer tus brazos a los lados, relajados. Mira tus manos: los dedos quedan un poco curvos. Esa es la forma para tocar. Imagina que sostienes una naranja. Toca con la yema del dedo, no con la uña.",
+      "video": "manos/02-mano-curva.webm"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Cada dedo tiene un número. El pulgar es el 1. El índice es el 2. El medio es el 3. El anular es el 4. El meñique es el 5. Es igual en las dos manos. Qué dedo toca cada nota se llama **digitación**.",
+      "imagen": "dedos-numeros.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué número tiene el meñique?",
+      "opciones": ["1", "3", "5"],
+      "correcta": 2
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué número tiene el pulgar?",
+      "opciones": ["1", "2", "5"],
+      "correcta": 0
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Con tu mano derecha, toca el Do central con el dedo 1.",
+      "esperado": ["C4"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora pon un dedo en cada tecla. Dedo 1 en Do, 2 en Re y 3 en Mi. Luego, 4 en Fa y 5 en Sol. Esta es la **posición de Do**. La mano no se mueve. Cada dedo cuida su tecla.",
+      "video": "manos/03-posicion-do.webm"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Sin mover la mano, toca con el dedo 3.",
+      "esperado": ["E4"],
+      "pista": "El dedo 3 es el de en medio. Está sobre Mi."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora con el dedo 5.",
+      "esperado": ["G4"],
+      "pista": "El dedo 5 es el meñique. Está sobre Sol."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Con el dedo 2.",
+      "esperado": ["D4"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Con el dedo 4.",
+      "esperado": ["F4"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca con los dedos 1, 2, 3, 4 y 5, uno tras otro.",
+      "esperado": ["C4", "D4", "E4", "F4", "G4"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora de regreso: 5, 4, 3, 2 y 1.",
+      "esperado": ["G4", "F4", "E4", "D4", "C4"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Hora de jugar! Te voy a decir el nombre de una nota. Búscala en cualquier parte del teclado y tócala. Ve a tu ritmo. Con diez aciertos seguidos, ganas."
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Encuentra la nota",
+      "rango": ["C4", "B4"],
+      "clave": "ninguna",
+      "aciertos": 10
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/cristofori.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la Unidad 1! Mira mi antena: ahora tiene luz propia. En la Unidad 2 vas a aprender a leer las notas en el papel."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u02-l01"
+}

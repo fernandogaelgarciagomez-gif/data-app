@@ -1,0 +1,28 @@
+# 8. Plan de trabajo (8 semanas)
+
+Semanas contadas desde el inicio; se ajusta cuando se sepa la fecha del concurso **[PENDIENTE]**.
+
+| Semana | Código | Contenido | Entregable |
+|---|---|---|---|
+| 1 | Proyecto Vite+React+TS, Web MIDI, teclado virtual, pantalla de prueba | Unidades 1–2 (borrador) | Tocas y se ilumina la tecla |
+| 2 | OSMD + VexFlow, modo libre, sonido Tone.js | Unidades 2–3 | Lo que tocas aparece en el pentagrama |
+| 3 | Motor de calificación, modo espera | Unidades 4–5 | Practicar un ejercicio en modo espera |
+| 4 | Modo tiempo, metrónomo, loop, velocidad, resultados, calibración | Unidad 6 | **Demo interna:** tocar y calificar una canción |
+| 5 | Motor de lecciones, ruta, progreso, IndexedDB | Unidades 7–8 | Unidades 1–6 jugables completas |
+| 6 | Importar MusicXML/MIDI, servidor OMR, revisión y corrección | Unidades 9–10 | Importar un PDF y practicarlo |
+| 7 | MP3 a piano, herramientas (acordes, oído, lectura), composición | Canciones finales, cápsulas | Las 10 unidades completas |
+| 8 | PWA offline, Docker, pulido visual, Bit 3D, pruebas con usuarios, bugs | Presentación, video, póster, videos de manos | **Prototipo completo** |
+
+Cuentas y perfiles (Supabase) entran en la semana 5, junto al motor de lecciones.
+
+## Ritmo de trabajo
+Fer dedica 3–4 h diarias (≈ 21–28 h/semana). El plan necesita ~20 h/semana, así que queda margen; la semana 8 sirve de colchón y pruebas con personas.
+
+Rutina diaria sugerida: 2.5–3 h de código + 30–60 min como alumno (probar las lecciones nuevas en el teclado).
+
+## Recortes si no da el tiempo (en orden)
+1. Composición y exportar.
+2. Lectura a primera vista.
+3. MP3 a piano → solo "piano solo" o instrumentales.
+4. OMR de fotos (dejar solo PDF digital).
+5. Unidades 9–10 (presentar 8).

@@ -1,0 +1,95 @@
+{
+  "id": "u02-l04",
+  "unidad": 2,
+  "titulo": "Compás de cuatro cuartos",
+  "duracionMin": 15,
+  "objetivos": [
+    "Contar compases de cuatro tiempos",
+    "Tocar melodías de Do a Sol con la mano derecha",
+    "Tocar un fragmento de la Oda a la alegría"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Los tiempos se agrupan en **compases**. Una **línea divisoria** separa un compás del siguiente. Es una raya vertical que atraviesa el pentagrama.",
+      "imagen": "compas.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Al inicio verás dos números, uno sobre otro: cuatro y cuatro. Se lee **cuatro cuartos**. El cuatro de arriba dice que cada compás tiene cuatro tiempos. El de abajo dice que la negra vale un tiempo.",
+      "imagen": "indicacion-compas.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Cuenta en voz alta con el clic: uno, dos, tres, cuatro. Al pasar la línea divisoria, vuelve a empezar en uno. Al final de la pieza hay una **doble barra**: dos rayas que significan fin.",
+      "imagen": "doble-barra.svg",
+      "metronomo": 60
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En cuatro cuartos, ¿cuántos tiempos tiene cada compás?",
+      "opciones": ["2", "3", "4"],
+      "correcta": 2
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Un compás tiene una blanca y una negra. ¿Qué le falta para completarse?",
+      "opciones": ["Una negra", "Una blanca", "Una redonda"],
+      "correcta": 0
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u02-l04-melodia-1.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u02-l04-melodia-1.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u02-l04-melodia-2.musicxml",
+      "tempo": 66,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora, una melodía famosa. La compuso Ludwig van Beethoven hace unos doscientos años. Usa las mismas cinco notas que ya conoces. Primero tócala sin prisa. Yo te espero en cada nota."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "oda-alegria-facil.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "oda-alegria-facil.musicxml",
+      "tempo": 72,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/guido-de-arezzo.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la Unidad 2! Mi visor aprendió expresiones nuevas. Mira esta sonrisa. En la Unidad 3 conocerás la clave de Fa y tu mano izquierda."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u03-l01"
+}

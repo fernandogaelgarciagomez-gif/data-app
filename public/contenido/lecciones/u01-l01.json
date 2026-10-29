@@ -1,0 +1,66 @@
+{
+  "id": "u01-l01",
+  "unidad": 1,
+  "titulo": "Conoce tu teclado",
+  "duracionMin": 10,
+  "objetivos": [
+    "Distinguir las teclas blancas de las negras",
+    "Reconocer los grupos de dos y de tres teclas negras"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "¡Hola! Soy Bit. Yo también estoy aprendiendo piano. Vamos a aprender juntos, paso a paso. No necesitas saber nada de música. Solo necesitas tu teclado y unos minutos al día. Cuando quieras empezar, toca cualquier tecla."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca cualquier tecla.",
+      "algunaDe": ["*"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Te escuché! Ahora mira tu teclado. Tiene **teclas blancas** y **teclas negras**. Las negras son más cortas y están un poco más arriba.",
+      "imagen": "teclado-blancas-negras.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca una tecla negra.",
+      "algunaDe": ["C#", "D#", "F#", "G#", "A#"],
+      "pista": "Las negras son las teclas cortas que están entre las blancas."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Las teclas negras no están revueltas. Forman grupos. Busca dos negras juntas: es un **grupo de dos**. Un poco a la derecha hay tres negras juntas: es un **grupo de tres**. Dos, tres, dos, tres. Ese patrón se repite en todo el teclado. Es tu mapa.",
+      "imagen": "teclado-grupos.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca las dos negras de un grupo de dos. Primero la de la izquierda.",
+      "esperado": ["C#", "D#"],
+      "pista": "Busca dos negras juntas. A cada lado tienen un hueco sin teclas negras."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora toca las tres negras de un grupo de tres, de izquierda a derecha.",
+      "esperado": ["F#", "G#", "A#"],
+      "pista": "Hay un grupo de tres justo a la derecha de cada grupo de dos."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca todos los grupos de dos de tu teclado. Ve de izquierda a derecha.",
+      "todas": ["C#", "D#"],
+      "pista": "Después de cada grupo de dos viene uno de tres. Sáltalo y busca el siguiente grupo de dos."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora toca todos los grupos de tres.",
+      "todas": ["F#", "G#", "A#"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Muy bien! Ya conoces el mapa del teclado. En la siguiente lección vas a ponerle nombre a cada tecla blanca."
+    }
+  ],
+  "ayudas": { "nombresNotas": false, "colores": true, "dedos": false },
+  "desbloquea": "u01-l02"
+}

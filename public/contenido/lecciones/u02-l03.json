@@ -1,0 +1,98 @@
+{
+  "id": "u02-l03",
+  "unidad": 2,
+  "titulo": "Redonda, blanca y negra",
+  "duracionMin": 13,
+  "objetivos": [
+    "Reconocer la redonda, la blanca y la negra",
+    "Tocar cada figura con su duración, siguiendo el metrónomo"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Escucha este clic. Es el **metrónomo**. Marca el pulso de la música, como los latidos de tu corazón. Cada golpe del pulso se llama **tiempo**. Aplaude junto con el clic.",
+      "metronomo": 60
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La forma de una nota dice cuánto dura. La **negra** es una bolita rellena con un palito. Dura un tiempo: una nota por cada clic.",
+      "imagen": "figura-negra.svg"
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u02-l03-negras.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La **blanca** es una bolita hueca con un palito. Dura dos tiempos. Tócala en un clic y sostenla durante el siguiente. Cuenta: uno, dos.",
+      "imagen": "figura-blanca.svg"
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u02-l03-blancas.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La **redonda** es una bolita hueca, sin palito. Dura cuatro tiempos. Tócala y sostenla mientras cuentas: uno, dos, tres, cuatro.",
+      "imagen": "figura-redonda.svg"
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u02-l03-redondas.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Una redonda dura lo mismo que dos blancas. Una blanca dura lo mismo que dos negras. Entonces, una redonda dura lo mismo que cuatro negras.",
+      "imagen": "figuras-equivalencias.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué figura es esta?",
+      "opciones": ["Redonda", "Blanca", "Negra"],
+      "correcta": 1,
+      "pentagrama": { "clave": "sol", "notas": ["B4/h"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Y esta?",
+      "opciones": ["Redonda", "Blanca", "Negra"],
+      "correcta": 2,
+      "pentagrama": { "clave": "sol", "notas": ["B4/q"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Cuántos tiempos dura una redonda?",
+      "opciones": ["1", "2", "4"],
+      "correcta": 2
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u02-l03-ritmo-1.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u02-l03-ritmo-2.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Tienes ritmo! Ya sabes qué tecla tocar y cuánto dura. En la siguiente lección juntas las dos cosas para tocar melodías."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": false },
+  "desbloquea": "u02-l04"
+}

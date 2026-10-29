@@ -1,0 +1,70 @@
+# 18. Backlog
+
+Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de GitHub.
+
+## Pendientes
+
+### Herramientas (en este orden)
+- [x] **Descargar e instalar Python 3.11.** Descargado el 2026-10-28 desde python.org, con firma y SHA256 verificados. Fer lo instaló con doble clic el 2026-10-29. La instalación silenciosa que lanzó Claude había fallado con el error 0x80070003.
+- [x] Instalar pnpm: 12.16.1, el 2026-10-29.
+
+### Contenido de las Unidades 1–2
+- [ ] Fer prueba las 8 lecciones en el teclado con `revision/u01-u02.md` y anota dudas.
+- [ ] Abrir las 9 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
+- [ ] Ajustar los límites de fuerza (suave ≤ 55, fuerte ≥ 85) con el PSR-E383.
+- [ ] Verificar la melodía de "Los pollitos dicen" y si cabe en Do–Sol; si sí, agregarla a la Unidad 2.
+- [ ] Revisar las decisiones nuevas: canción y cápsula solo al final de cada unidad, y los campos nuevos de lección (`06-modelo-de-datos.md`).
+- [ ] Hacer las 26 imágenes SVG (lista en `revision/u01-u02.md`).
+- [ ] Hacer los 3 videos de manos: postura, mano curva y posición de Do.
+- [ ] Revisión del maestro de música.
+
+## Semana 1
+- [ ] Como alumno, conecto mi teclado y la app lo reconoce → indicador verde en < 2 s. *Programado (pantalla "Mi teclado", `/conexion`); falta probarlo con el PSR-E383 en Chrome y medir el tiempo.*
+- [ ] Como alumno, toco una tecla y se ilumina en el teclado virtual con su nombre → < 50 ms. *Programado y probado con ratón y teclado de PC (retraso de entrega < 1 ms); falta medirlo con el teclado real.*
+- [x] Como alumno sin teclado, toco con ratón o teclado de PC. Probado en el navegador el 2026-10-29.
+- [ ] Proyecto base: Vite, TS, Tailwind con tokens de diseño, rutas, despliegue en Vercel. *Hecho todo menos el despliegue: falta crear el repositorio en GitHub y conectarlo a Vercel (cuentas de Fer). `vercel.json` ya está listo.*
+- [x] Contenido: borrador Unidades 1–2 (`public/contenido/`, guion en `revision/u01-u02.md`). Falta la prueba de Fer en el teclado.
+
+## Semana 2
+- [ ] Lo que toco aparece en el pentagrama (modo libre).
+- [ ] Cargar un MusicXML y verlo con cursor.
+- [ ] Sonido por el teclado (salida MIDI) y por la laptop.
+- [ ] Contenido: Unidades 2–3 probadas por Fer.
+
+## Semana 3
+- [ ] Motor de calificación con pruebas unitarias.
+- [ ] Modo espera.
+- [ ] Contenido: Unidades 4–5.
+
+## Semana 4
+- [ ] Modo tiempo con metrónomo y conteo previo.
+- [ ] Loop A–B, velocidad, manos separadas.
+- [ ] Pantalla de resultados con mapa de compases.
+- [ ] Calibración de latencia.
+- [ ] Contenido: Unidad 6. **Demo interna.**
+
+## Semana 5
+- [ ] Motor de lecciones (todos los tipos de paso).
+- [ ] Ruta de unidades con candados y estrellas.
+- [ ] Cuentas y perfiles (Supabase), sincronización.
+- [ ] Logros, racha y evolución de Bit (2D).
+- [ ] Contenido: Unidades 7–8; narración generada para 1–6.
+
+## Semana 6
+- [ ] Importar MusicXML y MIDI.
+- [ ] Servidor OMR en Hugging Face; revisión y editor de corrección.
+- [ ] Explicación automática de partituras.
+- [ ] Contenido: Unidades 9–10 y unidad de acordes.
+
+## Semana 7
+- [ ] MP3 a piano (tres niveles).
+- [ ] Detector de acordes, oído, lectura.
+- [ ] Composición y exportar.
+- [ ] Contenido: canciones finales y cápsulas; revisión del maestro.
+
+## Semana 8
+- [ ] PWA offline y respaldo Docker local.
+- [ ] Bit 3D y videos de manos.
+- [ ] Pulido visual sci-fi.
+- [ ] Pruebas con 3–5 principiantes; corregir.
+- [ ] Video, póster y guion de demo.

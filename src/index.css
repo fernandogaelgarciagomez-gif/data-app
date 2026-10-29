@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+/* Tokens de docs/15-diseno-visual.md */
+@theme {
+  --color-fondo: #07090c;
+  --color-superficie: #0e131a;
+  --color-superficie-2: #151c26;
+  --color-linea: #233040;
+  --color-texto: #e8eef5;
+  --color-texto-2: #8a9bb0;
+  --color-primario: #33e6ff;
+  --color-secundario: #8c7bff;
+  --color-ok: #3dffa2;
+  --color-tarde: #ffc23d;
+  --color-error: #ff4d6d;
+  --color-omitida: #5b6573;
+  --color-tecla-blanca: #d5dbe3;
+  --color-tecla-negra: #1b222c;
+
+  --font-titulo: 'Space Grotesk', system-ui, sans-serif;
+  --font-texto: 'Inter', system-ui, sans-serif;
+  --font-datos: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-fondo);
+    /* Cuadrícula muy tenue, como en una pantalla de laboratorio */
+    background-image:
+      linear-gradient(rgb(51 230 255 / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(51 230 255 / 0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--color-texto);
+    font-family: var(--font-texto);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Tarjeta con una esquina cortada (chaflán) y borde de 1 px */
+  .tarjeta {
+    --corte: 14px;
+    position: relative;
+    background: var(--color-linea);
+    padding: 1px;
+    clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+  }
+
+  .tarjeta > .tarjeta-cuerpo {
+    height: 100%;
+    background: var(--color-superficie);
+    clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+  }
+
+  .etiqueta {
+    font-family: var(--font-datos);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-texto-2);
+  }
+}

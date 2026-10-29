@@ -1,0 +1,33 @@
+# Data
+
+App web gratuita y en español para aprender piano desde cero con un teclado real conectado por USB: escucha lo que tocas, lo escribe en la partitura y te dice si fue la nota correcta y a tiempo. La guía es **Bit**, un oso androide original.
+
+## Cómo correrla
+
+Necesitas Node 24 y pnpm.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Abre <http://localhost:5173> en **Chrome, Edge o Brave** (Web MIDI no existe en Safari ni en Firefox) y conecta el teclado por USB. Sin teclado puedes tocar con el ratón o con las teclas `A S D F G H J K` (negras en `W E T Y U`, octava con `Z` / `X`).
+
+```bash
+pnpm test    # pruebas unitarias
+pnpm build   # revisión de tipos y versión de producción
+```
+
+## Dónde está cada cosa
+
+| Carpeta | Contenido |
+|---|---|
+| `src/` | Código de la app (React + TypeScript) |
+| `public/contenido/` | Lecciones en JSON, partituras MusicXML y cápsulas de cultura |
+| `scripts/contenido/` | Herramientas para generar partituras y revisar las lecciones |
+| `revision/` | Guion legible de las lecciones, para probarlas y para el maestro |
+| `docs/` | Documentación completa del proyecto (empieza por `docs/README.md`) |
+
+## Estado
+
+Semana 1 del plan de 8 semanas (`docs/08-plan-de-trabajo.md`): conexión del teclado, teclado virtual y pantalla de prueba.
