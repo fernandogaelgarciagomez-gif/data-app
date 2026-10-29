@@ -41,3 +41,8 @@
 | 2026-10-29 | El acceso MIDI se pide en la pantalla "Mi teclado"; al abrir la app solo se conecta si ya había permiso | No mostrar el aviso de permisos del navegador sin explicar para qué es |
 | 2026-10-29 | Los PDF de `referencias/` no se suben al repositorio | Son libros con derechos de autor, solo para uso personal |
 | 2026-10-29 | Diseño visual versión 2: morado neón en lugar de cian, con fondo animado, haces de luz al tocar y mucho más movimiento | Pedido de Fer: la primera versión no le gustó |
+| 2026-10-29 | Navegación por pestañas: una por sección (Inicio, Mi teclado, Tocar libre, Partituras, Ajustes) y pestañas internas en Mi teclado | Pedido de Fer |
+| 2026-10-29 | Las muestras del piano Salamander se cargan desde el sitio de Tone.js; si no hay internet suena un sintetizador. Se copian dentro de la app en la semana 8 (PWA) | Avanzar sin descargar archivos de audio al repositorio todavía |
+| 2026-10-29 | Lo que tocas en el teclado MIDI no se repite en sus bocinas; solo suena en la laptop si eliges "Laptop" o "Ambos" | El teclado ya suena solo; repetir la nota la duplicaría |
+| 2026-10-29 | Las pantallas con VexFlow y OSMD se cargan aparte (carga diferida) | Bajan el archivo principal de 2.6 MB a 0.5 MB |
+| 2026-10-29 | El índice de partituras (`indice.json`) lo genera `pnpm contenido:partituras` | La biblioteca nunca se desincroniza de los archivos |

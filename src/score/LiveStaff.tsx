@@ -1,0 +1,76 @@
+import { useEffect, useRef, useState } from 'react';
+import { Accidental, Formatter, GhostNote, Renderer, Stave, StaveConnector, StaveNote, Voice, VoiceMode } from 'vexflow/bravura';
+import { isSharp, splitByClef, vexKey, type Chord } from './liveNotes';
+
+const INK = '#ece6ff';
+const LAST = '#ff4fd8';
+const HEIGHT = 250;
+
+function notesFor(chords: Chord[], clef: 'treble' | 'bass', lastId: number | undefined) {
+  return chords.map((chord) => {
+    const midis = splitByClef(chord.midis)[clef];
+    if (midis.length === 0) return new GhostNote({ duration: 'w' });
+    // Sin metrónomo no hay ritmo: se dibujan solo cabezas de nota (redondas, sin plica).
+    const note = new StaveNote({ keys: midis.map(vexKey), duration: 'w', clef });
+    midis.forEach((midi, i) => {
+      if (isSharp(midi)) note.addModifier(new Accidental('#'), i);
+    });
+    const color = chord.id === lastId ? LAST : INK;
+    note.setStyle({ fillStyle: color, strokeStyle: color });
+    note.setLedgerLineStyle({ strokeStyle: chord.id === lastId ? LAST : 'rgb(236 230 255 / 0.7)' });
+    return note;
+  });
+}
+
+/** Gran pentagrama (Sol arriba, Fa abajo) que muestra las últimas notas tocadas. */
+export function LiveStaff({ chords }: { chords: Chord[] }) {
+  const container = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  const [fontReady, setFontReady] = useState(false);
+
+  useEffect(() => {
+    // La fuente musical viene dentro de VexFlow; se espera a que el navegador la tenga lista.
+    document.fonts.load('30px Bravura').then(
+      () => setFontReady(true),
+      () => setFontReady(true),
+    );
+    const element = container.current;
+    if (!element) return;
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const element = container.current;
+    if (!element || width < 200 || !fontReady) return;
+    element.innerHTML = '';
+
+    const renderer = new Renderer(element, Renderer.Backends.SVG);
+    renderer.resize(width, HEIGHT);
+    const ctx = renderer.getContext();
+    ctx.setFillStyle(INK);
+    ctx.setStrokeStyle(INK);
+
+    const x = 24;
+    const staveWidth = width - x - 12;
+    const treble = new Stave(x, 20, staveWidth).addClef('treble');
+    const bass = new Stave(x, 130, staveWidth).addClef('bass');
+    for (const stave of [treble, bass]) stave.setStyle({ strokeStyle: 'rgb(236 230 255 / 0.55)', fillStyle: INK });
+    treble.setContext(ctx).draw();
+    bass.setContext(ctx).draw();
+    new StaveConnector(treble, bass).setType('brace').setContext(ctx).draw();
+    new StaveConnector(treble, bass).setType('singleLeft').setContext(ctx).draw();
+
+    if (chords.length === 0) return;
+    const lastId = chords[chords.length - 1].id;
+    const trebleVoice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(VoiceMode.SOFT).addTickables(notesFor(chords, 'treble', lastId));
+    const bassVoice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(VoiceMode.SOFT).addTickables(notesFor(chords, 'bass', lastId));
+    const available = staveWidth - (treble.getNoteStartX() - x) - 24;
+    new Formatter().joinVoices([trebleVoice]).joinVoices([bassVoice]).format([trebleVoice, bassVoice], available);
+    trebleVoice.draw(ctx, treble);
+    bassVoice.draw(ctx, bass);
+  }, [chords, width, fontReady]);
+
+  return <div ref={container} className="w-full" style={{ height: HEIGHT }} aria-hidden="true" />;
+}

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useSearchParams } from 'react-router';
 import { selectInput, startMidi } from '../../midi/connection';
 import { STUDENT_CHANNEL } from '../../midi/messages';
 import type { NoteSource } from '../../midi/types';
@@ -10,6 +11,7 @@ import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { StatusDot } from '../../ui/ConnectionBadge';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
+import { Tabs } from '../../ui/Tabs';
 import { VelocityMeter } from '../../ui/VelocityMeter';
 
 // Mensajes de docs/modulos/01-midi.md
@@ -94,7 +96,7 @@ function LastNotePanel() {
   const naming = useSettingsStore((state) => state.naming);
 
   return (
-    <Card title="Última nota" className="lg:row-span-2" delay={80}>
+    <Card title="Última nota">
       <div aria-live="polite" className="sr-only">
         {last ? `Última nota: ${noteName(last.midi, naming)}` : ''}
       </div>
@@ -160,7 +162,7 @@ function ChannelPanel() {
     .sort((a, b) => a - b);
 
   return (
-    <Card title="Canales MIDI" delay={160}>
+    <Card title="Canales MIDI">
       {channels.length === 0 ? (
         <p className="text-sm text-texto-2">
           Aquí verás por qué canal llega cada mensaje. Solo el canal {STUDENT_CHANNEL} cuenta como tus notas.
@@ -202,7 +204,7 @@ function HistoryPanel() {
   const naming = useSettingsStore((state) => state.naming);
 
   return (
-    <Card title="Historial" delay={240}>
+    <Card title="Historial">
       {history.length === 0 ? (
         <p className="text-sm text-texto-2">Todavía no tocas ninguna nota.</p>
       ) : (
@@ -226,83 +228,15 @@ function HistoryPanel() {
   );
 }
 
-function Toggle<T extends string | number>({
-  label,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  value: T;
-  options: { value: T; text: string }[];
-  onChange: (value: T) => void;
-}) {
-  return (
-    <fieldset className="flex flex-col gap-1.5">
-      <legend className="etiqueta mb-1.5">{label}</legend>
-      <div className="flex rounded-md border border-linea p-0.5">
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={value === option.value}
-            onClick={() => onChange(option.value)}
-            className={`flex-1 rounded px-3 py-1.5 text-sm transition ${value === option.value ? 'bg-gradient-to-r from-primario/25 to-secundario/20 text-texto shadow-[inset_0_0_0_1px_rgb(180_108_255/0.6)]' : 'text-texto-2 hover:text-texto'}`}
-          >
-            {option.text}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
+type View = 'estado' | 'nota' | 'canales' | 'historial';
 
-function SettingsPanel() {
-  const settings = useSettingsStore();
-  const pcOctave = useKeysStore((state) => state.pcOctave);
-
-  return (
-    <Card title="Ajustes" delay={320}>
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Toggle
-          label="Nombres"
-          value={settings.naming}
-          options={[
-            { value: 'do-re-mi', text: 'Do Re Mi' },
-            { value: 'abc', text: 'C D E' },
-          ]}
-          onChange={settings.setNaming}
-        />
-        <Toggle
-          label="Teclas"
-          value={settings.keyboardSize}
-          options={[
-            { value: 61, text: '61' },
-            { value: 88, text: '88' },
-          ]}
-          onChange={settings.setKeyboardSize}
-        />
-        <Toggle
-          label="Etiquetas"
-          value={settings.showKeyLabels ? 'si' : 'no'}
-          options={[
-            { value: 'si', text: 'Visibles' },
-            { value: 'no', text: 'Solo Do' },
-          ]}
-          onChange={(value) => settings.setShowKeyLabels(value === 'si')}
-        />
-      </div>
-      <p className="mt-4 text-sm text-texto-2">
-        ¿Sin teclado? Toca con el ratón o con las teclas <kbd className="font-datos text-texto">A S D F G H J K</kbd> de
-        tu computadora; las negras están en <kbd className="font-datos text-texto">W E T Y U</kbd>. Usa{' '}
-        <kbd className="font-datos text-texto">Z</kbd> y <kbd className="font-datos text-texto">X</kbd> para cambiar de
-        octava. Octava actual: <span className="font-datos text-primario">{noteName((pcOctave + 1) * 12, settings.naming)}</span>.
-      </p>
-    </Card>
-  );
-}
+const VIEWS: View[] = ['estado', 'nota', 'canales', 'historial'];
 
 export function ConnectionScreen() {
+  const [params, setParams] = useSearchParams();
+  const status = useMidiStore((state) => state.status);
+  const view: View = VIEWS.includes(params.get('vista') as View) ? (params.get('vista') as View) : 'estado';
+
   useEffect(() => {
     void startMidi();
   }, []);
@@ -315,17 +249,26 @@ export function ConnectionScreen() {
         <p className="mt-1 text-texto-2">Conecta tu teclado y toca cualquier tecla para probar que todo funciona.</p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <StatusPanel />
-        <LastNotePanel />
-        <ChannelPanel />
-        <div className="lg:col-span-2">
-          <HistoryPanel />
+      <Tabs
+        label="Apartados de Mi teclado"
+        selected={view}
+        onSelect={(next) => setParams(next === 'estado' ? {} : { vista: next }, { replace: true })}
+        tabs={[
+          { id: 'estado', label: 'Estado', badge: <StatusDot status={status} /> },
+          { id: 'nota', label: 'Última nota' },
+          { id: 'canales', label: 'Canales' },
+          { id: 'historial', label: 'Historial' },
+        ]}
+      >
+        <div className="max-w-2xl">
+          {view === 'estado' && <StatusPanel />}
+          {view === 'nota' && <LastNotePanel />}
+          {view === 'canales' && <ChannelPanel />}
+          {view === 'historial' && <HistoryPanel />}
         </div>
-      </div>
+      </Tabs>
 
       <LiveKeyboard />
-      <SettingsPanel />
     </div>
   );
 }

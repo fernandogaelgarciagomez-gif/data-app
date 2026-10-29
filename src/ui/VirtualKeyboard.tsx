@@ -6,6 +6,8 @@ type VirtualKeyboardProps = {
   low: number;
   high: number;
   active: Record<number, ActiveNote>;
+  /** Teclas que toca presionar a continuación (cursor de la partitura). */
+  expected?: number[];
   naming: Naming;
   showLabels: boolean;
   onPress: (midi: number, velocity: number, t: number) => void;
@@ -41,7 +43,7 @@ function velocityFromPointer(event: PointerEvent<HTMLDivElement>): number {
   return Math.round(Math.min(127, Math.max(30, 30 + depth * 90)));
 }
 
-export function VirtualKeyboard({ low, high, active, naming, showLabels, onPress, onRelease }: VirtualKeyboardProps) {
+export function VirtualKeyboard({ low, high, active, expected = [], naming, showLabels, onPress, onRelease }: VirtualKeyboardProps) {
   const keys = useMemo(() => layoutKeys(low, high), [low, high]);
   // Qué tecla tiene presionada cada puntero (ratón o dedo); null = arrastrando fuera de una tecla.
   const pointers = useRef(new Map<number, number | null>());
@@ -92,6 +94,7 @@ export function VirtualKeyboard({ low, high, active, naming, showLabels, onPress
       <div className="relative h-full w-full">
         {keys.map((key) => {
           const pressed = key.midi in active;
+          const next = !pressed && expected.includes(key.midi);
           const isC = key.midi % 12 === 0;
           const label = showLabels || isC ? noteName(key.midi, naming, isC) : '';
           const base = key.black
@@ -107,8 +110,9 @@ export function VirtualKeyboard({ low, high, active, naming, showLabels, onPress
               key={key.midi}
               data-midi={key.midi}
               data-pressed={pressed || undefined}
+              data-expected={next || undefined}
               aria-hidden="true"
-              className={`absolute top-0 flex cursor-pointer flex-col items-center justify-end pb-1.5 transition-[transform,box-shadow,background-color] duration-75 ${base} ${color}`}
+              className={`absolute top-0 flex cursor-pointer flex-col items-center justify-end pb-1.5 transition-[transform,box-shadow,background-color] duration-75 ${base}${base} ${color} ${next ? 'z-20 ring-2 ring-inset ring-acento shadow-[0_0_16px_rgb(66_232_255/0.7)]' : ''}`}
               style={{ left: `${key.left}%`, width: `${key.width}%` }}
               {...handlers(key.midi)}
             >

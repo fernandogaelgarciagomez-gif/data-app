@@ -1,5 +1,6 @@
 import { emitNote, midiBus } from './bus';
-import { channelOf, parseMidiMessage } from './messages';
+import { createEchoFilter } from './echo';
+import { STUDENT_CHANNEL, channelOf, parseMidiMessage } from './messages';
 import { useMidiStore } from '../state/midiStore';
 import { readStored, writeStored } from '../state/storage';
 
@@ -11,8 +12,22 @@ const SAVED_INPUT_KEY = 'data.midi.entrada';
 let access: MIDIAccess | null = null;
 let pending: Promise<void> | null = null;
 let currentInput: MIDIInput | null = null;
+let currentOutput: MIDIOutput | null = null;
+const echo = createEchoFilter();
 
 const setState = useMidiStore.setState;
+
+export function hasMidiOutput(): boolean {
+  return currentOutput !== null && currentOutput.state === 'connected';
+}
+
+/** Manda una nota a las bocinas del teclado por el canal del alumno. */
+export function sendNoteToKeyboard(midi: number, velocity: number, on: boolean): void {
+  if (!hasMidiOutput()) return;
+  const status = (on ? 0x90 : 0x80) | (STUDENT_CHANNEL - 1);
+  currentOutput!.send([status, midi, on ? velocity : 0]);
+  echo.remember(midi, on, performance.now());
+}
 
 export function isMidiSupported(): boolean {
   return typeof navigator !== 'undefined' && 'requestMIDIAccess' in navigator;
@@ -90,14 +105,18 @@ function attach(input: MIDIInput): void {
   detach();
   currentInput = input;
   input.onmidimessage = handleMessage;
-  // La salida del mismo teclado (para mandarle sonido en la semana 2) tiene el mismo nombre.
-  const output = access ? [...access.outputs.values()].find((port) => port.name === input.name) : undefined;
+  // La salida del mismo teclado (para mandarle sonido) tiene el mismo nombre que la entrada.
+  const output = access
+    ? [...access.outputs.values()].find((port) => port.name === input.name && port.state === 'connected')
+    : undefined;
+  currentOutput = output ?? null;
   setState({ status: 'connected', inputId: input.id, outputId: output?.id ?? null });
 }
 
 function detach(): void {
   if (currentInput) currentInput.onmidimessage = null;
   currentInput = null;
+  currentOutput = null;
 }
 
 function handleMessage(event: MIDIMessageEvent): void {
@@ -113,5 +132,5 @@ function handleMessage(event: MIDIMessageEvent): void {
   const parsed = parseMidiMessage(data, event.timeStamp);
   if (!parsed) return;
   if (parsed.type === 'pedal') midiBus.emit('pedal', parsed);
-  else emitNote(parsed);
+  else if (!echo.isEcho(parsed.midi, parsed.type === 'on', event.timeStamp)) emitNote(parsed);
 }

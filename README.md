@@ -30,4 +30,4 @@ pnpm build   # revisión de tipos y versión de producción
 
 ## Estado
 
-Semana 1 del plan de 8 semanas (`docs/08-plan-de-trabajo.md`): conexión del teclado, teclado virtual y pantalla de prueba.
+Semana 2 del plan de 8 semanas (`docs/08-plan-de-trabajo.md`): conexión del teclado, teclado virtual, pentagrama en vivo, partituras con cursor y sonido.

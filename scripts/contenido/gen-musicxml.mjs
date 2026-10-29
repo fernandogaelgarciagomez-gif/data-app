@@ -105,8 +105,18 @@ const partituras = {
     notas: 'E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4 D4 D4/h | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4 C4 C4/h' },
 };
 
+// Unidad de las canciones que no llevan el prefijo uNN en el nombre del archivo
+const UNIDAD_CANCION = { 'oda-alegria-facil': 2 };
+
+const indice = [];
 for (const [nombre, def] of Object.entries(partituras)) {
   def.notas = def.notas.replace(/\|/g, ' ');
   writeFileSync(join(out, `${nombre}.musicxml`), score(def), 'utf8');
   console.log(`ok ${nombre}.musicxml`);
+  const unidad = Number(/^u(\d\d)/.exec(nombre)?.[1] ?? UNIDAD_CANCION[nombre]);
+  const tipo = def.arreglo ? 'cancion' : /ritmo|negras|blancas|redondas/.test(nombre) ? 'ritmo' : 'ejercicio';
+  indice.push({ id: nombre, archivo: `${nombre}.musicxml`, titulo: def.titulo, compositor: def.compositor, unidad, tipo, tempo: def.tempo });
 }
+// La biblioteca de la app lee este índice
+writeFileSync(join(out, 'indice.json'), `${JSON.stringify(indice, null, 2)}\n`, 'utf8');
+console.log(`ok indice.json (${indice.length} partituras)`);

@@ -26,9 +26,10 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Contenido: borrador Unidades 1–2 (`public/contenido/`, guion en `revision/u01-u02.md`). Falta la prueba de Fer en el teclado.
 
 ## Semana 2
-- [ ] Lo que toco aparece en el pentagrama (modo libre).
-- [ ] Cargar un MusicXML y verlo con cursor.
-- [ ] Sonido por el teclado (salida MIDI) y por la laptop.
+- [x] Lo que toco aparece en el pentagrama (modo libre). Pestaña "Tocar libre" (`/libre`), gran pentagrama con VexFlow; probado con ratón y teclado de PC el 2026-10-29.
+- [x] Cargar un MusicXML y verlo con cursor. Pestaña "Partituras" (`/partituras`) con las 9 partituras de la Unidad 2; el cursor marca en el teclado la tecla siguiente y puede "avanzar al tocar".
+- [ ] Sonido por el teclado (salida MIDI) y por la laptop. *Programado: salida elegible en Ajustes (Teclado, Laptop o Ambos) y piano Salamander en la laptop, que ya funciona. Falta probar la salida MIDI con el PSR-E383.*
+- [x] Pestañas: una por sección de la app (Inicio, Mi teclado, Tocar libre, Partituras, Ajustes) y pestañas internas en "Mi teclado" (pedido de Fer).
 - [ ] Contenido: Unidades 2–3 probadas por Fer.
 
 ## Semana 3

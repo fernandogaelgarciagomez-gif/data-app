@@ -2,20 +2,34 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { ConnectionBadge } from './ConnectionBadge';
 import { SciFiBackground } from './SciFiBackground';
 
-const navClass = ({ isActive }: { isActive: boolean }) =>
-  `group relative py-1 font-datos text-xs uppercase tracking-[0.18em] transition-colors ${
-    isActive ? 'text-texto' : 'text-texto-2 hover:text-texto'
-  }`;
+// Una pestaña por sección de la app
+const SECTIONS = [
+  { to: '/', label: 'Inicio', end: true },
+  { to: '/conexion', label: 'Mi teclado' },
+  { to: '/libre', label: 'Tocar libre' },
+  { to: '/partituras', label: 'Partituras' },
+  { to: '/ajustes', label: 'Ajustes' },
+];
 
-function NavItem({ to, end, children }: { to: string; end?: boolean; children: string }) {
+function SectionTab({ to, label, end }: { to: string; label: string; end?: boolean }) {
   return (
-    <NavLink to={to} end={end} className={navClass}>
+    <NavLink
+      to={to}
+      end={end}
+      className={({ isActive }) =>
+        `relative shrink-0 rounded-t-md px-4 py-2.5 font-datos text-xs uppercase tracking-[0.18em] transition-colors ${
+          isActive
+            ? 'bg-gradient-to-b from-primario/20 to-transparent text-texto'
+            : 'text-texto-2 hover:bg-superficie-2/50 hover:text-texto'
+        }`
+      }
+    >
       {({ isActive }) => (
         <>
-          {children}
+          {label}
           <span
-            className={`absolute -bottom-0.5 left-0 h-px bg-gradient-to-r from-primario to-secundario transition-all duration-300 ${
-              isActive ? 'w-full shadow-[0_0_8px_var(--color-primario)]' : 'w-0 group-hover:w-full'
+            className={`absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-gradient-to-r from-primario to-secundario transition-all duration-300 ${
+              isActive ? 'opacity-100 shadow-[0_0_10px_var(--color-primario)]' : 'scale-x-0 opacity-0'
             }`}
           />
         </>
@@ -26,27 +40,27 @@ function NavItem({ to, end, children }: { to: string; end?: boolean; children: s
 
 export function AppShell() {
   const { pathname } = useLocation();
+  const section = pathname.split('/')[1] ?? '';
 
   return (
     <div className="relative flex min-h-screen flex-col">
       <SciFiBackground />
 
       <header className="sticky top-0 z-30 border-b border-linea/70 bg-fondo/60 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center gap-8 px-4 py-3">
-          <Link to="/" className="group flex items-center gap-2" aria-label="Data, inicio">
+        <div className="mx-auto flex max-w-6xl items-center gap-6 px-4 pt-3">
+          <Link to="/" className="group flex items-center gap-2 pb-3" aria-label="Data, inicio">
             <span className="relative flex size-7 items-center justify-center">
               <span className="absolute inset-0 rotate-45 rounded-[4px] border border-primario/70 transition-transform duration-500 group-hover:rotate-[225deg]" />
               <span className="size-2 rounded-full bg-secundario shadow-[0_0_10px_var(--color-secundario)]" />
             </span>
             <span className="texto-neon font-titulo text-xl font-bold tracking-[0.35em] animate-parpadeo">DATA</span>
           </Link>
-          <nav className="flex gap-6" aria-label="Principal">
-            <NavItem to="/" end>
-              Inicio
-            </NavItem>
-            <NavItem to="/conexion">Mi teclado</NavItem>
+          <nav className="flex min-w-0 flex-1 gap-1 self-end overflow-x-auto overflow-y-hidden" aria-label="Secciones">
+            {SECTIONS.map((item) => (
+              <SectionTab key={item.to} {...item} />
+            ))}
           </nav>
-          <div className="ml-auto">
+          <div className="pb-3">
             <ConnectionBadge />
           </div>
         </div>
@@ -59,20 +73,20 @@ export function AppShell() {
         </div>
       </header>
 
-      {/* Barrido de escaneo al cambiar de pantalla */}
+      {/* Barrido de escaneo al cambiar de sección */}
       <div
-        key={`barrido-${pathname}`}
+        key={`barrido-${section}`}
         className="pointer-events-none fixed inset-x-0 top-0 z-40 h-24 bg-gradient-to-b from-transparent via-primario/25 to-transparent"
         style={{ animation: 'barrido 0.9s ease-out forwards' }}
         aria-hidden="true"
       />
 
-      <main key={pathname} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 animate-entrar">
+      <main key={section} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 animate-entrar">
         <Outlet />
       </main>
 
       <footer className="mx-auto w-full max-w-6xl px-4 pb-6 font-datos text-[11px] uppercase tracking-[0.2em] text-texto-2/60">
-        Data · prototipo v0.1 · gratis y en español
+        Data · prototipo v0.2 · gratis y en español · sonido de piano: Salamander Grand Piano (CC-BY 3.0)
       </footer>
     </div>
   );

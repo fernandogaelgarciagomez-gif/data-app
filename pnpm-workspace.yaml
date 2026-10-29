@@ -1,0 +1,3 @@
+# gl solo lo usa OpenSheetMusicDisplay para generar imágenes en Node; la app corre en el navegador.
+allowBuilds:
+  gl: false

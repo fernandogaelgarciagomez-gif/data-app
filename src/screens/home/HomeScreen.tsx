@@ -2,9 +2,9 @@ import { ButtonLink } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 
 const COMING_SOON = [
-  { title: 'Ruta de lecciones', text: '10 unidades desde cero, guiadas por Bit.', tag: 'Semana 5' },
-  { title: 'Partitura en vivo', text: 'Lo que tocas aparece en el pentagrama al instante.', tag: 'Semana 2' },
+  { title: 'Partitura en vivo', text: 'Lo que tocas aparece en el pentagrama al instante.', tag: 'Ya disponible · Tocar libre' },
   { title: 'Práctica calificada', text: 'Verde, amarillo o rojo en cada nota, a tiempo y con fuerza.', tag: 'Semana 3' },
+  { title: 'Ruta de lecciones', text: '10 unidades desde cero, guiadas por Bit.', tag: 'Semana 5' },
 ];
 
 const STATS = [
@@ -67,7 +67,7 @@ export function HomeScreen() {
     <div className="space-y-14">
       <section className="grid items-center gap-10 pt-4 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-6">
-          <p className="etiqueta">Prototipo v0.1 · semana 1</p>
+          <p className="etiqueta">Prototipo v0.2 · semana 2</p>
           <h1 className="resplandor">
             <span className="texto-neon block font-titulo text-7xl font-bold tracking-[0.25em] sm:text-8xl">DATA</span>
           </h1>

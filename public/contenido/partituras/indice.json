@@ -1,0 +1,83 @@
+[
+  {
+    "id": "u02-l02-escalera",
+    "archivo": "u02-l02-escalera.musicxml",
+    "titulo": "Escalera de Do a Sol",
+    "compositor": "Data",
+    "unidad": 2,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u02-l03-negras",
+    "archivo": "u02-l03-negras.musicxml",
+    "titulo": "Negras",
+    "compositor": "Data",
+    "unidad": 2,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u02-l03-blancas",
+    "archivo": "u02-l03-blancas.musicxml",
+    "titulo": "Blancas",
+    "compositor": "Data",
+    "unidad": 2,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u02-l03-redondas",
+    "archivo": "u02-l03-redondas.musicxml",
+    "titulo": "Redondas",
+    "compositor": "Data",
+    "unidad": 2,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u02-l03-ritmo-1",
+    "archivo": "u02-l03-ritmo-1.musicxml",
+    "titulo": "Ritmo 1",
+    "compositor": "Data",
+    "unidad": 2,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u02-l03-ritmo-2",
+    "archivo": "u02-l03-ritmo-2.musicxml",
+    "titulo": "Ritmo 2",
+    "compositor": "Data",
+    "unidad": 2,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u02-l04-melodia-1",
+    "archivo": "u02-l04-melodia-1.musicxml",
+    "titulo": "Subir y bajar",
+    "compositor": "Data",
+    "unidad": 2,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u02-l04-melodia-2",
+    "archivo": "u02-l04-melodia-2.musicxml",
+    "titulo": "Paseo",
+    "compositor": "Data",
+    "unidad": 2,
+    "tipo": "ejercicio",
+    "tempo": 66
+  },
+  {
+    "id": "oda-alegria-facil",
+    "archivo": "oda-alegria-facil.musicxml",
+    "titulo": "Oda a la alegría (fragmento)",
+    "compositor": "Ludwig van Beethoven",
+    "unidad": 2,
+    "tipo": "cancion",
+    "tempo": 72
+  }
+]

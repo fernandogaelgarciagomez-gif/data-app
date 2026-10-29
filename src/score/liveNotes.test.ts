@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { CHORD_WINDOW_MS, addNote, isSharp, splitByClef, vexKey, type Chord } from './liveNotes';
+import { osmdPitchToMidi } from './osmdNotes';
+
+describe('addNote', () => {
+  it('une en un acorde las notas que llegan casi juntas', () => {
+    let chords: Chord[] = [];
+    chords = addNote(chords, 64, 1000, 1);
+    chords = addNote(chords, 60, 1003, 2);
+    chords = addNote(chords, 67, 1000 + CHORD_WINDOW_MS, 3);
+    expect(chords).toEqual([{ id: 1, t: 1000, midis: [60, 64, 67] }]);
+  });
+
+  it('abre un acorde nuevo cuando pasa la ventana', () => {
+    let chords: Chord[] = [];
+    chords = addNote(chords, 60, 1000, 1);
+    chords = addNote(chords, 62, 1200, 2);
+    expect(chords.map((chord) => chord.midis)).toEqual([[60], [62]]);
+  });
+
+  it('guarda solo los últimos acordes', () => {
+    let chords: Chord[] = [];
+    for (let i = 0; i < 20; i++) chords = addNote(chords, 60 + i, i * 500, i, 16);
+    expect(chords).toHaveLength(16);
+    expect(chords[0].midis).toEqual([64]);
+  });
+});
+
+describe('splitByClef', () => {
+  it('pone el Do central y lo de arriba en clave de Sol', () => {
+    expect(splitByClef([48, 59, 60, 72])).toEqual({ treble: [60, 72], bass: [48, 59] });
+  });
+});
+
+describe('vexKey e isSharp', () => {
+  it('traduce al formato de VexFlow', () => {
+    expect(vexKey(60)).toBe('c/4');
+    expect(vexKey(61)).toBe('c#/4');
+    expect(vexKey(36)).toBe('c/2');
+    expect(isSharp(61)).toBe(true);
+    expect(isSharp(62)).toBe(false);
+  });
+});
+
+describe('osmdPitchToMidi', () => {
+  it('corrige el desfase de octava de OSMD', () => {
+    expect(osmdPitchToMidi(1, 0, 0)).toBe(60); // Do4 en MusicXML = octava 1 en OSMD
+    expect(osmdPitchToMidi(1, 7, 0)).toBe(67); // Sol4
+    expect(osmdPitchToMidi(0, 5, 1)).toBe(54); // Fa♯3
+  });
+});
