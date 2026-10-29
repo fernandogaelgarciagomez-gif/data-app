@@ -127,5 +127,5 @@ El servidor (FastAPI, Audiveris, Demucs) va en otro repositorio, `data-servidor`
 
 ## Latencia
 - Web MIDI entrega `event.timeStamp` en alta resolución: se usa ese tiempo, no el momento en que React procesa el evento.
-- Tone.js corre su reloj con `Tone.now()`; se mapea `performance.now()` ↔ reloj de audio al iniciar.
-- Ajuste de calibración en Configuración: el usuario toca 8 veces con el metrónomo y la app calcula el desfase promedio.
+- Tone.js corre su reloj con `Tone.now()`; `src/audio/clock.ts` convierte el reloj de audio a `performance.now()` con `AudioContext.getOutputTimestamp()`, que ya cuenta la latencia de salida.
+- Calibración (hecha el 2026-10-29) en **Mi teclado → Latencia** (`/conexion?vista=latencia`), con acceso desde Ajustes: 12 clics a 90 BPM; los primeros 4 son para agarrar el ritmo y en los otros 8 el usuario toca una tecla. Cada toque se empareja con el clic más cercano (a menos de medio pulso) y la latencia es la **mediana** de las diferencias. Se rechaza con menos de 5 toques, con dispersión mayor a ±40 ms (desviación mediana absoluta) o fuera de −80…300 ms. Se guarda en `latencyMs` y el motor la resta a cada nota (`src/practice/latency.ts`).

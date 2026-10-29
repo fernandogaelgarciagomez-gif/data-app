@@ -13,6 +13,7 @@ import { StatusDot } from '../../ui/ConnectionBadge';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Tabs } from '../../ui/Tabs';
 import { VelocityMeter } from '../../ui/VelocityMeter';
+import { LatencyPanel } from './LatencyPanel';
 
 // Mensajes de docs/modulos/01-midi.md
 const STATUS_TEXT: Record<MidiStatus, { title: string; detail: string }> = {
@@ -228,9 +229,9 @@ function HistoryPanel() {
   );
 }
 
-type View = 'estado' | 'nota' | 'canales' | 'historial';
+type View = 'estado' | 'nota' | 'canales' | 'historial' | 'latencia';
 
-const VIEWS: View[] = ['estado', 'nota', 'canales', 'historial'];
+const VIEWS: View[] = ['estado', 'nota', 'canales', 'historial', 'latencia'];
 
 export function ConnectionScreen() {
   const [params, setParams] = useSearchParams();
@@ -258,6 +259,7 @@ export function ConnectionScreen() {
           { id: 'nota', label: 'Última nota' },
           { id: 'canales', label: 'Canales' },
           { id: 'historial', label: 'Historial' },
+          { id: 'latencia', label: 'Latencia' },
         ]}
       >
         <div className="max-w-2xl">
@@ -265,6 +267,7 @@ export function ConnectionScreen() {
           {view === 'nota' && <LastNotePanel />}
           {view === 'canales' && <ChannelPanel />}
           {view === 'historial' && <HistoryPanel />}
+          {view === 'latencia' && <LatencyPanel />}
         </div>
       </Tabs>
 

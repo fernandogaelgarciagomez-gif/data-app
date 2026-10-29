@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { playNote } from '../../audio/output';
 import { unlockAudio } from '../../audio/piano';
 import { noteName } from '../../music/notes';
@@ -138,6 +139,14 @@ export function SettingsScreen() {
           </div>
           <p className="mt-3 text-xs text-texto-2">
             A tiempo: ±{WINDOWS[settings.level].onTime} ms. Fuera de tiempo: hasta ±{WINDOWS[settings.level].late} ms; más allá, la nota no cuenta.
+          </p>
+          <p className="mt-3 flex flex-wrap items-center gap-3 text-sm">
+            <span>
+              <span className="etiqueta">Latencia</span> <span className="font-datos">{settings.latencyMs} ms</span>
+            </span>
+            <Link to="/conexion?vista=latencia" className="text-primario hover:underline">
+              Calibrar →
+            </Link>
           </p>
         </Card>
 

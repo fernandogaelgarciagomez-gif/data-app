@@ -59,4 +59,6 @@
 | 2026-10-29 | "Subir sola" no pasa del 100 % del tempo original | El 105–120 % es para quien lo elige a propósito |
 | 2026-10-29 | El cursor del modo tiempo llega a cada nota 0.25 tiempos antes | Si llega justo a tiempo, el alumno ve la nota cuando ya debía tocarla |
 | 2026-10-29 | El mejor intento solo cuenta la partitura completa con ambas manos, a cualquier velocidad, y se guarda en `localStorage` | Comparar tramos o una mano no dice si mejoraste la pieza; pasa a IndexedDB en la semana 5 |
+| 2026-10-29 | Calibración con 12 clics (4 para escuchar, 8 para tocar) y la mediana de las diferencias, no el promedio | Un toque distraído no debe mover el resultado |
+| 2026-10-29 | La calibración vive en Mi teclado → Latencia, con enlace desde Ajustes | Es parte de preparar el teclado, como la pantalla de Conexión de `07-pantallas.md` |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |
