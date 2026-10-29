@@ -1,25 +1,206 @@
 @import 'tailwindcss';
 
-/* Tokens de docs/15-diseno-visual.md */
+/* Tokens de docs/15-diseno-visual.md (versión morada, 2026-10-29) */
 @theme {
-  --color-fondo: #07090c;
-  --color-superficie: #0e131a;
-  --color-superficie-2: #151c26;
-  --color-linea: #233040;
-  --color-texto: #e8eef5;
-  --color-texto-2: #8a9bb0;
-  --color-primario: #33e6ff;
-  --color-secundario: #8c7bff;
+  --color-fondo: #08050f;
+  --color-superficie: #110b1f;
+  --color-superficie-2: #1a1130;
+  --color-linea: #2d2150;
+  --color-texto: #f0ebff;
+  --color-texto-2: #a197c9;
+  --color-primario: #b46cff;
+  --color-secundario: #ff4fd8;
+  --color-acento: #42e8ff;
   --color-ok: #3dffa2;
   --color-tarde: #ffc23d;
   --color-error: #ff4d6d;
-  --color-omitida: #5b6573;
-  --color-tecla-blanca: #d5dbe3;
-  --color-tecla-negra: #1b222c;
+  --color-omitida: #5e5675;
+  --color-tecla-blanca: #e4def5;
+  --color-tecla-negra: #1c1430;
 
   --font-titulo: 'Space Grotesk', system-ui, sans-serif;
   --font-texto: 'Inter', system-ui, sans-serif;
   --font-datos: 'JetBrains Mono', ui-monospace, monospace;
+
+  --animate-entrar: entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-brillo-texto: brillo-texto 6s linear infinite;
+  --animate-latido: latido 2.4s ease-in-out infinite;
+  --animate-parpadeo: parpadeo 4s steps(1) infinite;
+  --animate-flotar: flotar 6s ease-in-out infinite;
+}
+
+/* Ángulo animable para los bordes que giran */
+@property --angulo {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes girar {
+  to {
+    --angulo: 360deg;
+  }
+}
+
+@keyframes brillo-texto {
+  to {
+    background-position: 200% center;
+  }
+}
+
+@keyframes latido {
+  0%,
+  100% {
+    box-shadow: 0 0 14px rgb(180 108 255 / 0.45), 0 0 0 0 rgb(180 108 255 / 0.35);
+  }
+  50% {
+    box-shadow: 0 0 26px rgb(180 108 255 / 0.75), 0 0 0 8px rgb(180 108 255 / 0);
+  }
+}
+
+@keyframes parpadeo {
+  0%,
+  92%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  94%,
+  98% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes nebulosa {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(6vw, -4vh) scale(1.15);
+  }
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes avanzar-piso {
+  to {
+    background-position: 0 64px, 64px 0;
+  }
+}
+
+@keyframes barrido {
+  from {
+    transform: translateY(-10vh);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+
+@keyframes estallido {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+    filter: blur(6px) brightness(2);
+  }
+  40% {
+    transform: scale(1.08);
+    opacity: 1;
+    filter: blur(0) brightness(1.4);
+  }
+  100% {
+    transform: scale(1);
+    filter: none;
+  }
+}
+
+@keyframes onda {
+  from {
+    transform: translate(-50%, -50%) scale(0.3);
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes pulso-anillo {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes ecualizador {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes orbita {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes barrido-horizontal {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes crecer-haz {
+  from {
+    height: 0;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@keyframes subir-haz {
+  to {
+    bottom: 110%;
+    opacity: 0;
+  }
 }
 
 @layer base {
@@ -30,15 +211,15 @@
   body {
     min-height: 100vh;
     background-color: var(--color-fondo);
-    /* Cuadrícula muy tenue, como en una pantalla de laboratorio */
-    background-image:
-      linear-gradient(rgb(51 230 255 / 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(51 230 255 / 0.03) 1px, transparent 1px);
-    background-size: 32px 32px;
     color: var(--color-texto);
     font-family: var(--font-texto);
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(180 108 255 / 0.4);
   }
 
   :focus-visible {
@@ -51,32 +232,110 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
   }
 }
 
 @layer components {
-  /* Tarjeta con una esquina cortada (chaflán) y borde de 1 px */
+  /* Tarjeta HUD: esquina cortada, borde de luz que gira y esquinas de mira */
   .tarjeta {
-    --corte: 14px;
+    --corte: 16px;
     position: relative;
-    background: var(--color-linea);
     padding: 1px;
+    background: conic-gradient(
+      from var(--angulo),
+      var(--color-linea) 0deg,
+      var(--color-linea) 250deg,
+      var(--color-primario) 300deg,
+      var(--color-secundario) 330deg,
+      var(--color-linea) 360deg
+    );
+    /* Entrada (con retraso configurable desde Card) + borde de luz que gira */
+    animation:
+      entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      girar 7s linear infinite;
     clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+    transition: transform 0.25s ease, filter 0.25s ease;
+  }
+
+  .tarjeta:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 8px 24px rgb(180 108 255 / 0.18));
   }
 
   .tarjeta > .tarjeta-cuerpo {
+    position: relative;
     height: 100%;
-    background: var(--color-superficie);
+    background:
+      radial-gradient(120% 80% at 0% 0%, rgb(180 108 255 / 0.08), transparent 60%),
+      linear-gradient(180deg, rgb(26 17 48 / 0.92), rgb(17 11 31 / 0.96));
+    backdrop-filter: blur(6px);
     clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
+  }
+
+  /* Esquinas de mira, abajo a la izquierda y abajo a la derecha */
+  .tarjeta > .tarjeta-cuerpo::before,
+  .tarjeta > .tarjeta-cuerpo::after {
+    content: '';
+    position: absolute;
+    bottom: 6px;
+    width: 12px;
+    height: 12px;
+    border-color: var(--color-primario);
+    border-style: solid;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .tarjeta > .tarjeta-cuerpo::before {
+    left: 6px;
+    border-width: 0 0 2px 2px;
+  }
+  .tarjeta > .tarjeta-cuerpo::after {
+    right: 6px;
+    border-width: 0 2px 2px 0;
   }
 
   .etiqueta {
     font-family: var(--font-datos);
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-texto-2);
+  }
+
+  .etiqueta:not(.flex)::before {
+    content: '// ';
+    color: var(--color-primario);
+  }
+
+  /* Texto con degradado que se desplaza */
+  .texto-neon {
+    background: linear-gradient(90deg, #f0ebff, var(--color-primario), var(--color-secundario), var(--color-acento), #f0ebff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: var(--animate-brillo-texto);
+  }
+
+  /* Brillo para texto con degradado (text-shadow se vería a través de las letras transparentes) */
+  .resplandor {
+    filter: drop-shadow(0 0 10px rgb(180 108 255 / 0.7)) drop-shadow(0 0 26px rgb(255 79 216 / 0.35));
+  }
+
+  /* Haz de luz sobre el teclado */
+  .haz {
+    position: absolute;
+    bottom: 0;
+    border-radius: 4px 4px 1px 1px;
+    background: linear-gradient(to top, var(--color-secundario), var(--color-primario) 40%, rgb(66 232 255 / 0.15));
+    box-shadow: 0 0 14px rgb(180 108 255 / 0.8), 0 0 30px rgb(255 79 216 / 0.35);
+    transform-origin: bottom;
+  }
+
+  .haz-soltado {
+    animation: subir-haz 1.4s cubic-bezier(0.3, 0.6, 0.4, 1) forwards;
   }
 }

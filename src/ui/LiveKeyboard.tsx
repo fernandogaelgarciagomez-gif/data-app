@@ -3,9 +3,10 @@ import { emitNote } from '../midi/bus';
 import { KEYBOARD_RANGES } from '../music/notes';
 import { useKeysStore } from '../state/keysStore';
 import { useSettingsStore } from '../state/settingsStore';
+import { NoteBeams } from './NoteBeams';
 import { VirtualKeyboard } from './VirtualKeyboard';
 
-/** Teclado virtual conectado al bus: muestra lo que llega de cualquier fuente y manda los clics como notas. */
+/** Teclado virtual conectado al bus, con el escenario de haces de luz encima. */
 export function LiveKeyboard() {
   const active = useKeysStore((state) => state.active);
   const naming = useSettingsStore((state) => state.naming);
@@ -21,14 +22,17 @@ export function LiveKeyboard() {
   }, []);
 
   return (
-    <VirtualKeyboard
-      low={low}
-      high={high}
-      active={active}
-      naming={naming}
-      showLabels={showLabels}
-      onPress={onPress}
-      onRelease={onRelease}
-    />
+    <div className="animate-entrar" style={{ animationDelay: '250ms' }}>
+      <NoteBeams low={low} high={high} active={active} />
+      <VirtualKeyboard
+        low={low}
+        high={high}
+        active={active}
+        naming={naming}
+        showLabels={showLabels}
+        onPress={onPress}
+        onRelease={onRelease}
+      />
+    </div>
   );
 }

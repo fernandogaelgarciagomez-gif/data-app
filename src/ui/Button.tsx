@@ -5,11 +5,13 @@ type Variant = 'primary' | 'secondary';
 
 const STYLES: Record<Variant, string> = {
   primary:
-    'bg-primario text-fondo font-medium hover:shadow-[0_0_18px_rgb(51_230_255/0.45)] disabled:opacity-40 disabled:shadow-none',
-  secondary: 'border border-linea text-texto hover:border-primario hover:text-primario disabled:opacity-40',
+    'bg-gradient-to-r from-primario to-secundario text-fondo font-semibold animate-latido hover:brightness-110 hover:-translate-y-0.5 disabled:opacity-40 disabled:animate-none',
+  secondary:
+    'border border-linea bg-superficie/60 text-texto hover:border-primario hover:text-primario hover:shadow-[0_0_14px_rgb(180_108_255/0.3)] disabled:opacity-40',
 };
 
-const BASE = 'inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm transition';
+const BASE =
+  'relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-md px-5 py-2.5 text-sm transition duration-200';
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant };
 

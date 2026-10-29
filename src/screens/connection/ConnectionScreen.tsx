@@ -8,7 +8,7 @@ import { resetChannelCounts, useMidiStore, type MidiStatus } from '../../state/m
 import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
-import { statusColor } from '../../ui/ConnectionBadge';
+import { StatusDot } from '../../ui/ConnectionBadge';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { VelocityMeter } from '../../ui/VelocityMeter';
 
@@ -52,7 +52,7 @@ function StatusPanel() {
   return (
     <Card title="Estado del teclado">
       <div className="flex items-start gap-3">
-        <span className={`mt-1.5 size-3 shrink-0 rounded-full ${statusColor(status)}`} aria-hidden="true" />
+        <StatusDot status={status} className="mt-2 size-3!" />
         <div className="space-y-1" role="status">
           <p className="font-titulo text-lg font-semibold">
             {text.title}
@@ -94,13 +94,36 @@ function LastNotePanel() {
   const naming = useSettingsStore((state) => state.naming);
 
   return (
-    <Card title="Última nota" className="lg:row-span-2">
+    <Card title="Última nota" className="lg:row-span-2" delay={80}>
       <div aria-live="polite" className="sr-only">
         {last ? `Última nota: ${noteName(last.midi, naming)}` : ''}
       </div>
-      <p className="font-datos text-7xl font-medium text-primario" aria-hidden="true">
-        {last ? noteName(last.midi, naming) : '—'}
-      </p>
+      <div className="relative flex h-28 items-center" aria-hidden="true">
+        {last && (
+          <>
+            {/* Anillos de onda en cada nota nueva */}
+            <span
+              key={`onda1-${last.t}`}
+              className="absolute left-16 top-1/2 size-24 rounded-full border-2 border-primario"
+              style={{ animation: 'onda 0.9s ease-out forwards' }}
+            />
+            <span
+              key={`onda2-${last.t}`}
+              className="absolute left-16 top-1/2 size-24 rounded-full border border-secundario"
+              style={{ animation: 'onda 1.2s 0.12s ease-out both' }}
+            />
+          </>
+        )}
+        <div className={last ? 'resplandor relative' : 'relative'}>
+          <p
+            key={last ? `nota-${last.t}` : 'vacia'}
+            className={`font-datos text-7xl font-medium ${last ? 'texto-neon' : 'text-texto-2/40'}`}
+            style={last ? { animation: 'estallido 0.45s ease-out both, brillo-texto 6s linear infinite' } : undefined}
+          >
+            {last ? noteName(last.midi, naming) : '— —'}
+          </p>
+        </div>
+      </div>
       <dl className="mt-6 space-y-4">
         <div>
           <dt className="etiqueta mb-1.5 flex justify-between">
@@ -137,7 +160,7 @@ function ChannelPanel() {
     .sort((a, b) => a - b);
 
   return (
-    <Card title="Canales MIDI">
+    <Card title="Canales MIDI" delay={160}>
       {channels.length === 0 ? (
         <p className="text-sm text-texto-2">
           Aquí verás por qué canal llega cada mensaje. Solo el canal {STUDENT_CHANNEL} cuenta como tus notas.
@@ -179,15 +202,19 @@ function HistoryPanel() {
   const naming = useSettingsStore((state) => state.naming);
 
   return (
-    <Card title="Historial">
+    <Card title="Historial" delay={240}>
       {history.length === 0 ? (
         <p className="text-sm text-texto-2">Todavía no tocas ninguna nota.</p>
       ) : (
         <ol className="flex flex-wrap gap-2">
           {history.map((event, index) => (
             <li
-              key={`${event.t}-${event.midi}-${index}`}
-              className="rounded border border-linea px-2 py-1 font-datos text-sm"
+              key={`${event.t}-${event.midi}`}
+              className={`rounded border px-2 py-1 font-datos text-sm transition-colors ${
+                index === 0
+                  ? 'animate-entrar border-primario bg-primario/15 text-texto shadow-[0_0_12px_rgb(180_108_255/0.4)]'
+                  : 'border-linea text-texto-2'
+              }`}
               title={`${SOURCE_TEXT[event.source]}, fuerza ${event.velocity}`}
             >
               {noteName(event.midi, naming)}
@@ -220,7 +247,7 @@ function Toggle<T extends string | number>({
             type="button"
             aria-pressed={value === option.value}
             onClick={() => onChange(option.value)}
-            className={`flex-1 rounded px-3 py-1.5 text-sm transition ${value === option.value ? 'bg-superficie-2 text-primario' : 'text-texto-2 hover:text-texto'}`}
+            className={`flex-1 rounded px-3 py-1.5 text-sm transition ${value === option.value ? 'bg-gradient-to-r from-primario/25 to-secundario/20 text-texto shadow-[inset_0_0_0_1px_rgb(180_108_255/0.6)]' : 'text-texto-2 hover:text-texto'}`}
           >
             {option.text}
           </button>
@@ -235,7 +262,7 @@ function SettingsPanel() {
   const pcOctave = useKeysStore((state) => state.pcOctave);
 
   return (
-    <Card title="Ajustes">
+    <Card title="Ajustes" delay={320}>
       <div className="grid gap-4 sm:grid-cols-3">
         <Toggle
           label="Nombres"
@@ -283,7 +310,8 @@ export function ConnectionScreen() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="font-titulo text-3xl font-bold">Mi teclado</h1>
+        <p className="etiqueta mb-2">Sistema de entrada · Web MIDI</p>
+        <h1 className="texto-neon font-titulo text-4xl font-bold">Mi teclado</h1>
         <p className="mt-1 text-texto-2">Conecta tu teclado y toca cualquier tecla para probar que todo funciona.</p>
       </header>
 

@@ -1,29 +1,40 @@
 # 15. Diseño visual
 
-**Dirección:** sci-fi oscuro, como la interfaz de una nave o un laboratorio: fondo casi negro, líneas finas, cuadrículas, luces cian y detalles tipo HUD. Inspirado en la estética de ciencia ficción del álbum *DATA* de Tainy como referencia de ambiente; no se copia su portada, logotipo ni tipografía.
+**Dirección:** sci-fi oscuro y **morado neón**, dinámico: nebulosas que se mueven, estrellas, un piso de cuadrícula en perspectiva, líneas de escaneo y paneles tipo HUD con bordes de luz. Inspirado en la estética de ciencia ficción del álbum *DATA* de Tainy como referencia de ambiente; no se copia su portada, logotipo ni tipografía. (Versión 2, 2026-10-29: Fer pidió morado y más movimiento; la versión 1 era cian.)
 
 ## Principios
 1. **La partitura manda:** todo lo demás es secundario y más tenue.
-2. **Luz = información:** el brillo se usa solo para lo que importa ahora (tecla siguiente, nota actual, resultado).
+2. **Luz = información:** el brillo más fuerte se usa para lo que importa ahora (tecla presionada, nota actual, resultado).
 3. **Legible primero:** el efecto sci-fi nunca baja el contraste del texto ni de las notas.
-4. **Movimiento con propósito:** animaciones cortas (150–300 ms); opción "reducir movimiento".
+4. **Siempre vivo, nunca molesto:** el fondo se mueve despacio todo el tiempo; las respuestas a lo que tocas son rápidas (150–450 ms). Con "reducir movimiento" del sistema, todo queda quieto.
 
-## Paleta (tokens)
+## Paleta (tokens, en `src/index.css`)
 | Token | Hex | Uso |
 |---|---|---|
-| `--fondo` | #07090C | Fondo general |
-| `--superficie` | #0E131A | Tarjetas, paneles |
-| `--superficie-2` | #151C26 | Paneles elevados, teclado virtual |
-| `--linea` | #233040 | Bordes, cuadrícula |
-| `--texto` | #E8EEF5 | Texto principal |
-| `--texto-2` | #8A9BB0 | Texto secundario |
-| `--primario` | #33E6FF | Acento principal (cian): botones, cursor, tecla siguiente |
-| `--secundario` | #8C7BFF | Acento secundario (violeta): logros, Bit |
+| `--fondo` | #08050F | Fondo general (negro violáceo) |
+| `--superficie` | #110B1F | Tarjetas, paneles |
+| `--superficie-2` | #1A1130 | Paneles elevados, teclado virtual |
+| `--linea` | #2D2150 | Bordes, cuadrícula |
+| `--texto` | #F0EBFF | Texto principal |
+| `--texto-2` | #A197C9 | Texto secundario |
+| `--primario` | #B46CFF | Acento principal (morado neón): botones, teclas presionadas, haces |
+| `--secundario` | #FF4FD8 | Acento secundario (magenta): degradados, Do central, detalles |
+| `--acento` | #42E8FF | Toque cian: visor y antena de Bit, órbitas |
 | `--ok` | #3DFFA2 | A tiempo ✓ |
 | `--tarde` | #FFC23D | Fuera de tiempo ◷ |
 | `--error` | #FF4D6D | Error ✗ |
-| `--omitida` | #5B6573 | Omitida ○ |
+| `--omitida` | #5E5675 | Omitida ○ |
 Contraste: texto principal sobre fondo ≥ 12:1; todos los colores de estado ≥ 4.5:1 sobre `--superficie`.
+
+## Movimiento
+| Elemento | Efecto |
+|---|---|
+| Fondo | Nebulosas moradas, magenta y cian que se desplazan; estrellas que suben y titilan; piso de cuadrícula que avanza; líneas de escaneo |
+| Cambio de pantalla | Barrido de luz de arriba abajo y entrada del contenido con desenfoque |
+| Tarjetas | Borde de luz que gira, esquinas de mira, entrada escalonada, se elevan al pasar el ratón |
+| Al tocar una nota | Haz de luz que crece sobre la tecla mientras la sostienes y sube flotando al soltarla; la nota aparece con un destello y anillos de onda |
+| Indicador de conexión | Anillo que late (verde conectado, ámbar buscando, rojo con problema) |
+| Inicio | Título con degradado que se desplaza, Bit flotando entre órbitas, ecualizador |
 
 ## Partitura
 - Pentagrama en líneas `--texto` al 85 % sobre `--superficie`; notas en `--texto`.
@@ -43,13 +54,13 @@ Contraste: texto principal sobre fondo ≥ 12:1; todos los colores de estado ≥
 ## Componentes
 | Componente | Estilo |
 |---|---|
-| Botón principal | Fondo `--primario`, texto `--fondo`, esquinas 6 px, brillo suave al pasar el ratón |
+| Botón principal | Degradado `--primario` → `--secundario`, texto `--fondo`, esquinas 6 px, brillo que late |
 | Botón secundario | Borde 1 px `--linea`, texto `--texto` |
-| Tarjeta | `--superficie`, borde 1 px `--linea`, esquinas cortadas (chaflán) en una esquina |
+| Tarjeta | `--superficie` translúcida, borde de luz que gira (morado → magenta), esquina cortada (chaflán) y esquinas de mira abajo |
 | Indicadores (BPM, precisión) | Números en JetBrains Mono con etiqueta pequeña en mayúsculas |
 | Barra de progreso | Segmentada, como batería |
-| Teclado virtual | Teclas blancas gris claro mate, negras grafito; tecla siguiente con borde y halo cian; número de dedo en la tecla |
-| Fondo | Cuadrícula muy tenue (3 % opacidad) y ruido sutil |
+| Teclado virtual | Teclas blancas lavanda mate, negras violeta oscuro; tecla presionada con degradado morado-magenta y halo; escenario de haces de luz encima |
+| Fondo | Ver "Movimiento": nebulosas, estrellas, piso de cuadrícula y líneas de escaneo |
 | Transiciones | Barrido de línea de escaneo al cambiar de pantalla (desactivable) |
 
 ## Sonido de interfaz

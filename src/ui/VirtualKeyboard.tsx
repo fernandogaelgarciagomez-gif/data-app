@@ -12,11 +12,12 @@ type VirtualKeyboardProps = {
   onRelease: (midi: number, t: number) => void;
 };
 
-type KeyLayout = { midi: number; black: boolean; left: number; width: number };
+export type KeyLayout = { midi: number; black: boolean; left: number; width: number };
 
 const BLACK_WIDTH = 0.62; // fracción del ancho de una tecla blanca
 
-function layoutKeys(low: number, high: number): KeyLayout[] {
+/** Posición y ancho de cada tecla, en porcentaje del ancho del teclado. */
+export function layoutKeys(low: number, high: number): KeyLayout[] {
   const whiteCount = Array.from({ length: high - low + 1 }, (_, i) => low + i).filter((m) => !isBlackKey(m)).length;
   const whiteWidth = 100 / whiteCount;
   const keys: KeyLayout[] = [];
@@ -82,37 +83,41 @@ export function VirtualKeyboard({ low, high, active, naming, showLabels, onPress
 
   return (
     <div
-      className="relative h-[clamp(120px,16vw,210px)] w-full touch-none select-none rounded-md border border-linea bg-superficie-2 p-1"
+      className="relative h-[clamp(120px,16vw,210px)] w-full touch-none select-none rounded-b-lg border border-t-0 border-linea bg-superficie-2/90 p-1 shadow-[0_20px_60px_-20px_rgb(180_108_255/0.5)]"
       role="group"
       aria-label="Teclado virtual"
     >
+      {/* Línea de luz sobre las teclas */}
+      <div className="absolute inset-x-0 top-0 z-20 h-[2px] bg-gradient-to-r from-transparent via-primario to-transparent shadow-[0_0_12px_var(--color-primario)]" />
       <div className="relative h-full w-full">
         {keys.map((key) => {
           const pressed = key.midi in active;
           const isC = key.midi % 12 === 0;
           const label = showLabels || isC ? noteName(key.midi, naming, isC) : '';
           const base = key.black
-            ? 'z-10 h-[62%] rounded-b-[3px] border border-black/60'
-            : 'h-full rounded-b-[4px] border-r border-black/25';
+            ? 'z-10 h-[62%] rounded-b-[4px] border border-black/70'
+            : 'h-full rounded-b-[5px] border-r border-[#2d2150]/40';
           const color = pressed
-            ? 'bg-primario shadow-[0_0_16px_rgb(51_230_255/0.7)]'
+            ? `translate-y-[2px] bg-gradient-to-b from-primario to-secundario ${key.black ? 'shadow-[0_0_18px_rgb(255_79_216/0.9)]' : 'shadow-[0_0_22px_rgb(180_108_255/0.85)]'}`
             : key.black
-              ? 'bg-tecla-negra hover:bg-[#28313d]'
-              : 'bg-tecla-blanca hover:bg-white';
+              ? 'bg-gradient-to-b from-[#2a1f45] to-tecla-negra hover:from-[#3a2b60]'
+              : 'bg-gradient-to-b from-[#cfc6ea] to-tecla-blanca hover:to-white';
           return (
             <div
               key={key.midi}
               data-midi={key.midi}
               data-pressed={pressed || undefined}
               aria-hidden="true"
-              className={`absolute top-0 flex cursor-pointer flex-col items-center justify-end pb-1.5 transition-colors duration-75 ${base} ${color}`}
+              className={`absolute top-0 flex cursor-pointer flex-col items-center justify-end pb-1.5 transition-[transform,box-shadow,background-color] duration-75 ${base} ${color}`}
               style={{ left: `${key.left}%`, width: `${key.width}%` }}
               {...handlers(key.midi)}
             >
-              {key.midi === MIDDLE_C && <span className="mb-1 size-1.5 rounded-full bg-primario ring-2 ring-fondo/40" />}
+              {key.midi === MIDDLE_C && (
+                <span className="mb-1 size-1.5 rounded-full bg-secundario shadow-[0_0_8px_var(--color-secundario)]" />
+              )}
               {label && !key.black && (
                 <span
-                  className={`font-datos text-[clamp(7px,0.75vw,11px)] leading-none ${pressed ? 'text-fondo' : isC ? 'text-[#3a4656]' : 'text-[#6b7888]'}`}
+                  className={`font-datos text-[clamp(7px,0.75vw,11px)] leading-none ${pressed ? 'font-bold text-fondo' : isC ? 'text-[#4a3d6e]' : 'text-[#7d72a0]'}`}
                 >
                   {label}
                 </span>

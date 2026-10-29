@@ -40,3 +40,4 @@
 | 2026-10-29 | Fuentes tipográficas instaladas como paquetes (`@fontsource`), no desde Google Fonts | La app debe funcionar sin internet |
 | 2026-10-29 | El acceso MIDI se pide en la pantalla "Mi teclado"; al abrir la app solo se conecta si ya había permiso | No mostrar el aviso de permisos del navegador sin explicar para qué es |
 | 2026-10-29 | Los PDF de `referencias/` no se suben al repositorio | Son libros con derechos de autor, solo para uso personal |
+| 2026-10-29 | Diseño visual versión 2: morado neón en lugar de cian, con fondo animado, haces de luz al tocar y mucho más movimiento | Pedido de Fer: la primera versión no le gustó |
