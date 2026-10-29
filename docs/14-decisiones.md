@@ -74,5 +74,7 @@
 | 2026-10-29 | En los pasos con partitura de una lección no hay velocidad, manos ni tramo: se aprueba al tempo, con la mano y el mínimo del paso | El paso define qué se califica; las herramientas siguen en Partituras |
 | 2026-10-29 | Narración con `speechSynthesis` mientras no haya audios de Piper; encendida por defecto | Ya se oye la voz de Bit sin descargar programas ni voces |
 | 2026-10-29 | Pestañas Lecciones y Progreso; las 8 pestañas se compactan y el perfil se muestra solo con su avatar | Que todo quepa en una laptop de 1366 px |
-| 2026-10-29 | El paso `oido` se puede saltar hasta que existan las herramientas de oído (semana 7) | Ninguna lección de las Unidades 1–6 lo usa todavía |
+| 2026-10-29 | El paso `oido` se programó en la semana 5 y no en la 7 | La lección 8.4 lo necesita para ser jugable |
+| 2026-10-29 | La cucaracha, Can-can y Aura Lee se reemplazan por El son de Bit y el Vals de las terceras, propias, hasta verificar sus melodías | No se encontró una fuente confiable nota por nota; misma regla que con Los pollitos dicen |
+| 2026-10-29 | Notas dobles en el generador con `+` (`C4+E4/h`) y barras automáticas de corcheas en el visor (`autoBeam`) | Las Unidades 7 y 8 necesitan corcheas legibles y notas dobles |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

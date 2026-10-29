@@ -1,0 +1,57 @@
+{
+  "id": "u08-l04",
+  "unidad": 8,
+  "titulo": "Intervalos de oído",
+  "duracionMin": 15,
+  "objetivos": [
+    "Reconocer de oído la segunda, la tercera, la quinta y la octava",
+    "Tocar el Vals de las terceras"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Los músicos reconocen los intervalos con el oído. Un truco es recordar canciones. Cumpleaños feliz empieza con una segunda. La marcha de La guerra de las galaxias salta una quinta."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Bit va a tocar dos notas, una después de otra. Tú eliges la distancia. Si dudas, pulsa Otra vez. Puedes cantar las notas en voz baja."
+    },
+    {
+      "tipo": "oido",
+      "titulo": "Segunda, tercera, quinta u octava",
+      "modo": "intervalo",
+      "opciones": ["2M", "3M", "5J", "8J"],
+      "rondas": 10
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Buen oído! Ahora la canción de la unidad: el **Vals de las terceras**. La mano derecha toca terceras todo el tiempo y al final una quinta. Cuenta en tres."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "vals-de-las-terceras.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "vals-de-las-terceras.musicxml",
+      "tempo": 72,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/intervalos-en-canciones.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la Unidad 8! Mira detrás de mí: ahora dejo una estela de luz al caminar. En la Unidad 9 vas a tocar tres notas juntas."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u09-l01"
+}

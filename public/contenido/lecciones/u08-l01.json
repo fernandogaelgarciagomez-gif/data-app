@@ -1,0 +1,65 @@
+{
+  "id": "u08-l01",
+  "unidad": 8,
+  "titulo": "Qué es un intervalo",
+  "duracionMin": 12,
+  "objetivos": [
+    "Entender qué es un intervalo",
+    "Contar intervalos en el teclado y en el pentagrama"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Un **intervalo** es la distancia entre dos notas. Para medirlo, cuenta las notas de una a la otra, contando las dos. De Do a Mi: Do, Re, Mi. Son tres notas, así que es una **tercera**."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca el Do central y luego la nota una tercera arriba.",
+      "esperado": ["C4", "E4"],
+      "pista": "Cuenta tres teclas blancas: Do, Re, Mi."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Los intervalos se nombran con números: segunda, tercera, cuarta, quinta, sexta, séptima y octava. De Do a Sol hay cinco notas: es una **quinta**. De Do al siguiente Do es una **octava**.",
+      "imagen": "intervalos-do.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca el Do central y luego la nota que está a una quinta.",
+      "esperado": ["C4", "G4"],
+      "pista": "Do, Re, Mi, Fa, Sol."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "En el pentagrama también se cuentan. De una línea al espacio de arriba hay una segunda. De línea a línea vecina es una tercera.",
+      "imagen": "intervalos-pentagrama.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué intervalo hay entre estas dos notas?",
+      "opciones": ["Tercera", "Segunda", "Quinta"],
+      "correcta": 0,
+      "pentagrama": { "clave": "sol", "notas": ["E4/h", "G4/h"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Y entre estas?",
+      "opciones": ["Quinta", "Cuarta", "Sexta"],
+      "correcta": 0,
+      "pentagrama": { "clave": "sol", "notas": ["D4/h", "A4/h"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Y entre estas?",
+      "opciones": ["Octava", "Séptima", "Quinta"],
+      "correcta": 0,
+      "pentagrama": { "clave": "sol", "notas": ["C4/h", "C5/h"] }
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya sabes medir distancias! En la siguiente lección vas a tocar dos notas al mismo tiempo."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u08-l02"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "u07-l03",
+  "unidad": 7,
+  "titulo": "Tempo y metrónomo",
+  "duracionMin": 13,
+  "objetivos": [
+    "Saber qué es el tempo",
+    "Conocer las palabras Adagio, Andante, Moderato y Allegro",
+    "Tocar la misma pieza a tres tempos"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "El **tempo** es la velocidad del pulso. Se mide en pulsos por minuto. Sesenta pulsos por minuto es un pulso cada segundo. Escucha el metrónomo a sesenta.",
+      "metronomo": 60
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora a cien pulsos por minuto. Es más rápido, pero el pulso sigue igual de parejo. Ese es el trabajo del **metrónomo**. Marca un pulso que no se adelanta ni se atrasa.",
+      "metronomo": 100
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Muchas partituras dicen el tempo con palabras en italiano. **Adagio** es lento. **Andante** es al paso de alguien que camina. **Moderato** es moderado. **Allegro** es rápido y alegre."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Cuál de estas palabras indica el tempo más rápido?",
+      "opciones": ["Allegro", "Andante", "Adagio"],
+      "correcta": 0
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Andante quiere decir…",
+      "opciones": ["Al paso de alguien que camina", "Muy rápido", "Muy lento"],
+      "correcta": 0
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Vamos a tocar la misma melodía a tres tempos. Primero Adagio, a sesenta. Luego Andante, a setenta y seis. Al final Moderato, a noventa. Las notas no cambian, solo la velocidad."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u07-l02-melodia-puntillo.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u07-l02-melodia-puntillo.musicxml",
+      "tempo": 76,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u07-l02-melodia-puntillo.musicxml",
+      "tempo": 90,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Un consejo de Bit: aprende lento y sube el tempo poco a poco. En Partituras puedes bajar la velocidad y subirla sola. En la siguiente lección conocerás la síncopa."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u07-l04"
+}

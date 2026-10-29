@@ -134,6 +134,31 @@ export function pruebaloNoteOn(
   return { state, outcome: 'ignored' };
 }
 
+/** Intervalos del entrenamiento de oído, en semitonos. */
+export const INTERVALS: Record<string, { semitones: number; name: string }> = {
+  '2m': { semitones: 1, name: 'segunda menor' },
+  '2M': { semitones: 2, name: 'segunda mayor' },
+  '3m': { semitones: 3, name: 'tercera menor' },
+  '3M': { semitones: 4, name: 'tercera mayor' },
+  '4J': { semitones: 5, name: 'cuarta justa' },
+  '5J': { semitones: 7, name: 'quinta justa' },
+  '6M': { semitones: 9, name: 'sexta mayor' },
+  '8J': { semitones: 12, name: 'octava' },
+};
+
+/** Una ronda de oído: una nota de Do4 a Sol4 y un intervalo de las opciones, hacia arriba. */
+export function earRound(options: string[], random: () => number = Math.random): { root: number; code: string; top: number } {
+  const roots = [60, 62, 64, 65, 67];
+  const root = roots[Math.floor(random() * roots.length)];
+  const code = options[Math.floor(random() * options.length)];
+  return { root, code, top: root + (INTERVALS[code]?.semitones ?? 0) };
+}
+
+/** Aciertos necesarios en un paso de oído: los del paso o el 80 % de las rondas. */
+export function earGoal(rounds: number, goal?: number): number {
+  return goal ?? Math.ceil(rounds * 0.8);
+}
+
 const NATURALS = new Set([0, 2, 4, 5, 7, 9, 11]);
 
 /** Teclas blancas del rango, para el juego de lectura. */

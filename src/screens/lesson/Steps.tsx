@@ -2,10 +2,15 @@
 // con ScorePractice. Cada paso llama a onComplete cuando el alumno lo resolvió.
 import { useEffect, useRef, useState } from 'react';
 import { startClock, stopClock } from '../../audio/clock';
+import { playNote } from '../../audio/output';
+import { unlockAudio } from '../../audio/piano';
 import { narrate, stopNarration } from '../../audio/narration';
 import { loadText, type Step } from '../../lessons/content';
 import {
   createPruebalo,
+  earGoal,
+  earRound,
+  INTERVALS,
   matchesSpec,
   nextReadingNote,
   parseSpec,
@@ -238,13 +243,106 @@ export function CapsuleStep({ step, onComplete }: StepProps<'capsula'>) {
   );
 }
 
-/** El entrenamiento de oído llega con las herramientas (semana 7). */
-export function PendingStep({ onComplete }: { onComplete: () => void }) {
-  useEffect(() => onComplete(), []);
+const NOTE_MS = 650;
+
+/** Toca las dos notas del intervalo, una después de otra. */
+function playInterval(root: number, top: number): void {
+  void unlockAudio().then(() => {
+    playNote(root, 85, true);
+    window.setTimeout(() => playNote(root, 0, false), NOTE_MS);
+    window.setTimeout(() => playNote(top, 85, true), NOTE_MS + 100);
+    window.setTimeout(() => playNote(top, 0, false), NOTE_MS * 2 + 100);
+  });
+}
+
+/** Entrenamiento de oído: la app toca un intervalo y el alumno elige cuál fue. */
+export function EarStep({ step, done, onComplete }: StepProps<'oido'>) {
+  const goal = earGoal(step.rondas, step.aciertos);
+  const [round, setRound] = useState(() => earRound(step.opciones));
+  const [count, setCount] = useState(0);
+  const [hits, setHits] = useState(0);
+  const [answer, setAnswer] = useState<string | null>(null);
+  const finished = count >= step.rondas;
+  const passed = hits >= goal;
+
+  const choose = (code: string) => {
+    if (answer || finished) return;
+    setAnswer(code);
+    const nextHits = hits + (code === round.code ? 1 : 0);
+    setHits(nextHits);
+    window.setTimeout(() => {
+      const nextCount = count + 1;
+      setCount(nextCount);
+      setAnswer(null);
+      if (nextCount >= step.rondas) {
+        if (nextHits >= goal) onComplete();
+        return;
+      }
+      const next = earRound(step.opciones);
+      setRound(next);
+      playInterval(next.root, next.top);
+    }, 1100);
+  };
+
+  const restart = () => {
+    const first = earRound(step.opciones);
+    setRound(first);
+    setCount(0);
+    setHits(0);
+    setAnswer(null);
+    playInterval(first.root, first.top);
+  };
+
   return (
-    <div className="space-y-3">
-      <p className="etiqueta">Entrenamiento de oído</p>
-      <p className="text-texto-2">Este tipo de paso llega con las herramientas de la semana 7. Por ahora puedes seguir.</p>
+    <div className="space-y-5">
+      <p className="etiqueta">{step.titulo ?? 'Entrenamiento de oído'}</p>
+      <p className="text-texto-2">
+        Escucha dos notas y elige la distancia entre ellas. Necesitas {goal} de {step.rondas}.
+      </p>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button onClick={() => playInterval(round.root, round.top)} disabled={finished}>
+          🔊 {count === 0 && !answer ? 'Escuchar' : 'Otra vez'}
+        </Button>
+        <span className="font-datos text-sm">
+          Ronda {Math.min(count + 1, step.rondas)} de {step.rondas} · aciertos {hits}
+        </span>
+      </div>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {step.opciones.map((code) => {
+          const state = answer === null ? 'idle' : code === round.code ? 'right' : code === answer ? 'wrong' : 'idle';
+          return (
+            <button
+              key={code}
+              type="button"
+              disabled={finished}
+              onClick={() => choose(code)}
+              className={`rounded-md border px-4 py-3 text-left transition disabled:opacity-50 ${
+                state === 'right'
+                  ? 'border-ok bg-ok/15 text-ok'
+                  : state === 'wrong'
+                    ? 'border-error/60 bg-error/10 text-error'
+                    : 'border-linea bg-superficie/60 hover:border-primario hover:text-primario'
+              }`}
+            >
+              {INTERVALS[code]?.name ?? code}
+            </button>
+          );
+        })}
+      </div>
+      <div className="min-h-8" aria-live="polite">
+        {done || (finished && passed) ? (
+          <Done text={`¡Oído fino! ${hits} de ${step.rondas}.`} />
+        ) : finished ? (
+          <p className="text-tarde">
+            {hits} de {step.rondas}. Casi. Vamos otra vez, sin prisa.{' '}
+            <button type="button" className="text-primario hover:underline" onClick={restart}>
+              Repetir
+            </button>
+          </p>
+        ) : (
+          answer && (answer === round.code ? <p className="text-ok">¡Bien!</p> : <p className="text-tarde">Era una {INTERVALS[round.code]?.name}.</p>)
+        )}
+      </div>
     </div>
   );
 }

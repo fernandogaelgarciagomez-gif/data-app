@@ -376,5 +376,86 @@
     "unidad": 6,
     "tipo": "cancion",
     "tempo": 72
+  },
+  {
+    "id": "u07-l01-corcheas",
+    "archivo": "u07-l01-corcheas.musicxml",
+    "titulo": "Corcheas",
+    "compositor": "Data",
+    "unidad": 7,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u07-l01-melodia-corcheas",
+    "archivo": "u07-l01-melodia-corcheas.musicxml",
+    "titulo": "Escalera rápida",
+    "compositor": "Data",
+    "unidad": 7,
+    "tipo": "ejercicio",
+    "tempo": 66
+  },
+  {
+    "id": "u07-l02-puntillo",
+    "archivo": "u07-l02-puntillo.musicxml",
+    "titulo": "Negra con puntillo",
+    "compositor": "Data",
+    "unidad": 7,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u07-l02-melodia-puntillo",
+    "archivo": "u07-l02-melodia-puntillo.musicxml",
+    "titulo": "Paso con puntillo",
+    "compositor": "Data",
+    "unidad": 7,
+    "tipo": "ejercicio",
+    "tempo": 66
+  },
+  {
+    "id": "u07-l04-sincopa",
+    "archivo": "u07-l04-sincopa.musicxml",
+    "titulo": "Síncopa",
+    "compositor": "Data",
+    "unidad": 7,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "son-de-bit",
+    "archivo": "son-de-bit.musicxml",
+    "titulo": "El son de Bit",
+    "compositor": "Data",
+    "unidad": 7,
+    "tipo": "cancion",
+    "tempo": 80
+  },
+  {
+    "id": "u08-l02-notas-dobles",
+    "archivo": "u08-l02-notas-dobles.musicxml",
+    "titulo": "Notas dobles con la derecha",
+    "compositor": "Data",
+    "unidad": 8,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u08-l03-notas-dobles-izq",
+    "archivo": "u08-l03-notas-dobles-izq.musicxml",
+    "titulo": "Notas dobles con la izquierda",
+    "compositor": "Data",
+    "unidad": 8,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "vals-de-las-terceras",
+    "archivo": "vals-de-las-terceras.musicxml",
+    "titulo": "Vals de las terceras",
+    "compositor": "Data",
+    "unidad": 8,
+    "tipo": "cancion",
+    "tempo": 72
   }
 ]

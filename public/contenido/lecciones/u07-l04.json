@@ -1,0 +1,66 @@
+{
+  "id": "u07-l04",
+  "unidad": 7,
+  "titulo": "La síncopa",
+  "duracionMin": 15,
+  "objetivos": [
+    "Reconocer la síncopa",
+    "Tocar el ritmo corchea, negra, corchea",
+    "Tocar El son de Bit a dos manos"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Normalmente las notas empiezan en los números. A veces una nota empieza en la y. Y sigue sonando sobre el número siguiente. Eso se llama **síncopa**. Hace que la música baile."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El ritmo sincopado más común es corchea, negra, corchea. Cuenta así: uno, y, dos, y. Toca en el uno, en la primera y y en la segunda y. En el dos no tocas: la negra sigue sonando.",
+      "imagen": "sincopa.svg",
+      "metronomo": 60
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En la síncopa corchea, negra, corchea, ¿en qué número no tocas una nota nueva?",
+      "opciones": ["En el dos", "En el uno", "En ninguno"],
+      "correcta": 0
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u07-l04-sincopa.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora la canción de la unidad: **El son de Bit**. La mano derecha toca la síncopa en la posición de Do. La izquierda toca notas largas: Do, Sol y Fa."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "son-de-bit.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "son-de-bit.musicxml",
+      "tempo": 80,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/son-y-huapango.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la Unidad 7! Mira mis botas: ahora se encienden al ritmo. En la Unidad 8 vas a medir distancias entre notas."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u08-l01"
+}

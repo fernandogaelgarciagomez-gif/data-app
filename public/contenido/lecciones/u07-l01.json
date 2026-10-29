@@ -1,0 +1,67 @@
+{
+  "id": "u07-l01",
+  "unidad": 7,
+  "titulo": "La corchea",
+  "duracionMin": 12,
+  "objetivos": [
+    "Reconocer la corchea",
+    "Contar uno y dos y",
+    "Tocar ritmos y melodías con corcheas"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Hasta ahora la nota más rápida era la negra: un tiempo. Hoy conoces una nota que dura la mitad. Se llama **corchea**. Es una negra con una banderita en la plica.",
+      "imagen": "corchea.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Dos corcheas caben en un tiempo. Por eso suelen ir unidas con una barra. Para contarlas, di y entre los números. Así: uno y, dos y, tres y, cuatro y.",
+      "imagen": "corcheas-barra.svg",
+      "metronomo": 60
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Cuántas corcheas caben en una negra?",
+      "opciones": ["Dos", "Una", "Cuatro"],
+      "correcta": 0
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Vamos a tocar ritmos con el Do central. Las negras van en los números. Las corcheas van en el número y en la y. Cuenta en voz alta mientras tocas."
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u07-l01-corcheas.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora con melodía. Pon la mano en la posición de Do. Las corcheas suben rápido y la blanca descansa."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u07-l01-melodia-corcheas.musicxml",
+      "tempo": 66,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u07-l01-melodia-corcheas.musicxml",
+      "tempo": 66,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya tocas notas más rápidas! En la siguiente lección verás qué hace un puntito junto a una nota."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u07-l02"
+}

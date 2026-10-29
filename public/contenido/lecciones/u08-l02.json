@@ -1,0 +1,64 @@
+{
+  "id": "u08-l02",
+  "unidad": 8,
+  "titulo": "De la segunda a la quinta",
+  "duracionMin": 13,
+  "objetivos": [
+    "Distinguir intervalos melódicos y armónicos",
+    "Tocar notas dobles con la mano derecha"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Si tocas las dos notas una después de otra, el intervalo es **melódico**. Si las tocas al mismo tiempo, es **armónico**. En la partitura, las notas armónicas se escriben una encima de la otra.",
+      "imagen": "melodico-armonico.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca Do y Mi al mismo tiempo. Usa los dedos 1 y 3 de la derecha.",
+      "acorde": ["C4", "E4"],
+      "pista": "Baja los dos dedos juntos, como si fueran uno."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora una segunda armónica: Do y Re juntos, con los dedos 1 y 2.",
+      "acorde": ["C4", "D4"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Una cuarta: Do y Fa juntos, con los dedos 1 y 4.",
+      "acorde": ["C4", "F4"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Y una quinta: Do y Sol juntos, con los dedos 1 y 5.",
+      "acorde": ["C4", "G4"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Escucha la diferencia. La segunda suena apretada. La tercera suena dulce. La quinta suena abierta y fuerte. Cada intervalo tiene su color."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u08-l02-notas-dobles.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u08-l02-notas-dobles.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Tu mano derecha ya toca dos notas a la vez! En la siguiente lección conocerás los intervalos grandes: sexta, séptima y octava."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u08-l03"
+}

@@ -11,7 +11,7 @@ import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Stars } from '../score/ResultsPanel';
 import { ScorePractice } from '../score/ScorePractice';
-import { CapsuleStep, ExplanationStep, PendingStep, PruebaloStep, QuizStep, ReadingStep } from './Steps';
+import { CapsuleStep, EarStep, ExplanationStep, PruebaloStep, QuizStep, ReadingStep } from './Steps';
 
 const HANDS: Record<string, Hands> = { der: 'right', izq: 'left', ambas: 'both' };
 
@@ -226,7 +226,7 @@ export function LessonScreen() {
             {step.tipo === 'quiz' && <QuizStep step={step} done={done} onComplete={markDone} />}
             {step.tipo === 'lectura' && <ReadingStep step={step} done={done} onComplete={markDone} />}
             {step.tipo === 'capsula' && <CapsuleStep step={step} done={done} onComplete={markDone} />}
-            {step.tipo === 'oido' && <PendingStep onComplete={markDone} />}
+            {step.tipo === 'oido' && <EarStep step={step} done={done} onComplete={markDone} />}
           </div>
         </div>
       </section>

@@ -23,7 +23,7 @@ export type Step =
   | { tipo: 'ejercicio' | 'cancion'; partitura: string; tempo: number; modo: 'espera' | 'tiempo'; manos?: 'der' | 'izq' | 'ambas'; minimo?: number; repaso?: boolean }
   | { tipo: 'ritmo'; partitura: string; tecla: string; tempo: number; minimo?: number; repaso?: boolean }
   | { tipo: 'lectura'; rango: [string, string]; clave: 'sol' | 'fa' | 'ninguna'; aciertos: number; titulo?: string; repaso?: boolean }
-  | { tipo: 'oido'; modo: string; opciones: string[]; rondas: number; repaso?: boolean }
+  | { tipo: 'oido'; modo: 'intervalo'; opciones: string[]; rondas: number; aciertos?: number; titulo?: string; repaso?: boolean }
   | { tipo: 'capsula'; markdown: string; repaso?: boolean };
 
 export type Lesson = {

@@ -1,0 +1,61 @@
+{
+  "id": "u08-l03",
+  "unidad": 8,
+  "titulo": "Sexta, séptima y octava",
+  "duracionMin": 12,
+  "objetivos": [
+    "Conocer los intervalos de sexta, séptima y octava",
+    "Tocar notas dobles con la mano izquierda"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Los intervalos grandes necesitan abrir la mano. De Do a La es una **sexta**. De Do a Si es una **séptima**. De Do al siguiente Do es una **octava**: la misma nota, más aguda."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Con la izquierda, toca juntos el Do y el La bajo el Do central.",
+      "acorde": ["C3", "A3"],
+      "pista": "Meñique en Do y pulgar en La. Abre un poco la mano."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora una octava con la izquierda: dos Do juntos, meñique y pulgar.",
+      "acorde": ["C2", "C3"],
+      "pista": "El Do de abajo es el primero de tu teclado."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué intervalo hay entre estas notas?",
+      "opciones": ["Sexta", "Séptima", "Quinta"],
+      "correcta": 0,
+      "pentagrama": { "clave": "fa", "notas": ["C3/h", "A3/h"] }
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La séptima suena tensa, como si quisiera llegar a la octava. La octava suena tan unida que parece una sola nota. Por eso las dos notas se llaman igual."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u08-l03-notas-dobles-izq.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u08-l03-notas-dobles-izq.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya conoces todos los intervalos hasta la octava! En la siguiente lección vas a reconocerlos solo con el oído."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u08-l04"
+}

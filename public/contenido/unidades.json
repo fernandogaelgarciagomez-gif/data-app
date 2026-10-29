@@ -34,5 +34,17 @@
     "titulo": "Sol mayor y transporte",
     "lecciones": ["u06-l01", "u06-l02", "u06-l03", "u06-l04"],
     "icono": "sol-mayor"
+  },
+  {
+    "id": 7,
+    "titulo": "Corcheas y puntillos",
+    "lecciones": ["u07-l01", "u07-l02", "u07-l03", "u07-l04"],
+    "icono": "corchea"
+  },
+  {
+    "id": 8,
+    "titulo": "Intervalos",
+    "lecciones": ["u08-l01", "u08-l02", "u08-l03", "u08-l04"],
+    "icono": "intervalo"
   }
 ]

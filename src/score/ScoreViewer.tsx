@@ -107,6 +107,8 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       drawComposer: false,
       drawCredits: false,
       drawPartNames: false,
+      // Las partituras del contenido no traen barras: OSMD une las corcheas por tiempo
+      autoBeam: true,
       defaultFontFamily: 'Space Grotesk',
       defaultColorMusic: INK,
       defaultColorLabel: INK,

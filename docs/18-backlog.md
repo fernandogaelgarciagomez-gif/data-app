@@ -8,16 +8,17 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] **Descargar e instalar Python 3.11.** Descargado el 2026-10-28 desde python.org, con firma y SHA256 verificados. Fer lo instaló con doble clic el 2026-10-29. La instalación silenciosa que lanzó Claude había fallado con el error 0x80070003.
 - [x] Instalar pnpm: 12.16.1, el 2026-10-29.
 
-### Contenido de las Unidades 1–6
-- [ ] Fer prueba las 24 lecciones en el teclado con `revision/guion-lecciones.md` y anota dudas.
-- [ ] Abrir las 42 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
+### Contenido de las Unidades 1–8
+- [ ] Fer prueba las 32 lecciones en el teclado con `revision/guion-lecciones.md` y anota dudas.
+- [ ] Abrir las 51 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
 - [ ] Ajustar los límites de fuerza (suave ≤ 55, fuerte ≥ 85) con el PSR-E383.
 - [ ] Verificar la melodía de "Los pollitos dicen" y si cabe en Do–Sol; si sí, agregarla a la Unidad 2.
 - [ ] Revisar las decisiones nuevas: canción y cápsula solo al final de cada unidad, y los campos nuevos de lección (`06-modelo-de-datos.md`).
 - [ ] Decidir con el maestro dónde va la Canción de cuna de Brahms (no cabe en la posición de Do).
 - [ ] Transcribir un ejercicio de Beyer Op. 101 desde una edición de dominio público (IMSLP) para la lección 4.4.
 - [ ] Revisar con el maestro la versión simplificada del Minueto en Sol y su digitación (Unidad 6).
-- [ ] Hacer las 56 imágenes SVG (lista en `revision/guion-lecciones.md`).
+- [ ] Verificar las melodías de La cucaracha, Can-can y Aura Lee con el maestro y escribirlas (Unidades 7 y 8).
+- [ ] Hacer las 63 imágenes SVG (lista en `revision/guion-lecciones.md`).
 - [ ] Hacer los 4 videos de manos: postura, mano curva, posición de Do y legato.
 - [ ] Revisión del maestro de música.
 
@@ -59,7 +60,8 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Cuentas con Supabase y sincronización. *Falta que Fer cree el proyecto y pase las llaves a `.env.local`.*
 - [x] Logros, racha y evolución de Bit en 2D (2026-10-29).
 - [x] Narración con `speechSynthesis` (2026-10-29). Los audios de Piper quedan pendientes.
-- [ ] Contenido: Unidades 7–8.
+- [x] Contenido: borrador de las Unidades 7–8, con 8 lecciones, 9 partituras y 2 cápsulas (2026-10-29). Las canciones son propias hasta verificar las del temario.
+- [x] Paso de oído (intervalos) y notas dobles en el generador de partituras (2026-10-29).
 
 ## Semana 6
 - [ ] Importar MusicXML y MIDI.

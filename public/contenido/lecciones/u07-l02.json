@@ -1,0 +1,67 @@
+{
+  "id": "u07-l02",
+  "unidad": 7,
+  "titulo": "Negra con puntillo",
+  "duracionMin": 12,
+  "objetivos": [
+    "Entender qué hace el puntillo",
+    "Tocar el ritmo de negra con puntillo y corchea"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Un puntito a la derecha de una nota se llama **puntillo**. El puntillo le suma la mitad de lo que ya dura. Ya lo conoces de la blanca con puntillo: dos tiempos más uno."
+    },
+    {
+      "tipo": "quiz",
+      "repaso": true,
+      "pregunta": "¿Cuántos tiempos dura una blanca con puntillo?",
+      "opciones": ["Tres", "Dos", "Cuatro"],
+      "correcta": 0
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La negra dura un tiempo. Con puntillo dura un tiempo y medio. Casi siempre la sigue una corchea, que completa los dos tiempos. Se cuenta así: uno, dos y.",
+      "imagen": "negra-puntillo.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Negra con puntillo más corchea, ¿cuántos tiempos suman?",
+      "opciones": ["Dos", "Uno y medio", "Tres"],
+      "correcta": 0
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u07-l02-puntillo.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Fíjate cómo el puntillo hace que la música se balancee. La nota larga empuja a la corta. Ahora tócalo con melodía, en la posición de Do."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u07-l02-melodia-puntillo.musicxml",
+      "tempo": 66,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u07-l02-melodia-puntillo.musicxml",
+      "tempo": 66,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Muy bien! En la siguiente lección tocarás una pieza lenta, a paso normal y rápida."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u07-l03"
+}

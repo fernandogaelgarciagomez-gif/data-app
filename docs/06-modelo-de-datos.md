@@ -42,7 +42,7 @@ Lecciones = archivos del proyecto (JSON + MusicXML + Markdown). Datos del usuari
 }
 ```
 
-Tipos adicionales: `oido` (`{ "modo": "intervalo", "opciones": ["2M","3M","5J","8J"], "rondas": 10 }`), `lectura` (`{ "rango": ["C4","G4"], "clave": "sol", "aciertos": 10 }`), `ritmo` (`{ "partitura": "...", "tecla": "C4" }`).
+Tipos adicionales: `oido` (`{ "modo": "intervalo", "opciones": ["2M","3M","5J","8J"], "rondas": 10, "aciertos": 8, "titulo": "…" }`; `aciertos` es opcional y vale el 80 % de las rondas; códigos `2m 2M 3m 3M 4J 5J 6M 8J`; la app toca el intervalo hacia arriba desde una nota de Do4 a Sol4), `lectura` (`{ "rango": ["C4","G4"], "clave": "sol", "aciertos": 10 }`), `ritmo` (`{ "partitura": "...", "tecla": "C4" }`).
 
 ### Campos de cada paso
 | Tipo | Campos (`?` = opcional) |

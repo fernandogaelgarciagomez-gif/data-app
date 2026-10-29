@@ -91,6 +91,10 @@ for (const u of unidades) {
           revisarNotas(id, p.rango);
           md.push(`${i + 1}. **${p.titulo ?? 'Lectura'}:** ${p.clave === 'ninguna' ? 'Bit dice un nombre de nota y la buscas en cualquier octava' : `notas al azar en clave de ${p.clave}`}, de ${lista(p.rango)}; ${p.aciertos} aciertos seguidos`);
           break;
+        case 'oido':
+          if (!p.opciones?.length || !(p.rondas > 0)) problemas.push(`${id}: el paso de oído necesita opciones y rondas`);
+          md.push(`${i + 1}. **${p.titulo ?? 'Oído'}:** la app toca un intervalo y el alumno elige entre ${p.opciones.join(', ')}; ${p.rondas} rondas, mínimo ${p.aciertos ?? Math.ceil(p.rondas * 0.8)} aciertos`);
+          break;
         case 'capsula': {
           if (!existsSync(join(dir, p.markdown))) { problemas.push(`${id}: falta ${p.markdown}`); break; }
           const texto = leer(p.markdown).replace(/^#.*\n/, '');

@@ -3,7 +3,7 @@
 //
 // Formato de cada nota (separadas por espacios, "|" separa compases y solo sirve para leer):
 //   [(]NOTA[/FIGURA][@DEDO][~][>][)]
-//   NOTA    C4, F#4, Bb3, Fn4 (becuadro) o r (silencio)
+//   NOTA    C4, F#4, Bb3, Fn4 (becuadro) o r (silencio); notas dobles con "+": C4+E4/h
 //   FIGURA  w redonda, h blanca, q negra (por defecto), 8 corchea; con "." lleva puntillo (h.)
 //   @DEDO   digitación explícita (si no, se usa la posición de Do de cada mano)
 //   ~       ligadura de valor con la nota siguiente
@@ -37,14 +37,21 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function leerNotas(texto, titulo) {
   return texto.replace(/\|/g, ' ').trim().split(/\s+/).map((token) => {
-    const m = /^(\()?(r|[A-G][#bn]?\d)(?:\/(w|h|q|8)(\.)?)?(?:@(\d))?(~)?(>)?(\))?$/.exec(token);
+    const m = /^(\()?(r|[A-G][#bn]?\d(?:\+[A-G][#bn]?\d)*)(?:\/(w|h|q|8)(\.)?)?(?:@(\d))?(~)?(>)?(\))?$/.exec(token);
     if (!m) throw new Error(`${titulo}: nota inválida "${token}"`);
-    const [, abre, nota, fig = 'q', punto, dedo, liga, acento, cierra] = m;
+    const [, abre, notas, fig = 'q', punto, dedo, liga, acento, cierra] = m;
     const [base, tipo] = FIGURAS[fig];
-    const nombre = nota === 'r' ? null : /^([A-G])([#bn]?)(\d)$/.exec(nota);
+    const altura = (texto) => {
+      const partes = /^([A-G])([#bn]?)(\d)$/.exec(texto);
+      return { nota: `${partes[1]}${partes[2] === 'n' ? '' : partes[2]}${partes[3]}`, step: partes[1], alter: partes[2] || '', octave: partes[3] };
+    };
+    const [nota, ...juntas] = notas.split('+');
+    const nombre = nota === 'r' ? null : altura(nota);
     return {
-      nota: nombre ? `${nombre[1]}${nombre[2] === 'n' ? '' : nombre[2]}${nombre[3]}` : null,
-      step: nombre?.[1], alter: nombre?.[2] || '', octave: nombre?.[3],
+      nota: nombre?.nota ?? null,
+      step: nombre?.step, alter: nombre?.alter ?? '', octave: nombre?.octave,
+      // Las demás notas de una nota doble suenan al mismo tiempo (<chord/> en MusicXML)
+      acorde: juntas.map(altura),
       dur: punto ? base * 1.5 : base, tipo, punto: Boolean(punto),
       dedo: dedo ? Number(dedo) : undefined, liga: Boolean(liga), acento: Boolean(acento),
       abreLigadura: Boolean(abre), cierraLigadura: Boolean(cierra),
@@ -68,6 +75,7 @@ function notaXml(n, { divisiones, voz, pentagrama, mapaDedos, ligadoAntes, mostr
   const duracion = n.dur * divisiones;
   const dedo = n.nota ? (n.dedo ?? mapaDedos?.[n.nota]) : undefined;
   const lineas = ['      <note>'];
+  if (n.esAcorde) lineas.push('        <chord/>');
   if (n.nota) {
     const alter = n.alter && n.alter !== 'n' ? `<alter>${ALTERACION[n.alter][0]}</alter>` : '';
     lineas.push(`        <pitch><step>${n.step}</step>${alter}<octave>${n.octave}</octave></pitch>`);
@@ -141,7 +149,11 @@ function score(def) {
       if (m > 0) partes.push(`      <backup><duration>${tiemposPorCompas * divisiones}</duration></backup>`);
       // Una alteración dura hasta la línea divisoria: solo se escribe cuando cambia dentro del compás.
       const vigentes = new Map();
-      for (const n of mano.compases[i]) {
+      const conAcordes = mano.compases[i].flatMap((n) => [
+        n,
+        ...(n.acorde ?? []).map((altura) => ({ ...n, ...altura, esAcorde: true, dedo: undefined, liga: false, acento: false, abreLigadura: false, cierraLigadura: false })),
+      ]);
+      for (const n of conAcordes) {
         let mostrarAlteracion = null;
         if (n.nota) {
           const clave = `${n.step}${n.octave}`;
@@ -151,8 +163,8 @@ function score(def) {
           }
           vigentes.set(clave, valor);
         }
-        partes.push(notaXml(n, { divisiones, voz: mano.voz, pentagrama: mano.pentagrama, mapaDedos: mano.mapaDedos, ligadoAntes: ligadas.get(m), mostrarAlteracion }));
-        ligadas.set(m, n.liga);
+        partes.push(notaXml(n, { divisiones, voz: mano.voz, pentagrama: mano.pentagrama, mapaDedos: mano.mapaDedos, ligadoAntes: !n.esAcorde && ligadas.get(m), mostrarAlteracion }));
+        if (!n.esAcorde) ligadas.set(m, n.liga);
       }
     });
     if (i === totalCompases - 1) partes.push('      <barline location="right"><bar-style>light-heavy</bar-style></barline>');
@@ -286,15 +298,40 @@ const partituras = {
     notas: 'D5 G4 B4 | D5 G4 G4 | E5@3 C5@1 E5@3 | G5@5 G4@1 G4 | C5 D5 B4 | B4 C5 A4 | F#4@1 G4@2 B4@4 | A4/h.@3 | D5 G4 B4 | D5 G4 G4 | E5@3 C5@1 E5@3 | G5@5 G4@1 G4 | C5 D5 B4 | B4 C5 A4 | A4 B4 G4 | G4/h.' },
 };
 
+// ---------- Unidad 7 ----------
+Object.assign(partituras, {
+  'u07-l01-corcheas': { titulo: 'Corcheas', compositor: 'Data', derechos: PROPIA, tempo: 60,
+    notas: 'C4 C4 C4/8 C4/8 C4 | C4/8 C4/8 C4/8 C4/8 C4/h | C4/8 C4/8 C4 C4/8 C4/8 C4 | C4/8 C4/8 C4/8 C4/8 C4/8 C4/8 C4' },
+  'u07-l01-melodia-corcheas': { titulo: 'Escalera rápida', compositor: 'Data', derechos: PROPIA, tempo: 66, dedos: true,
+    notas: 'C4/8 D4/8 E4/8 F4/8 G4/h | G4/8 F4/8 E4/8 D4/8 C4/h | E4 E4/8 F4/8 G4 E4 | D4/8 E4/8 D4/8 C4/8 C4/h' },
+  'u07-l02-puntillo': { titulo: 'Negra con puntillo', compositor: 'Data', derechos: PROPIA, tempo: 60,
+    notas: 'C4/q. C4/8 C4/h | C4/q. C4/8 C4 C4 | C4 C4/q. C4/8 C4 | C4/w' },
+  'u07-l02-melodia-puntillo': { titulo: 'Paso con puntillo', compositor: 'Data', derechos: PROPIA, tempo: 66, dedos: true,
+    notas: 'C4/q. D4/8 E4 C4 | E4/q. F4/8 G4/h | G4/q. F4/8 E4 D4 | C4/w' },
+  'u07-l04-sincopa': { titulo: 'Síncopa', compositor: 'Data', derechos: PROPIA, tempo: 60,
+    notas: 'C4/8 C4 C4/8 C4/h | C4/8 C4 C4/8 C4 C4 | C4/8 C4 C4/8 C4/8 C4 C4/8 | C4/w' },
+  'son-de-bit': { titulo: 'El son de Bit', compositor: 'Data', derechos: PROPIA, tempo: 80, dedos: true,
+    derecha: 'C4/8 E4 G4/8 G4/h | G4/8 F4 E4/8 D4/h | E4/8 F4 G4/8 E4 C4 | D4/8 D4 E4/8 D4/h | C4/8 E4 G4/8 G4/h | G4/8 F4 E4/8 D4/h | F4/8 E4 D4/8 E4 D4 | C4/w',
+    izquierda: 'C3/w | G3/w | C3/w | G3/w | C3/w | G3/w | F3/h G3/h | C3/w' },
+
+  // ---------- Unidad 8 ----------
+  'u08-l02-notas-dobles': { titulo: 'Notas dobles con la derecha', compositor: 'Data', derechos: PROPIA, tempo: 60, dedos: true,
+    notas: 'C4+E4/h D4+F4/h | E4+G4/h C4+E4/h | C4+D4 C4+E4 C4+F4 C4+G4 | C4+G4/w' },
+  'u08-l03-notas-dobles-izq': { titulo: 'Notas dobles con la izquierda', compositor: 'Data', derechos: PROPIA, tempo: 60, clave: 'fa',
+    notas: 'C3+E3/h@5 D3+F3/h@4 | E3+G3/h@3 C3+G3/h@5 | C3+A3/h@5 C3+B3/h@5 | C2+C3/w@5' },
+  'vals-de-las-terceras': { titulo: 'Vals de las terceras', compositor: 'Data', derechos: PROPIA, tempo: 72, dedos: true, compas: [3, 4],
+    notas: 'C4+E4 D4+F4 E4+G4 | E4+G4/h D4+F4 | C4+E4 D4+F4 E4+G4 | D4+F4/h. | E4+G4 D4+F4 C4+E4 | D4+F4/h E4+G4 | D4+F4 C4+G4 D4+F4 | C4+E4/h.' },
+});
+
 // Unidad de las canciones que no llevan el prefijo uNN en el nombre del archivo
-const UNIDAD_CANCION = { 'oda-alegria-facil': 2, 'vals-de-bit': 3, martinillo: 4, 'para-elisa-inicio': 5, 'minueto-en-sol': 6 };
+const UNIDAD_CANCION = { 'oda-alegria-facil': 2, 'vals-de-bit': 3, martinillo: 4, 'para-elisa-inicio': 5, 'minueto-en-sol': 6, 'son-de-bit': 7, 'vals-de-las-terceras': 8 };
 
 const indice = [];
 for (const [nombre, def] of Object.entries(partituras)) {
   writeFileSync(join(out, `${nombre}.musicxml`), score(def), 'utf8');
   console.log(`ok ${nombre}.musicxml`);
   const unidad = Number(/^u(\d\d)/.exec(nombre)?.[1] ?? UNIDAD_CANCION[nombre]);
-  const tipo = def.arreglo || UNIDAD_CANCION[nombre] ? 'cancion' : /ritmo|negras|blancas|redondas|silencios|ligaduras|acentos/.test(nombre) ? 'ritmo' : 'ejercicio';
+  const tipo = def.arreglo || UNIDAD_CANCION[nombre] ? 'cancion' : /ritmo|negras|blancas|redondas|silencios|ligaduras|acentos|^u07-l\d\d-(corcheas|puntillo|sincopa)$/.test(nombre) ? 'ritmo' : 'ejercicio';
   indice.push({ id: nombre, archivo: `${nombre}.musicxml`, titulo: def.titulo, compositor: def.compositor, unidad, tipo, tempo: def.tempo });
 }
 // La biblioteca de la app lee este índice

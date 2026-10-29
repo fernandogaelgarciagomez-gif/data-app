@@ -22,7 +22,7 @@ Cuentas y perfiles (Supabase) entran en la semana 5, junto al motor de lecciones
 | 2 | ✅ Pentagrama en vivo (VexFlow), partituras con cursor (OSMD), sonido de piano y salida MIDI. Extra: rediseño morado y navegación por pestañas. Falta: probar la salida MIDI con el teclado | ✅ Borrador Unidad 3 |
 | 3 | ✅ Lectura de MusicXML, motor de calificación con pruebas, modo espera en Partituras | ✅ Borrador Unidades 4–5 |
 | 4 | ✅ Metrónomo (pestaña Herramientas), modo tiempo con conteo previo, loop A–B, velocidad, manos, resultados con mapa de compases y calibración de latencia. Extra: la partitura abierta cabe en la pantalla. Falta: probar todo con el PSR-E383 (demo interna) | ✅ Borrador Unidad 6 |
-| 5 | En curso. ✅ Motor de lecciones con todos los pasos (menos oído), ruta con candados y estrellas, progreso en IndexedDB, racha, minutos, logros, Bit 2D que evoluciona, perfiles locales y narración con la voz del navegador. Falta: Supabase (necesita el proyecto de Fer) y audios de Piper | Unidades 7–8 |
+| 5 | En curso. ✅ Motor de lecciones con todos los pasos (menos oído), ruta con candados y estrellas, progreso en IndexedDB, racha, minutos, logros, Bit 2D que evoluciona, perfiles locales y narración con la voz del navegador. Extra: paso de oído y notas dobles en las partituras. Falta: Supabase (necesita el proyecto de Fer) y audios de Piper | ✅ Borrador Unidades 7–8 (canciones propias hasta verificar las del temario) |
 
 En todas las unidades falta la prueba de Fer en el teclado y la revisión del maestro (`18-backlog.md`).
 

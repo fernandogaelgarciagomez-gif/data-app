@@ -21,7 +21,8 @@
 |---|---|
 | 1–5 | Borrador listo: 20 lecciones en `public/contenido/lecciones/`, 33 partituras y 5 cápsulas. Pasan la revisión automática de redacción. Falta la prueba de Fer, la revisión del maestro, las imágenes y los videos |
 | 6 | Borrador listo (2026-10-29): 4 lecciones, 9 partituras y la cápsula del Barroco. Pasa la revisión automática de redacción. Falta lo mismo que en las Unidades 1–5 |
-| 7–10 | Por escribir |
+| 7–8 | Borrador listo (2026-10-29): 8 lecciones, 9 partituras y 2 cápsulas (son y huapango; intervalos en canciones). Pasan la revisión automática de redacción. Las canciones del temario se reemplazaron por piezas propias hasta verificar sus melodías (ver abajo) |
+| 9–10 | Por escribir |
 
 ## Unidades y lecciones
 
@@ -97,6 +98,8 @@ Fuentes: Teoría I–III · Aaron p. 26–30
 | 7.4 Síncopa (introducción) | Contratiempo | Ritmos sincopados simples |
 Canciones: La cucaracha y Can-can (Offenbach), versión fácil. Cultura: son y huapango.
 
+*Borrador:* los ritmos usan el Do central y las melodías la posición de Do. En 7.3 la misma melodía con puntillo se toca a 60, 76 y 90 BPM. La canción del borrador es **El son de Bit**, propia, a dos manos con síncopa. La cucaracha y Can-can quedan pendientes: no se encontró una fuente confiable de la melodía nota por nota, así que se verifican con el maestro antes de escribirlas, igual que Los pollitos dicen.
+
 ### Unidad 8 · Intervalos
 Fuentes: Teoría V · Aaron p. 31 · Beyer
 | Lección | Contenido | Ejercicio |
@@ -106,6 +109,8 @@ Fuentes: Teoría V · Aaron p. 31 · Beyer
 | 8.3 6.ª a 8.ª | Octava | Notas dobles mano izquierda |
 | 8.4 Oído | Reconocer 2.ª, 3.ª, 5.ª, 8.ª | Entrenamiento auditivo |
 Canciones: Aura Lee (1861) y una pieza de Beyer con notas dobles. Cultura: intervalos en canciones conocidas.
+
+*Borrador:* las notas dobles van con la mano derecha en 8.2 (segunda a quinta desde Do) y con la izquierda en 8.3 (hasta la octava Do2–Do3). 8.4 es el primer paso de oído: segunda mayor, tercera mayor, quinta justa y octava, 10 rondas, mínimo 8. La canción del borrador es el **Vals de las terceras**, propio. Aura Lee y la pieza de Beyer quedan pendientes de verificar y transcribir de una edición de dominio público.
 
 ### Unidad 9 · Tríadas y acompañamiento
 Fuentes: Teoría V · Aaron p. 33–36, 43

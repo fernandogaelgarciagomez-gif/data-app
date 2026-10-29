@@ -1,4 +1,4 @@
-# Guion de revisión · Unidades 1, 2, 3, 4, 5 y 6
+# Guion de revisión · Unidades 1, 2, 3, 4, 5, 6, 7 y 8
 
 > Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado antes de que exista la app y para la revisión del maestro.
 > Si cambias algo, cámbialo en el JSON: este archivo se vuelve a generar.
@@ -457,11 +457,131 @@
 10. **Cápsula:** `capsulas/bach-y-el-barroco.md` (222 palabras)
 11. **Bit:** ¡Terminaste la Unidad 6! Mira mi insignia: ahora tiene una clave de Sol dorada. En la Unidad 7 vas a conocer notas más rápidas: las corcheas.
 
+## Unidad 7 · Corcheas y puntillos
+
+### u07-l01 · La corchea (12 min)
+
+**Objetivos:** Reconocer la corchea; Contar uno y dos y; Tocar ritmos y melodías con corcheas.
+
+1. **Bit:** Hasta ahora la nota más rápida era la negra: un tiempo. Hoy conoces una nota que dura la mitad. Se llama **corchea**. Es una negra con una banderita en la plica. _[imagen: corchea.svg]_
+2. **Bit:** Dos corcheas caben en un tiempo. Por eso suelen ir unidas con una barra. Para contarlas, di y entre los números. Así: uno y, dos y, tres y, cuatro y. _[imagen: corcheas-barra.svg · metrónomo a 60]_
+3. **Quiz:** ¿Cuántas corcheas caben en una negra? → **Dos** ✓ / Una / Cuatro
+4. **Bit:** Vamos a tocar ritmos con el Do central. Las negras van en los números. Las corcheas van en el número y en la y. Cuenta en voz alta mientras tocas.
+5. **Ritmo:** `u07-l01-corcheas.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+6. **Bit:** Ahora con melodía. Pon la mano en la posición de Do. Las corcheas suben rápido y la blanca descansa.
+7. **Ejercicio:** `u07-l01-melodia-corcheas.musicxml` a 66 BPM, modo espera, mano der, mínimo 80 %
+8. **Ejercicio:** `u07-l01-melodia-corcheas.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Bit:** ¡Ya tocas notas más rápidas! En la siguiente lección verás qué hace un puntito junto a una nota.
+
+### u07-l02 · Negra con puntillo (12 min)
+
+**Objetivos:** Entender qué hace el puntillo; Tocar el ritmo de negra con puntillo y corchea.
+
+1. **Bit:** Un puntito a la derecha de una nota se llama **puntillo**. El puntillo le suma la mitad de lo que ya dura. Ya lo conoces de la blanca con puntillo: dos tiempos más uno.
+2. **Quiz:** ¿Cuántos tiempos dura una blanca con puntillo? → **Tres** ✓ / Dos / Cuatro
+3. **Bit:** La negra dura un tiempo. Con puntillo dura un tiempo y medio. Casi siempre la sigue una corchea, que completa los dos tiempos. Se cuenta así: uno, dos y. _[imagen: negra-puntillo.svg]_
+4. **Quiz:** Negra con puntillo más corchea, ¿cuántos tiempos suman? → **Dos** ✓ / Uno y medio / Tres
+5. **Ritmo:** `u07-l02-puntillo.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+6. **Bit:** Fíjate cómo el puntillo hace que la música se balancee. La nota larga empuja a la corta. Ahora tócalo con melodía, en la posición de Do.
+7. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 66 BPM, modo espera, mano der, mínimo 80 %
+8. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Bit:** ¡Muy bien! En la siguiente lección tocarás una pieza lenta, a paso normal y rápida.
+
+### u07-l03 · Tempo y metrónomo (13 min)
+
+**Objetivos:** Saber qué es el tempo; Conocer las palabras Adagio, Andante, Moderato y Allegro; Tocar la misma pieza a tres tempos.
+
+1. **Bit:** El **tempo** es la velocidad del pulso. Se mide en pulsos por minuto. Sesenta pulsos por minuto es un pulso cada segundo. Escucha el metrónomo a sesenta. _[metrónomo a 60]_
+2. **Bit:** Ahora a cien pulsos por minuto. Es más rápido, pero el pulso sigue igual de parejo. Ese es el trabajo del **metrónomo**. Marca un pulso que no se adelanta ni se atrasa. _[metrónomo a 100]_
+3. **Bit:** Muchas partituras dicen el tempo con palabras en italiano. **Adagio** es lento. **Andante** es al paso de alguien que camina. **Moderato** es moderado. **Allegro** es rápido y alegre.
+4. **Quiz:** ¿Cuál de estas palabras indica el tempo más rápido? → **Allegro** ✓ / Andante / Adagio
+5. **Quiz:** Andante quiere decir… → **Al paso de alguien que camina** ✓ / Muy rápido / Muy lento
+6. **Bit:** Vamos a tocar la misma melodía a tres tempos. Primero Adagio, a sesenta. Luego Andante, a setenta y seis. Al final Moderato, a noventa. Las notas no cambian, solo la velocidad.
+7. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+8. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 76 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 90 BPM, modo tiempo, mano der, mínimo 80 %
+10. **Bit:** Un consejo de Bit: aprende lento y sube el tempo poco a poco. En Partituras puedes bajar la velocidad y subirla sola. En la siguiente lección conocerás la síncopa.
+
+### u07-l04 · La síncopa (15 min)
+
+**Objetivos:** Reconocer la síncopa; Tocar el ritmo corchea, negra, corchea; Tocar El son de Bit a dos manos.
+
+1. **Bit:** Normalmente las notas empiezan en los números. A veces una nota empieza en la y. Y sigue sonando sobre el número siguiente. Eso se llama **síncopa**. Hace que la música baile.
+2. **Bit:** El ritmo sincopado más común es corchea, negra, corchea. Cuenta así: uno, y, dos, y. Toca en el uno, en la primera y y en la segunda y. En el dos no tocas: la negra sigue sonando. _[imagen: sincopa.svg · metrónomo a 60]_
+3. **Quiz:** En la síncopa corchea, negra, corchea, ¿en qué número no tocas una nota nueva? → **En el dos** ✓ / En el uno / En ninguno
+4. **Ritmo:** `u07-l04-sincopa.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+5. **Bit:** Ahora la canción de la unidad: **El son de Bit**. La mano derecha toca la síncopa en la posición de Do. La izquierda toca notas largas: Do, Sol y Fa.
+6. **Ejercicio:** `son-de-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+7. **Canción:** `son-de-bit.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
+8. **Cápsula:** `capsulas/son-y-huapango.md` (222 palabras)
+9. **Bit:** ¡Terminaste la Unidad 7! Mira mis botas: ahora se encienden al ritmo. En la Unidad 8 vas a medir distancias entre notas.
+
+## Unidad 8 · Intervalos
+
+### u08-l01 · Qué es un intervalo (12 min)
+
+**Objetivos:** Entender qué es un intervalo; Contar intervalos en el teclado y en el pentagrama.
+
+1. **Bit:** Un **intervalo** es la distancia entre dos notas. Para medirlo, cuenta las notas de una a la otra, contando las dos. De Do a Mi: Do, Re, Mi. Son tres notas, así que es una **tercera**.
+2. **Pruébalo:** Toca el Do central y luego la nota una tercera arriba. → _en orden: Do4, Mi4_  
+   Pista: Cuenta tres teclas blancas: Do, Re, Mi.
+3. **Bit:** Los intervalos se nombran con números: segunda, tercera, cuarta, quinta, sexta, séptima y octava. De Do a Sol hay cinco notas: es una **quinta**. De Do al siguiente Do es una **octava**. _[imagen: intervalos-do.svg]_
+4. **Pruébalo:** Toca el Do central y luego la nota que está a una quinta. → _en orden: Do4, Sol4_  
+   Pista: Do, Re, Mi, Fa, Sol.
+5. **Bit:** En el pentagrama también se cuentan. De una línea al espacio de arriba hay una segunda. De línea a línea vecina es una tercera. _[imagen: intervalos-pentagrama.svg]_
+6. **Quiz:** ¿Qué intervalo hay entre estas dos notas? _[pentagrama, clave sol: Mi4, Sol4]_ → **Tercera** ✓ / Segunda / Quinta
+7. **Quiz:** ¿Y entre estas? _[pentagrama, clave sol: Re4, La4]_ → **Quinta** ✓ / Cuarta / Sexta
+8. **Quiz:** ¿Y entre estas? _[pentagrama, clave sol: Do4, Do5]_ → **Octava** ✓ / Séptima / Quinta
+9. **Bit:** ¡Ya sabes medir distancias! En la siguiente lección vas a tocar dos notas al mismo tiempo.
+
+### u08-l02 · De la segunda a la quinta (13 min)
+
+**Objetivos:** Distinguir intervalos melódicos y armónicos; Tocar notas dobles con la mano derecha.
+
+1. **Bit:** Si tocas las dos notas una después de otra, el intervalo es **melódico**. Si las tocas al mismo tiempo, es **armónico**. En la partitura, las notas armónicas se escriben una encima de la otra. _[imagen: melodico-armonico.svg]_
+2. **Pruébalo:** Toca Do y Mi al mismo tiempo. Usa los dedos 1 y 3 de la derecha. → _juntas: Do4, Mi4_  
+   Pista: Baja los dos dedos juntos, como si fueran uno.
+3. **Pruébalo:** Ahora una segunda armónica: Do y Re juntos, con los dedos 1 y 2. → _juntas: Do4, Re4_
+4. **Pruébalo:** Una cuarta: Do y Fa juntos, con los dedos 1 y 4. → _juntas: Do4, Fa4_
+5. **Pruébalo:** Y una quinta: Do y Sol juntos, con los dedos 1 y 5. → _juntas: Do4, Sol4_
+6. **Bit:** Escucha la diferencia. La segunda suena apretada. La tercera suena dulce. La quinta suena abierta y fuerte. Cada intervalo tiene su color.
+7. **Ejercicio:** `u08-l02-notas-dobles.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+8. **Ejercicio:** `u08-l02-notas-dobles.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Bit:** ¡Tu mano derecha ya toca dos notas a la vez! En la siguiente lección conocerás los intervalos grandes: sexta, séptima y octava.
+
+### u08-l03 · Sexta, séptima y octava (12 min)
+
+**Objetivos:** Conocer los intervalos de sexta, séptima y octava; Tocar notas dobles con la mano izquierda.
+
+1. **Bit:** Los intervalos grandes necesitan abrir la mano. De Do a La es una **sexta**. De Do a Si es una **séptima**. De Do al siguiente Do es una **octava**: la misma nota, más aguda.
+2. **Pruébalo:** Con la izquierda, toca juntos el Do y el La bajo el Do central. → _juntas: Do3, La3_  
+   Pista: Meñique en Do y pulgar en La. Abre un poco la mano.
+3. **Pruébalo:** Ahora una octava con la izquierda: dos Do juntos, meñique y pulgar. → _juntas: Do2, Do3_  
+   Pista: El Do de abajo es el primero de tu teclado.
+4. **Quiz:** ¿Qué intervalo hay entre estas notas? _[pentagrama, clave fa: Do3, La3]_ → **Sexta** ✓ / Séptima / Quinta
+5. **Bit:** La séptima suena tensa, como si quisiera llegar a la octava. La octava suena tan unida que parece una sola nota. Por eso las dos notas se llaman igual.
+6. **Ejercicio:** `u08-l03-notas-dobles-izq.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+7. **Ejercicio:** `u08-l03-notas-dobles-izq.musicxml` a 60 BPM, modo tiempo, mano izq, mínimo 80 %
+8. **Bit:** ¡Ya conoces todos los intervalos hasta la octava! En la siguiente lección vas a reconocerlos solo con el oído.
+
+### u08-l04 · Intervalos de oído (15 min)
+
+**Objetivos:** Reconocer de oído la segunda, la tercera, la quinta y la octava; Tocar el Vals de las terceras.
+
+1. **Bit:** Los músicos reconocen los intervalos con el oído. Un truco es recordar canciones. Cumpleaños feliz empieza con una segunda. La marcha de La guerra de las galaxias salta una quinta.
+2. **Bit:** Bit va a tocar dos notas, una después de otra. Tú eliges la distancia. Si dudas, pulsa Otra vez. Puedes cantar las notas en voz baja.
+3. **Segunda, tercera, quinta u octava:** la app toca un intervalo y el alumno elige entre 2M, 3M, 5J, 8J; 10 rondas, mínimo 8 aciertos
+4. **Bit:** ¡Buen oído! Ahora la canción de la unidad: el **Vals de las terceras**. La mano derecha toca terceras todo el tiempo y al final una quinta. Cuenta en tres.
+5. **Ejercicio:** `vals-de-las-terceras.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+6. **Canción:** `vals-de-las-terceras.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+7. **Cápsula:** `capsulas/intervalos-en-canciones.md` (216 palabras)
+8. **Bit:** ¡Terminaste la Unidad 8! Mira detrás de mí: ahora dejo una estela de luz al caminar. En la Unidad 9 vas a tocar tres notas juntas.
+
 ## Material pendiente
 
 Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientras falten, la app debe mostrar el texto sin imagen.
 
-**Imágenes SVG** (`contenido/imagenes/`, 56):
+**Imágenes SVG** (`contenido/imagenes/`, 63):
 
 - [ ] teclado-blancas-negras.svg
 - [ ] teclado-grupos.svg
@@ -519,6 +639,13 @@ Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientr
 - [ ] armadura-sol.svg
 - [ ] paso-pulgar.svg
 - [ ] transportar.svg
+- [ ] corchea.svg
+- [ ] corcheas-barra.svg
+- [ ] negra-puntillo.svg
+- [ ] sincopa.svg
+- [ ] intervalos-do.svg
+- [ ] intervalos-pentagrama.svg
+- [ ] melodico-armonico.svg
 
 **Videos de manos** (`contenido/videos/`, de la lista de `modulos/11-mascota-y-narracion.md`):
 

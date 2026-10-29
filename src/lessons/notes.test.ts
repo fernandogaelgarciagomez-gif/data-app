@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { KEYBOARD_RANGES } from '../music/notes';
 import type { Lesson } from './content';
-import { createPruebalo, matchesSpec, nextReadingNote, parseSpec, pruebaloNoteOn, readingPool, targetsForAll, type PruebaloStep } from './notes';
+import { createPruebalo, earGoal, earRound, matchesSpec, nextReadingNote, parseSpec, pruebaloNoteOn, readingPool, targetsForAll, type PruebaloStep } from './notes';
 
 const K61 = KEYBOARD_RANGES[61];
 
@@ -74,6 +74,13 @@ describe('notas de las lecciones', () => {
     const pool = readingPool(['C4', 'G4']);
     expect(pool).toEqual([60, 62, 64, 65, 67]);
     expect(nextReadingNote(pool, 60, () => 0)).toBe(62);
+  });
+
+  it('oído: el intervalo sube desde una nota de Do4 a Sol4; meta del 80 %', () => {
+    expect(earRound(['5J'], () => 0)).toEqual({ root: 60, code: '5J', top: 67 });
+    expect(earRound(['2M', '8J'], () => 0.99)).toEqual({ root: 67, code: '8J', top: 79 });
+    expect(earGoal(10)).toBe(8);
+    expect(earGoal(10, 6)).toBe(6);
   });
 
   it('todas las notas escritas en las lecciones se pueden leer', () => {
