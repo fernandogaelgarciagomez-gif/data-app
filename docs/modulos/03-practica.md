@@ -29,7 +29,8 @@
 
 ## Puntuación
 - Precisión = (a tiempo × 1 + fuera de tiempo × 0.5) / notas esperadas.
-- Las notas extra restan 0.25 cada una (mínimo 0).
+- Las notas extra restan 0.25 cada una (mínimo 0): precisión = (a tiempo + 0.5 × fuera de tiempo − 0.25 × extras) / notas esperadas.
+- Si tocas una nota equivocada y la corriges dentro de la ventana, la nota cuenta como correcta y la equivocada como extra.
 - Estrellas: 1 ★ ≥ 60 %, 2 ★ ≥ 80 %, 3 ★ ≥ 95 %.
 - Una lección se desbloquea con ≥ 80 %.
 
@@ -51,6 +52,8 @@
 - Si tocas otra nota: la tecla parpadea en rojo, no avanza, sin penalización de tiempo.
 - Acordes: espera a que estén presionadas todas las notas al mismo tiempo.
 - Al final: número de errores y tiempo total.
+- Precisión en modo espera = posiciones correctas / (correctas + errores); usa las mismas estrellas (60 / 80 / 95 %) y el mismo mínimo de 80 % que el modo tiempo. Un acorde cuenta como una posición.
+- Pista amable al equivocarse: "Esa fue Re4. Busca Mi4."
 
 ## Criterios de aceptación
 - [ ] Tocando con un MIDI grabado perfecto, la precisión es 100 %.

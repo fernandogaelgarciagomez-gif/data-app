@@ -73,7 +73,7 @@ HP 15, AMD Ryzen, 8 GB RAM. Suficiente para el frontend y Audiveris; Demucs loca
 ## Formato interno: MusicXML
 Todo lo que entra (lecciones, PDF, MIDI, MP3) se convierte a MusicXML. Así la partitura, la práctica y la calificación funcionan igual sin importar el origen.
 
-Internamente, al cargar una partitura se genera una **línea de tiempo de notas esperadas**:
+Internamente, al cargar una partitura se genera una **línea de tiempo de notas esperadas** (en el código: `ExpectedNote` en `src/score/timeline.ts`, con los mismos campos en inglés):
 ```ts
 type NotaEsperada = {
   id: string;
@@ -101,7 +101,7 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /audio         Tone.js: piano Salamander, salida de sonido (teclado/laptop) ← semana 2; metrónomo en la 4
   /score         VexFlow (pentagrama en vivo), OSMD (partitura con cursor),
                  biblioteca                                                   ← semana 2
-  /practice      motor de calificación, modo espera, loop
+  /practice      motor de calificación y modo espera                          ← semana 3; loop en la 4
   /lessons       motor de pasos, render de cada tipo
   /import        MusicXML, MIDI, cliente del servidor OMR
   /mp3           Basic Pitch, limpieza, arreglista

@@ -7,7 +7,7 @@ import { NoteBeams } from './NoteBeams';
 import { VirtualKeyboard } from './VirtualKeyboard';
 
 /** Teclado virtual conectado al bus, con el escenario de haces de luz encima. */
-export function LiveKeyboard({ expected }: { expected?: number[] }) {
+export function LiveKeyboard({ expected, wrong }: { expected?: number[]; wrong?: number[] }) {
   const active = useKeysStore((state) => state.active);
   const naming = useSettingsStore((state) => state.naming);
   const size = useSettingsStore((state) => state.keyboardSize);
@@ -29,6 +29,7 @@ export function LiveKeyboard({ expected }: { expected?: number[] }) {
         high={high}
         active={active}
         expected={expected}
+        wrong={wrong}
         naming={naming}
         showLabels={showLabels}
         onPress={onPress}

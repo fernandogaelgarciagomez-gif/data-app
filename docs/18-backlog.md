@@ -33,8 +33,9 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Contenido: Unidades 2–3 probadas por Fer.
 
 ## Semana 3
-- [ ] Motor de calificación con pruebas unitarias.
-- [ ] Modo espera.
+- [x] Motor de calificación con pruebas unitarias (`src/practice/grader.ts`, 14 pruebas). Se conecta a la pantalla en la semana 4, con el modo tiempo y el metrónomo.
+- [x] Lectura de MusicXML a la línea de tiempo de notas esperadas (`src/score/timeline.ts`, 6 pruebas).
+- [x] Modo espera en Partituras: tecla roja si te equivocas, aciertos, errores, tiempo y resultado con estrellas. Probado con la Oda a la alegría el 2026-10-29.
 - [ ] Contenido: Unidades 4–5.
 
 ## Semana 4
