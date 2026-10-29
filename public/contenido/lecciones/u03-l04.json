@@ -1,0 +1,96 @@
+{
+  "id": "u03-l04",
+  "unidad": 3,
+  "titulo": "Compás de tres cuartos",
+  "duracionMin": 15,
+  "objetivos": [
+    "Contar compases de tres tiempos",
+    "Reconocer la blanca con puntillo",
+    "Tocar una canción con las manos alternadas"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Hasta ahora contabas cuatro tiempos por compás. Ahora vas a contar tres: uno, dos, tres. Se escribe con un tres sobre un cuatro y se lee **tres cuartos**. Es el compás del vals.",
+      "imagen": "tres-cuartos.svg",
+      "metronomo": 60
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Un **puntillo** es un punto a la derecha de la nota. Le suma la mitad de lo que dura. Una blanca dura dos tiempos; con puntillo, dura tres. Llena completo un compás de tres cuartos.",
+      "imagen": "blanca-puntillo.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Cuántos tiempos dura una blanca con puntillo?",
+      "opciones": ["2", "3", "4"],
+      "correcta": 1
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En tres cuartos, ¿qué cabe en un compás?",
+      "opciones": ["Una redonda", "Una blanca con puntillo", "Dos blancas"],
+      "correcta": 1
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u03-l04-ritmo-tres.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u03-l04-mi-primer-vals.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u03-l04-mi-primer-vals.musicxml",
+      "tempo": 66,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "pruebalo",
+      "repaso": true,
+      "instruccion": "Repaso: toca el Do central con la derecha. Luego, el Do de abajo con la izquierda.",
+      "esperado": ["C4", "C3"],
+      "pista": "El Do de la izquierda está una octava abajo del Do central."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora, una canción a dos manos. Las manos se turnan: primero canta la derecha y luego le contesta la izquierda. Solo al final tocan juntas."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "vals-de-bit.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "vals-de-bit.musicxml",
+      "tempo": 72,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/el-vals.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la Unidad 3! Mira mis brazos: ahora tienen placas de color. En la Unidad 4 tus dos manos van a tocar al mismo tiempo."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u04-l01"
+}

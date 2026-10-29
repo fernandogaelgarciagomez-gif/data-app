@@ -1,0 +1,71 @@
+{
+  "id": "u05-l02",
+  "unidad": 5,
+  "titulo": "Sostenido y bemol",
+  "duracionMin": 12,
+  "objetivos": [
+    "Nombrar las teclas negras con sostenidos y bemoles",
+    "Entender que una tecla negra tiene dos nombres"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Las teclas negras toman su nombre de sus vecinas blancas. El **sostenido** sube una nota un semitono. Su signo se parece al gato del teléfono. La negra a la derecha de Fa se llama Fa sostenido.",
+      "imagen": "sostenido.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca Fa sostenido. Es la negra justo a la derecha del Fa cercano al Do central.",
+      "esperado": ["F#4"],
+      "pista": "Busca el Fa y sube a la tecla negra pegada a su derecha."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El **bemol** baja una nota un semitono. Su signo parece una letra be pequeña. La negra a la izquierda de Si se llama Si bemol.",
+      "imagen": "bemol.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca un Si bemol: la negra justo a la izquierda de un Si.",
+      "algunaDe": ["Bb"],
+      "pista": "Busca un Si y baja a la tecla negra pegada a su izquierda."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¿Te diste cuenta? Cada tecla negra tiene dos nombres. La negra entre Fa y Sol es Fa sostenido, y también es Sol bemol. Dos nombres para el mismo sonido se llaman **enarmonía**.",
+      "imagen": "enarmonia.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Do sostenido y Re bemol son…",
+      "opciones": ["La misma tecla", "Teclas distintas"],
+      "correcta": 0
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Encuentra todos los Fa sostenido de tu teclado.",
+      "todas": ["F#"],
+      "pista": "Es la primera negra de cada grupo de tres."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora todos los Si bemol.",
+      "todas": ["Bb"],
+      "pista": "Es la última negra de cada grupo de tres."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u05-tres-teclas-negras.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Las teclas negras ya no son un misterio! En la siguiente lección aprenderás cuánto dura un sostenido en la partitura."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u05-l03"
+}

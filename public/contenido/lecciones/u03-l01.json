@@ -1,0 +1,81 @@
+{
+  "id": "u03-l01",
+  "unidad": 3,
+  "titulo": "La clave de Fa",
+  "duracionMin": 12,
+  "objetivos": [
+    "Reconocer la clave de Fa",
+    "Leer las notas de Do a Sol en clave de Fa"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "La mano izquierda toca las notas graves. Esas notas se escriben con otra clave: la **clave de Fa**. Se dibuja como una coma grande con dos puntitos a la derecha.",
+      "imagen": "clave-fa.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Los dos puntitos abrazan la cuarta línea. Así marcan que esa línea es **Fa**. Es el Fa más cercano a la izquierda del Do central.",
+      "imagen": "clave-fa-cuarta-linea.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca este Fa, el más cercano a la izquierda del Do central.",
+      "esperado": ["F3"],
+      "pentagrama": { "clave": "fa", "notas": ["F3/w"] },
+      "pista": "Desde el Do central, baja hacia la izquierda: Si, La, Sol, Fa."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¿Y el Do central? En clave de Fa vive arriba del pentagrama, en una línea adicional. Es la misma tecla que en clave de Sol. Solo cambia el lugar donde se escribe.",
+      "imagen": "do-central-clave-fa.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué nota es esta?",
+      "opciones": ["Do central", "Fa", "Sol"],
+      "correcta": 0,
+      "pentagrama": { "clave": "fa", "notas": ["C4/w"] }
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Una octava abajo del Do central hay otro Do. En clave de Fa está en el segundo espacio. Desde ahí sube Re, en la tercera línea. Luego Mi, en el tercer espacio. Después Fa, en la cuarta línea, y Sol, en el cuarto espacio.",
+      "imagen": "do-a-sol-clave-fa.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca estas cinco notas en orden.",
+      "esperado": ["C3", "D3", "E3", "F3", "G3"],
+      "pentagrama": { "clave": "fa", "notas": ["C3/w", "D3/w", "E3/w", "F3/w", "G3/w"] },
+      "pista": "Empieza en el Do que está una octava abajo del Do central."
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Lee en clave de Fa",
+      "rango": ["C3", "G3"],
+      "clave": "fa",
+      "aciertos": 10
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u03-l01-escalera-fa.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "pruebalo",
+      "repaso": true,
+      "instruccion": "Repaso: encuentra todos los La de tu teclado.",
+      "todas": ["A"],
+      "pista": "La está entre la segunda y la tercera negra de cada grupo de tres."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya lees en las dos claves! En la siguiente lección tu mano izquierda va a tocar su primera melodía."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u03-l02"
+}

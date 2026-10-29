@@ -31,7 +31,7 @@ pnpm install
 pnpm dev                   # app en localhost:5173
 pnpm test                  # Vitest
 pnpm build                 # revisa tipos y genera dist/
-pnpm contenido:revisar     # revisa las lecciones y regenera revision/u01-u02.md
+pnpm contenido:revisar     # revisa las lecciones y regenera revision/guion-lecciones.md
 pnpm contenido:partituras  # regenera las partituras MusicXML de los ejercicios
 pnpm e2e                   # Playwright (todavía no configurado)
 docker compose up          # servidor en localhost:8000 (repositorio data-servidor)

@@ -8,14 +8,16 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] **Descargar e instalar Python 3.11.** Descargado el 2026-10-28 desde python.org, con firma y SHA256 verificados. Fer lo instaló con doble clic el 2026-10-29. La instalación silenciosa que lanzó Claude había fallado con el error 0x80070003.
 - [x] Instalar pnpm: 12.16.1, el 2026-10-29.
 
-### Contenido de las Unidades 1–2
-- [ ] Fer prueba las 8 lecciones en el teclado con `revision/u01-u02.md` y anota dudas.
-- [ ] Abrir las 9 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
+### Contenido de las Unidades 1–5
+- [ ] Fer prueba las 20 lecciones en el teclado con `revision/guion-lecciones.md` y anota dudas.
+- [ ] Abrir las 33 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
 - [ ] Ajustar los límites de fuerza (suave ≤ 55, fuerte ≥ 85) con el PSR-E383.
 - [ ] Verificar la melodía de "Los pollitos dicen" y si cabe en Do–Sol; si sí, agregarla a la Unidad 2.
 - [ ] Revisar las decisiones nuevas: canción y cápsula solo al final de cada unidad, y los campos nuevos de lección (`06-modelo-de-datos.md`).
-- [ ] Hacer las 26 imágenes SVG (lista en `revision/u01-u02.md`).
-- [ ] Hacer los 3 videos de manos: postura, mano curva y posición de Do.
+- [ ] Decidir con el maestro dónde va la Canción de cuna de Brahms (no cabe en la posición de Do).
+- [ ] Transcribir un ejercicio de Beyer Op. 101 desde una edición de dominio público (IMSLP) para la lección 4.4.
+- [ ] Hacer las 49 imágenes SVG (lista en `revision/guion-lecciones.md`).
+- [ ] Hacer los 4 videos de manos: postura, mano curva, posición de Do y legato.
 - [ ] Revisión del maestro de música.
 
 ## Semana 1
@@ -23,20 +25,20 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Como alumno, toco una tecla y se ilumina en el teclado virtual con su nombre → < 50 ms. *Programado y probado con ratón y teclado de PC (retraso de entrega < 1 ms); falta medirlo con el teclado real.*
 - [x] Como alumno sin teclado, toco con ratón o teclado de PC. Probado en el navegador el 2026-10-29.
 - [ ] Proyecto base: Vite, TS, Tailwind con tokens de diseño, rutas, despliegue en Vercel. *Hecho todo menos el despliegue: falta crear el repositorio en GitHub y conectarlo a Vercel (cuentas de Fer). `vercel.json` ya está listo.*
-- [x] Contenido: borrador Unidades 1–2 (`public/contenido/`, guion en `revision/u01-u02.md`). Falta la prueba de Fer en el teclado.
+- [x] Contenido: borrador Unidades 1–2 (`public/contenido/`, guion en `revision/guion-lecciones.md`). Falta la prueba de Fer en el teclado.
 
 ## Semana 2
 - [x] Lo que toco aparece en el pentagrama (modo libre). Pestaña "Tocar libre" (`/libre`), gran pentagrama con VexFlow; probado con ratón y teclado de PC el 2026-10-29.
 - [x] Cargar un MusicXML y verlo con cursor. Pestaña "Partituras" (`/partituras`) con las 9 partituras de la Unidad 2; el cursor marca en el teclado la tecla siguiente y puede "avanzar al tocar".
 - [ ] Sonido por el teclado (salida MIDI) y por la laptop. *Programado: salida elegible en Ajustes (Teclado, Laptop o Ambos) y piano Salamander en la laptop, que ya funciona. Falta probar la salida MIDI con el PSR-E383.*
 - [x] Pestañas: una por sección de la app (Inicio, Mi teclado, Tocar libre, Partituras, Ajustes) y pestañas internas en "Mi teclado" (pedido de Fer).
-- [ ] Contenido: Unidades 2–3 probadas por Fer.
+- [x] Contenido: borrador de la Unidad 3 (2026-10-29). Falta que Fer pruebe las Unidades 2 y 3.
 
 ## Semana 3
 - [x] Motor de calificación con pruebas unitarias (`src/practice/grader.ts`, 14 pruebas). Se conecta a la pantalla en la semana 4, con el modo tiempo y el metrónomo.
 - [x] Lectura de MusicXML a la línea de tiempo de notas esperadas (`src/score/timeline.ts`, 6 pruebas).
 - [x] Modo espera en Partituras: tecla roja si te equivocas, aciertos, errores, tiempo y resultado con estrellas. Probado con la Oda a la alegría el 2026-10-29.
-- [ ] Contenido: Unidades 4–5.
+- [x] Contenido: borrador de las Unidades 4 y 5 (2026-10-29). Falta la prueba de Fer.
 
 ## Semana 4
 - [ ] Modo tiempo con metrónomo y conteo previo.

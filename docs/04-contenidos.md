@@ -46,7 +46,7 @@ Fuentes: Teoría I–II · Aaron p. 10–14
 | 3.2 Mano izquierda en posición de Do | Dedos 5→1 | Escala de 5 notas izquierda |
 | 3.3 Silencios | Silencio de redonda, blanca, negra | Ritmos con silencios |
 | 3.4 Compás de 3/4 y blanca con puntillo | Puntillo | Melodía en 3/4 manos alternadas |
-Canción: Canción de cuna (Brahms), versión fácil en 3/4. Cultura: qué es un vals.
+Canción: "El vals de Bit", melodía propia en 3/4 con las manos alternadas. Cultura: qué es un vals. *La Canción de cuna de Brahms queda pendiente: su melodía sube hasta Do5 y no cabe en la posición de Do; decidir con el maestro si va en la Unidad 6 o con cambio de posición.*
 
 ### Unidad 4 · Legato y manos juntas
 Fuentes: Teoría II · Aaron p. 15–18 · Beyer ejercicios a 4 manos
@@ -56,7 +56,7 @@ Fuentes: Teoría II · Aaron p. 15–18 · Beyer ejercicios a 4 manos
 | 4.2 Ligadura de valor | Sumar duraciones | Ritmo con ligaduras |
 | 4.3 Tiempos fuertes y débiles | Acentos del compás | Tocar acentuando el 1 (fuerza) |
 | 4.4 Manos juntas | Movimiento paralelo y contrario | Ejercicio Beyer con parte del maestro |
-Canción: Martinillo. Cultura: el canon y la ronda.
+Canción: Martinillo, a dos manos (en el borrador el ritmo de "Sol La Sol Fa" va en negras, porque la corchea llega en la Unidad 7). Cultura: el canon y la ronda. *El ejercicio de Beyer con parte del maestro se reemplazó por un ejercicio propio al estilo de Beyer hasta transcribir uno de una edición de dominio público.*
 
 ### Unidad 5 · Sostenidos, bemoles y medios tonos
 Fuentes: Teoría II y IV · Aaron p. 20–21

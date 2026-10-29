@@ -1,0 +1,69 @@
+{
+  "id": "u05-l01",
+  "unidad": 5,
+  "titulo": "Tono y semitono",
+  "duracionMin": 12,
+  "objetivos": [
+    "Reconocer el semitono y el tono en el teclado",
+    "Encontrar semitonos y tonos desde cualquier tecla"
+  ],
+  "pasos": [
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca Mi y luego Fa. Fíjate: entre ellas no hay ninguna tecla negra.",
+      "esperado": ["E4", "F4"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "De Mi a Fa no hay ninguna tecla en medio. Es la distancia más pequeña del piano: un **semitono**, o medio tono. Entre dos teclas pegadas, blancas o negras, siempre hay un semitono.",
+      "imagen": "semitono.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca Do y luego la tecla negra que está justo a su derecha. Eso también es un semitono.",
+      "esperado": ["C4", "C#4"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Dos semitonos juntos forman un **tono**. De Do a Re hay un tono: en medio queda una tecla negra. Do, tecla negra, Re: dos pasos pequeños.",
+      "imagen": "tono.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "De Mi a Fa, ¿qué distancia hay?",
+      "opciones": ["Un semitono", "Un tono"],
+      "correcta": 0
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "De Fa a Sol, ¿qué distancia hay?",
+      "opciones": ["Un semitono", "Un tono"],
+      "correcta": 1
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Encuentra el otro par de teclas blancas sin negra en medio. Tócalas: primero la de la izquierda.",
+      "esperado": ["B", "C"],
+      "pista": "Búscalas a la derecha del grupo de tres negras."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora toca un tono desde Re.",
+      "esperado": ["D", "E"],
+      "pista": "Salta una tecla: Re, tecla negra, Mi."
+    },
+    {
+      "tipo": "pruebalo",
+      "repaso": true,
+      "instruccion": "Repaso: encuentra todos los Re de tu teclado.",
+      "todas": ["D"],
+      "pista": "Re está entre las dos negras de cada grupo de dos."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ahora mides distancias como un músico! En la siguiente lección las teclas negras por fin tendrán nombre."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": false },
+  "desbloquea": "u05-l02"
+}

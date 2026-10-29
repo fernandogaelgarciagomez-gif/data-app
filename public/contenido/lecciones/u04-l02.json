@@ -1,0 +1,62 @@
+{
+  "id": "u04-l02",
+  "unidad": 4,
+  "titulo": "Ligadura de valor",
+  "duracionMin": 11,
+  "objetivos": [
+    "Reconocer la ligadura de valor",
+    "Sumar la duración de las notas ligadas"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "A veces una curva une dos notas iguales, en la misma línea o espacio. Es una **ligadura de valor**. Tocas la nota una sola vez. La sostienes lo que duran las dos juntas.",
+      "imagen": "ligadura-valor.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Por ejemplo, una blanca ligada a una negra dura tres tiempos. Tocas la tecla en el uno y la sueltas después del tres. La ligadura de valor también puede cruzar la línea divisoria.",
+      "metronomo": 60
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Una redonda ligada a una blanca, ¿cuántos tiempos dura?",
+      "opciones": ["4", "5", "6"],
+      "correcta": 2
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Cómo distingues una ligadura de valor de una de expresión?",
+      "opciones": ["La de valor une dos notas iguales", "La de valor es más larga", "No hay diferencia"],
+      "correcta": 0
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u04-l02-ligaduras.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u04-l02-melodia-ligada.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "pruebalo",
+      "repaso": true,
+      "instruccion": "Repaso: encuentra todos los Si de tu teclado.",
+      "todas": ["B"],
+      "pista": "Si está justo a la derecha de cada grupo de tres negras."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Muy bien! Ya sabes sostener notas largas. En la siguiente lección vas a sentir qué tiempos del compás pesan más."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u04-l03"
+}

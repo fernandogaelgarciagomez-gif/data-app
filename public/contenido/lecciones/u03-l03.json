@@ -1,0 +1,81 @@
+{
+  "id": "u03-l03",
+  "unidad": 3,
+  "titulo": "Los silencios",
+  "duracionMin": 13,
+  "objetivos": [
+    "Reconocer los silencios de redonda, blanca y negra",
+    "Respetar los silencios contando con el metrónomo"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "La música no suena todo el tiempo. A veces hace pausas. Una pausa medida se llama **silencio**. Durante un silencio no tocas nada, pero sigues contando con el clic.",
+      "metronomo": 60
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El **silencio de negra** parece un rayo pequeño. Dura un tiempo, igual que una negra. Cuenta uno y no toques.",
+      "imagen": "silencio-negra.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El **silencio de blanca** es un rectángulo sentado sobre la tercera línea. Dura dos tiempos. Parece un sombrero puesto.",
+      "imagen": "silencio-blanca.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El **silencio de redonda** es un rectángulo colgado de la cuarta línea. Dura cuatro tiempos, o un compás completo. Parece un sombrero colgado de un perchero.",
+      "imagen": "silencio-redonda.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué silencio es este?",
+      "opciones": ["Silencio de redonda", "Silencio de blanca", "Silencio de negra"],
+      "correcta": 1,
+      "pentagrama": { "clave": "sol", "notas": ["r/h"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Cuántos tiempos dura un silencio de redonda?",
+      "opciones": ["1", "2", "4"],
+      "correcta": 2
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u03-l03-silencios-1.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u03-l03-silencios-2.musicxml",
+      "tecla": "C4",
+      "tempo": 60,
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u03-l03-pregunta-respuesta.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u03-l03-pregunta-respuesta.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Sabes tocar y también callar a tiempo! En la siguiente lección conocerás un compás de tres tiempos: el del vals."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u03-l04"
+}

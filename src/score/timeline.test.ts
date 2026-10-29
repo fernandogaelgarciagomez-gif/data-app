@@ -35,6 +35,35 @@ describe('parseTimeline con las partituras de la Unidad 2', () => {
   });
 });
 
+describe('todas las partituras del índice', () => {
+  const indice: { archivo: string; tipo: string }[] = JSON.parse(read('indice.json'));
+
+  it.each(indice.map((entry) => [entry.archivo]))('%s se lee y tiene notas', (archivo) => {
+    const timeline = parseTimeline(read(archivo));
+    expect(timeline.length).toBeGreaterThan(0);
+    for (const note of timeline) {
+      expect(note.midi).toBeGreaterThanOrEqual(21);
+      expect(note.midi).toBeLessThanOrEqual(108);
+      expect(note.durationBeats).toBeGreaterThan(0);
+    }
+  });
+
+  it('las partituras a dos manos tienen notas en las dos manos', () => {
+    for (const archivo of ['vals-de-bit.musicxml', 'martinillo.musicxml', 'u04-l04-contrario.musicxml']) {
+      const hands = new Set(parseTimeline(read(archivo)).map((note) => note.hand));
+      expect(hands).toEqual(new Set(['right', 'left']));
+    }
+  });
+
+  it('lee alteraciones, ligaduras y compás de tres cuartos', () => {
+    expect(parseTimeline(read('u05-l03-alteraciones.musicxml')).map((n) => n.midi)).toEqual([60, 62, 64, 66, 67, 67, 66, 65, 64, 62, 60]);
+    expect(parseTimeline(read('u04-l02-ligaduras.musicxml')).map((n) => n.durationBeats)).toEqual([2, 4, 1, 1, 8]);
+    const vals = parseTimeline(read('u03-l04-mi-primer-vals.musicxml'));
+    expect(vals.find((n) => n.measure === 2)).toMatchObject({ startBeats: 3, durationBeats: 3 });
+    expect(parseTimeline(read('para-elisa-inicio.musicxml'))[1]).toMatchObject({ midi: 63, finger: 4 });
+  });
+});
+
 describe('parseTimeline con casos especiales', () => {
   it('respeta las divisiones, los silencios y los acordes', () => {
     const xml = wrap(`<measure number="1"><attributes><divisions>2</divisions></attributes>

@@ -10,5 +10,23 @@
     "titulo": "Pentagrama y clave de Sol",
     "lecciones": ["u02-l01", "u02-l02", "u02-l03", "u02-l04"],
     "icono": "pentagrama"
+  },
+  {
+    "id": 3,
+    "titulo": "Clave de Fa y mano izquierda",
+    "lecciones": ["u03-l01", "u03-l02", "u03-l03", "u03-l04"],
+    "icono": "clave-fa"
+  },
+  {
+    "id": 4,
+    "titulo": "Legato y manos juntas",
+    "lecciones": ["u04-l01", "u04-l02", "u04-l03", "u04-l04"],
+    "icono": "manos"
+  },
+  {
+    "id": 5,
+    "titulo": "Sostenidos, bemoles y medios tonos",
+    "lecciones": ["u05-l01", "u05-l02", "u05-l03", "u05-l04"],
+    "icono": "sostenido"
   }
 ]

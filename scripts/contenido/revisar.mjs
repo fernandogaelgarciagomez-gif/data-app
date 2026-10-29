@@ -8,7 +8,8 @@ const leer = (p) => readFileSync(join(dir, p), 'utf8');
 const unidades = JSON.parse(leer('unidades.json'));
 const problemas = [];
 const imagenes = new Set(), videos = new Set();
-const NOTA = /^(\*|[A-G]#?(\d)?)(\/(w|h|q|8))?$/;
+// Nota, nota sin octava, silencio (r) o cualquier tecla (*); figura opcional. # sostenido, b bemol, n becuadro.
+const NOTA = /^(\*|r|[A-G][#bn]?(-?\d)?)(\/(w|h|q|8)\.?)?$/;
 const PROHIBIDAS = /\b(f[aá]cil|simple|sencill[oa])\b/i;
 
 const palabras = (t) => t.replace(/\*\*/g, '').split(/\s+/).filter(Boolean);
@@ -24,10 +25,19 @@ function revisarNotas(id, lista = []) {
 }
 
 const NOMBRES = { C: 'Do', D: 'Re', E: 'Mi', F: 'Fa', G: 'Sol', A: 'La', B: 'Si' };
-const es = (n) => n === '*' ? 'cualquier tecla' : n.replace(/^([A-G])(#?)(\d?)(\/\w+)?$/, (_, l, s, o) => `${NOMBRES[l]}${s ? '♯' : ''}${o}`);
+const SIGNOS = { '#': '♯', b: '♭', n: '♮' };
+const FIGURA = { w: 'redonda', h: 'blanca', q: 'negra', 8: 'corchea' };
+const es = (n) => {
+  if (n === '*') return 'cualquier tecla';
+  const [nota, fig] = n.split('/');
+  if (nota === 'r') return `silencio de ${FIGURA[fig?.[0] ?? 'q']}`;
+  return nota.replace(/^([A-G])([#bn]?)(-?\d?)$/, (_, l, s, o) => `${NOMBRES[l]}${SIGNOS[s] ?? ''}${o}`);
+};
 const lista = (a) => a.map(es).join(', ');
 
-const md = ['# Guion de revisión · Unidades 1 y 2', '',
+const numeros = unidades.map((u) => u.id);
+const titulo = numeros.length === 1 ? `Unidad ${numeros[0]}` : `Unidades ${numeros.slice(0, -1).join(', ')} y ${numeros.at(-1)}`;
+const md = [`# Guion de revisión · ${titulo}`, '',
   '> Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado antes de que exista la app y para la revisión del maestro.',
   '> Si cambias algo, cámbialo en el JSON: este archivo se vuelve a generar.', ''];
 
@@ -57,10 +67,10 @@ for (const u of unidades) {
         case 'pruebalo': {
           revisarTexto(id, p.instruccion);
           if (p.pista) revisarTexto(id + ' pista', p.pista);
-          const modos = ['esperado', 'algunaDe', 'todas'].filter((k) => p[k]);
-          if (modos.length !== 1) problemas.push(`${id}: necesita exactamente uno de esperado/algunaDe/todas`);
-          revisarNotas(id, [...(p.esperado ?? []), ...(p.algunaDe ?? []), ...(p.todas ?? []), ...(p.rango ?? []), ...(p.pentagrama?.notas ?? [])]);
-          const que = p.esperado ? `en orden: ${lista(p.esperado)}` : p.algunaDe ? (p.algunaDe[0] === '*' ? 'cualquier tecla' : `cualquiera de: ${lista(p.algunaDe)}`) : `todas las teclas: ${lista(p.todas)}`;
+          const modos = ['esperado', 'algunaDe', 'todas', 'acorde'].filter((k) => p[k]);
+          if (modos.length !== 1) problemas.push(`${id}: necesita exactamente uno de esperado/algunaDe/todas/acorde`);
+          revisarNotas(id, [...(p.esperado ?? []), ...(p.algunaDe ?? []), ...(p.todas ?? []), ...(p.acorde ?? []), ...(p.rango ?? []), ...(p.pentagrama?.notas ?? [])]);
+          const que = p.esperado ? `en orden: ${lista(p.esperado)}` : p.acorde ? `juntas: ${lista(p.acorde)}` : p.algunaDe ? (p.algunaDe[0] === '*' ? 'cualquier tecla' : `cualquiera de: ${lista(p.algunaDe)}`) : `todas las teclas: ${lista(p.todas)}`;
           if (p.rango) extra.push(`solo entre ${lista(p.rango)}`);
           if (p.fuerza) extra.push(`fuerza ${p.fuerza}`);
           if (p.pentagrama) extra.push(`pentagrama en clave ${p.pentagrama.clave}: ${lista(p.pentagrama.notas)}`);

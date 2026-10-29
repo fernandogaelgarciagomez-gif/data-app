@@ -34,6 +34,22 @@
 | Línea divisoria | Raya vertical que separa los compases |
 | Indicación de compás | Los dos números del inicio. 4/4, "cuatro cuartos": cuatro tiempos por compás |
 | Doble barra | Dos rayas que marcan el final de la pieza |
+| Clave de Fa | Clave para las notas graves; sus dos puntos marcan la cuarta línea como Fa |
+| Posición de Do (mano izquierda) | Dedo 5 en el Do una octava abajo del Do central y un dedo por tecla hasta Sol, con el pulgar en Sol |
+| Silencio | Pausa medida: de redonda (4 tiempos), de blanca (2) o de negra (1) |
+| Tres cuartos (3/4) | Compás de tres tiempos, el del vals |
+| Puntillo | Punto a la derecha de una nota que le suma la mitad de su duración |
+| Ligadura de expresión | Curva sobre notas distintas que indica tocarlas legato |
+| Ligadura de valor | Curva entre dos notas iguales: se toca una vez y se suman sus duraciones |
+| Tiempo fuerte / débil | El primer tiempo de cada compás pesa más; los demás son débiles |
+| Acento | Signo que indica tocar una nota más fuerte |
+| Movimiento paralelo / contrario | Las dos manos van en la misma dirección / en direcciones opuestas |
+| Semitono / tono | Distancia entre dos teclas pegadas / dos semitonos juntos |
+| Sostenido / bemol | Signos que suben / bajan una nota un semitono (♯ / ♭) |
+| Enarmonía | Dos nombres para el mismo sonido, como Fa♯ y Sol♭ |
+| Alteración accidental | Sostenido, bemol o becuadro escrito junto a una nota; dura hasta la línea divisoria |
+| Becuadro | Signo que cancela un sostenido o un bemol (♮) |
+| Escala mayor | Ocho notas con el patrón tono, tono, semitono, tono, tono, tono, semitono |
 | Clave de Sol / Fa | Símbolos que indican qué nota es cada línea |
 | Compás | Grupo de tiempos entre dos barras |
 | Armadura | Alteraciones fijas al inicio del pentagrama |

@@ -1,0 +1,457 @@
+# Guion de revisión · Unidades 1, 2, 3, 4 y 5
+
+> Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado antes de que exista la app y para la revisión del maestro.
+> Si cambias algo, cámbialo en el JSON: este archivo se vuelve a generar.
+
+## Unidad 1 · El teclado y el sonido
+
+### u01-l01 · Conoce tu teclado (10 min)
+
+**Objetivos:** Distinguir las teclas blancas de las negras; Reconocer los grupos de dos y de tres teclas negras.
+
+1. **Bit:** ¡Hola! Soy Bit. Yo también estoy aprendiendo piano. Vamos a aprender juntos, paso a paso. No necesitas saber nada de música. Solo necesitas tu teclado y unos minutos al día. Cuando quieras empezar, toca cualquier tecla.
+2. **Pruébalo:** Toca cualquier tecla. → _cualquier tecla_
+3. **Bit:** ¡Te escuché! Ahora mira tu teclado. Tiene **teclas blancas** y **teclas negras**. Las negras son más cortas y están un poco más arriba. _[imagen: teclado-blancas-negras.svg]_
+4. **Pruébalo:** Toca una tecla negra. → _cualquiera de: Do♯, Re♯, Fa♯, Sol♯, La♯_  
+   Pista: Las negras son las teclas cortas que están entre las blancas.
+5. **Bit:** Las teclas negras no están revueltas. Forman grupos. Busca dos negras juntas: es un **grupo de dos**. Un poco a la derecha hay tres negras juntas: es un **grupo de tres**. Dos, tres, dos, tres. Ese patrón se repite en todo el teclado. Es tu mapa. _[imagen: teclado-grupos.svg]_
+6. **Pruébalo:** Toca las dos negras de un grupo de dos. Primero la de la izquierda. → _en orden: Do♯, Re♯_  
+   Pista: Busca dos negras juntas. A cada lado tienen un hueco sin teclas negras.
+7. **Pruébalo:** Ahora toca las tres negras de un grupo de tres, de izquierda a derecha. → _en orden: Fa♯, Sol♯, La♯_  
+   Pista: Hay un grupo de tres justo a la derecha de cada grupo de dos.
+8. **Pruébalo:** Toca todos los grupos de dos de tu teclado. Ve de izquierda a derecha. → _todas las teclas: Do♯, Re♯_  
+   Pista: Después de cada grupo de dos viene uno de tres. Sáltalo y busca el siguiente grupo de dos.
+9. **Pruébalo:** Ahora toca todos los grupos de tres. → _todas las teclas: Fa♯, Sol♯, La♯_
+10. **Bit:** ¡Muy bien! Ya conoces el mapa del teclado. En la siguiente lección vas a ponerle nombre a cada tecla blanca.
+
+### u01-l02 · Los nombres de las notas (12 min)
+
+**Objetivos:** Nombrar las siete notas de las teclas blancas; Encontrar Do y Fa en cualquier parte del teclado; Ubicar el Do central.
+
+1. **Bit:** Las teclas blancas tienen nombre. Son solo siete nombres, y se repiten. Vamos a descubrirlos uno por uno, empezando por el más importante.
+2. **Pruébalo:** Busca un grupo de dos negras. Toca la tecla blanca que está justo a su izquierda. → _cualquiera de: Do_  
+   Pista: Es la blanca pegada a la primera negra del grupo de dos.
+3. **Bit:** ¡Esa tecla se llama **Do**! A la izquierda de cada grupo de dos negras hay un Do. Por eso tu teclado tiene varios Do, de un extremo al otro. _[imagen: do-grupo-dos.svg]_
+4. **Pruébalo:** Encuentra todos los Do de tu teclado. → _todas las teclas: Do_  
+   Pista: Busca cada grupo de dos negras. El Do está a su izquierda.
+5. **Bit:** Hay un Do especial: el **Do central**. Queda cerca de la mitad del teclado. En un teclado de 61 teclas, es el tercer Do desde la izquierda. En uno de 88, es el cuarto. Es tu punto de partida en casi todo. _[imagen: do-central.svg]_
+6. **Pruébalo:** Toca el Do central. → _en orden: Do4_  
+   Pista: Cuenta los Do desde la izquierda: uno, dos, tres. El tercero es el Do central.
+7. **Bit:** Después de Do vienen **Re** y **Mi**. Re queda entre las dos negras. Mi queda a la derecha del grupo. Do, Re y Mi rodean al grupo de dos. _[imagen: do-re-mi.svg]_
+8. **Pruébalo:** Toca Do, Re y Mi, empezando en el Do central. → _en orden: Do4, Re4, Mi4_
+9. **Pruébalo:** Ahora busca un grupo de tres negras. Toca la blanca que está justo a su izquierda. → _cualquiera de: Fa_  
+   Pista: Es la blanca pegada a la primera negra del grupo de tres.
+10. **Bit:** ¡Esa es **Fa**! Después vienen **Sol**, **La** y **Si**. Fa, Sol, La y Si rodean al grupo de tres negras. Y después de Si, otra vez Do. _[imagen: fa-sol-la-si.svg]_
+11. **Pruébalo:** Busca el Fa que está a la derecha del Do central. Desde ahí, toca Fa, Sol, La, Si y Do. → _en orden: Fa4, Sol4, La4, Si4, Do5_
+12. **Pruébalo:** Encuentra todos los Fa de tu teclado. → _todas las teclas: Fa_  
+   Pista: Busca cada grupo de tres negras. El Fa está a su izquierda.
+13. **Bit:** Los siete nombres son Do, Re, Mi, Fa, Sol, La y Si. Luego vuelven a empezar, como los días de la semana. Después del domingo sigue el lunes. Después de Si sigue Do.
+14. **Pruébalo:** Toca las ocho teclas blancas, del Do central al siguiente Do. Di cada nombre en voz alta. → _en orden: Do4, Re4, Mi4, Fa4, Sol4, La4, Si4, Do5_
+15. **Bit:** ¡Ya sabes el nombre de cada tecla blanca! En la siguiente lección descubrirás por qué unos Do suenan distinto.
+
+### u01-l03 · Agudo y grave (12 min)
+
+**Objetivos:** Distinguir sonidos agudos y graves; Reconocer una octava; Conocer las cuatro propiedades del sonido.
+
+1. **Pruébalo:** Toca una tecla del extremo izquierdo de tu teclado. → _cualquier tecla · solo entre La0, Si2_
+2. **Pruébalo:** Ahora toca una del extremo derecho. → _cualquier tecla · solo entre Do6, Do8_
+3. **Bit:** ¿Notaste la diferencia? A la izquierda el sonido es **grave**, grueso como la voz de un oso. A la derecha es **agudo**, delgado como el canto de un pajarito. Qué tan agudo o grave es un sonido se llama **altura**. _[imagen: grave-agudo.svg]_
+4. **Quiz:** Si avanzas hacia la derecha del teclado, ¿cómo se vuelve el sonido? → Más grave / **Más agudo** ✓
+5. **Pruébalo:** Toca el Do central. Luego, el siguiente Do hacia la derecha. → _en orden: Do4, Do5_
+6. **Bit:** Suenan parecido, ¿verdad? Es la misma nota, solo que más aguda. De un Do al siguiente Do hay una **octava**. El teclado es una fila de octavas, una tras otra. _[imagen: octava.svg]_
+7. **Pruébalo:** Ahora toca el Do central y luego el Do una octava más grave. → _en orden: Do4, Do3_  
+   Pista: Una octava más grave es el Do anterior, hacia la izquierda.
+8. **Pruébalo:** Toca cuatro Do seguidos, de grave a agudo. Empieza una octava abajo del Do central. → _en orden: Do3, Do4, Do5, Do6_
+9. **Bit:** Toca el Do central y suéltalo enseguida. Ahora tócalo y déjalo presionado mientras cuentas hasta cuatro. La primera vez sonó poco tiempo. La segunda, mucho más. Cuánto tiempo suena una nota se llama **duración**.
+10. **Pruébalo:** Toca el Do central muy suave, como si acariciaras la tecla. → _en orden: Do4 · fuerza suave_  
+   Pista: Más suave todavía. Baja el dedo despacio.
+11. **Pruébalo:** Ahora tócalo fuerte, con energía, pero sin golpear. → _en orden: Do4 · fuerza fuerte_  
+   Pista: Un poco más fuerte. Deja caer el peso de tu brazo sobre el dedo.
+12. **Bit:** Tu teclado sabe con qué fuerza tocas. Qué tan fuerte o suave suena una nota se llama **intensidad**. En música, suave se dice **piano** y fuerte se dice **forte**. ¿Te suena? Ahí hay una pista del nombre de tu instrumento.
+13. **Bit:** Una guitarra y un piano pueden tocar la misma nota. Aun así, distingues cuál es cuál. Esa diferencia se llama **timbre**: es como el color del sonido. Altura, duración, intensidad y timbre son las cuatro propiedades del sonido. _[imagen: propiedades-sonido.svg]_
+14. **Quiz:** ¿Cómo se dice «suave» en música? → Forte / **Piano** ✓
+15. **Quiz:** De un Do al siguiente Do hacia la derecha hay una… → **Octava** ✓ / Duración / Timbre
+16. **Pruébalo *(repaso)*:** Repaso: encuentra todos los Mi de tu teclado. → _todas las teclas: Mi_  
+   Pista: Mi está a la derecha de cada grupo de dos negras.
+17. **Bit:** ¡Qué buen oído! Ya conoces las cuatro propiedades del sonido. En la siguiente lección vas a aprender a sentarte y a colocar tus manos.
+
+### u01-l04 · Postura y dedos (13 min)
+
+**Objetivos:** Sentarse con buena postura frente al teclado; Conocer el número de cada dedo; Colocar la mano derecha en posición de Do.
+
+1. **Bit:** Siéntate en la orilla de la silla, con la espalda derecha. Apoya los pies en el piso. Tus codos deben quedar a la altura del teclado, o un poco más arriba. Suelta los hombros. No los subas. _[video: manos/01-postura.webm]_
+2. **Bit:** Deja caer tus brazos a los lados, relajados. Mira tus manos: los dedos quedan un poco curvos. Esa es la forma para tocar. Imagina que sostienes una naranja. Toca con la yema del dedo, no con la uña. _[video: manos/02-mano-curva.webm]_
+3. **Bit:** Cada dedo tiene un número. El pulgar es el 1. El índice es el 2. El medio es el 3. El anular es el 4. El meñique es el 5. Es igual en las dos manos. Qué dedo toca cada nota se llama **digitación**. _[imagen: dedos-numeros.svg]_
+4. **Quiz:** ¿Qué número tiene el meñique? → 1 / 3 / **5** ✓
+5. **Quiz:** ¿Qué número tiene el pulgar? → **1** ✓ / 2 / 5
+6. **Pruébalo:** Con tu mano derecha, toca el Do central con el dedo 1. → _en orden: Do4_
+7. **Bit:** Ahora pon un dedo en cada tecla. Dedo 1 en Do, 2 en Re y 3 en Mi. Luego, 4 en Fa y 5 en Sol. Esta es la **posición de Do**. La mano no se mueve. Cada dedo cuida su tecla. _[video: manos/03-posicion-do.webm]_
+8. **Pruébalo:** Sin mover la mano, toca con el dedo 3. → _en orden: Mi4_  
+   Pista: El dedo 3 es el de en medio. Está sobre Mi.
+9. **Pruébalo:** Ahora con el dedo 5. → _en orden: Sol4_  
+   Pista: El dedo 5 es el meñique. Está sobre Sol.
+10. **Pruébalo:** Con el dedo 2. → _en orden: Re4_
+11. **Pruébalo:** Con el dedo 4. → _en orden: Fa4_
+12. **Pruébalo:** Toca con los dedos 1, 2, 3, 4 y 5, uno tras otro. → _en orden: Do4, Re4, Mi4, Fa4, Sol4_
+13. **Pruébalo:** Ahora de regreso: 5, 4, 3, 2 y 1. → _en orden: Sol4, Fa4, Mi4, Re4, Do4_
+14. **Bit:** ¡Hora de jugar! Te voy a decir el nombre de una nota. Búscala en cualquier parte del teclado y tócala. Ve a tu ritmo. Con diez aciertos seguidos, ganas.
+15. **Encuentra la nota:** Bit dice un nombre de nota y la buscas en cualquier octava, de Do4, Si4; 10 aciertos seguidos
+16. **Cápsula:** `capsulas/cristofori.md` (199 palabras)
+17. **Bit:** ¡Terminaste la Unidad 1! Mira mi antena: ahora tiene luz propia. En la Unidad 2 vas a aprender a leer las notas en el papel.
+
+## Unidad 2 · Pentagrama y clave de Sol
+
+### u02-l01 · El pentagrama (10 min)
+
+**Objetivos:** Reconocer el pentagrama y sus partes; Distinguir notas en línea y en espacio; Saber qué es una línea adicional.
+
+1. **Bit:** La música se escribe en el **pentagrama**. Son cinco líneas paralelas, una arriba de otra. Sobre ellas se dibujan las notas, como bolitas. _[imagen: pentagrama.svg]_
+2. **Bit:** Las líneas se cuentan de abajo hacia arriba. La de abajo es la primera. La de arriba es la quinta. Si una línea cruza la bolita por en medio, la nota está **en línea**. _[imagen: pentagrama-lineas.svg]_
+3. **Bit:** Entre las líneas hay cuatro **espacios**. Una nota en espacio queda entre dos líneas, sin que ninguna la cruce. Los espacios también se cuentan de abajo hacia arriba. _[imagen: pentagrama-espacios.svg]_
+4. **Quiz:** ¿Esta nota está en línea o en espacio? _[pentagrama, clave ninguna: Mi4]_ → **En línea** ✓ / En espacio
+5. **Quiz:** ¿Y esta? _[pentagrama, clave ninguna: La4]_ → En línea / **En espacio** ✓
+6. **Quiz:** ¿Y esta? _[pentagrama, clave ninguna: Re5]_ → **En línea** ✓ / En espacio
+7. **Quiz:** ¿Y esta otra? _[pentagrama, clave ninguna: Do5]_ → En línea / **En espacio** ✓
+8. **Bit:** Mientras más arriba está una nota en el pentagrama, más aguda suena. Mientras más abajo, más grave. Es como en tu teclado: subir en el papel es ir a la derecha. _[imagen: pentagrama-altura.svg]_
+9. **Quiz:** ¿Cuál de las dos notas suena más aguda? _[pentagrama, clave ninguna: Fa4, Re5]_ → La primera / **La segunda** ✓
+10. **Quiz:** ¿Y ahora? ¿Cuál suena más aguda? _[pentagrama, clave ninguna: Mi5, Sol4]_ → **La primera** ✓ / La segunda
+11. **Bit:** ¿Y si una nota no cabe en las cinco líneas? Se le dibuja una rayita corta, solo para ella. Esa rayita se llama **línea adicional**. Puede ir arriba o abajo del pentagrama. Pronto conocerás una nota que vive ahí. _[imagen: linea-adicional.svg]_
+12. **Quiz:** ¿Dónde está esta nota? _[pentagrama, clave ninguna: Do4]_ → Dentro del pentagrama / **En una línea adicional** ✓
+13. **Bit:** ¡Ya sabes leer el mapa del pentagrama! En la siguiente lección vas a descubrir qué nota corresponde a cada lugar.
+
+### u02-l02 · La clave de Sol (12 min)
+
+**Objetivos:** Reconocer la clave de Sol; Leer las notas del Do central al Sol en el pentagrama.
+
+1. **Bit:** Al inicio del pentagrama hay un signo llamado **clave**. La clave indica qué nota corresponde a cada línea. La que más usa la mano derecha es la **clave de Sol**. _[imagen: clave-sol.svg]_
+2. **Bit:** La clave de Sol se enrolla alrededor de la segunda línea. Así marca que esa línea es **Sol**. Toda nota en la segunda línea es un Sol. _[imagen: clave-sol-segunda-linea.svg]_
+3. **Pruébalo:** Esta nota está en la segunda línea. Toca el Sol que está a la derecha del Do central. → _en orden: Sol4 · pentagrama en clave sol: Sol4_  
+   Pista: Desde el Do central, cuenta cinco teclas blancas: Do, Re, Mi, Fa, Sol.
+4. **Bit:** ¿Recuerdas el Do central? En clave de Sol vive abajo del pentagrama, en su propia línea adicional. Lo reconoces porque parece una bolita cruzada por una rayita. _[imagen: do-central-pentagrama.svg]_
+5. **Pruébalo:** Toca esta nota. → _en orden: Do4 · pentagrama en clave sol: Do4_  
+   Pista: Es el Do central.
+6. **Bit:** Desde el Do central, cada nota sube un escalón en el pentagrama. Re cuelga debajo de la primera línea. Mi está en la primera línea. Fa, en el primer espacio. Y Sol, en la segunda línea. _[imagen: do-a-sol-pentagrama.svg]_
+7. **Pruébalo:** Toca estas cinco notas en orden. Usa la posición de Do: dedos 1, 2, 3, 4 y 5. → _en orden: Do4, Re4, Mi4, Fa4, Sol4 · pentagrama en clave sol: Do4, Re4, Mi4, Fa4, Sol4_
+8. **Bit:** Fíjate en el patrón: línea, espacio, línea, espacio. Si la nota sube un escalón, en el teclado subes una tecla blanca.
+9. **Lee y toca:** notas al azar en clave de sol, de Do4, Sol4; 10 aciertos seguidos
+10. **Ejercicio:** `u02-l02-escalera.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+11. **Pruébalo *(repaso)*:** Repaso: encuentra todos los Sol de tu teclado. → _todas las teclas: Sol_  
+   Pista: Sol está entre la primera y la segunda negra de cada grupo de tres.
+12. **Bit:** ¡Ya lees cinco notas! Ahora sabes qué tecla tocar. En la siguiente lección vas a aprender cuánto tiempo dura cada una.
+
+### u02-l03 · Redonda, blanca y negra (13 min)
+
+**Objetivos:** Reconocer la redonda, la blanca y la negra; Tocar cada figura con su duración, siguiendo el metrónomo.
+
+1. **Bit:** Escucha este clic. Es el **metrónomo**. Marca el pulso de la música, como los latidos de tu corazón. Cada golpe del pulso se llama **tiempo**. Aplaude junto con el clic. _[metrónomo a 60]_
+2. **Bit:** La forma de una nota dice cuánto dura. La **negra** es una bolita rellena con un palito. Dura un tiempo: una nota por cada clic. _[imagen: figura-negra.svg]_
+3. **Ritmo:** `u02-l03-negras.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+4. **Bit:** La **blanca** es una bolita hueca con un palito. Dura dos tiempos. Tócala en un clic y sostenla durante el siguiente. Cuenta: uno, dos. _[imagen: figura-blanca.svg]_
+5. **Ritmo:** `u02-l03-blancas.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+6. **Bit:** La **redonda** es una bolita hueca, sin palito. Dura cuatro tiempos. Tócala y sostenla mientras cuentas: uno, dos, tres, cuatro. _[imagen: figura-redonda.svg]_
+7. **Ritmo:** `u02-l03-redondas.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+8. **Bit:** Una redonda dura lo mismo que dos blancas. Una blanca dura lo mismo que dos negras. Entonces, una redonda dura lo mismo que cuatro negras. _[imagen: figuras-equivalencias.svg]_
+9. **Quiz:** ¿Qué figura es esta? _[pentagrama, clave sol: Si4]_ → Redonda / **Blanca** ✓ / Negra
+10. **Quiz:** ¿Y esta? _[pentagrama, clave sol: Si4]_ → Redonda / Blanca / **Negra** ✓
+11. **Quiz:** ¿Cuántos tiempos dura una redonda? → 1 / 2 / **4** ✓
+12. **Ritmo:** `u02-l03-ritmo-1.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+13. **Ritmo:** `u02-l03-ritmo-2.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+14. **Bit:** ¡Tienes ritmo! Ya sabes qué tecla tocar y cuánto dura. En la siguiente lección juntas las dos cosas para tocar melodías.
+
+### u02-l04 · Compás de cuatro cuartos (15 min)
+
+**Objetivos:** Contar compases de cuatro tiempos; Tocar melodías de Do a Sol con la mano derecha; Tocar un fragmento de la Oda a la alegría.
+
+1. **Bit:** Los tiempos se agrupan en **compases**. Una **línea divisoria** separa un compás del siguiente. Es una raya vertical que atraviesa el pentagrama. _[imagen: compas.svg]_
+2. **Bit:** Al inicio verás dos números, uno sobre otro: cuatro y cuatro. Se lee **cuatro cuartos**. El cuatro de arriba dice que cada compás tiene cuatro tiempos. El de abajo dice que la negra vale un tiempo. _[imagen: indicacion-compas.svg]_
+3. **Bit:** Cuenta en voz alta con el clic: uno, dos, tres, cuatro. Al pasar la línea divisoria, vuelve a empezar en uno. Al final de la pieza hay una **doble barra**: dos rayas que significan fin. _[imagen: doble-barra.svg · metrónomo a 60]_
+4. **Quiz:** En cuatro cuartos, ¿cuántos tiempos tiene cada compás? → 2 / 3 / **4** ✓
+5. **Quiz:** Un compás tiene una blanca y una negra. ¿Qué le falta para completarse? → **Una negra** ✓ / Una blanca / Una redonda
+6. **Ejercicio:** `u02-l04-melodia-1.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+7. **Ejercicio:** `u02-l04-melodia-1.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+8. **Ejercicio:** `u02-l04-melodia-2.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Bit:** Ahora, una melodía famosa. La compuso Ludwig van Beethoven hace unos doscientos años. Usa las mismas cinco notas que ya conoces. Primero tócala sin prisa. Yo te espero en cada nota.
+10. **Ejercicio:** `oda-alegria-facil.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+11. **Canción:** `oda-alegria-facil.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+12. **Cápsula:** `capsulas/guido-de-arezzo.md` (210 palabras)
+13. **Bit:** ¡Terminaste la Unidad 2! Mi visor aprendió expresiones nuevas. Mira esta sonrisa. En la Unidad 3 conocerás la clave de Fa y tu mano izquierda.
+
+## Unidad 3 · Clave de Fa y mano izquierda
+
+### u03-l01 · La clave de Fa (12 min)
+
+**Objetivos:** Reconocer la clave de Fa; Leer las notas de Do a Sol en clave de Fa.
+
+1. **Bit:** La mano izquierda toca las notas graves. Esas notas se escriben con otra clave: la **clave de Fa**. Se dibuja como una coma grande con dos puntitos a la derecha. _[imagen: clave-fa.svg]_
+2. **Bit:** Los dos puntitos abrazan la cuarta línea. Así marcan que esa línea es **Fa**. Es el Fa más cercano a la izquierda del Do central. _[imagen: clave-fa-cuarta-linea.svg]_
+3. **Pruébalo:** Toca este Fa, el más cercano a la izquierda del Do central. → _en orden: Fa3 · pentagrama en clave fa: Fa3_  
+   Pista: Desde el Do central, baja hacia la izquierda: Si, La, Sol, Fa.
+4. **Bit:** ¿Y el Do central? En clave de Fa vive arriba del pentagrama, en una línea adicional. Es la misma tecla que en clave de Sol. Solo cambia el lugar donde se escribe. _[imagen: do-central-clave-fa.svg]_
+5. **Quiz:** ¿Qué nota es esta? _[pentagrama, clave fa: Do4]_ → **Do central** ✓ / Fa / Sol
+6. **Bit:** Una octava abajo del Do central hay otro Do. En clave de Fa está en el segundo espacio. Desde ahí sube Re, en la tercera línea. Luego Mi, en el tercer espacio. Después Fa, en la cuarta línea, y Sol, en el cuarto espacio. _[imagen: do-a-sol-clave-fa.svg]_
+7. **Pruébalo:** Toca estas cinco notas en orden. → _en orden: Do3, Re3, Mi3, Fa3, Sol3 · pentagrama en clave fa: Do3, Re3, Mi3, Fa3, Sol3_  
+   Pista: Empieza en el Do que está una octava abajo del Do central.
+8. **Lee en clave de Fa:** notas al azar en clave de fa, de Do3, Sol3; 10 aciertos seguidos
+9. **Ejercicio:** `u03-l01-escalera-fa.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+10. **Pruébalo *(repaso)*:** Repaso: encuentra todos los La de tu teclado. → _todas las teclas: La_  
+   Pista: La está entre la segunda y la tercera negra de cada grupo de tres.
+11. **Bit:** ¡Ya lees en las dos claves! En la siguiente lección tu mano izquierda va a tocar su primera melodía.
+
+### u03-l02 · La mano izquierda (12 min)
+
+**Objetivos:** Colocar la mano izquierda en posición de Do; Tocar melodías de cinco notas con la mano izquierda.
+
+1. **Bit:** La mano izquierda también tiene su **posición de Do**. Busca el Do una octava abajo del Do central. Ahí va el dedo 5. Los demás dedos van en Re, Mi, Fa y Sol. El pulgar queda en Sol. _[video: manos/03-posicion-do.webm]_
+2. **Quiz:** En la posición de Do de la mano izquierda, ¿qué dedo toca el Do? → 1 / 3 / **5** ✓
+3. **Pruébalo:** Con tu mano izquierda, toca el Do con el dedo 5. → _en orden: Do3_  
+   Pista: Es el Do que está una octava abajo del Do central.
+4. **Pruébalo:** Ahora el Sol, con el pulgar. → _en orden: Sol3_  
+   Pista: El pulgar es el dedo 1. Está sobre Sol.
+5. **Pruébalo:** Toca con el dedo 3. → _en orden: Mi3_  
+   Pista: El dedo de en medio está sobre Mi.
+6. **Bit:** Fíjate en algo curioso. En la mano derecha, subir es ir del dedo 1 al 5. En la izquierda es al revés: subes del dedo 5 al 1. Los números bajan mientras las notas suben.
+7. **Pruébalo:** Con la izquierda, toca de Do a Sol. Usa los dedos 5, 4, 3, 2 y 1. → _en orden: Do3, Re3, Mi3, Fa3, Sol3_
+8. **Pruébalo:** Ahora de regreso: dedos 1, 2, 3, 4 y 5. → _en orden: Sol3, Fa3, Mi3, Re3, Do3_
+9. **Ejercicio:** `u03-l02-izquierda-1.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+10. **Ejercicio:** `u03-l02-izquierda-1.musicxml` a 60 BPM, modo tiempo, mano izq, mínimo 80 %
+11. **Ejercicio:** `u03-l02-izquierda-2.musicxml` a 66 BPM, modo tiempo, mano izq, mínimo 80 %
+12. **Bit:** ¡Tu mano izquierda ya toca melodías! En la siguiente lección conocerás los silencios. Son los momentos en que la música respira.
+
+### u03-l03 · Los silencios (13 min)
+
+**Objetivos:** Reconocer los silencios de redonda, blanca y negra; Respetar los silencios contando con el metrónomo.
+
+1. **Bit:** La música no suena todo el tiempo. A veces hace pausas. Una pausa medida se llama **silencio**. Durante un silencio no tocas nada, pero sigues contando con el clic. _[metrónomo a 60]_
+2. **Bit:** El **silencio de negra** parece un rayo pequeño. Dura un tiempo, igual que una negra. Cuenta uno y no toques. _[imagen: silencio-negra.svg]_
+3. **Bit:** El **silencio de blanca** es un rectángulo sentado sobre la tercera línea. Dura dos tiempos. Parece un sombrero puesto. _[imagen: silencio-blanca.svg]_
+4. **Bit:** El **silencio de redonda** es un rectángulo colgado de la cuarta línea. Dura cuatro tiempos, o un compás completo. Parece un sombrero colgado de un perchero. _[imagen: silencio-redonda.svg]_
+5. **Quiz:** ¿Qué silencio es este? _[pentagrama, clave sol: silencio de blanca]_ → Silencio de redonda / **Silencio de blanca** ✓ / Silencio de negra
+6. **Quiz:** ¿Cuántos tiempos dura un silencio de redonda? → 1 / 2 / **4** ✓
+7. **Ritmo:** `u03-l03-silencios-1.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+8. **Ritmo:** `u03-l03-silencios-2.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+9. **Ejercicio:** `u03-l03-pregunta-respuesta.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+10. **Ejercicio:** `u03-l03-pregunta-respuesta.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+11. **Bit:** ¡Sabes tocar y también callar a tiempo! En la siguiente lección conocerás un compás de tres tiempos: el del vals.
+
+### u03-l04 · Compás de tres cuartos (15 min)
+
+**Objetivos:** Contar compases de tres tiempos; Reconocer la blanca con puntillo; Tocar una canción con las manos alternadas.
+
+1. **Bit:** Hasta ahora contabas cuatro tiempos por compás. Ahora vas a contar tres: uno, dos, tres. Se escribe con un tres sobre un cuatro y se lee **tres cuartos**. Es el compás del vals. _[imagen: tres-cuartos.svg · metrónomo a 60]_
+2. **Bit:** Un **puntillo** es un punto a la derecha de la nota. Le suma la mitad de lo que dura. Una blanca dura dos tiempos; con puntillo, dura tres. Llena completo un compás de tres cuartos. _[imagen: blanca-puntillo.svg]_
+3. **Quiz:** ¿Cuántos tiempos dura una blanca con puntillo? → 2 / **3** ✓ / 4
+4. **Quiz:** En tres cuartos, ¿qué cabe en un compás? → Una redonda / **Una blanca con puntillo** ✓ / Dos blancas
+5. **Ritmo:** `u03-l04-ritmo-tres.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+6. **Ejercicio:** `u03-l04-mi-primer-vals.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+7. **Ejercicio:** `u03-l04-mi-primer-vals.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+8. **Pruébalo *(repaso)*:** Repaso: toca el Do central con la derecha. Luego, el Do de abajo con la izquierda. → _en orden: Do4, Do3_  
+   Pista: El Do de la izquierda está una octava abajo del Do central.
+9. **Bit:** Ahora, una canción a dos manos. Las manos se turnan: primero canta la derecha y luego le contesta la izquierda. Solo al final tocan juntas.
+10. **Ejercicio:** `vals-de-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+11. **Canción:** `vals-de-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+12. **Cápsula:** `capsulas/el-vals.md` (197 palabras)
+13. **Bit:** ¡Terminaste la Unidad 3! Mira mis brazos: ahora tienen placas de color. En la Unidad 4 tus dos manos van a tocar al mismo tiempo.
+
+## Unidad 4 · Legato y manos juntas
+
+### u04-l01 · Legato (12 min)
+
+**Objetivos:** Tocar notas ligadas, sin huecos entre ellas; Reconocer la ligadura de expresión.
+
+1. **Pruébalo:** Toca Do, Re y Mi con la mano derecha. Suelta cada tecla antes de tocar la siguiente. → _en orden: Do4, Re4, Mi4_
+2. **Pruébalo:** Tócalas otra vez, pero ahora suelta cada tecla justo cuando bajas la siguiente. → _en orden: Do4, Re4, Mi4_
+3. **Bit:** ¿Notaste la diferencia? La segunda vez las notas se unieron, sin huecos. Eso se llama **legato**: tocar ligado. En la partitura se marca con una curva sobre las notas. Esa curva es la **ligadura de expresión**. _[imagen: legato.svg]_
+4. **Bit:** Para tocar legato, imagina que tus dedos caminan. Un dedo baja mientras el otro sube, al mismo tiempo. Nunca quedan las dos teclas arriba. _[video: manos/04-legato-staccato.webm]_
+5. **Ejercicio:** `u04-l01-legato.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+6. **Ejercicio:** `u04-l01-legato-izq.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+7. **Ejercicio:** `u04-l01-legato.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+8. **Bit:** ¡Tus notas ya cantan ligadas! En la siguiente lección verás otra curva que se parece, pero hace algo distinto.
+
+### u04-l02 · Ligadura de valor (11 min)
+
+**Objetivos:** Reconocer la ligadura de valor; Sumar la duración de las notas ligadas.
+
+1. **Bit:** A veces una curva une dos notas iguales, en la misma línea o espacio. Es una **ligadura de valor**. Tocas la nota una sola vez. La sostienes lo que duran las dos juntas. _[imagen: ligadura-valor.svg]_
+2. **Bit:** Por ejemplo, una blanca ligada a una negra dura tres tiempos. Tocas la tecla en el uno y la sueltas después del tres. La ligadura de valor también puede cruzar la línea divisoria. _[metrónomo a 60]_
+3. **Quiz:** Una redonda ligada a una blanca, ¿cuántos tiempos dura? → 4 / 5 / **6** ✓
+4. **Quiz:** ¿Cómo distingues una ligadura de valor de una de expresión? → **La de valor une dos notas iguales** ✓ / La de valor es más larga / No hay diferencia
+5. **Ritmo:** `u04-l02-ligaduras.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+6. **Ejercicio:** `u04-l02-melodia-ligada.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+7. **Pruébalo *(repaso)*:** Repaso: encuentra todos los Si de tu teclado. → _todas las teclas: Si_  
+   Pista: Si está justo a la derecha de cada grupo de tres negras.
+8. **Bit:** ¡Muy bien! Ya sabes sostener notas largas. En la siguiente lección vas a sentir qué tiempos del compás pesan más.
+
+### u04-l03 · Tiempos fuertes y débiles (11 min)
+
+**Objetivos:** Sentir el tiempo fuerte de cada compás; Tocar notas con acento.
+
+1. **Bit:** En cada compás hay tiempos que pesan más. El primero siempre es el más fuerte: es el **tiempo fuerte**. Los demás son **tiempos débiles**. Escucha el clic y aplaude más fuerte en el uno. _[metrónomo a 60]_
+2. **Bit:** En cuatro cuartos se siente así: fuerte, débil, medio, débil. En tres cuartos: fuerte, débil, débil. Por eso el vals se baila con un paso grande y dos pequeños.
+3. **Bit:** Un **acento** es un signo como una flechita acostada sobre la nota. Indica que esa nota va más fuerte que las demás. Tu teclado mide la fuerza de cada tecla, así que Data puede escucharlo. _[imagen: acento.svg]_
+4. **Pruébalo:** Toca el Do central con acento, más fuerte de lo normal. → _en orden: Do4 · fuerza fuerte_  
+   Pista: Deja caer el peso del brazo sobre el dedo.
+5. **Ritmo:** `u04-l03-acentos.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+6. **Ritmo:** `u04-l03-acentos-tres.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+7. **Quiz:** En tres cuartos, ¿qué tiempo es el fuerte? → **El uno** ✓ / El dos / El tres
+8. **Bit:** ¡Tu música ya tiene pulso propio! En la siguiente lección llega el gran reto. Vas a tocar con las dos manos a la vez.
+
+### u04-l04 · Manos juntas (15 min)
+
+**Objetivos:** Tocar con las dos manos al mismo tiempo; Reconocer el movimiento paralelo y el contrario; Tocar Martinillo a dos manos.
+
+1. **Bit:** Hasta ahora tus manos se turnaban. Ahora van a tocar juntas. Al principio cuesta un poco, y es normal. Vamos a empezar despacio.
+2. **Pruébalo:** Pon las dos manos en posición de Do. Toca los dos Do al mismo tiempo. Usa el dedo 5 de la izquierda y el pulgar de la derecha. → _juntas: Do3, Do4_  
+   Pista: Baja las dos teclas en el mismo instante, como si aplaudieras.
+3. **Bit:** Cuando las dos manos suben juntas, o bajan juntas, se llama **movimiento paralelo**. Las manos caminan en la misma dirección, como dos amigos que pasean. _[imagen: movimiento-paralelo.svg]_
+4. **Ejercicio:** `u04-l04-paralelo.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+5. **Bit:** Cuando una mano sube y la otra baja, se llama **movimiento contrario**. Es como un espejo. Y tiene un truco: las dos manos usan los mismos números de dedo. _[imagen: movimiento-contrario.svg]_
+6. **Pruébalo:** Junta los dos pulgares. El izquierdo va en Sol y el derecho en el Do central. Tócalos al mismo tiempo. → _juntas: Sol3, Do4_
+7. **Ejercicio:** `u04-l04-contrario.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+8. **Ejercicio:** `u04-l04-dos-manos.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+9. **Bit:** Ahora, una canción que seguro conoces: Martinillo. La mano derecha canta la melodía. La izquierda sostiene un Do grave, como una campana. Al final, la izquierda toca sola.
+10. **Ejercicio:** `martinillo.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+11. **Canción:** `martinillo.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
+12. **Cápsula:** `capsulas/el-canon.md` (205 palabras)
+13. **Bit:** ¡Terminaste la Unidad 4! Mira mis audífonos: ahora tienen luz. En la Unidad 5 vas a conocer las teclas negras por su nombre.
+
+## Unidad 5 · Sostenidos, bemoles y medios tonos
+
+### u05-l01 · Tono y semitono (12 min)
+
+**Objetivos:** Reconocer el semitono y el tono en el teclado; Encontrar semitonos y tonos desde cualquier tecla.
+
+1. **Pruébalo:** Toca Mi y luego Fa. Fíjate: entre ellas no hay ninguna tecla negra. → _en orden: Mi4, Fa4_
+2. **Bit:** De Mi a Fa no hay ninguna tecla en medio. Es la distancia más pequeña del piano: un **semitono**, o medio tono. Entre dos teclas pegadas, blancas o negras, siempre hay un semitono. _[imagen: semitono.svg]_
+3. **Pruébalo:** Toca Do y luego la tecla negra que está justo a su derecha. Eso también es un semitono. → _en orden: Do4, Do♯4_
+4. **Bit:** Dos semitonos juntos forman un **tono**. De Do a Re hay un tono: en medio queda una tecla negra. Do, tecla negra, Re: dos pasos pequeños. _[imagen: tono.svg]_
+5. **Quiz:** De Mi a Fa, ¿qué distancia hay? → **Un semitono** ✓ / Un tono
+6. **Quiz:** De Fa a Sol, ¿qué distancia hay? → Un semitono / **Un tono** ✓
+7. **Pruébalo:** Encuentra el otro par de teclas blancas sin negra en medio. Tócalas: primero la de la izquierda. → _en orden: Si, Do_  
+   Pista: Búscalas a la derecha del grupo de tres negras.
+8. **Pruébalo:** Ahora toca un tono desde Re. → _en orden: Re, Mi_  
+   Pista: Salta una tecla: Re, tecla negra, Mi.
+9. **Pruébalo *(repaso)*:** Repaso: encuentra todos los Re de tu teclado. → _todas las teclas: Re_  
+   Pista: Re está entre las dos negras de cada grupo de dos.
+10. **Bit:** ¡Ahora mides distancias como un músico! En la siguiente lección las teclas negras por fin tendrán nombre.
+
+### u05-l02 · Sostenido y bemol (12 min)
+
+**Objetivos:** Nombrar las teclas negras con sostenidos y bemoles; Entender que una tecla negra tiene dos nombres.
+
+1. **Bit:** Las teclas negras toman su nombre de sus vecinas blancas. El **sostenido** sube una nota un semitono. Su signo se parece al gato del teléfono. La negra a la derecha de Fa se llama Fa sostenido. _[imagen: sostenido.svg]_
+2. **Pruébalo:** Toca Fa sostenido. Es la negra justo a la derecha del Fa cercano al Do central. → _en orden: Fa♯4_  
+   Pista: Busca el Fa y sube a la tecla negra pegada a su derecha.
+3. **Bit:** El **bemol** baja una nota un semitono. Su signo parece una letra be pequeña. La negra a la izquierda de Si se llama Si bemol. _[imagen: bemol.svg]_
+4. **Pruébalo:** Toca un Si bemol: la negra justo a la izquierda de un Si. → _cualquiera de: Si♭_  
+   Pista: Busca un Si y baja a la tecla negra pegada a su izquierda.
+5. **Bit:** ¿Te diste cuenta? Cada tecla negra tiene dos nombres. La negra entre Fa y Sol es Fa sostenido, y también es Sol bemol. Dos nombres para el mismo sonido se llaman **enarmonía**. _[imagen: enarmonia.svg]_
+6. **Quiz:** Do sostenido y Re bemol son… → **La misma tecla** ✓ / Teclas distintas
+7. **Pruébalo:** Encuentra todos los Fa sostenido de tu teclado. → _todas las teclas: Fa♯_  
+   Pista: Es la primera negra de cada grupo de tres.
+8. **Pruébalo:** Ahora todos los Si bemol. → _todas las teclas: Si♭_  
+   Pista: Es la última negra de cada grupo de tres.
+9. **Ejercicio:** `u05-tres-teclas-negras.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+10. **Bit:** ¡Las teclas negras ya no son un misterio! En la siguiente lección aprenderás cuánto dura un sostenido en la partitura.
+
+### u05-l03 · Becuadro y alteraciones (12 min)
+
+**Objetivos:** Saber hasta dónde dura una alteración accidental; Reconocer el becuadro.
+
+1. **Bit:** Un sostenido o un bemol escrito junto a una nota es una **alteración accidental**. Su efecto dura hasta la siguiente línea divisoria. Si el mismo Fa vuelve a aparecer en ese compás, sigue siendo sostenido.
+2. **Bit:** ¿Y si quieres regresar al Fa blanco antes de la barra? Para eso existe el **becuadro**. Cancela el sostenido o el bemol. La nota vuelve a ser la tecla blanca de siempre. _[imagen: becuadro.svg]_
+3. **Quiz:** En este compás, ¿qué nota es la última? _[pentagrama, clave sol: Fa♯4, Sol4, Fa4]_ → Fa / **Fa sostenido** ✓
+4. **Quiz:** ¿Y ahora? ¿Qué nota es la última? _[pentagrama, clave sol: Fa♯4, Sol4, Fa♮4]_ → **Fa** ✓ / Fa sostenido
+5. **Quiz:** ¿Hasta dónde dura una alteración accidental? → Solo en esa nota / **Hasta la línea divisoria** ✓ / Toda la canción
+6. **Ejercicio:** `u05-l03-alteraciones.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+7. **Ejercicio:** `u05-l03-alteraciones.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+8. **Bit:** ¡Lees sostenidos, bemoles y becuadros! En la siguiente lección descubrirás la receta secreta de las escalas.
+
+### u05-l04 · La escala mayor (15 min)
+
+**Objetivos:** Conocer el patrón de la escala mayor; Construir las escalas de Do mayor y Re mayor; Tocar el inicio de Para Elisa.
+
+1. **Pruébalo:** Toca las teclas blancas desde el Do central hasta el siguiente Do. → _en orden: Do4, Re4, Mi4, Fa4, Sol4, La4, Si4, Do5_
+2. **Bit:** Acabas de tocar una **escala mayor**: la de Do mayor. Fíjate en las distancias. Casi todas son de un tono. Pero de Mi a Fa y de Si a Do hay un semitono. _[imagen: escala-do.svg]_
+3. **Bit:** El patrón de la escala mayor es: tono, tono, semitono, tono, tono, tono, semitono. Con esta receta puedes construir una escala mayor desde cualquier tecla. _[imagen: patron-escala.svg]_
+4. **Quiz:** En la escala mayor, ¿dónde están los semitonos? → **Entre la tercera y la cuarta nota, y entre la séptima y la octava** ✓ / Entre la primera y la segunda nota / En todas las notas
+5. **Bit:** Para tocar las ocho notas, usa las dos manos. La izquierda toca Do, Re, Mi y Fa. Usa los dedos 5, 4, 3 y 2. La derecha sigue con Sol, La, Si y Do. Usa los dedos 1, 2, 3 y 4.
+6. **Ejercicio:** `u05-l04-do-mayor.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+7. **Bit:** Ahora usemos la receta desde Re. Re, Mi: un tono. Mi, Fa sostenido: otro tono. Fa sostenido, Sol: un semitono. Así, la escala de Re mayor necesita dos teclas negras. Son Fa sostenido y Do sostenido. _[imagen: escala-re.svg]_
+8. **Pruébalo:** Toca la escala de Re mayor. Empieza en el Re junto al Do central y sube al siguiente Re. → _en orden: Re4, Mi4, Fa♯4, Sol4, La4, Si4, Do♯5, Re5_  
+   Pista: Recuerda las dos negras: Fa sostenido y Do sostenido.
+9. **Ejercicio:** `u05-l04-re-mayor.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+10. **Bit:** Ahora, el inicio de una pieza muy famosa: Para Elisa, de Beethoven. Empieza con un vaivén entre Mi y Re sostenido: ¡un semitono! Pon el pulgar derecho en el La que está abajo del Do central.
+11. **Ejercicio:** `para-elisa-inicio.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+12. **Canción:** `para-elisa-inicio.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+13. **Cápsula:** `capsulas/doce-teclas.md` (212 palabras)
+14. **Bit:** ¡Terminaste la Unidad 5! Mira mi insignia: el sostenido ahora brilla. En la Unidad 6 vas a mover tu mano a una nueva posición.
+
+## Material pendiente
+
+Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientras falten, la app debe mostrar el texto sin imagen.
+
+**Imágenes SVG** (`contenido/imagenes/`, 49):
+
+- [ ] teclado-blancas-negras.svg
+- [ ] teclado-grupos.svg
+- [ ] do-grupo-dos.svg
+- [ ] do-central.svg
+- [ ] do-re-mi.svg
+- [ ] fa-sol-la-si.svg
+- [ ] grave-agudo.svg
+- [ ] octava.svg
+- [ ] propiedades-sonido.svg
+- [ ] dedos-numeros.svg
+- [ ] pentagrama.svg
+- [ ] pentagrama-lineas.svg
+- [ ] pentagrama-espacios.svg
+- [ ] pentagrama-altura.svg
+- [ ] linea-adicional.svg
+- [ ] clave-sol.svg
+- [ ] clave-sol-segunda-linea.svg
+- [ ] do-central-pentagrama.svg
+- [ ] do-a-sol-pentagrama.svg
+- [ ] figura-negra.svg
+- [ ] figura-blanca.svg
+- [ ] figura-redonda.svg
+- [ ] figuras-equivalencias.svg
+- [ ] compas.svg
+- [ ] indicacion-compas.svg
+- [ ] doble-barra.svg
+- [ ] clave-fa.svg
+- [ ] clave-fa-cuarta-linea.svg
+- [ ] do-central-clave-fa.svg
+- [ ] do-a-sol-clave-fa.svg
+- [ ] silencio-negra.svg
+- [ ] silencio-blanca.svg
+- [ ] silencio-redonda.svg
+- [ ] tres-cuartos.svg
+- [ ] blanca-puntillo.svg
+- [ ] legato.svg
+- [ ] ligadura-valor.svg
+- [ ] acento.svg
+- [ ] movimiento-paralelo.svg
+- [ ] movimiento-contrario.svg
+- [ ] semitono.svg
+- [ ] tono.svg
+- [ ] sostenido.svg
+- [ ] bemol.svg
+- [ ] enarmonia.svg
+- [ ] becuadro.svg
+- [ ] escala-do.svg
+- [ ] patron-escala.svg
+- [ ] escala-re.svg
+
+**Videos de manos** (`contenido/videos/`, de la lista de `modulos/11-mascota-y-narracion.md`):
+
+- [ ] manos/01-postura.webm
+- [ ] manos/02-mano-curva.webm
+- [ ] manos/03-posicion-do.webm
+- [ ] manos/04-legato-staccato.webm
+
+## Checklist de prueba
+
+- [ ] Fer probó la Unidad 1 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la Unidad 2 en el teclado como alumno y anotó dudas.
+- [ ] Las partituras abren bien en MuseScore 4.
+- [ ] Revisión del maestro de música.

@@ -60,10 +60,12 @@ Cualquier paso acepta `"repaso": true` para marcar que repasa lecciones anterior
 ### Cómo se escriben las notas
 - Nombre en inglés con número de octava: `C4` = Do central = MIDI 60. Sostenido con `#`: `F#4`.
 - Sin octava (`"C"`), vale cualquier octava. `"*"` = cualquier tecla.
+- Bemol con `b` (`"Bb4"`). Los nombres se comparan por sonido: `"Bb"` y `"A#"` son la misma tecla (enarmonía).
+- `pruebalo` con `acorde: ["C3", "C4"]`: hay que tener presionadas todas esas teclas al mismo tiempo (manos juntas, acordes).
 - `todas` cubre el rango del teclado del perfil (61 u 88 teclas).
 - `rango: ["A0","B2"]` limita qué teclas cuentan; sirve para "toca una tecla grave" en teclados de 61 y de 88.
 - `fuerza`: `suave` = velocidad MIDI ≤ 55; `fuerte` = ≥ 85. Son valores iniciales: ajustarlos al probar (el PSR-E383 dio entre 30 y 124).
-- `pentagrama`: `{ "clave": "sol" | "fa" | "ninguna", "notas": ["E4/w", "D5/w"] }`. La app lo dibuja con VexFlow. Después de la barra va la figura: `w` redonda, `h` blanca, `q` negra (por defecto), `8` corchea. `ninguna` dibuja el pentagrama sin clave, con las posiciones de la clave de Sol.
+- `pentagrama`: `{ "clave": "sol" | "fa" | "ninguna", "notas": ["E4/w", "D5/w"] }`. La app lo dibuja con VexFlow. Después de la barra va la figura: `w` redonda, `h` blanca, `q` negra (por defecto), `8` corchea. `ninguna` dibuja el pentagrama sin clave, con las posiciones de la clave de Sol. Silencios con `r` (`"r/h"`). Las alteraciones se dibujan solo si están escritas: `F#4` sostenido, `Bb4` bemol, `Fn4` becuadro; un `F4` después de un `F#4` en el mismo compás se dibuja sin signo, como en una partitura real.
 - `lectura` con `clave: "ninguna"`: muestra el nombre de la nota ("Re") en vez del pentagrama y acepta cualquier octava. Es el juego "encuentra la nota".
 - En un `pruebalo` que espera `C4`, si el alumno toca otro Do, la app sospecha transposición del teclado (ver `modulos/01-midi.md`).
 

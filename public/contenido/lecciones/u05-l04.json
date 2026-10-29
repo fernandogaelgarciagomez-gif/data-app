@@ -1,0 +1,99 @@
+{
+  "id": "u05-l04",
+  "unidad": 5,
+  "titulo": "La escala mayor",
+  "duracionMin": 15,
+  "objetivos": [
+    "Conocer el patrón de la escala mayor",
+    "Construir las escalas de Do mayor y Re mayor",
+    "Tocar el inicio de Para Elisa"
+  ],
+  "pasos": [
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca las teclas blancas desde el Do central hasta el siguiente Do.",
+      "esperado": ["C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Acabas de tocar una **escala mayor**: la de Do mayor. Fíjate en las distancias. Casi todas son de un tono. Pero de Mi a Fa y de Si a Do hay un semitono.",
+      "imagen": "escala-do.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El patrón de la escala mayor es: tono, tono, semitono, tono, tono, tono, semitono. Con esta receta puedes construir una escala mayor desde cualquier tecla.",
+      "imagen": "patron-escala.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En la escala mayor, ¿dónde están los semitonos?",
+      "opciones": [
+        "Entre la tercera y la cuarta nota, y entre la séptima y la octava",
+        "Entre la primera y la segunda nota",
+        "En todas las notas"
+      ],
+      "correcta": 0
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Para tocar las ocho notas, usa las dos manos. La izquierda toca Do, Re, Mi y Fa. Usa los dedos 5, 4, 3 y 2. La derecha sigue con Sol, La, Si y Do. Usa los dedos 1, 2, 3 y 4."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u05-l04-do-mayor.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora usemos la receta desde Re. Re, Mi: un tono. Mi, Fa sostenido: otro tono. Fa sostenido, Sol: un semitono. Así, la escala de Re mayor necesita dos teclas negras. Son Fa sostenido y Do sostenido.",
+      "imagen": "escala-re.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca la escala de Re mayor. Empieza en el Re junto al Do central y sube al siguiente Re.",
+      "esperado": ["D4", "E4", "F#4", "G4", "A4", "B4", "C#5", "D5"],
+      "pista": "Recuerda las dos negras: Fa sostenido y Do sostenido."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u05-l04-re-mayor.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora, el inicio de una pieza muy famosa: Para Elisa, de Beethoven. Empieza con un vaivén entre Mi y Re sostenido: ¡un semitono! Pon el pulgar derecho en el La que está abajo del Do central."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "para-elisa-inicio.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "para-elisa-inicio.musicxml",
+      "tempo": 66,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/doce-teclas.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la Unidad 5! Mira mi insignia: el sostenido ahora brilla. En la Unidad 6 vas a mover tu mano a una nueva posición."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u06-l01"
+}

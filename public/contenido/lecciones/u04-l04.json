@@ -1,0 +1,92 @@
+{
+  "id": "u04-l04",
+  "unidad": 4,
+  "titulo": "Manos juntas",
+  "duracionMin": 15,
+  "objetivos": [
+    "Tocar con las dos manos al mismo tiempo",
+    "Reconocer el movimiento paralelo y el contrario",
+    "Tocar Martinillo a dos manos"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Hasta ahora tus manos se turnaban. Ahora van a tocar juntas. Al principio cuesta un poco, y es normal. Vamos a empezar despacio."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Pon las dos manos en posición de Do. Toca los dos Do al mismo tiempo. Usa el dedo 5 de la izquierda y el pulgar de la derecha.",
+      "acorde": ["C3", "C4"],
+      "pista": "Baja las dos teclas en el mismo instante, como si aplaudieras."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Cuando las dos manos suben juntas, o bajan juntas, se llama **movimiento paralelo**. Las manos caminan en la misma dirección, como dos amigos que pasean.",
+      "imagen": "movimiento-paralelo.svg"
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u04-l04-paralelo.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Cuando una mano sube y la otra baja, se llama **movimiento contrario**. Es como un espejo. Y tiene un truco: las dos manos usan los mismos números de dedo.",
+      "imagen": "movimiento-contrario.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Junta los dos pulgares. El izquierdo va en Sol y el derecho en el Do central. Tócalos al mismo tiempo.",
+      "acorde": ["G3", "C4"]
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u04-l04-contrario.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u04-l04-dos-manos.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora, una canción que seguro conoces: Martinillo. La mano derecha canta la melodía. La izquierda sostiene un Do grave, como una campana. Al final, la izquierda toca sola."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "martinillo.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "martinillo.musicxml",
+      "tempo": 80,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/el-canon.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la Unidad 4! Mira mis audífonos: ahora tienen luz. En la Unidad 5 vas a conocer las teclas negras por su nombre."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u05-l01"
+}

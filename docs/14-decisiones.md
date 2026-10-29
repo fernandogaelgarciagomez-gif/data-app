@@ -46,3 +46,7 @@
 | 2026-10-29 | Lo que tocas en el teclado MIDI no se repite en sus bocinas; solo suena en la laptop si eliges "Laptop" o "Ambos" | El teclado ya suena solo; repetir la nota la duplicaría |
 | 2026-10-29 | Las pantallas con VexFlow y OSMD se cargan aparte (carga diferida) | Bajan el archivo principal de 2.6 MB a 0.5 MB |
 | 2026-10-29 | El índice de partituras (`indice.json`) lo genera `pnpm contenido:partituras` | La biblioteca nunca se desincroniza de los archivos |
+| 2026-10-29 | Unidad 3: la canción es "El vals de Bit" (propia); la Canción de cuna de Brahms queda pendiente | Su melodía no cabe en la posición de Do que se enseña en esa unidad |
+| 2026-10-29 | Martinillo con "Sol La Sol Fa" en negras | La corchea llega en la Unidad 7 |
+| 2026-10-29 | Escalas mayores de la Unidad 5 a dos manos (tetracordios: izquierda Do–Fa, derecha Sol–Do) | El paso del pulgar llega en la Unidad 6 |
+| 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

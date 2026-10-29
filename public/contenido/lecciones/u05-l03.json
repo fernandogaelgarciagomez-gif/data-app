@@ -1,0 +1,63 @@
+{
+  "id": "u05-l03",
+  "unidad": 5,
+  "titulo": "Becuadro y alteraciones",
+  "duracionMin": 12,
+  "objetivos": [
+    "Saber hasta dónde dura una alteración accidental",
+    "Reconocer el becuadro"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Un sostenido o un bemol escrito junto a una nota es una **alteración accidental**. Su efecto dura hasta la siguiente línea divisoria. Si el mismo Fa vuelve a aparecer en ese compás, sigue siendo sostenido."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¿Y si quieres regresar al Fa blanco antes de la barra? Para eso existe el **becuadro**. Cancela el sostenido o el bemol. La nota vuelve a ser la tecla blanca de siempre.",
+      "imagen": "becuadro.svg"
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En este compás, ¿qué nota es la última?",
+      "opciones": ["Fa", "Fa sostenido"],
+      "correcta": 1,
+      "pentagrama": { "clave": "sol", "notas": ["F#4/q", "G4/q", "F4/q"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Y ahora? ¿Qué nota es la última?",
+      "opciones": ["Fa", "Fa sostenido"],
+      "correcta": 0,
+      "pentagrama": { "clave": "sol", "notas": ["F#4/q", "G4/q", "Fn4/q"] }
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Hasta dónde dura una alteración accidental?",
+      "opciones": ["Solo en esa nota", "Hasta la línea divisoria", "Toda la canción"],
+      "correcta": 1
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u05-l03-alteraciones.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u05-l03-alteraciones.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Lees sostenidos, bemoles y becuadros! En la siguiente lección descubrirás la receta secreta de las escalas."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u05-l04"
+}

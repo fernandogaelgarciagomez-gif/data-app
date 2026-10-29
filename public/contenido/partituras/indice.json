@@ -79,5 +79,221 @@
     "unidad": 2,
     "tipo": "cancion",
     "tempo": 72
+  },
+  {
+    "id": "u03-l01-escalera-fa",
+    "archivo": "u03-l01-escalera-fa.musicxml",
+    "titulo": "Escalera en clave de Fa",
+    "compositor": "Data",
+    "unidad": 3,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u03-l02-izquierda-1",
+    "archivo": "u03-l02-izquierda-1.musicxml",
+    "titulo": "Subir y bajar con la izquierda",
+    "compositor": "Data",
+    "unidad": 3,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u03-l02-izquierda-2",
+    "archivo": "u03-l02-izquierda-2.musicxml",
+    "titulo": "Paseo grave",
+    "compositor": "Data",
+    "unidad": 3,
+    "tipo": "ejercicio",
+    "tempo": 66
+  },
+  {
+    "id": "u03-l03-silencios-1",
+    "archivo": "u03-l03-silencios-1.musicxml",
+    "titulo": "Silencios 1",
+    "compositor": "Data",
+    "unidad": 3,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u03-l03-silencios-2",
+    "archivo": "u03-l03-silencios-2.musicxml",
+    "titulo": "Silencios 2",
+    "compositor": "Data",
+    "unidad": 3,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u03-l03-pregunta-respuesta",
+    "archivo": "u03-l03-pregunta-respuesta.musicxml",
+    "titulo": "Pregunta y respuesta",
+    "compositor": "Data",
+    "unidad": 3,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u03-l04-ritmo-tres",
+    "archivo": "u03-l04-ritmo-tres.musicxml",
+    "titulo": "Ritmo en tres",
+    "compositor": "Data",
+    "unidad": 3,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u03-l04-mi-primer-vals",
+    "archivo": "u03-l04-mi-primer-vals.musicxml",
+    "titulo": "Mi primer vals",
+    "compositor": "Data",
+    "unidad": 3,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "vals-de-bit",
+    "archivo": "vals-de-bit.musicxml",
+    "titulo": "El vals de Bit",
+    "compositor": "Data",
+    "unidad": 3,
+    "tipo": "cancion",
+    "tempo": 72
+  },
+  {
+    "id": "u04-l01-legato",
+    "archivo": "u04-l01-legato.musicxml",
+    "titulo": "Escalera ligada",
+    "compositor": "Data",
+    "unidad": 4,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u04-l01-legato-izq",
+    "archivo": "u04-l01-legato-izq.musicxml",
+    "titulo": "Escalera ligada con la izquierda",
+    "compositor": "Data",
+    "unidad": 4,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u04-l02-ligaduras",
+    "archivo": "u04-l02-ligaduras.musicxml",
+    "titulo": "Ritmo con ligaduras",
+    "compositor": "Data",
+    "unidad": 4,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u04-l02-melodia-ligada",
+    "archivo": "u04-l02-melodia-ligada.musicxml",
+    "titulo": "Notas largas",
+    "compositor": "Data",
+    "unidad": 4,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u04-l03-acentos",
+    "archivo": "u04-l03-acentos.musicxml",
+    "titulo": "Acentos en cuatro",
+    "compositor": "Data",
+    "unidad": 4,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u04-l03-acentos-tres",
+    "archivo": "u04-l03-acentos-tres.musicxml",
+    "titulo": "Acentos en tres",
+    "compositor": "Data",
+    "unidad": 4,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u04-l04-paralelo",
+    "archivo": "u04-l04-paralelo.musicxml",
+    "titulo": "Movimiento paralelo",
+    "compositor": "Data",
+    "unidad": 4,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u04-l04-contrario",
+    "archivo": "u04-l04-contrario.musicxml",
+    "titulo": "Movimiento contrario",
+    "compositor": "Data",
+    "unidad": 4,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u04-l04-dos-manos",
+    "archivo": "u04-l04-dos-manos.musicxml",
+    "titulo": "Dos manos, una canción",
+    "compositor": "Data",
+    "unidad": 4,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "martinillo",
+    "archivo": "martinillo.musicxml",
+    "titulo": "Martinillo",
+    "compositor": "Tradicional",
+    "unidad": 4,
+    "tipo": "cancion",
+    "tempo": 80
+  },
+  {
+    "id": "u05-tres-teclas-negras",
+    "archivo": "u05-tres-teclas-negras.musicxml",
+    "titulo": "Tres teclas negras",
+    "compositor": "Data",
+    "unidad": 5,
+    "tipo": "ritmo",
+    "tempo": 60
+  },
+  {
+    "id": "u05-l03-alteraciones",
+    "archivo": "u05-l03-alteraciones.musicxml",
+    "titulo": "Sostenido y becuadro",
+    "compositor": "Data",
+    "unidad": 5,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u05-l04-do-mayor",
+    "archivo": "u05-l04-do-mayor.musicxml",
+    "titulo": "Escala de Do mayor a dos manos",
+    "compositor": "Data",
+    "unidad": 5,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u05-l04-re-mayor",
+    "archivo": "u05-l04-re-mayor.musicxml",
+    "titulo": "Escala de Re mayor a dos manos",
+    "compositor": "Data",
+    "unidad": 5,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "para-elisa-inicio",
+    "archivo": "para-elisa-inicio.musicxml",
+    "titulo": "Para Elisa (inicio)",
+    "compositor": "Ludwig van Beethoven",
+    "unidad": 5,
+    "tipo": "cancion",
+    "tempo": 66
   }
 ]

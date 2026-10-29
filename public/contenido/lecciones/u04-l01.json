@@ -1,0 +1,62 @@
+{
+  "id": "u04-l01",
+  "unidad": 4,
+  "titulo": "Legato",
+  "duracionMin": 12,
+  "objetivos": [
+    "Tocar notas ligadas, sin huecos entre ellas",
+    "Reconocer la ligadura de expresión"
+  ],
+  "pasos": [
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca Do, Re y Mi con la mano derecha. Suelta cada tecla antes de tocar la siguiente.",
+      "esperado": ["C4", "D4", "E4"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Tócalas otra vez, pero ahora suelta cada tecla justo cuando bajas la siguiente.",
+      "esperado": ["C4", "D4", "E4"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¿Notaste la diferencia? La segunda vez las notas se unieron, sin huecos. Eso se llama **legato**: tocar ligado. En la partitura se marca con una curva sobre las notas. Esa curva es la **ligadura de expresión**.",
+      "imagen": "legato.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Para tocar legato, imagina que tus dedos caminan. Un dedo baja mientras el otro sube, al mismo tiempo. Nunca quedan las dos teclas arriba.",
+      "video": "manos/04-legato-staccato.webm"
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u04-l01-legato.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u04-l01-legato-izq.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u04-l01-legato.musicxml",
+      "tempo": 66,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Tus notas ya cantan ligadas! En la siguiente lección verás otra curva que se parece, pero hace algo distinto."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u04-l02"
+}

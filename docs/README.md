@@ -2,7 +2,7 @@
 
 > Versión 1.1 · 28 de octubre de 2026 · Autor: Fer
 > Estado: documentación completa del prototipo. El teclado PSR-E383 ya se probó con Web MIDI (`modulos/01-midi.md`). Solo quedan pendientes los datos del concurso, la licencia, la fecha de revisión del maestro y una prueba con ACMP encendido (`12-preguntas-abiertas.md`).
-> Contenido: borrador de las Unidades 1–2 en `../public/contenido/` y guion para probarlas en `../revision/u01-u02.md`.
+> Contenido: borrador de las Unidades 1–2 en `../public/contenido/` y guion para probarlas en `../revision/guion-lecciones.md`.
 
 **Data** es una app web para aprender piano desde cero. Su guía es **Bit**, un oso androide original.
 
