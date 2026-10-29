@@ -34,6 +34,19 @@ Bienvenida ─► Cuenta ─► Elegir perfil ─► Conexión ─► Inicio
 | Configuración | Teclado, sonido, latencia, nomenclatura, tema, ayudas, exportar progreso |
 | Acerca de | Créditos, licencias, libros guía |
 
+## Lo que ya existe en el prototipo (29 de octubre de 2026)
+Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña por sección, más el indicador de conexión del teclado.
+
+| Pestaña | Ruta | Contenido |
+|---|---|---|
+| Inicio | `/` | Portada con Bit animado, cifras del prototipo y lo que viene |
+| Mi teclado | `/conexion` | Pestañas internas: Estado, Última nota, Canales, Historial (`?vista=nota`, etc.). Debajo, siempre visibles, los haces de luz y el teclado virtual |
+| Tocar libre | `/libre` | Pentagrama en vivo con lo que tocas (modo libre) |
+| Partituras | `/partituras` y `/partituras/:id` | Biblioteca por unidad y visor con cursor, modo espera o "solo ver", resultado con estrellas |
+| Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, tocar sin teclado |
+
+Todavía no existen: Bienvenida, Cuenta, Perfiles, Ruta de lecciones, Lección, Resultados (como pantalla aparte), Importar, Herramientas y Progreso. La calibración de latencia llega en la semana 4.
+
 ## Pantalla de práctica (de arriba abajo)
 1. Barra: ← volver, título, BPM, modo, ▶/⏸, reiniciar.
 2. Partitura con cursor.

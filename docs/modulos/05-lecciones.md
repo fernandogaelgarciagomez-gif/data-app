@@ -13,7 +13,7 @@ Duración objetivo: 10–15 minutos por lección.
 | Tipo | Qué hace | Se completa cuando |
 |---|---|---|
 | `explicacion` | Muestra markdown, imágenes, audio de ejemplo | El usuario pulsa "Siguiente" |
-| `pruebalo` | Pide tocar una nota/acorde/secuencia corta | Lo toca correctamente |
+| `pruebalo` | Pide tocar una nota, una secuencia corta o varias teclas juntas (`acorde`) | Lo toca correctamente |
 | `ejercicio` | Partitura en modo práctica | Alcanza el mínimo (por defecto 80 %) |
 | `cancion` | Partitura completa | Alcanza el mínimo |
 | `quiz` | Pregunta de opción múltiple | Responde bien (puede reintentar) |
@@ -21,6 +21,9 @@ Duración objetivo: 10–15 minutos por lección.
 | `lectura` | Notas aleatorias en un rango | N aciertos seguidos |
 | `ritmo` | Tocar un ritmo con una sola tecla | Alcanza el mínimo |
 | `capsula` | Texto de cultura | "Siguiente" |
+
+## Estado
+El motor de lecciones se programa en la semana 5. El formato de cada paso está en `06-modelo-de-datos.md` y ya hay 20 lecciones escritas con él (Unidades 1 a 5).
 
 ## Reglas
 - La siguiente lección se desbloquea al completar todos los pasos obligatorios.

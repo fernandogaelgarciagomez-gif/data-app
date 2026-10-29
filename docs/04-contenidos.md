@@ -16,6 +16,12 @@
 4. Revisión del maestro de música que conoce Fer (por unidad).
 5. Se marca como lista.
 
+## Estado del contenido (29 de octubre de 2026)
+| Unidades | Estado |
+|---|---|
+| 1–5 | Borrador listo: 20 lecciones en `public/contenido/lecciones/`, 33 partituras y 5 cápsulas. Pasan la revisión automática de redacción. Falta la prueba de Fer, la revisión del maestro, las imágenes y los videos |
+| 6–10 | Por escribir |
+
 ## Unidades y lecciones
 
 ### Unidad 1 · El teclado y el sonido

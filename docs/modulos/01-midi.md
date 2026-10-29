@@ -63,6 +63,7 @@ type NoteEvent = {
 - Cable: USB A-B (Fer ya lo tiene; primera prueba de conexión hecha el 2026-10-28).
 - Pedal de sustain: Fer no tiene; la app no lo requiere. Si se conecta uno, se respeta CC64.
 - Al tocar notas por salida MIDI, **la app debe ignorar el eco** si el teclado las regresa (filtro por tiempo y nota).
+- **Hecho (semana 2):** `src/audio/output.ts` y `src/audio/routing.ts`. Lo que tocas en el teclado no se repite en sus bocinas (ya suena solo); lo del ratón y el teclado de PC suena por la salida elegida, y si eligiste el teclado pero no está conectado, por la laptop. Filtro de eco de 40 ms en `src/midi/echo.ts`. Program Change todavía no se manda. **Falta probarlo con el PSR-E383.**
 
 ## Sin teclado físico
 - Ratón: clic en el teclado virtual.
@@ -71,6 +72,8 @@ type NoteEvent = {
 
 ## Pantalla de prueba
 Tocas cualquier tecla: se ilumina en el teclado virtual con su nombre en español (Do4, Fa♯3), la fuerza en una barra y un indicador "conectado".
+
+**Hecho (semana 1):** pestaña "Mi teclado" con pestañas internas: Estado (mensajes de la tabla de abajo), Última nota (nombre, fuerza, nota MIDI, retraso de entrega y fuente), Canales (conteo de mensajes por canal, útil para la prueba con ACMP) e Historial. El acceso MIDI se pide en esta pantalla; al abrir la app solo se conecta si ya había permiso.
 
 ## Errores y mensajes
 | Situación | Mensaje |

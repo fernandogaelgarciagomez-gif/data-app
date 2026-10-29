@@ -31,6 +31,12 @@ Nomenclatura: Do Re Mi Fa Sol La Si por defecto; opción para cifrado americano 
 - Etiquetas de nota opcionales en cada tecla.
 - Se adapta al ancho de la pantalla; centra la zona que usa la canción.
 
+## Estado (29 de octubre de 2026)
+- **Partitura en vivo:** hecha en `src/score/LiveStaff.tsx` (pestaña Tocar libre). Gran pentagrama, últimas 16 posiciones, acordes si las notas llegan con menos de 50 ms de diferencia, sostenidos y la última nota en magenta. Por ahora sin metrónomo: solo cabezas de nota.
+- **Partitura completa:** hecha en `src/score/ScoreViewer.tsx` con OSMD: cursor que sigue la partitura, digitación, notas en color claro sobre fondo oscuro. Falta: colorear cada nota según la calificación, zoom y modo "una línea".
+- **Teclado virtual:** hecho. Estados actuales: presionada (degradado morado), siguiente (contorno cian) y error (rojo). Falta: correcta (verde) y número de dedo en la tecla.
+- **Ayudas visuales** (nombre sobre la nota, colores por nota, conteo): pendientes.
+
 ## Criterios de aceptación
 - [ ] Una pieza de 32 compases renderiza en menos de 1 s.
 - [ ] La nota tocada aparece en el pentagrama en vivo en menos de 50 ms.

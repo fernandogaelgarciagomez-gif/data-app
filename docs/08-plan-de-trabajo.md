@@ -15,6 +15,16 @@ Semanas contadas desde el inicio; se ajusta cuando se sepa la fecha del concurso
 
 Cuentas y perfiles (Supabase) entran en la semana 5, junto al motor de lecciones.
 
+## Avance (al 29 de octubre de 2026)
+| Semana | Código | Contenido |
+|---|---|---|
+| 1 | ✅ Proyecto base, Web MIDI, teclado virtual, ratón y teclado de PC, pantalla "Mi teclado". Falta: publicar en Vercel y probar con el PSR-E383 | ✅ Borrador Unidades 1–2 |
+| 2 | ✅ Pentagrama en vivo (VexFlow), partituras con cursor (OSMD), sonido de piano y salida MIDI. Extra: rediseño morado y navegación por pestañas. Falta: probar la salida MIDI con el teclado | ✅ Borrador Unidad 3 |
+| 3 | ✅ Lectura de MusicXML, motor de calificación con pruebas, modo espera en Partituras | ✅ Borrador Unidades 4–5 |
+| 4 | Siguiente: modo tiempo, metrónomo, loop, velocidad, resultados, calibración | Unidad 6 |
+
+En todas las unidades falta la prueba de Fer en el teclado y la revisión del maestro (`18-backlog.md`).
+
 ## Ritmo de trabajo
 Fer dedica 3–4 h diarias (≈ 21–28 h/semana). El plan necesita ~20 h/semana, así que queda margen; la semana 8 sirve de colchón y pruebas con personas.
 

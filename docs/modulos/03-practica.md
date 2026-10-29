@@ -55,6 +55,11 @@
 - Precisión en modo espera = posiciones correctas / (correctas + errores); usa las mismas estrellas (60 / 80 / 95 %) y el mismo mínimo de 80 % que el modo tiempo. Un acorde cuenta como una posición.
 - Pista amable al equivocarse: "Esa fue Re4. Busca Mi4."
 
+## Estado (29 de octubre de 2026)
+- **Motor de calificación:** hecho y probado en `src/practice/grader.ts` (14 pruebas). Todavía no está conectado a una pantalla: se usa en la semana 4 con el modo tiempo.
+- **Modo espera:** hecho en la pantalla de Partituras (`src/practice/waitMode.ts`, 6 pruebas).
+- **Modo tiempo, escuchar, una mano, loop, velocidad, conteo previo y pantalla de resultados completa:** semana 4.
+
 ## Criterios de aceptación
 - [ ] Tocando con un MIDI grabado perfecto, la precisión es 100 %.
 - [ ] Desplazando todo 150 ms, todas las notas salen amarillas en principiante.

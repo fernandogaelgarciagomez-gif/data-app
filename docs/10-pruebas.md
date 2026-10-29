@@ -1,5 +1,23 @@
 # 10. Pruebas
 
+## Estado (29 de octubre de 2026)
+`pnpm test` corre **102 pruebas unitarias** y todas pasan:
+
+| Archivo | Qué prueba |
+|---|---|
+| `src/midi/messages.test.ts` | Mensajes MIDI: nota encendida y apagada (también 0x90 con velocidad 0), filtro de canal 1, ritmo en canales 9 y 10, pedal, active sensing |
+| `src/midi/echo.test.ts` | Filtro de eco de la salida MIDI |
+| `src/midi/pcKeyboard.test.ts` | Teclado de la computadora: notas, teclas negras, octavas, repetición automática |
+| `src/music/notes.test.ts` | Nombres de notas, teclas negras, lectura de "C4" / "F#4" / "Bb3" |
+| `src/audio/routing.test.ts` | Por dónde suena cada nota (teclado, laptop o ambos) |
+| `src/score/liveNotes.test.ts` | Pentagrama en vivo: acordes, claves, formato de VexFlow, octavas de OSMD |
+| `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 33 partituras del contenido** |
+| `src/practice/grader.test.ts` | Motor de calificación: perfecta, ±50/150/300 ms, extras, omitidas, equivocadas, acordes, latencia, otros tempos |
+| `src/practice/waitMode.test.ts` | Modo espera: aciertos, errores, acordes, resultado |
+| `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |
+
+Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. Pendientes: detector de acordes, cuantización, integración con grabaciones reales, Playwright y pruebas con personas.
+
 ## Unitarias (Vitest)
 - Conversión MusicXML → notas esperadas (tiempos, manos, acordes).
 - Motor de calificación con secuencias MIDI sintéticas: perfecta, desplazada ±50/150/300 ms, notas extra, omitidas, acordes dispersos.
