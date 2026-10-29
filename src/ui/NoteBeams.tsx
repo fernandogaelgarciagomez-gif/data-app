@@ -23,7 +23,17 @@ let nextId = 0;
  * Escenario sobre el teclado: cada nota lanza un haz de luz que crece mientras
  * sostienes la tecla y sale flotando hacia arriba cuando la sueltas.
  */
-export function NoteBeams({ low, high, active }: { low: number; high: number; active: Record<number, ActiveNote> }) {
+export function NoteBeams({
+  low,
+  high,
+  active,
+  heightClass = 'h-[clamp(90px,11vw,150px)]',
+}: {
+  low: number;
+  high: number;
+  active: Record<number, ActiveNote>;
+  heightClass?: string;
+}) {
   const keys = useMemo(() => new Map(layoutKeys(low, high).map((key) => [key.midi, key])), [low, high]);
   const octaveLines = useMemo(() => [...keys.values()].filter((key) => key.midi % 12 === 0), [keys]);
   const [beams, setBeams] = useState<Beam[]>([]);
@@ -74,7 +84,7 @@ export function NoteBeams({ low, high, active }: { low: number; high: number; ac
 
   return (
     <div
-      className="relative h-[clamp(90px,11vw,150px)] w-full overflow-hidden rounded-t-lg border border-b-0 border-linea bg-gradient-to-b from-fondo/20 to-superficie/70 px-1"
+      className={`relative ${heightClass} w-full overflow-hidden rounded-t-lg border border-b-0 border-linea bg-gradient-to-b from-fondo/20 to-superficie/70 px-1`}
       aria-hidden="true"
     >
       {/* Mismo relleno que el teclado, para que cada haz quede justo sobre su tecla */}

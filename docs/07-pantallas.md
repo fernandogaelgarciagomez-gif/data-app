@@ -42,7 +42,7 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 | Inicio | `/` | Portada con Bit animado, cifras del prototipo y lo que viene |
 | Mi teclado | `/conexion` | Pestañas internas: Estado, Última nota, Canales, Historial (`?vista=nota`, etc.). Debajo, siempre visibles, los haces de luz y el teclado virtual |
 | Tocar libre | `/libre` | Pentagrama en vivo con lo que tocas (modo libre) |
-| Partituras | `/partituras` y `/partituras/:id` | Biblioteca por unidad y visor con cursor, modo espera o "solo ver", resultado con estrellas |
+| Partituras | `/partituras` y `/partituras/:id` | Biblioteca por unidad y visor con cursor, modo espera o "solo ver", resultado con estrellas. La partitura abierta cabe completa en la pantalla, sin scroll de página (ver abajo) |
 | Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, tocar sin teclado |
 
 Todavía no existen: Bienvenida, Cuenta, Perfiles, Ruta de lecciones, Lección, Resultados (como pantalla aparte), Importar, Herramientas y Progreso. La calibración de latencia llega en la semana 4.
@@ -52,6 +52,8 @@ Todavía no existen: Bienvenida, Cuenta, Perfiles, Ruta de lecciones, Lección, 
 2. Partitura con cursor.
 3. Teclado virtual de 61 teclas.
 4. Herramientas: metrónomo, loop A–B, velocidad, manos, ayudas, volumen.
+
+**En el prototipo** (desde el 29 de octubre de 2026, pedido de Fer) la pantalla de una partitura abierta ocupa justo el alto de la ventana, sin pie de página: título en una línea, barra de controles delgada, la partitura toma el espacio libre y se desplaza por dentro siguiendo al cursor, y el teclado virtual se ajusta al alto de la pantalla (`LiveKeyboard compact`). El resultado aparece encima de la partitura. Probado a 1366×768, 1280×600, 900×640 y 1920×1080.
 
 Atajos: Espacio = reproducir/pausar, R = reiniciar, ←/→ = compás anterior/siguiente, L = loop, M = metrónomo.
 

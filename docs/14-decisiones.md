@@ -49,4 +49,5 @@
 | 2026-10-29 | Unidad 3: la canción es "El vals de Bit" (propia); la Canción de cuna de Brahms queda pendiente | Su melodía no cabe en la posición de Do que se enseña en esa unidad |
 | 2026-10-29 | Martinillo con "Sol La Sol Fa" en negras | La corchea llega en la Unidad 7 |
 | 2026-10-29 | Escalas mayores de la Unidad 5 a dos manos (tetracordios: izquierda Do–Fa, derecha Sol–Do) | El paso del pulgar llega en la Unidad 6 |
+| 2026-10-29 | La partitura abierta cabe en la pantalla sin scroll; la partitura se desplaza por dentro y el cursor la arrastra | Pedido de Fer: había que bajar para ver el teclado |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

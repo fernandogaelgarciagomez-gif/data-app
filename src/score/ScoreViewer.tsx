@@ -45,6 +45,8 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       atStart: position.current === 0,
       atEnd: cursor.Iterator.EndReached,
     });
+    // Mantiene el cursor a la vista dentro del contenedor con scroll
+    cursor.cursorElement?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
   };
 
   useImperativeHandle(ref, () => ({
@@ -78,15 +80,17 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
     const display = new OpenSheetMusicDisplay(element, {
       autoResize: true,
       backend: 'svg',
-      drawTitle: true,
-      drawComposer: true,
+      // El título y el autor ya están en la cabecera de la pantalla
+      drawTitle: false,
+      drawComposer: false,
       drawCredits: false,
       drawPartNames: false,
       defaultFontFamily: 'Space Grotesk',
       defaultColorMusic: INK,
       defaultColorLabel: INK,
       defaultColorTitle: INK,
-      cursorsOptions: [{ type: 0, color: '#b46cff', alpha: 0.35, follow: true }],
+      // follow de OSMD solo desplaza la ventana; el cursor se sigue a mano en report()
+      cursorsOptions: [{ type: 0, color: '#b46cff', alpha: 0.35, follow: false }],
     });
     osmd.current = display;
 

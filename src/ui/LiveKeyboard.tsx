@@ -6,8 +6,11 @@ import { useSettingsStore } from '../state/settingsStore';
 import { NoteBeams } from './NoteBeams';
 import { VirtualKeyboard } from './VirtualKeyboard';
 
-/** Teclado virtual conectado al bus, con el escenario de haces de luz encima. */
-export function LiveKeyboard({ expected, wrong }: { expected?: number[]; wrong?: number[] }) {
+/**
+ * Teclado virtual conectado al bus, con el escenario de haces de luz encima.
+ * `compact` lo ajusta al alto de la pantalla, para que quepa debajo de una partitura.
+ */
+export function LiveKeyboard({ expected, wrong, compact = false }: { expected?: number[]; wrong?: number[]; compact?: boolean }) {
   const active = useKeysStore((state) => state.active);
   const naming = useSettingsStore((state) => state.naming);
   const size = useSettingsStore((state) => state.keyboardSize);
@@ -23,8 +26,9 @@ export function LiveKeyboard({ expected, wrong }: { expected?: number[]; wrong?:
 
   return (
     <div className="animate-entrar" style={{ animationDelay: '250ms' }}>
-      <NoteBeams low={low} high={high} active={active} />
+      <NoteBeams low={low} high={high} active={active} heightClass={compact ? 'h-[clamp(28px,6vh,72px)]' : undefined} />
       <VirtualKeyboard
+        heightClass={compact ? 'h-[clamp(90px,19vh,170px)]' : undefined}
         low={low}
         high={high}
         active={active}

@@ -39,6 +39,7 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Lectura de MusicXML a la línea de tiempo de notas esperadas (`src/score/timeline.ts`, 6 pruebas).
 - [x] Modo espera en Partituras: tecla roja si te equivocas, aciertos, errores, tiempo y resultado con estrellas. Probado con la Oda a la alegría el 2026-10-29.
 - [x] Contenido: borrador de las Unidades 4 y 5 (2026-10-29). Falta la prueba de Fer.
+- [x] La partitura abierta se ve completa sin bajar: partitura, controles y teclado en una sola pantalla (pedido de Fer, 2026-10-29). Falta ver en Chrome que el desplazamiento suave siga al cursor.
 
 ## Semana 4
 - [ ] Modo tiempo con metrónomo y conteo previo.

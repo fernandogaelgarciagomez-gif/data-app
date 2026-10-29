@@ -14,6 +14,8 @@ type VirtualKeyboardProps = {
   showLabels: boolean;
   onPress: (midi: number, velocity: number, t: number) => void;
   onRelease: (midi: number, t: number) => void;
+  /** Clase de altura; por defecto crece con el ancho de la pantalla. */
+  heightClass?: string;
 };
 
 export type KeyLayout = { midi: number; black: boolean; left: number; width: number };
@@ -45,7 +47,18 @@ function velocityFromPointer(event: PointerEvent<HTMLDivElement>): number {
   return Math.round(Math.min(127, Math.max(30, 30 + depth * 90)));
 }
 
-export function VirtualKeyboard({ low, high, active, expected = [], wrong = [], naming, showLabels, onPress, onRelease }: VirtualKeyboardProps) {
+export function VirtualKeyboard({
+  low,
+  high,
+  active,
+  expected = [],
+  wrong = [],
+  naming,
+  showLabels,
+  onPress,
+  onRelease,
+  heightClass = 'h-[clamp(120px,16vw,210px)]',
+}: VirtualKeyboardProps) {
   const keys = useMemo(() => layoutKeys(low, high), [low, high]);
   // Qué tecla tiene presionada cada puntero (ratón o dedo); null = arrastrando fuera de una tecla.
   const pointers = useRef(new Map<number, number | null>());
@@ -87,7 +100,7 @@ export function VirtualKeyboard({ low, high, active, expected = [], wrong = [], 
 
   return (
     <div
-      className="relative h-[clamp(120px,16vw,210px)] w-full touch-none select-none rounded-b-lg border border-t-0 border-linea bg-superficie-2/90 p-1 shadow-[0_20px_60px_-20px_rgb(180_108_255/0.5)]"
+      className={`relative ${heightClass} w-full touch-none select-none rounded-b-lg border border-t-0 border-linea bg-superficie-2/90 p-1 shadow-[0_20px_60px_-20px_rgb(180_108_255/0.5)]`}
       role="group"
       aria-label="Teclado virtual"
     >

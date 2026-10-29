@@ -41,9 +41,11 @@ function SectionTab({ to, label, end }: { to: string; label: string; end?: boole
 export function AppShell() {
   const { pathname } = useLocation();
   const section = pathname.split('/')[1] ?? '';
+  // Una partitura abierta ocupa justo la pantalla: sin scroll de página ni pie.
+  const fitScreen = /^\/partituras\/[^/]+/.test(pathname);
 
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className={`relative flex flex-col ${fitScreen ? 'h-dvh' : 'min-h-screen'}`}>
       <SciFiBackground />
 
       <header className="sticky top-0 z-30 border-b border-linea/70 bg-fondo/60 backdrop-blur-md">
@@ -81,13 +83,18 @@ export function AppShell() {
         aria-hidden="true"
       />
 
-      <main key={section} className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 animate-entrar">
+      <main
+        key={section}
+        className={`mx-auto w-full max-w-6xl flex-1 px-4 animate-entrar ${fitScreen ? 'flex min-h-0 flex-col py-4' : 'py-8'}`}
+      >
         <Outlet />
       </main>
 
-      <footer className="mx-auto w-full max-w-6xl px-4 pb-6 font-datos text-[11px] uppercase tracking-[0.2em] text-texto-2/60">
-        Data · prototipo v0.2 · gratis y en español · sonido de piano: Salamander Grand Piano (CC-BY 3.0)
-      </footer>
+      {!fitScreen && (
+        <footer className="mx-auto w-full max-w-6xl px-4 pb-6 font-datos text-[11px] uppercase tracking-[0.2em] text-texto-2/60">
+          Data · prototipo v0.2 · gratis y en español · sonido de piano: Salamander Grand Piano (CC-BY 3.0)
+        </footer>
+      )}
     </div>
   );
 }

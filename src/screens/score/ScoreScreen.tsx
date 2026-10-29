@@ -8,7 +8,6 @@ import { ScoreViewer, type CursorState, type ScoreViewerHandle } from '../../sco
 import { useKeysStore } from '../../state/keysStore';
 import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
-import { Card } from '../../ui/Card';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Toggle } from '../../ui/Toggle';
 
@@ -144,19 +143,20 @@ export function ScoreScreen() {
   }
 
   return (
-    <div className="space-y-6">
-      <header className="space-y-2">
+    // Todo cabe en la pantalla: la partitura toma el espacio libre y se desplaza por dentro siguiendo el cursor.
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <Link to="/partituras" className="font-datos text-xs uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
           ← Partituras
         </Link>
-        <h1 className="texto-neon font-titulo text-4xl font-bold">{entry.titulo}</h1>
-        <p className="text-texto-2">
+        <h1 className="texto-neon font-titulo text-2xl font-bold">{entry.titulo}</h1>
+        <p className="text-sm text-texto-2">
           {entry.compositor === 'Data' ? 'Ejercicio original de Data' : entry.compositor} · Unidad {entry.unidad} · {entry.tempo} BPM
         </p>
       </header>
 
-      <Card>
-        <div className="flex flex-wrap items-end gap-4">
+      <section className="tarjeta">
+        <div className="tarjeta-cuerpo flex flex-wrap items-end gap-x-6 gap-y-3 px-4 py-3">
           <div className="w-60">
             <Toggle
               label="Modo"
@@ -204,44 +204,50 @@ export function ScoreScreen() {
             {hint}
           </p>
         </div>
-      </Card>
+      </section>
 
-      {result && (
-        <section className="tarjeta" aria-labelledby="resultado">
-          <div className="tarjeta-cuerpo flex flex-wrap items-center gap-8 p-6">
-            <div>
-              <p className="etiqueta">Resultado</p>
-              <h2 id="resultado" className="font-titulo text-2xl font-bold">
-                {result.passed ? '¡Lo lograste!' : 'Casi. Vamos otra vez, sin prisa.'}
-              </h2>
-              <Stars count={result.stars} />
-            </div>
-            <dl className="flex gap-8 font-datos">
-              <div>
-                <dt className="etiqueta">Precisión</dt>
-                <dd className="texto-neon text-4xl">{Math.round(result.precision * 100)}%</dd>
-              </div>
-              <div>
-                <dt className="etiqueta">Errores</dt>
-                <dd className="text-4xl">{result.errors}</dd>
-              </div>
-              <div>
-                <dt className="etiqueta">Tiempo</dt>
-                <dd className="text-4xl">{formatTime(result.totalMs)}</dd>
-              </div>
-            </dl>
-            <Button className="ml-auto" onClick={restart}>
-              Otra vez
-            </Button>
+      <section className="tarjeta min-h-40 flex-1">
+        <div className="tarjeta-cuerpo">
+          <div className="absolute inset-0 overflow-y-auto px-4 py-2">
+            <ScoreViewer ref={viewer} url={scoreUrl(entry)} onCursorChange={setCursor} />
           </div>
-        </section>
-      )}
 
-      <Card>
-        <ScoreViewer ref={viewer} url={scoreUrl(entry)} onCursorChange={setCursor} />
-      </Card>
+          {result && (
+            <div className="absolute inset-0 z-10 flex items-center justify-center bg-fondo/70 p-4 backdrop-blur-sm">
+              <section className="tarjeta" aria-labelledby="resultado">
+                <div className="tarjeta-cuerpo flex flex-wrap items-center gap-8 p-6">
+                  <div>
+                    <p className="etiqueta">Resultado</p>
+                    <h2 id="resultado" className="font-titulo text-2xl font-bold">
+                      {result.passed ? '¡Lo lograste!' : 'Casi. Vamos otra vez, sin prisa.'}
+                    </h2>
+                    <Stars count={result.stars} />
+                  </div>
+                  <dl className="flex gap-8 font-datos">
+                    <div>
+                      <dt className="etiqueta">Precisión</dt>
+                      <dd className="texto-neon text-4xl">{Math.round(result.precision * 100)}%</dd>
+                    </div>
+                    <div>
+                      <dt className="etiqueta">Errores</dt>
+                      <dd className="text-4xl">{result.errors}</dd>
+                    </div>
+                    <div>
+                      <dt className="etiqueta">Tiempo</dt>
+                      <dd className="text-4xl">{formatTime(result.totalMs)}</dd>
+                    </div>
+                  </dl>
+                  <Button className="ml-auto" onClick={restart}>
+                    Otra vez
+                  </Button>
+                </div>
+              </section>
+            </div>
+          )}
+        </div>
+      </section>
 
-      <LiveKeyboard expected={cursor.atEnd ? [] : cursor.expected} wrong={wrongKey !== null ? [wrongKey] : []} />
+      <LiveKeyboard compact expected={cursor.atEnd ? [] : cursor.expected} wrong={wrongKey !== null ? [wrongKey] : []} />
     </div>
   );
 }
