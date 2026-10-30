@@ -5,7 +5,7 @@ import { clicksPerBar, meterFrom } from '../../practice/metronome';
 import { handsIn, SPEEDS, type Hands } from '../../practice/session';
 import { createWaitState, finishWait, waitNoteOn, waitResult, type WaitState } from '../../practice/waitMode';
 import { recordAttempt } from '../../progress/progress';
-import { scoreUrl, type ScoreEntry } from '../../score/library';
+import { scoreSource, scoreUrl, type ScoreEntry } from '../../score/library';
 import { ScoreViewer, type CursorState, type ScoreViewerHandle } from '../../score/ScoreViewer';
 import { parseScore, type ParsedScore } from '../../score/timeline';
 import { useKeysStore } from '../../state/keysStore';
@@ -101,10 +101,12 @@ type ScorePracticeProps = {
   cancion?: boolean;
   /** Avisa el resultado de cada intento terminado (las lecciones lo usan para completar el paso). */
   onResult?: (outcome: PracticeOutcome) => void;
+  /** Panel encima de la partitura (la explicación automática), si no hay resultados que mostrar. */
+  overlay?: ReactNode;
 };
 
 /** Partitura con cursor, teclado y práctica en modo espera, tiempo o "solo ver". Se usa en Partituras y en las lecciones. */
-export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode, hands: lessonHands, minimo = 80, leccionId, cancion, onResult }: ScorePracticeProps) {
+export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode, hands: lessonHands, minimo = 80, leccionId, cancion, onResult, overlay }: ScorePracticeProps) {
   const lessonMode = onResult !== undefined;
   const isSong = cancion ?? entry.tipo === 'cancion';
   const tempo = tempoOverride ?? entry.tempo;
@@ -159,8 +161,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
   // La línea de tiempo (notas, compases, compás) para el modo tiempo
   useEffect(() => {
     let cancelled = false;
-    fetch(scoreUrl(entry))
-      .then((response) => response.text())
+    (entry.xml !== undefined ? Promise.resolve(entry.xml) : fetch(scoreUrl(entry)).then((response) => response.text()))
       .then((xml) => {
         if (cancelled) return;
         const parsed = parseScore(xml);
@@ -477,12 +478,12 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
       <section className="tarjeta min-h-40 flex-1">
         <div className="tarjeta-cuerpo">
           <div className="absolute inset-0 overflow-y-auto px-4 py-2">
-            <ScoreViewer ref={viewer} url={scoreUrl(entry)} onCursorChange={setCursor} />
+            <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} />
           </div>
 
-          {results && (
+          {(results ?? overlay) && (
             <div className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto bg-fondo/70 p-4 backdrop-blur-sm">
-              {results}
+              {results ?? overlay}
             </div>
           )}
         </div>

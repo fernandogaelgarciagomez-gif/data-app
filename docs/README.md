@@ -1,7 +1,7 @@
 # Data — Documentación del proyecto
 
 > Versión 1.4 · 29 de octubre de 2026 · Autor: Fer
-> **Código:** semanas 1 a 4 del plan programadas y casi toda la 5 (motor de lecciones, ruta, progreso en IndexedDB, logros, Bit 2D, perfiles locales): conexión MIDI, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación, modo espera, metrónomo, modo tiempo con loop, velocidad y manos, resultados por compás y calibración de latencia (avance por semana en `08-plan-de-trabajo.md`). 170 pruebas unitarias.
+> **Código:** semanas 1 a 4 del plan programadas y casi toda la 5 (motor de lecciones, ruta, progreso en IndexedDB, logros, Bit 2D, perfiles locales): conexión MIDI, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación, modo espera, metrónomo, modo tiempo con loop, velocidad y manos, resultados por compás y calibración de latencia y de la 6: importar MusicXML y MIDI, explicación automática y editor de corrección (avance por semana en `08-plan-de-trabajo.md`). 191 pruebas unitarias.
 > **Contenido:** borrador de las Unidades 1 a 8 (32 lecciones, 51 partituras) en `../public/contenido/`; guion para probarlas en `../revision/guion-lecciones.md`.
 > **Pendiente:** datos del concurso, licencia, revisión del maestro, prueba con ACMP encendido (`12-preguntas-abiertas.md`) y pruebas con el PSR-E383 de lo programado.
 

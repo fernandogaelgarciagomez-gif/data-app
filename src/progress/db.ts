@@ -38,6 +38,20 @@ export type Attempt = {
 
 export type EarnedAchievement = { perfilId: number; logroId: string; fecha: number };
 
+/** Partitura importada por el alumno; se guarda como MusicXML (formato interno único). */
+export type ImportedScore = {
+  id?: number;
+  perfilId: number;
+  titulo: string;
+  autor: string;
+  origen: 'musicxml' | 'midi' | 'pdf';
+  musicxml: string;
+  tempo: number;
+  fecha: number;
+  /** Se corrigió con el editor (se reescribió sin matices ni ligaduras de expresión). */
+  editada?: boolean;
+};
+
 /** Minutos practicados por día (AAAA-MM-DD, hora local). */
 export type PracticeDay = { perfilId: number; fecha: string; minutos: number };
 
@@ -47,6 +61,7 @@ export class DataDb extends Dexie {
   intentos!: Table<Attempt, number>;
   logros!: Table<EarnedAchievement, [number, string]>;
   sesiones!: Table<PracticeDay, [number, string]>;
+  biblioteca!: Table<ImportedScore, number>;
 
   constructor(name = 'data') {
     super(name);
@@ -57,6 +72,8 @@ export class DataDb extends Dexie {
       logros: '[perfilId+logroId], perfilId',
       sesiones: '[perfilId+fecha], perfilId',
     });
+    // Semana 6: partituras importadas
+    this.version(2).stores({ biblioteca: '++id, perfilId' });
   }
 }
 

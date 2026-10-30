@@ -2,7 +2,7 @@
 // La pantalla lee el estado de useProgressStore; las funciones de aquí escriben en la base y lo refrescan.
 import { create } from 'zustand';
 import { readStored, writeStored } from '../state/storage';
-import { db, type Attempt, type LessonProgress, type PracticeDay, type Profile } from './db';
+import { db, type Attempt, type ImportedScore, type LessonProgress, type PracticeDay, type Profile } from './db';
 import { ACHIEVEMENTS, activityGap, completedUnits, earnedAchievements, localDay, streakDays, type UnitInfo } from './rules';
 
 const ACTIVE_PROFILE_KEY = 'data.perfil';
@@ -130,12 +130,13 @@ export async function renameProfile(id: number, nombre: string, avatar: Avatar):
 export async function deleteProfile(id: number): Promise<void> {
   const profiles = await db.perfiles.toArray();
   if (profiles.length <= 1) return;
-  await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones], async () => {
+  await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones, db.biblioteca], async () => {
     await db.perfiles.delete(id);
     await db.progreso.where('perfilId').equals(id).delete();
     await db.intentos.where('perfilId').equals(id).delete();
     await db.logros.where('perfilId').equals(id).delete();
     await db.sesiones.where('perfilId').equals(id).delete();
+    await db.biblioteca.where('perfilId').equals(id).delete();
   });
   const remaining = await db.perfiles.toArray();
   set({ profiles: remaining, needsPicker: false });
@@ -241,6 +242,8 @@ type Backup = {
   intentos: Omit<Attempt, 'perfilId' | 'id'>[];
   logros: { logroId: string; fecha: number }[];
   sesiones: Omit<PracticeDay, 'perfilId'>[];
+  /** Partituras importadas (desde la semana 6; los respaldos anteriores no la traen). */
+  biblioteca?: Omit<ImportedScore, 'perfilId' | 'id'>[];
 };
 
 /** El progreso del perfil activo como JSON, para "Exportar mi progreso". */
@@ -256,6 +259,7 @@ export async function exportProgress(): Promise<string> {
     intentos: (await db.intentos.where('perfilId').equals(perfilId).toArray()).map(strip),
     logros: (await db.logros.where('perfilId').equals(perfilId).toArray()).map(strip),
     sesiones: (await db.sesiones.where('perfilId').equals(perfilId).toArray()).map(strip),
+    biblioteca: (await db.biblioteca.where('perfilId').equals(perfilId).toArray()).map(strip),
   };
   return JSON.stringify(backup, null, 2);
 }
@@ -265,7 +269,7 @@ export async function importProgress(json: string): Promise<void> {
   const backup = JSON.parse(json) as Backup;
   if (backup.app !== 'data' || backup.version !== 1) throw new Error('El archivo no es un respaldo de Data.');
   const perfilId = requireProfile();
-  await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones], async () => {
+  await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones, db.biblioteca], async () => {
     await db.progreso.where('perfilId').equals(perfilId).delete();
     await db.intentos.where('perfilId').equals(perfilId).delete();
     await db.logros.where('perfilId').equals(perfilId).delete();
@@ -274,6 +278,10 @@ export async function importProgress(json: string): Promise<void> {
     await db.intentos.bulkAdd(backup.intentos.map((item) => ({ ...item, perfilId })));
     await db.logros.bulkAdd(backup.logros.map((item) => ({ ...item, perfilId })));
     await db.sesiones.bulkAdd(backup.sesiones.map((item) => ({ ...item, perfilId })));
+    if (backup.biblioteca) {
+      await db.biblioteca.where('perfilId').equals(perfilId).delete();
+      await db.biblioteca.bulkAdd(backup.biblioteca.map((item) => ({ ...item, perfilId })));
+    }
   });
   await loadProfile(perfilId);
 }

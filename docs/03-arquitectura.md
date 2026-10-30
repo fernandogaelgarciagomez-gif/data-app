@@ -105,7 +105,8 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /practice      motor de calificación, modo espera, reglas del metrónomo,
                  sesión del modo tiempo (tramo, manos, mapa de compases)      ← semanas 3–4
   /lessons       formato y carga del contenido, comparar notas de los pasos   ← semana 5
-  /import        MusicXML, MIDI, cliente del servidor OMR
+  /import        MusicXML, .mxl, MIDI, modelo editable, explicación automática,
+                 editor, cliente del servidor OMR                              ← semana 6
   /mp3           Basic Pitch, limpieza, arreglista
   /tools         oído, lectura, acordes, composición
   /progress      IndexedDB (Dexie), perfiles, intentos, logros, racha, minutos ← semana 5

@@ -1,7 +1,7 @@
 # 10. Pruebas
 
 ## Estado (29 de octubre de 2026)
-`pnpm test` corre **170 pruebas unitarias** y todas pasan:
+`pnpm test` corre **191 pruebas unitarias** y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -20,6 +20,9 @@
 | `src/lessons/notes.test.ts` | Pasos Pruébalo (en orden, alguna, todas en 61 teclas, rango, acorde, fuerza, octava equivocada), juego de lectura, rondas de oído y que todas las notas de las 32 lecciones se puedan leer |
 | `src/progress/rules.test.ts` | Racha (días seguidos, riesgo, cambio de mes), últimos 7 días, tiempo de práctica, candados, estrellas de la lección, unidades completas, logros |
 | `src/progress/progress.test.ts` | IndexedDB con `fake-indexeddb`: primer perfil (sin duplicados al abrir dos veces), intentos y mejor intento, lecciones, logros con aviso, minutos, perfiles separados y borrado, exportar e importar |
+| `src/import/import.test.ts` | Figuras, nombres con sostenidos o bemoles, MusicXML que la app vuelve a leer igual (silencios y ligaduras al cruzar la barra), clave de Fa para una sola mano grave, ida y vuelta de una partitura del contenido, MIDI (cuantizar, manos, acordes, sin batería) y .mxl |
+| `src/import/explain.test.ts` | Título, tempo y armadura; tonalidad, compás y tempo en palabras; acordes en cifrado; posición de la mano; símbolos; dificultad |
+| `src/import/edit.test.ts` | Editor: notas por compás, transponer, alargar y recorrer, reemplazar, borrar, agregar, cambiar de mano; páginas del PDF |
 | `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |
 
 Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. Pendientes: detector de acordes, cuantización, integración con grabaciones reales, Playwright y pruebas con personas.

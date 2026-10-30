@@ -79,13 +79,9 @@ Base `data`, versión 1 (`src/progress/db.ts`). Todas las tablas van por perfil.
 | intentos | ++id (índices perfilId, [perfilId+partituraId]) | partituraId, leccionId?, fecha, bpm, modo, manos, completa, cancion, precision, estrellas, conteos{ok,tarde,error,omitida,extra}?, compases[]? |
 | logros | [perfilId+logroId] | fecha |
 | sesiones | [perfilId+fecha] | minutos (fecha local AAAA-MM-DD) |
+| biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf), musicxml, tempo, fecha, editada? |
 
-Todavía no existen (llegan con su función): `biblioteca` (semana 6) y `grabaciones` (semana 7). El diseño original también tenía:
-
-| Tabla | Clave | Campos |
-|---|---|---|
-| biblioteca | ++id | titulo, autor, origen(pdf/midi/mp3/musicxml/propia), musicxml, archivoOriginal(Blob), nivel, fechaImportada, favoritos |
-| grabaciones | ++id | titulo, fecha, eventos[], bpm, musicxml |
+No se guarda el archivo original (PDF o MIDI): solo el MusicXML. Todavía no existe `grabaciones` (semana 7): `++id`, titulo, fecha, eventos[], bpm, musicxml. El respaldo JSON del perfil incluye la biblioteca.
 
 ### localStorage
 Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la sesión) y son de la computadora, no del perfil:
@@ -104,7 +100,7 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 | POST /omr | multipart: archivo, paginas | `{ tareaId }` |
 | POST /separar | multipart: audio | `{ tareaId }` |
 | GET /estado/{tareaId} | — | `{ estado: "en_cola"|"procesando"|"listo"|"error", progreso: 0-100 }` |
-| GET /resultado/{tareaId} | — | MusicXML (omr) o ZIP con WAVs (separar) + `confianza` |
+| GET /resultado/{tareaId} | — | OMR: JSON `{ musicxml, confianza: number[] }` (confianza por compás, 0–1). Separar: ZIP con WAVs |
 | GET /salud | — | `{ ok: true, audiveris: "x.y", demucs: "x.y" }` |
 
 Límites: 20 MB por archivo, 1 tarea pesada a la vez, borrar archivos tras 1 hora.

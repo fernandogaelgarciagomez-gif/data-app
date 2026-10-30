@@ -77,4 +77,10 @@
 | 2026-10-29 | El paso `oido` se programó en la semana 5 y no en la 7 | La lección 8.4 lo necesita para ser jugable |
 | 2026-10-29 | La cucaracha, Can-can y Aura Lee se reemplazan por El son de Bit y el Vals de las terceras, propias, hasta verificar sus melodías | No se encontró una fuente confiable nota por nota; misma regla que con Los pollitos dicen |
 | 2026-10-29 | Notas dobles en el generador con `+` (`C4+E4/h`) y barras automáticas de corcheas en el visor (`autoBeam`) | Las Unidades 7 y 8 necesitan corcheas legibles y notas dobles |
+| 2026-10-29 | La partitura importada se guarda como MusicXML original hasta que se corrige; el editor la reescribe con un modelo propio de notas y ritmos | Editar MusicXML arbitrario es muy complejo; así lo importado conserva todo hasta que el alumno decide corregirlo |
+| 2026-10-29 | MIDI: semicorcheas como rejilla y manos separadas en el Do central | Es lo que mejor funciona para piezas de principiante; el editor arregla el resto |
+| 2026-10-29 | `.mxl` se descomprime con `DecompressionStream`, sin agregar una librería ZIP | Un .mxl solo necesita leer uno o dos archivos |
+| 2026-10-29 | Detector de acordes propio en lugar de tonal.js | Solo se necesitan tríadas y séptimas, y así no se agrega otra dependencia |
+| 2026-10-29 | La opción de PDF solo aparece si `VITE_SERVIDOR_URL` está configurada | Sin servidor no hay OMR; mejor no ofrecer algo que va a fallar |
+| 2026-10-29 | `GET /resultado` del OMR devuelve JSON con el MusicXML y la confianza por compás | La revisión necesita las dos cosas juntas |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

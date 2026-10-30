@@ -64,9 +64,10 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Paso de oído (intervalos) y notas dobles en el generador de partituras (2026-10-29).
 
 ## Semana 6
-- [ ] Importar MusicXML y MIDI.
-- [ ] Servidor OMR en Hugging Face; revisión y editor de corrección.
-- [ ] Explicación automática de partituras.
+- [x] Importar MusicXML, .mxl y MIDI a la biblioteca del perfil (2026-10-29).
+- [x] Revisión y editor de corrección (2026-10-29). La revisión junto al PDF espera al servidor.
+- [ ] Servidor OMR (Audiveris) en Hugging Face y respaldo con Docker.
+- [x] Explicación automática de partituras (2026-10-29).
 - [ ] Contenido: Unidades 9–10 y unidad de acordes.
 
 ## Semana 7

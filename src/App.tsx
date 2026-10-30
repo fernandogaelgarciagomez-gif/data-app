@@ -9,6 +9,7 @@ import { LibraryScreen } from './screens/library/LibraryScreen';
 import { SettingsScreen } from './screens/settings/SettingsScreen';
 import { ToolsScreen } from './screens/tools/ToolsScreen';
 import { NotFoundScreen } from './screens/not-found/NotFoundScreen';
+import { PdfImportScreen } from './screens/editor/PdfImportScreen';
 import { RouteScreen } from './screens/lessons/RouteScreen';
 import { ProgressScreen } from './screens/progress/ProgressScreen';
 import { startProgress } from './progress/start';
@@ -16,6 +17,7 @@ import { startProgress } from './progress/start';
 // VexFlow y OpenSheetMusicDisplay pesan: se descargan solo al abrir esas pantallas.
 const FreePlayScreen = lazy(() => import('./screens/free-play/FreePlayScreen').then((m) => ({ default: m.FreePlayScreen })));
 const ScoreScreen = lazy(() => import('./screens/score/ScoreScreen').then((m) => ({ default: m.ScoreScreen })));
+const EditorScreen = lazy(() => import('./screens/editor/EditorScreen').then((m) => ({ default: m.EditorScreen })));
 const LessonScreen = lazy(() => import('./screens/lesson/LessonScreen').then((m) => ({ default: m.LessonScreen })));
 
 const loading = <p className="font-datos text-sm text-texto-2">Cargando…</p>;
@@ -36,6 +38,9 @@ export function App() {
           <Route path="conexion" element={<ConnectionScreen />} />
           <Route path="libre" element={<Suspense fallback={loading}><FreePlayScreen /></Suspense>} />
           <Route path="partituras" element={<LibraryScreen />} />
+          <Route path="partituras/mias/:id" element={<Suspense fallback={loading}><ScoreScreen imported /></Suspense>} />
+          <Route path="partituras/mias/:id/editar" element={<Suspense fallback={loading}><EditorScreen /></Suspense>} />
+          <Route path="partituras/importar-pdf" element={<PdfImportScreen />} />
           <Route path="partituras/:id" element={<Suspense fallback={loading}><ScoreScreen /></Suspense>} />
           <Route path="herramientas" element={<ToolsScreen />} />
           <Route path="ajustes" element={<SettingsScreen />} />

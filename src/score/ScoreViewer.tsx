@@ -22,12 +22,13 @@ export type ScoreViewerHandle = {
 };
 
 type ScoreViewerProps = {
-  url: string;
+  /** URL del MusicXML o el MusicXML mismo (empieza con <?xml). */
+  source: string;
   onCursorChange: (state: CursorState) => void;
 };
 
 /** Partitura completa con cursor, dibujada con OpenSheetMusicDisplay. */
-export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(function ScoreViewer({ url, onCursorChange }, ref) {
+export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(function ScoreViewer({ source, onCursorChange }, ref) {
   const container = useRef<HTMLDivElement>(null);
   const osmd = useRef<OpenSheetMusicDisplay | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -119,7 +120,7 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
     osmd.current = display;
 
     display
-      .load(url)
+      .load(source)
       .then(() => {
         if (cancelled) return;
         display.render();
@@ -147,7 +148,7 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       display.clear();
       osmd.current = null;
     };
-  }, [url]); // report solo lee refs
+  }, [source]); // report solo lee refs
 
   return (
     <div className="relative">

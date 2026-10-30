@@ -10,6 +10,8 @@ export type ScoreEntry = {
   unidad: number;
   tipo: ScoreKind;
   tempo: number;
+  /** Partituras importadas: el MusicXML viene aquí y no en un archivo. */
+  xml?: string;
 };
 
 const BASE = '/contenido/partituras/';
@@ -25,6 +27,11 @@ export function loadLibrary(): Promise<ScoreEntry[]> {
     cache = null; // permite reintentar
   });
   return cache;
+}
+
+/** Lo que se le da al visor: el MusicXML de una importada o la URL de una incluida. */
+export function scoreSource(entry: ScoreEntry): string {
+  return entry.xml ?? scoreUrl(entry);
 }
 
 export function scoreUrl(entry: ScoreEntry): string {

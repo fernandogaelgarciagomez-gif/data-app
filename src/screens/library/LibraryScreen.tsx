@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { loadLibrary, type ScoreEntry, type ScoreKind } from '../../score/library';
 import { Card } from '../../ui/Card';
+import { ImportCard } from './ImportCard';
 
 const KIND_TEXT: Record<ScoreKind, string> = { cancion: 'Canción', ejercicio: 'Ejercicio', ritmo: 'Ritmo' };
 
@@ -22,6 +23,8 @@ export function LibraryScreen() {
         <h1 className="texto-neon font-titulo text-4xl font-bold">Partituras</h1>
         <p className="mt-1 text-texto-2">Abre una partitura y síguela con el cursor. Con "Avanzar al tocar", avanza sola cuando tocas las notas.</p>
       </header>
+
+      <ImportCard />
 
       {error && <p className="text-error">No se pudo cargar la biblioteca. Revisa que la app esté corriendo y recarga la página.</p>}
       {!entries && !error && <p className="font-datos text-sm text-texto-2">Cargando…</p>}
@@ -49,9 +52,6 @@ export function LibraryScreen() {
         </section>
       ))}
 
-      <Card title="Tus partituras">
-        <p className="text-sm text-texto-2">Pronto podrás importar tus propias partituras en PDF, MusicXML o MIDI (semana 6).</p>
-      </Card>
     </div>
   );
 }
