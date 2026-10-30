@@ -126,10 +126,20 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
         display.render();
         display.cursor.show();
         // Recorre una copia del iterador igual que cursor.next(), sin mover el cursor visible
+        // El cursor de OSMD sigue las repeticiones y su tiempo regresa al repetir; aquí se cuenta el tiempo como
+        // suena: en cada salto hacia atrás se suma lo que faltaba para terminar el compás de donde se salta.
         const walker = display.cursor.Iterator.clone();
         const found: number[] = [];
+        let offset = 0;
+        let previous = -Infinity;
+        let previousMeasureEnd = 0;
         while (!walker.EndReached) {
-          found.push(walker.currentTimeStamp.RealValue * 4);
+          const stamp = walker.currentTimeStamp.RealValue * 4;
+          if (stamp < previous - 1e-9) offset += previousMeasureEnd - stamp;
+          found.push(stamp + offset);
+          previous = stamp;
+          const measure = walker.CurrentMeasure;
+          if (measure) previousMeasureEnd = (measure.AbsoluteTimestamp.RealValue + measure.Duration.RealValue) * 4;
           walker.moveToNextVisibleVoiceEntry(false);
         }
         stamps.current = found;

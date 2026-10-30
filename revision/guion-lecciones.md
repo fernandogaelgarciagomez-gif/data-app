@@ -1,4 +1,4 @@
-# Guion de revisión · Unidades 1, 2, 3, 4, 5, 6, 7 y 8
+# Guion de revisión · Unidades 1, 2, 3, 4, 5, 6, 7, 8, 9 y 10
 
 > Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado antes de que exista la app y para la revisión del maestro.
 > Si cambias algo, cámbialo en el JSON: este archivo se vuelve a generar.
@@ -577,11 +577,131 @@
 7. **Cápsula:** `capsulas/intervalos-en-canciones.md` (216 palabras)
 8. **Bit:** ¡Terminaste la Unidad 8! Mira detrás de mí: ahora dejo una estela de luz al caminar. En la Unidad 9 vas a tocar tres notas juntas.
 
+## Unidad 9 · Tríadas y acompañamiento
+
+### u09-l01 · Qué es una tríada (12 min)
+
+**Objetivos:** Saber qué es una tríada; Construir las tríadas de Do, Fa y Sol.
+
+1. **Bit:** Una **tríada** son tres notas que suenan juntas. Se arma con terceras, una encima de otra. La nota de abajo se llama **fundamental** y le da nombre al acorde.
+2. **Bit:** Desde Do: Do es la fundamental. Una tercera arriba está Mi. Otra tercera arriba está Sol. Do, Mi y Sol forman la tríada de Do. Se tocan con los dedos 1, 3 y 5. _[imagen: triada-do.svg]_
+3. **Pruébalo:** Toca juntos Do, Mi y Sol, empezando en el Do central. → _juntas: Do4, Mi4, Sol4_  
+   Pista: Salta una tecla blanca entre cada dedo.
+4. **Bit:** La misma receta funciona desde cualquier nota. Desde Fa: Fa, La y Do. Desde Sol: Sol, Si y Re. Salta siempre una tecla blanca.
+5. **Pruébalo:** Toca la tríada de Fa: Fa, La y Do juntos. → _juntas: Fa4, La4, Do5_
+6. **Pruébalo:** Ahora la tríada de Sol: Sol, Si y Re juntos. → _juntas: Sol4, Si4, Re5_
+7. **Quiz:** ¿Qué notas forman la tríada de Fa? → **Fa, La y Do** ✓ / Fa, Sol y La / Fa, Si y Re
+8. **Ejercicio:** `u09-l01-triadas.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+9. **Bit:** ¡Ya construyes acordes! En la siguiente lección oirás por qué unos suenan alegres y otros tristes.
+
+### u09-l02 · Mayor y menor (13 min)
+
+**Objetivos:** Distinguir tríadas mayores y menores; Cambiar un acorde de mayor a menor.
+
+1. **Bit:** Las tríadas de Do, Fa y Sol son **mayores**. Suenan claras y alegres. Si bajas medio tono la nota del medio, el acorde se vuelve **menor**. Suena más oscuro, más triste.
+2. **Pruébalo:** Toca Do mayor: Do, Mi y Sol juntos. → _juntas: Do4, Mi4, Sol4_
+3. **Pruébalo:** Ahora baja el Mi a Mi bemol. Toca Do, Mi bemol y Sol juntos. → _juntas: Do4, Mi♭4, Sol4_  
+   Pista: Mi bemol es la tecla negra a la izquierda del Mi.
+4. **Bit:** La diferencia está en la tercera. En el acorde mayor, la fundamental y la del medio forman una tercera mayor. Son dos tonos. En el menor forman una tercera menor: un tono y medio.
+5. **¿Tercera mayor o menor?:** la app toca un intervalo y el alumno elige entre 3M, 3m; 10 rondas, mínimo 8 aciertos
+6. **Bit:** Hay acordes menores que no necesitan teclas negras. La menor es La, Do y Mi. Re menor es Re, Fa y La. Mi menor es Mi, Sol y Si.
+7. **Pruébalo:** Toca La menor: La, Do y Mi juntos, abajo del Do central. → _juntas: La3, Do4, Mi4_
+8. **Ejercicio:** `u09-l02-mayor-menor.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+9. **Bit:** ¡Ya distingues alegre y triste! En la siguiente lección aprenderás a leer acordes con letras.
+
+### u09-l03 · Cifrado americano (12 min)
+
+**Objetivos:** Leer los acordes en cifrado americano; Tocar acordes leyendo su letra.
+
+1. **Bit:** En las canciones con acordes, cada acorde se escribe con una letra. Es el **cifrado americano**. A es La, B es Si y C es Do. D es Re, E es Mi, F es Fa y G es Sol. _[imagen: cifrado.svg]_
+2. **Bit:** La letra sola es un acorde mayor: C es Do mayor. Si lleva una m minúscula, es menor: Am es La menor. Así, una canción puede decir C, Am, F, G.
+3. **Quiz:** ¿Qué acorde es F? → **Fa mayor** ✓ / Fa menor / Sol mayor
+4. **Quiz:** ¿Qué acorde es Dm? → **Re menor** ✓ / Re mayor / Do menor
+5. **Pruébalo:** Toca el acorde G. → _juntas: Sol, Si, Re_  
+   Pista: G es Sol mayor: Sol, Si y Re.
+6. **Pruébalo:** Toca el acorde Am. → _juntas: La, Do, Mi_  
+   Pista: Am es La menor: La, Do y Mi.
+7. **Ejercicio:** `u09-l03-cifrado.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+8. **Ejercicio:** `u09-l03-cifrado.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Bit:** ¡Ya lees acordes! En la siguiente lección vas a acompañar una melodía con la mano izquierda.
+
+### u09-l04 · Melodía y acordes (16 min)
+
+**Objetivos:** Conocer los acordes I, IV y V; Acompañar una melodía con acordes en la mano izquierda.
+
+1. **Bit:** En Do mayor, tres acordes hacen casi todo el trabajo. Do es el **I**, Fa es el **IV** y Sol es el **V**. Se numeran según su lugar en la escala: primera, cuarta y quinta nota.
+2. **Bit:** Con la mano izquierda no hace falta saltar lejos. Do es Do, Mi y Sol. Para Fa, deja el Do y mueve los otros dedos a Fa y La. Para Sol, baja a Si, Re y Sol. _[imagen: acordes-izquierda.svg]_
+3. **Pruébalo:** Con la izquierda, toca Do, Fa y La juntos. Es el acorde de Fa. → _juntas: Do3, Fa3, La3_
+4. **Pruébalo:** Ahora Si, Re y Sol juntos. Es el acorde de Sol. → _juntas: Si2, Re3, Sol3_
+5. **Bit:** La canción de la unidad se llama **Tres acordes**. La derecha toca la melodía. La izquierda toca un acorde por compás. Son Do, Do, Fa, Sol, Do, Fa, Sol y Do.
+6. **Ejercicio:** `tres-acordes.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+7. **Canción:** `tres-acordes.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+8. **Bit:** Un regalo más: la progresión del Canon de Pachelbel. Se escribió hace más de trescientos años. Ocho acordes que muchísimas canciones siguen usando. La izquierda toca la fundamental.
+9. **Ejercicio:** `progresion-canon.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+10. **Cápsula:** `capsulas/tres-acordes.md` (239 palabras)
+11. **Bit:** ¡Terminaste la Unidad 9! Ahora tengo un teclado flotante propio. En la Unidad 10 vamos a ponerle expresión a la música.
+
+## Unidad 10 · Expresión
+
+### u10-l01 · Compás de seis octavos (13 min)
+
+**Objetivos:** Contar el compás de 6/8; Sentir el pulso en dos grupos de tres.
+
+1. **Bit:** En el compás de **seis octavos** caben seis corcheas. Se agrupan de tres en tres. Por eso se siente en dos pulsos largos, como un barco que se mece. Uno, dos, tres; cuatro, cinco, seis.
+2. **Bit:** Cada grupo de tres corcheas dura lo mismo que una negra con puntillo. El metrónomo marca los dos pulsos del compás. Cuenta seis, pero siente dos. _[metrónomo a 60]_
+3. **Quiz:** ¿Cuántas corcheas caben en un compás de 6/8? → **Seis** ✓ / Tres / Ocho
+4. **Quiz:** En 6/8, ¿en cuántos pulsos se siente el compás? → **En dos** ✓ / En seis / En cuatro
+5. **Ritmo:** `u10-l01-seis-octavos.musicxml` a 90 BPM, con la tecla Do4, mínimo 80 %
+6. **Bit:** Una **barcarola** es la canción de los gondoleros de Venecia. Siempre va en 6/8, como el vaivén de la barca. Toca la Barcarola de Bit a dos manos.
+7. **Ejercicio:** `barcarola-de-bit.musicxml` a 72 BPM, modo espera, mano ambas, mínimo 80 %
+8. **Canción:** `barcarola-de-bit.musicxml` a 90 BPM, modo tiempo, mano ambas, mínimo 80 %
+9. **Bit:** ¡Ya te meces en seis octavos! En la siguiente lección vas a tocar notas cortas y saltarinas.
+
+### u10-l02 · Staccato (11 min)
+
+**Objetivos:** Reconocer el staccato; Tocar notas cortas y notas ligadas.
+
+1. **Bit:** Un punto encima o debajo de una nota se llama **staccato**. Pide tocarla corta, como si la tecla quemara. El dedo toca y se levanta enseguida. _[imagen: staccato.svg]_
+2. **Quiz:** ¿Qué es lo contrario del staccato? → **El legato** ✓ / El acento / El silencio
+3. **Bit:** El staccato no cambia el ritmo. La nota empieza en su lugar, pero suena menos tiempo. Lo que sobra queda en silencio hasta la nota siguiente.
+4. **Ejercicio:** `u10-l02-staccato.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
+5. **Ejercicio:** `u10-l02-staccato.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+6. **Bit:** Escucha la diferencia: el primer compás salta y el tercero canta. En la siguiente lección vas a tocar suave y fuerte.
+
+### u10-l03 · Dinámica (13 min)
+
+**Objetivos:** Leer los matices pp, p, mf, f y ff; Tocar suave y fuerte a propósito.
+
+1. **Bit:** La **dinámica** es qué tan fuerte o suave suena la música. Se escribe con letras debajo del pentagrama. **p** es piano, suave. **f** es forte, fuerte. **mf** es medio fuerte. _[imagen: matices.svg]_
+2. **Bit:** Si se repite la letra, se exagera. **pp** es muy suave y **ff** es muy fuerte. Tu teclado mide la fuerza de cada tecla. Más rápido bajas el dedo, más fuerte suena.
+3. **Pruébalo:** Toca el Do central muy suave, como un susurro. → _cualquiera de: Do4 · fuerza suave_  
+   Pista: Baja el dedo despacio, casi sin peso.
+4. **Pruébalo:** Ahora tócalo fuerte, con decisión. → _cualquiera de: Do4 · fuerza fuerte_  
+   Pista: Deja caer el peso del brazo sobre el dedo.
+5. **Bit:** Los cambios poco a poco también se escriben. **Crescendo** quiere decir que el sonido crece. **Diminuendo** quiere decir que se apaga. A veces se dibujan como una cuña abierta o cerrada.
+6. **Quiz:** ¿Qué matiz es más suave? → **pp** ✓ / mf / f
+7. **Ejercicio:** `u10-l03-dinamica.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
+8. **Bit:** ¡Tu música ya tiene volumen propio! En la siguiente lección leerás los signos que repiten partes de la partitura.
+
+### u10-l04 · Signos de repetición (16 min)
+
+**Objetivos:** Leer la barra de repetición; Tocar La despedida de Bit con matices, staccato y repetición.
+
+1. **Bit:** Para no escribir dos veces lo mismo, la música usa la **barra de repetición**. Es una barra gruesa con dos puntos. Al llegar a los puntos, regresas a la otra barra. _[imagen: repeticion.svg]_
+2. **Bit:** Si no hay barra de inicio, regresas al principio de la pieza. El cursor de la partitura te lleva solo: síguelo cuando regrese.
+3. **Quiz:** La barra de repetición cierra el compás 4 y no hay barra de inicio. ¿Qué tocas? → **Los compases 1 a 4 dos veces y luego sigues** ✓ / Solo el compás 4 dos veces / Toda la pieza dos veces
+4. **Ejercicio:** `u10-l04-repeticion.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
+5. **Bit:** Llegamos a la pieza final: **La despedida de Bit**. Junta todo: matices, staccato y una repetición. Empieza medio fuerte y termina suave.
+6. **Ejercicio:** `despedida-de-bit.musicxml` a 66 BPM, modo espera, mano ambas, mínimo 80 %
+7. **Canción:** `despedida-de-bit.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
+8. **Cápsula:** `capsulas/director-de-orquesta.md` (233 palabras)
+9. **Bit:** ¡Terminaste las diez unidades! Ahora soy Bit versión diez, completo. Ya lees partituras, tocas con las dos manos y le pones expresión. Sigue tocando todos los días.
+
 ## Material pendiente
 
 Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientras falten, la app debe mostrar el texto sin imagen.
 
-**Imágenes SVG** (`contenido/imagenes/`, 63):
+**Imágenes SVG** (`contenido/imagenes/`, 69):
 
 - [ ] teclado-blancas-negras.svg
 - [ ] teclado-grupos.svg
@@ -646,6 +766,12 @@ Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientr
 - [ ] intervalos-do.svg
 - [ ] intervalos-pentagrama.svg
 - [ ] melodico-armonico.svg
+- [ ] triada-do.svg
+- [ ] cifrado.svg
+- [ ] acordes-izquierda.svg
+- [ ] staccato.svg
+- [ ] matices.svg
+- [ ] repeticion.svg
 
 **Videos de manos** (`contenido/videos/`, de la lista de `modulos/11-mascota-y-narracion.md`):
 

@@ -41,6 +41,13 @@ describe('explicación automática', () => {
     expect(difficulty(parseScore(read('vals-de-las-terceras.musicxml')), 72, 0)).toBeGreaterThanOrEqual(2);
   });
 
+  it('con repeticiones, cada compás se explica una vez y se reconocen staccato, matices y repetición', () => {
+    const xml = read('despedida-de-bit.musicxml');
+    const explanation = explainScore(xml, parseScore(xml), 'do-re-mi');
+    expect(explanation.chords.map((item) => item.measure)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(explanation.symbols.map((symbol) => symbol.name)).toEqual(expect.arrayContaining(['Staccato', 'Matices', 'Barra de repetición']));
+  });
+
   it('encuentra las ligaduras de una partitura que las usa', () => {
     const xml = read('u04-l02-ligaduras.musicxml');
     expect(explainScore(xml, parseScore(xml), 'abc').symbols.map((symbol) => symbol.name)).toContain('Ligadura de valor');

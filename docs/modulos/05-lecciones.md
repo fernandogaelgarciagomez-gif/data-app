@@ -23,7 +23,7 @@ Duración objetivo: 10–15 minutos por lección.
 | `capsula` | Texto de cultura | "Siguiente" |
 
 ## Estado (29 de octubre de 2026)
-- **Motor de lecciones (hecho):** pestaña **Lecciones** (`/lecciones`, la ruta) y `/lecciones/:id` (la lección). Las 32 lecciones de las Unidades 1–8 se pueden jugar completas.
+- **Motor de lecciones (hecho):** pestaña **Lecciones** (`/lecciones`, la ruta) y `/lecciones/:id` (la lección). Las 40 lecciones de las Unidades 1–10 se pueden jugar completas.
 - **Pasos:** `explicacion` (texto con negritas, botón 🔊 y metrónomo de fondo si lo pide), `pruebalo` (`esperado` en orden, `algunaDe`, `todas` según el teclado de 61 u 88, `acorde`, `rango`, `fuerza`, pentagrama dibujado con VexFlow y pista después de dos errores; si tocas el nombre correcto en otra octava, avisa de la transposición), `quiz` (se puede reintentar), `ejercicio` y `cancion` (la misma práctica de Partituras con el modo, el tempo, la mano y el mínimo del paso), `ritmo` (modo tiempo; las partituras de ritmo ya usan la tecla del paso), `lectura` (notas blancas al azar del rango, en clave de Sol, de Fa o solo el nombre; N aciertos seguidos) `capsula` (markdown) y `oido` (la app toca dos notas por la salida de sonido elegida, con botón Otra vez; el alumno elige el intervalo; si no llega al mínimo, repite).
 - **Reglas:** la lección se abre si la anterior está completada; "Siguiente" se habilita al resolver el paso; se puede volver a pasos ya hechos; las estrellas de la lección son las del paso calificado más bajo (3 si no tiene). Al completar una unidad, Bit consigue su mejora.
 - **Narración:** Bit lee cada explicación con `speechSynthesis` del navegador (voz en español de México si existe); se apaga con "🔊 Voz de Bit". Los audios de Piper TTS siguen pendientes.

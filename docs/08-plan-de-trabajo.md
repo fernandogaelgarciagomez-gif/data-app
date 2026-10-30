@@ -23,7 +23,8 @@ Cuentas y perfiles (Supabase) entran en la semana 5, junto al motor de lecciones
 | 3 | ✅ Lectura de MusicXML, motor de calificación con pruebas, modo espera en Partituras | ✅ Borrador Unidades 4–5 |
 | 4 | ✅ Metrónomo (pestaña Herramientas), modo tiempo con conteo previo, loop A–B, velocidad, manos, resultados con mapa de compases y calibración de latencia. Extra: la partitura abierta cabe en la pantalla. Falta: probar todo con el PSR-E383 (demo interna) | ✅ Borrador Unidad 6 |
 | 5 | ✅ Motor de lecciones con todos los pasos (menos oído), ruta con candados y estrellas, progreso en IndexedDB, racha, minutos, logros, Bit 2D que evoluciona, perfiles locales y narración con la voz del navegador. Extra: paso de oído y notas dobles en las partituras. Falta: Supabase (necesita el proyecto de Fer) y audios de Piper | ✅ Borrador Unidades 7–8 (canciones propias hasta verificar las del temario) |
-| 6 | En curso. ✅ Importar MusicXML, .mxl y MIDI; explicación automática; editor de corrección; cliente del OMR para PDF; servidor OMR (código y pruebas, sin desplegar). Sigue: contenido | Unidades 9–10 |
+| 6 | ✅ Importar MusicXML, .mxl y MIDI; explicación automática; editor de corrección; cliente del OMR para PDF; servidor OMR (código y pruebas, sin desplegar). Extra: staccato, matices y repeticiones en el generador y en la calificación. Falta: imagen de Docker con Audiveris y PDFs reales | ✅ Borrador Unidades 9–10 (canciones propias hasta verificar). Falta la unidad extra de acordes |
+| 7 | Siguiente: MP3 a piano, herramientas (acordes, oído, lectura), composición | Unidad de acordes, canciones finales, cápsulas |
 
 En todas las unidades falta la prueba de Fer en el teclado y la revisión del maestro (`18-backlog.md`).
 

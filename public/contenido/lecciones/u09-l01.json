@@ -1,0 +1,61 @@
+{
+  "id": "u09-l01",
+  "unidad": 9,
+  "titulo": "Qué es una tríada",
+  "duracionMin": 12,
+  "objetivos": [
+    "Saber qué es una tríada",
+    "Construir las tríadas de Do, Fa y Sol"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Una **tríada** son tres notas que suenan juntas. Se arma con terceras, una encima de otra. La nota de abajo se llama **fundamental** y le da nombre al acorde."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Desde Do: Do es la fundamental. Una tercera arriba está Mi. Otra tercera arriba está Sol. Do, Mi y Sol forman la tríada de Do. Se tocan con los dedos 1, 3 y 5.",
+      "imagen": "triada-do.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca juntos Do, Mi y Sol, empezando en el Do central.",
+      "acorde": ["C4", "E4", "G4"],
+      "pista": "Salta una tecla blanca entre cada dedo."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La misma receta funciona desde cualquier nota. Desde Fa: Fa, La y Do. Desde Sol: Sol, Si y Re. Salta siempre una tecla blanca."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca la tríada de Fa: Fa, La y Do juntos.",
+      "acorde": ["F4", "A4", "C5"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora la tríada de Sol: Sol, Si y Re juntos.",
+      "acorde": ["G4", "B4", "D5"]
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué notas forman la tríada de Fa?",
+      "opciones": ["Fa, La y Do", "Fa, Sol y La", "Fa, Si y Re"],
+      "correcta": 0
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u09-l01-triadas.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya construyes acordes! En la siguiente lección oirás por qué unos suenan alegres y otros tristes."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u09-l02"
+}

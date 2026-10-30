@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseTimeline } from './timeline';
+import { parseScore, parseTimeline } from './timeline';
 
 const partituras = join(__dirname, '../../public/contenido/partituras');
 const read = (file: string) => readFileSync(join(partituras, file), 'utf8');
@@ -12,6 +12,27 @@ const wrap = (measures: string) => `<?xml version="1.0"?>
 
 const note = (step: string, octave: number, duration: number, extra = '') =>
   `<note>${extra.includes('<rest') ? '' : `<pitch><step>${step}</step><octave>${octave}</octave></pitch>`}<duration>${duration}</duration>${extra}</note>`;
+
+describe('repeticiones', () => {
+  it('desenrolla la barra de repetición: los compases 1–4 suenan dos veces', () => {
+    const parsed = parseScore(read('u10-l04-repeticion.musicxml'));
+    expect(parsed.measures.map((measure) => measure.number)).toEqual([1, 2, 3, 4, 1, 2, 3, 4, 5, 6, 7, 8]);
+    expect(parsed.measures[4].startBeats).toBe(16);
+    // La segunda vez el Do del inicio llega en el tiempo 16
+    expect(parsed.notes.filter((note) => note.measure === 1).map((note) => note.startBeats)).toEqual([0, 1, 2, 3, 16, 17, 18, 19]);
+    expect(parsed.notes).toHaveLength(35);
+  });
+
+  it('una repetición desde un compás del medio regresa a ese compás', () => {
+    const xml = wrap(
+      `<measure number="1"><attributes><divisions>1</divisions><time><beats>2</beats><beat-type>4</beat-type></time></attributes>${note('C', 4, 2)}</measure>` +
+        `<measure number="2"><barline location="left"><repeat direction="forward"/></barline>${note('D', 4, 2)}</measure>` +
+        `<measure number="3">${note('E', 4, 2)}<barline location="right"><repeat direction="backward"/></barline></measure>` +
+        `<measure number="4">${note('F', 4, 2)}</measure>`,
+    );
+    expect(parseScore(xml).notes.map((item) => item.midi)).toEqual([60, 62, 64, 62, 64, 65]);
+  });
+});
 
 describe('parseTimeline con las partituras de la Unidad 2', () => {
   it('lee la Oda a la alegría: 30 notas, empieza en Mi4 con el dedo 3', () => {

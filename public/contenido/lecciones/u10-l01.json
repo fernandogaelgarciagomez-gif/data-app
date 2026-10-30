@@ -1,0 +1,66 @@
+{
+  "id": "u10-l01",
+  "unidad": 10,
+  "titulo": "Compás de seis octavos",
+  "duracionMin": 13,
+  "objetivos": [
+    "Contar el compás de 6/8",
+    "Sentir el pulso en dos grupos de tres"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "En el compás de **seis octavos** caben seis corcheas. Se agrupan de tres en tres. Por eso se siente en dos pulsos largos, como un barco que se mece. Uno, dos, tres; cuatro, cinco, seis."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Cada grupo de tres corcheas dura lo mismo que una negra con puntillo. El metrónomo marca los dos pulsos del compás. Cuenta seis, pero siente dos.",
+      "metronomo": 60
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Cuántas corcheas caben en un compás de 6/8?",
+      "opciones": ["Seis", "Tres", "Ocho"],
+      "correcta": 0
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "En 6/8, ¿en cuántos pulsos se siente el compás?",
+      "opciones": ["En dos", "En seis", "En cuatro"],
+      "correcta": 0
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "u10-l01-seis-octavos.musicxml",
+      "tecla": "C4",
+      "tempo": 90,
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Una **barcarola** es la canción de los gondoleros de Venecia. Siempre va en 6/8, como el vaivén de la barca. Toca la Barcarola de Bit a dos manos."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "barcarola-de-bit.musicxml",
+      "tempo": 72,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "barcarola-de-bit.musicxml",
+      "tempo": 90,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya te meces en seis octavos! En la siguiente lección vas a tocar notas cortas y saltarinas."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u10-l02"
+}

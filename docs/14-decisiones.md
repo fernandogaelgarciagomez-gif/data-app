@@ -86,4 +86,8 @@
 | 2026-10-29 | El servidor de partituras vive en la carpeta `servidor/` de este repositorio, no en `data-servidor`; reemplaza la decisión del 2026-10-28 | Un solo lugar para código, contenido y documentación, como la app |
 | 2026-10-29 | La confianza por compás del OMR se estima con la duración de cada compás | Audiveris no la reporta; un compás que no cuadra casi siempre tiene notas mal leídas |
 | 2026-10-29 | El Dockerfile recibe la URL del .deb de Audiveris como argumento | La URL cambia con cada versión y no se pudo verificar sin descargarla |
+| 2026-10-29 | Barcarola, Sobre las olas, Minueto K. 2 y la melodía de La bamba se reemplazan por piezas propias hasta verificarlas; la progresión del Canon sí va | Misma regla que en las Unidades 7 y 8; la progresión es solo armonía y de dominio público |
+| 2026-10-29 | Generador: `{p}` `{f}`… para matices, `!` para staccato y `repetir: [desde, hasta]` para barras de repetición | La Unidad 10 enseña expresión y repeticiones |
+| 2026-10-29 | Las repeticiones se desenrollan al calificar; las casillas y el D.C. todavía no | Las barras simples cubren la Unidad 10; lo demás llega con piezas que lo necesiten |
+| 2026-10-29 | La fuerza se califica con pasos Pruébalo, no dentro de una partitura | La calificación de dinámica en partituras es opcional en el módulo de práctica |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

@@ -1,0 +1,50 @@
+{
+  "id": "u10-l02",
+  "unidad": 10,
+  "titulo": "Staccato",
+  "duracionMin": 11,
+  "objetivos": [
+    "Reconocer el staccato",
+    "Tocar notas cortas y notas ligadas"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Un punto encima o debajo de una nota se llama **staccato**. Pide tocarla corta, como si la tecla quemara. El dedo toca y se levanta enseguida.",
+      "imagen": "staccato.svg"
+    },
+    {
+      "tipo": "quiz",
+      "repaso": true,
+      "pregunta": "¿Qué es lo contrario del staccato?",
+      "opciones": ["El legato", "El acento", "El silencio"],
+      "correcta": 0
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El staccato no cambia el ritmo. La nota empieza en su lugar, pero suena menos tiempo. Lo que sobra queda en silencio hasta la nota siguiente."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u10-l02-staccato.musicxml",
+      "tempo": 72,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u10-l02-staccato.musicxml",
+      "tempo": 72,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Escucha la diferencia: el primer compás salta y el tercero canta. En la siguiente lección vas a tocar suave y fuerte."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u10-l03"
+}

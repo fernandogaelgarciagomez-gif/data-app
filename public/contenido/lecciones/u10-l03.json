@@ -1,0 +1,59 @@
+{
+  "id": "u10-l03",
+  "unidad": 10,
+  "titulo": "Dinámica",
+  "duracionMin": 13,
+  "objetivos": [
+    "Leer los matices pp, p, mf, f y ff",
+    "Tocar suave y fuerte a propósito"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "La **dinámica** es qué tan fuerte o suave suena la música. Se escribe con letras debajo del pentagrama. **p** es piano, suave. **f** es forte, fuerte. **mf** es medio fuerte.",
+      "imagen": "matices.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Si se repite la letra, se exagera. **pp** es muy suave y **ff** es muy fuerte. Tu teclado mide la fuerza de cada tecla. Más rápido bajas el dedo, más fuerte suena."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca el Do central muy suave, como un susurro.",
+      "algunaDe": ["C4"],
+      "fuerza": "suave",
+      "pista": "Baja el dedo despacio, casi sin peso."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora tócalo fuerte, con decisión.",
+      "algunaDe": ["C4"],
+      "fuerza": "fuerte",
+      "pista": "Deja caer el peso del brazo sobre el dedo."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Los cambios poco a poco también se escriben. **Crescendo** quiere decir que el sonido crece. **Diminuendo** quiere decir que se apaga. A veces se dibujan como una cuña abierta o cerrada."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué matiz es más suave?",
+      "opciones": ["pp", "mf", "f"],
+      "correcta": 0
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u10-l03-dinamica.musicxml",
+      "tempo": 72,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Tu música ya tiene volumen propio! En la siguiente lección leerás los signos que repiten partes de la partitura."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u10-l04"
+}

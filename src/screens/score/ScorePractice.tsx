@@ -264,7 +264,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
 
   const meter = score ? meterFrom(score.timeSignature.beats, score.timeSignature.beatType) : '4/4';
   const perBar = clicksPerBar(meter);
-  const measureOptions = (score?.measures ?? []).map((measure) => ({ value: measure.number, text: String(measure.number) }));
+  const measureOptions = [...new Set((score?.measures ?? []).map((measure) => measure.number))].map((number) => ({ value: number, text: String(number) }));
   const bothHands = score ? handsIn(score.notes).size > 1 : false;
 
   const highlighted = cursor.atEnd ? [] : timedMode && timed.running ? timed.expectedAt(cursor.beat) : cursor.expected;

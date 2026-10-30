@@ -46,6 +46,29 @@ function pitchToMidi(pitch: Element): number | null {
   return (octave + 1) * 12 + STEP_TO_PITCH[step] + alter;
 }
 
+/**
+ * Orden en que suenan los compases (índices desde 0): una barra de repetición hacia atrás regresa una vez
+ * a la última barra hacia adelante, o al principio. Las casillas de primera y segunda vez todavía no se leen.
+ */
+export function playbackOrder(measures: Element[]): number[] {
+  const repeat = (measure: Element, direction: 'forward' | 'backward') => measure.querySelector(`barline repeat[direction="${direction}"]`) !== null;
+  const order: number[] = [];
+  const jumped = new Set<number>();
+  let lastForward = 0;
+  let index = 0;
+  while (index < measures.length) {
+    if (repeat(measures[index], 'forward')) lastForward = index;
+    order.push(index);
+    if (repeat(measures[index], 'backward') && !jumped.has(index)) {
+      jumped.add(index);
+      index = lastForward;
+      continue;
+    }
+    index++;
+  }
+  return order;
+}
+
 /** Lee un MusicXML (partwise) y devuelve las notas esperadas ordenadas por tiempo. */
 export function parseTimeline(xml: string): ExpectedNote[] {
   return parseScore(xml).notes;
@@ -66,14 +89,19 @@ export function parseScore(xml: string): ParsedScore {
   // Ligaduras de valor abiertas: la nota siguiente con la misma altura suma su duración a esta.
   const openTies = new Map<string, ExpectedNote>();
 
-  for (const [partIndex, part] of [...doc.querySelectorAll('part')].entries()) {
+  const parts = [...doc.querySelectorAll('part')];
+  const order = playbackOrder(parts[0] ? [...parts[0].querySelectorAll(':scope > measure')] : []);
+
+  for (const [partIndex, part] of parts.entries()) {
     let divisions = 1;
     let measureStart = 0; // en divisiones, inicio del compás actual
-    let measureIndex = 0;
+    const partMeasures = [...part.querySelectorAll(':scope > measure')];
 
-    for (const measure of part.querySelectorAll(':scope > measure')) {
-      measureIndex++;
-      const measureNumber = Number.parseInt(measure.getAttribute('number') ?? '', 10) || measureIndex;
+    // Los compases se recorren en el orden en que suenan (con las repeticiones desenrolladas)
+    for (const index of order) {
+      const measure = partMeasures[index];
+      if (!measure) continue;
+      const measureNumber = Number.parseInt(measure.getAttribute('number') ?? '', 10) || index + 1;
       let cursor = 0; // posición dentro del compás, en divisiones
       let longest = 0;
       let lastStart = 0;

@@ -8,9 +8,9 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] **Descargar e instalar Python 3.11.** Descargado el 2026-10-28 desde python.org, con firma y SHA256 verificados. Fer lo instaló con doble clic el 2026-10-29. La instalación silenciosa que lanzó Claude había fallado con el error 0x80070003.
 - [x] Instalar pnpm: 12.16.1, el 2026-10-29.
 
-### Contenido de las Unidades 1–8
-- [ ] Fer prueba las 32 lecciones en el teclado con `revision/guion-lecciones.md` y anota dudas.
-- [ ] Abrir las 51 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
+### Contenido de las Unidades 1–10
+- [ ] Fer prueba las 40 lecciones en el teclado con `revision/guion-lecciones.md` y anota dudas.
+- [ ] Abrir las 62 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
 - [ ] Ajustar los límites de fuerza (suave ≤ 55, fuerte ≥ 85) con el PSR-E383.
 - [ ] Verificar la melodía de "Los pollitos dicen" y si cabe en Do–Sol; si sí, agregarla a la Unidad 2.
 - [ ] Revisar las decisiones nuevas: canción y cápsula solo al final de cada unidad, y los campos nuevos de lección (`06-modelo-de-datos.md`).
@@ -18,7 +18,8 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Transcribir un ejercicio de Beyer Op. 101 desde una edición de dominio público (IMSLP) para la lección 4.4.
 - [ ] Revisar con el maestro la versión simplificada del Minueto en Sol y su digitación (Unidad 6).
 - [ ] Verificar las melodías de La cucaracha, Can-can y Aura Lee con el maestro y escribirlas (Unidades 7 y 8).
-- [ ] Hacer las 63 imágenes SVG (lista en `revision/guion-lecciones.md`).
+- [ ] Verificar La bamba, la Barcarola de Offenbach, Sobre las olas y el Minueto K. 2 (Unidades 9 y 10).
+- [ ] Hacer las 69 imágenes SVG (lista en `revision/guion-lecciones.md`).
 - [ ] Hacer los 4 videos de manos: postura, mano curva, posición de Do y legato.
 - [ ] Revisión del maestro de música.
 
@@ -69,7 +70,9 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Servidor OMR: código en `servidor/` con FastAPI, Audiveris, Dockerfile, docker-compose y motor de prueba; 6 pruebas (2026-10-29).
 - [ ] Construir la imagen con Audiveris, medir con PDFs reales (≥ 95 % en un PDF de MuseScore) y subirlo a un Hugging Face Space. *Necesita la cuenta de Fer en Hugging Face.*
 - [x] Explicación automática de partituras (2026-10-29).
-- [ ] Contenido: Unidades 9–10 y unidad de acordes.
+- [x] Contenido: borrador de las Unidades 9–10, con 8 lecciones, 11 partituras y 2 cápsulas (2026-10-29). Las 10 unidades ya tienen borrador.
+- [ ] Contenido: unidad extra de acordes (A.1–A.5).
+- [x] Staccato, matices y barras de repetición en el generador; repeticiones desenrolladas al calificar (2026-10-29).
 
 ## Semana 7
 - [ ] MP3 a piano (tres niveles).

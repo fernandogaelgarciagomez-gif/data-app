@@ -22,7 +22,8 @@
 | 1–5 | Borrador listo: 20 lecciones en `public/contenido/lecciones/`, 33 partituras y 5 cápsulas. Pasan la revisión automática de redacción. Falta la prueba de Fer, la revisión del maestro, las imágenes y los videos |
 | 6 | Borrador listo (2026-10-29): 4 lecciones, 9 partituras y la cápsula del Barroco. Pasa la revisión automática de redacción. Falta lo mismo que en las Unidades 1–5 |
 | 7–8 | Borrador listo (2026-10-29): 8 lecciones, 9 partituras y 2 cápsulas (son y huapango; intervalos en canciones). Pasan la revisión automática de redacción. Las canciones del temario se reemplazaron por piezas propias hasta verificar sus melodías (ver abajo) |
-| 9–10 | Por escribir |
+| 9–10 | Borrador listo (2026-10-29): 8 lecciones, 11 partituras y 2 cápsulas (los tres acordes; el director de orquesta). Pasan la revisión automática de redacción. Con esto, las 10 unidades tienen borrador |
+| Extra · Acordes | Por escribir |
 
 ## Unidades y lecciones
 
@@ -122,6 +123,8 @@ Fuentes: Teoría V · Aaron p. 33–36, 43
 | 9.4 Melodía + acordes | I–IV–V | Canción con acompañamiento |
 Canciones: La bamba (I–IV–V) y Canon de Pachelbel (progresión), en Do. Cultura: los tres acordes del rock y la cumbia.
 
+*Borrador:* tríadas de Do, Fa y Sol con los dedos 1-3-5; mayor contra menor con un paso de oído de terceras; cifrado americano con acordes en cualquier octava; acordes de la izquierda sin saltos (Do: Do-Mi-Sol, Fa: Do-Fa-La, Sol: Si-Re-Sol). La canción es **Tres acordes**, propia, con I–IV–V en la izquierda. La **progresión del Canon** va completa (solo armonía, de dominio público). La melodía de La bamba queda pendiente de verificar; la cápsula la menciona como ejemplo de I–IV–V.
+
 ### Unidad 10 · Expresión
 Fuentes: Teoría III · Aaron p. 37–42
 | Lección | Contenido | Ejercicio |
@@ -131,6 +134,8 @@ Fuentes: Teoría III · Aaron p. 37–42
 | 10.3 Dinámica | pp, p, mf, f, crescendo, diminuendo | Calificación de fuerza |
 | 10.4 Signos de repetición | Barra de repetición, D.C., casillas | Pieza con repeticiones |
 Canciones: Barcarola (Offenbach, 6/8), Sobre las olas (Rosas, vals) y pieza final: Minueto en Fa K. 2 (Mozart). Cultura: qué hace un director de orquesta.
+
+*Borrador:* las canciones son propias hasta verificar las del temario: **Barcarola de Bit** (6/8, dos manos) y **La despedida de Bit**, la pieza final, con matices, staccato y una repetición de los compases 1–4. La dinámica se practica con pasos Pruébalo de fuerza (suave y fuerte); la partitura con matices se toca en modo espera porque la fuerza todavía no se califica dentro de una partitura. Las casillas de primera y segunda vez y el D.C. quedan para después.
 
 ### Unidad extra · Acordes para acompañar canciones
 Lecciones de acordes para tocar y cantar (estilo pop/urbano), justo después de la Unidad 9.

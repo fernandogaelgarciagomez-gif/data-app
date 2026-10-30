@@ -63,7 +63,9 @@ export type MeasureScore = {
 
 /** Mapa de compases para la pantalla de resultados. */
 export function measureMap(result: GradeResult, measures: Measure[]): MeasureScore[] {
-  return measures.map((measure) => {
+  // Con repeticiones un compás suena varias veces: se muestra una vez, con todas sus notas
+  const unique = measures.filter((measure, index) => measures.findIndex((item) => item.number === measure.number) === index);
+  return unique.map((measure) => {
     const notes = result.notes.filter((note) => note.measure === measure.number);
     if (notes.length === 0) return { number: measure.number, notes: 0, score: null };
     const onTime = notes.filter((note) => note.verdict === 'on-time').length;

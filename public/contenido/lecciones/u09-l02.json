@@ -1,0 +1,61 @@
+{
+  "id": "u09-l02",
+  "unidad": 9,
+  "titulo": "Mayor y menor",
+  "duracionMin": 13,
+  "objetivos": [
+    "Distinguir tríadas mayores y menores",
+    "Cambiar un acorde de mayor a menor"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Las tríadas de Do, Fa y Sol son **mayores**. Suenan claras y alegres. Si bajas medio tono la nota del medio, el acorde se vuelve **menor**. Suena más oscuro, más triste."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca Do mayor: Do, Mi y Sol juntos.",
+      "acorde": ["C4", "E4", "G4"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora baja el Mi a Mi bemol. Toca Do, Mi bemol y Sol juntos.",
+      "acorde": ["C4", "Eb4", "G4"],
+      "pista": "Mi bemol es la tecla negra a la izquierda del Mi."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La diferencia está en la tercera. En el acorde mayor, la fundamental y la del medio forman una tercera mayor. Son dos tonos. En el menor forman una tercera menor: un tono y medio."
+    },
+    {
+      "tipo": "oido",
+      "titulo": "¿Tercera mayor o menor?",
+      "modo": "intervalo",
+      "opciones": ["3M", "3m"],
+      "rondas": 10
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Hay acordes menores que no necesitan teclas negras. La menor es La, Do y Mi. Re menor es Re, Fa y La. Mi menor es Mi, Sol y Si."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca La menor: La, Do y Mi juntos, abajo del Do central.",
+      "acorde": ["A3", "C4", "E4"]
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u09-l02-mayor-menor.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya distingues alegre y triste! En la siguiente lección aprenderás a leer acordes con letras."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u09-l03"
+}

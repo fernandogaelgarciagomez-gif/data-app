@@ -1,0 +1,65 @@
+{
+  "id": "u10-l04",
+  "unidad": 10,
+  "titulo": "Signos de repetición",
+  "duracionMin": 16,
+  "objetivos": [
+    "Leer la barra de repetición",
+    "Tocar La despedida de Bit con matices, staccato y repetición"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Para no escribir dos veces lo mismo, la música usa la **barra de repetición**. Es una barra gruesa con dos puntos. Al llegar a los puntos, regresas a la otra barra.",
+      "imagen": "repeticion.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Si no hay barra de inicio, regresas al principio de la pieza. El cursor de la partitura te lleva solo: síguelo cuando regrese."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "La barra de repetición cierra el compás 4 y no hay barra de inicio. ¿Qué tocas?",
+      "opciones": ["Los compases 1 a 4 dos veces y luego sigues", "Solo el compás 4 dos veces", "Toda la pieza dos veces"],
+      "correcta": 0
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u10-l04-repeticion.musicxml",
+      "tempo": 72,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Llegamos a la pieza final: **La despedida de Bit**. Junta todo: matices, staccato y una repetición. Empieza medio fuerte y termina suave."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "despedida-de-bit.musicxml",
+      "tempo": 66,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "despedida-de-bit.musicxml",
+      "tempo": 80,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/director-de-orquesta.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste las diez unidades! Ahora soy Bit versión diez, completo. Ya lees partituras, tocas con las dos manos y le pones expresión. Sigue tocando todos los días."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": null
+}

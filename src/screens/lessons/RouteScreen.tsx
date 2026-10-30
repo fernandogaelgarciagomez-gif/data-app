@@ -88,7 +88,7 @@ export function RouteScreen() {
         </section>
       ))}
 
-      {units && <p className="text-sm text-texto-2">Las Unidades {units.length + 1} a 10 están en preparación.</p>}
+      {units && units.length < 10 && <p className="text-sm text-texto-2">Las Unidades {units.length + 1} a 10 están en preparación.</p>}
     </div>
   );
 }

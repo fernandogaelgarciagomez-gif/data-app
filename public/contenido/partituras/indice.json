@@ -457,5 +457,104 @@
     "unidad": 8,
     "tipo": "cancion",
     "tempo": 72
+  },
+  {
+    "id": "u09-l01-triadas",
+    "archivo": "u09-l01-triadas.musicxml",
+    "titulo": "Tres tríadas",
+    "compositor": "Data",
+    "unidad": 9,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u09-l02-mayor-menor",
+    "archivo": "u09-l02-mayor-menor.musicxml",
+    "titulo": "Mayor y menor",
+    "compositor": "Data",
+    "unidad": 9,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "u09-l03-cifrado",
+    "archivo": "u09-l03-cifrado.musicxml",
+    "titulo": "C, Am, F, G",
+    "compositor": "Data",
+    "unidad": 9,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "tres-acordes",
+    "archivo": "tres-acordes.musicxml",
+    "titulo": "Tres acordes",
+    "compositor": "Data",
+    "unidad": 9,
+    "tipo": "cancion",
+    "tempo": 72
+  },
+  {
+    "id": "progresion-canon",
+    "archivo": "progresion-canon.musicxml",
+    "titulo": "Progresión del Canon en Re",
+    "compositor": "Johann Pachelbel",
+    "unidad": 9,
+    "tipo": "cancion",
+    "tempo": 60
+  },
+  {
+    "id": "u10-l01-seis-octavos",
+    "archivo": "u10-l01-seis-octavos.musicxml",
+    "titulo": "Seis octavos",
+    "compositor": "Data",
+    "unidad": 10,
+    "tipo": "ritmo",
+    "tempo": 90
+  },
+  {
+    "id": "barcarola-de-bit",
+    "archivo": "barcarola-de-bit.musicxml",
+    "titulo": "Barcarola de Bit",
+    "compositor": "Data",
+    "unidad": 10,
+    "tipo": "cancion",
+    "tempo": 90
+  },
+  {
+    "id": "u10-l02-staccato",
+    "archivo": "u10-l02-staccato.musicxml",
+    "titulo": "Corto y ligado",
+    "compositor": "Data",
+    "unidad": 10,
+    "tipo": "ejercicio",
+    "tempo": 72
+  },
+  {
+    "id": "u10-l03-dinamica",
+    "archivo": "u10-l03-dinamica.musicxml",
+    "titulo": "Suave y fuerte",
+    "compositor": "Data",
+    "unidad": 10,
+    "tipo": "ejercicio",
+    "tempo": 72
+  },
+  {
+    "id": "u10-l04-repeticion",
+    "archivo": "u10-l04-repeticion.musicxml",
+    "titulo": "Otra vez",
+    "compositor": "Data",
+    "unidad": 10,
+    "tipo": "ejercicio",
+    "tempo": 72
+  },
+  {
+    "id": "despedida-de-bit",
+    "archivo": "despedida-de-bit.musicxml",
+    "titulo": "La despedida de Bit",
+    "compositor": "Data",
+    "unidad": 10,
+    "tipo": "cancion",
+    "tempo": 80
   }
 ]

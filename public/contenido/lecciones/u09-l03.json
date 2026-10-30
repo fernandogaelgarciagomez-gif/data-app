@@ -1,0 +1,67 @@
+{
+  "id": "u09-l03",
+  "unidad": 9,
+  "titulo": "Cifrado americano",
+  "duracionMin": 12,
+  "objetivos": [
+    "Leer los acordes en cifrado americano",
+    "Tocar acordes leyendo su letra"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "En las canciones con acordes, cada acorde se escribe con una letra. Es el **cifrado americano**. A es La, B es Si y C es Do. D es Re, E es Mi, F es Fa y G es Sol.",
+      "imagen": "cifrado.svg"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La letra sola es un acorde mayor: C es Do mayor. Si lleva una m minúscula, es menor: Am es La menor. Así, una canción puede decir C, Am, F, G."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué acorde es F?",
+      "opciones": ["Fa mayor", "Fa menor", "Sol mayor"],
+      "correcta": 0
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "¿Qué acorde es Dm?",
+      "opciones": ["Re menor", "Re mayor", "Do menor"],
+      "correcta": 0
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca el acorde G.",
+      "acorde": ["G", "B", "D"],
+      "pista": "G es Sol mayor: Sol, Si y Re."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca el acorde Am.",
+      "acorde": ["A", "C", "E"],
+      "pista": "Am es La menor: La, Do y Mi."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u09-l03-cifrado.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "u09-l03-cifrado.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya lees acordes! En la siguiente lección vas a acompañar una melodía con la mano izquierda."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u09-l04"
+}

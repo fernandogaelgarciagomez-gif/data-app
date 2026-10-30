@@ -115,9 +115,11 @@ export function detectChord(midis: number[]): string | null {
 
 /** Acorde probable por compás (con las notas de las dos manos). */
 export function chordsByMeasure(parsed: ParsedScore): { measure: number; chord: string | null }[] {
-  return parsed.measures.map((measure) => ({
-    measure: measure.number,
-    chord: detectChord(parsed.notes.filter((note) => note.measure === measure.number).map((note) => note.midi)),
+  // Con repeticiones, un compás aparece varias veces en la línea de tiempo: se explica una sola vez
+  const numbers = [...new Set(parsed.measures.map((measure) => measure.number))].sort((a, b) => a - b);
+  return numbers.map((number) => ({
+    measure: number,
+    chord: detectChord(parsed.notes.filter((note) => note.measure === number).map((note) => note.midi)),
   }));
 }
 

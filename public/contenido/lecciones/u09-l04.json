@@ -1,0 +1,73 @@
+{
+  "id": "u09-l04",
+  "unidad": 9,
+  "titulo": "Melodía y acordes",
+  "duracionMin": 16,
+  "objetivos": [
+    "Conocer los acordes I, IV y V",
+    "Acompañar una melodía con acordes en la mano izquierda"
+  ],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "En Do mayor, tres acordes hacen casi todo el trabajo. Do es el **I**, Fa es el **IV** y Sol es el **V**. Se numeran según su lugar en la escala: primera, cuarta y quinta nota."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Con la mano izquierda no hace falta saltar lejos. Do es Do, Mi y Sol. Para Fa, deja el Do y mueve los otros dedos a Fa y La. Para Sol, baja a Si, Re y Sol.",
+      "imagen": "acordes-izquierda.svg"
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Con la izquierda, toca Do, Fa y La juntos. Es el acorde de Fa.",
+      "acorde": ["C3", "F3", "A3"]
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora Si, Re y Sol juntos. Es el acorde de Sol.",
+      "acorde": ["B2", "D3", "G3"]
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "La canción de la unidad se llama **Tres acordes**. La derecha toca la melodía. La izquierda toca un acorde por compás. Son Do, Do, Fa, Sol, Do, Fa, Sol y Do."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "tres-acordes.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "tres-acordes.musicxml",
+      "tempo": 72,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Un regalo más: la progresión del Canon de Pachelbel. Se escribió hace más de trescientos años. Ocho acordes que muchísimas canciones siguen usando. La izquierda toca la fundamental."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "progresion-canon.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/tres-acordes.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la Unidad 9! Ahora tengo un teclado flotante propio. En la Unidad 10 vamos a ponerle expresión a la música."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "u10-l01"
+}

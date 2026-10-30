@@ -46,5 +46,17 @@
     "titulo": "Intervalos",
     "lecciones": ["u08-l01", "u08-l02", "u08-l03", "u08-l04"],
     "icono": "intervalo"
+  },
+  {
+    "id": 9,
+    "titulo": "Tríadas y acompañamiento",
+    "lecciones": ["u09-l01", "u09-l02", "u09-l03", "u09-l04"],
+    "icono": "acorde"
+  },
+  {
+    "id": 10,
+    "titulo": "Expresión",
+    "lecciones": ["u10-l01", "u10-l02", "u10-l03", "u10-l04"],
+    "icono": "expresion"
   }
 ]
