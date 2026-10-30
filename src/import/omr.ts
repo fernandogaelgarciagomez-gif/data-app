@@ -1,5 +1,5 @@
 // Cliente del servidor de partituras (OMR: PDF → MusicXML), docs/06-modelo-de-datos.md, "API del servidor".
-// El servidor vive en el repositorio data-servidor; la app solo lo usa si VITE_SERVIDOR_URL está configurada.
+// El servidor vive en la carpeta servidor/; la app solo lo usa si VITE_SERVIDOR_URL está configurada.
 
 export type OmrStatus = { estado: 'en_cola' | 'procesando' | 'listo' | 'error'; progreso: number; mensaje?: string };
 export type OmrResult = { musicxml: string; /** Confianza por compás, 0–1. */ confianza: number[] };

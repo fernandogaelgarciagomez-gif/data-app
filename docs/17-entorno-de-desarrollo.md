@@ -8,8 +8,7 @@ En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services)
 ## Repositorios (GitHub, privados)
 | Repo | Contenido |
 |---|---|
-| `data-app` | Frontend (React + Vite + TS) y `/docs` |
-| `data-servidor` | FastAPI + Audiveris + Demucs (Docker) |
+| `data-app` | Frontend (React + Vite + TS), `/docs` y `/servidor` (FastAPI + Audiveris, Docker). El servidor iba a ser el repositorio `data-servidor`; quedó como carpeta del mismo repositorio |
 | `data-contenido` (opcional) | Lecciones, MusicXML, audios de narración, renders |
 
 ## Herramientas
@@ -34,7 +33,8 @@ pnpm build                 # revisa tipos y genera dist/
 pnpm contenido:revisar     # revisa las lecciones y regenera revision/guion-lecciones.md
 pnpm contenido:partituras  # regenera las partituras MusicXML de los ejercicios
 pnpm e2e                   # Playwright (todavía no configurado)
-docker compose up          # servidor en localhost:8000 (repositorio data-servidor)
+docker compose up          # servidor en localhost:8000 (desde la carpeta servidor; ver servidor/README.md)
+servidor\.venv\Scripts\python -m pytest -q   # pruebas del servidor (desde servidor/)
 ```
 Web MIDI no funciona en el navegador integrado de la app de Claude: para probar con el teclado, abre `localhost:5173` en Chrome o Brave.
 
@@ -43,11 +43,11 @@ Web MIDI no funciona en el navegador integrado de la app de Claude: para probar 
 |---|---|
 | `VITE_SUPABASE_URL` | Proyecto Supabase |
 | `VITE_SUPABASE_ANON_KEY` | Llave pública de Supabase |
-| `VITE_SERVIDOR_URL` | URL del servidor OMR/Demucs |
+| `VITE_SERVIDOR_URL` | URL del servidor OMR/Demucs. Va en `.env.local`; si está vacía, la app no ofrece leer PDF |
 
 ## Despliegue
 - Frontend: Vercel conectado a `data-app` (rama `main` = producción, ramas = previews).
-- Servidor: Hugging Face Space (Docker) desde `data-servidor`; respaldo local con `docker compose`.
+- Servidor: Hugging Face Space (Docker) con la carpeta `servidor/`; respaldo local con `docker compose`. Los pasos están en `servidor/README.md`.
 - Base de datos: Supabase (migraciones SQL en `data-app/supabase/`).
 
 ## Convenciones

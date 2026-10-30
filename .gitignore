@@ -1,7 +1,13 @@
 node_modules/
 dist/
 coverage/
+.vitest/
 *.local
+
+# Servidor de partituras (Python)
+.venv/
+__pycache__/
+.pytest_cache/
 .env
 .env.*
 !.env.example

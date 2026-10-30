@@ -1,0 +1,15 @@
+# Respaldo local del servidor de partituras: docker compose up (desde la carpeta servidor).
+services:
+  servidor:
+    build:
+      context: .
+      args:
+        # Pega aquí la URL del .deb de Audiveris para Ubuntu 22.04 (github.com/Audiveris/audiveris/releases)
+        AUDIVERIS_DEB_URL: ${AUDIVERIS_DEB_URL:-}
+    ports:
+      - "8000:8000"
+    environment:
+      ALLOWED_ORIGINS: http://localhost:5173
+      # Sin Audiveris instalado, usa el motor de prueba: OMR_ENGINE=fake
+      OMR_ENGINE: ${OMR_ENGINE:-audiveris}
+    restart: unless-stopped

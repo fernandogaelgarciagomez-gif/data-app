@@ -20,6 +20,8 @@ export function PdfImportScreen() {
   const cancelled = useRef(false);
 
   useEffect(() => {
+    // En desarrollo React monta dos veces: el indicador se vuelve a apagar en cada montaje
+    cancelled.current = false;
     if (!omrAvailable()) return setServer('apagado');
     omrHealth().then(
       (health) => setServer(health.ok ? 'listo' : 'apagado'),
@@ -85,7 +87,7 @@ export function PdfImportScreen() {
         <Card title="Páginas">
           {server === 'apagado' && (
             <p className="mb-3 text-sm text-tarde">
-              El servidor de partituras no está disponible. Enciéndelo (repositorio data-servidor) y configura VITE_SERVIDOR_URL.
+              El servidor de partituras no está disponible. Enciéndelo (carpeta servidor del proyecto) y configura VITE_SERVIDOR_URL.
             </p>
           )}
           <label className="flex flex-col gap-1 text-sm">

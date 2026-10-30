@@ -66,7 +66,8 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 ## Semana 6
 - [x] Importar MusicXML, .mxl y MIDI a la biblioteca del perfil (2026-10-29).
 - [x] Revisión y editor de corrección (2026-10-29). La revisión junto al PDF espera al servidor.
-- [ ] Servidor OMR (Audiveris) en Hugging Face y respaldo con Docker.
+- [x] Servidor OMR: código en `servidor/` con FastAPI, Audiveris, Dockerfile, docker-compose y motor de prueba; 6 pruebas (2026-10-29).
+- [ ] Construir la imagen con Audiveris, medir con PDFs reales (≥ 95 % en un PDF de MuseScore) y subirlo a un Hugging Face Space. *Necesita la cuenta de Fer en Hugging Face.*
 - [x] Explicación automática de partituras (2026-10-29).
 - [ ] Contenido: Unidades 9–10 y unidad de acordes.
 

@@ -27,6 +27,7 @@ pnpm build   # revisión de tipos y versión de producción
 | `scripts/contenido/` | Herramientas para generar partituras y revisar las lecciones |
 | `revision/` | Guion legible de las lecciones, para probarlas y para el maestro |
 | `docs/` | Documentación completa del proyecto (empieza por `docs/README.md`) |
+| `servidor/` | Servidor de partituras (PDF → MusicXML) con FastAPI y Audiveris; ver `servidor/README.md` |
 
 ## Estado
 

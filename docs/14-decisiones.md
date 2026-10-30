@@ -83,4 +83,7 @@
 | 2026-10-29 | Detector de acordes propio en lugar de tonal.js | Solo se necesitan tríadas y séptimas, y así no se agrega otra dependencia |
 | 2026-10-29 | La opción de PDF solo aparece si `VITE_SERVIDOR_URL` está configurada | Sin servidor no hay OMR; mejor no ofrecer algo que va a fallar |
 | 2026-10-29 | `GET /resultado` del OMR devuelve JSON con el MusicXML y la confianza por compás | La revisión necesita las dos cosas juntas |
+| 2026-10-29 | El servidor de partituras vive en la carpeta `servidor/` de este repositorio, no en `data-servidor`; reemplaza la decisión del 2026-10-28 | Un solo lugar para código, contenido y documentación, como la app |
+| 2026-10-29 | La confianza por compás del OMR se estima con la duración de cada compás | Audiveris no la reporta; un compás que no cuadra casi siempre tiene notas mal leídas |
+| 2026-10-29 | El Dockerfile recibe la URL del .deb de Audiveris como argumento | La URL cambia con cada versión y no se pudo verificar sin descargarla |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |

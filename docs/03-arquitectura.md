@@ -114,8 +114,9 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
 /scripts/contenido  generar partituras y revisar lecciones (pnpm contenido:*)
 /revision           guion legible de las lecciones para probarlas y para el maestro
 /docs               esta documentación
+/servidor           servidor de partituras: FastAPI + Audiveris (Python, Docker)   ← semana 6
 ```
-El servidor (FastAPI, Audiveris, Demucs) va en otro repositorio, `data-servidor`.
+El servidor (FastAPI y Audiveris; Demucs llega en la semana 7) vive en la carpeta `servidor/` de este mismo repositorio, con su Dockerfile y sus pruebas (`servidor/README.md`). El plan original lo ponía en otro repositorio, `data-servidor`.
 
 ## Navegadores
 | Navegador | Soporte |

@@ -25,6 +25,8 @@
 | `src/import/edit.test.ts` | Editor: notas por compás, transponer, alargar y recorrer, reemplazar, borrar, agregar, cambiar de mano; páginas del PDF |
 | `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |
 
+El servidor tiene sus propias pruebas con pytest (`servidor/tests/test_api.py`, 6 pruebas con el motor de prueba): salud, flujo completo hasta el resultado, rechazo de archivos que no son PDF y de más de 10 páginas, tareas que no existen, páginas y confianza por compás.
+
 Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. Pendientes: detector de acordes, cuantización, integración con grabaciones reales, Playwright y pruebas con personas.
 
 ## Unitarias (Vitest)
