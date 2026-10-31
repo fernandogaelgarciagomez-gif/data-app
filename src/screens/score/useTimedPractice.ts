@@ -5,7 +5,7 @@ import { atAudioTime, scheduleAt, setClickVolume, startClock, stopClock } from '
 import { playNote } from '../../audio/output';
 import { midiBus } from '../../midi/bus';
 import { gradePerformance, windowsFor, type GradeResult, type PlayedNote } from '../../practice/grader';
-import { clicksPerBar, meterFrom } from '../../practice/metronome';
+import { clicksPerBar, isCompound, meterFrom } from '../../practice/metronome';
 import { measureMap, nextSpeed, planRun, weakestSpan, type Hands, type MeasureScore, type RunPlan } from '../../practice/session';
 import type { ScoreViewerHandle } from '../../score/ScoreViewer';
 import type { ParsedScore } from '../../score/timeline';
@@ -112,7 +112,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
     const bpm = (opts.tempo * opts.speed) / 100;
     const meter = meterFrom(opts.score.timeSignature.beats, opts.score.timeSignature.beatType);
     const perBar = clicksPerBar(meter);
-    const beatsPerClick = meter === '6/8' ? 1.5 : 4 / opts.score.timeSignature.beatType;
+    const beatsPerClick = isCompound(meter) ? 1.5 : 4 / opts.score.timeSignature.beatType;
     const countInBeats = settings.countInBars * perBar * beatsPerClick;
     const secondsPerBeat = 60 / bpm;
 
@@ -122,6 +122,8 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
     setClickVolume(settings.metronome.volume);
 
     const clock = await startClock({ bpm: bpm / beatsPerClick, clicksPerBar: perBar, onClick: setClick, muted: !opts.clickOn });
+    // Se detuvo o se volvió a empezar mientras arrancaba: de eso se encarga quien lo detuvo
+    if (clock.cancelled) return;
     const isFullRun =
       opts.hands === 'both' && runPlan.measures.length === opts.score.measures.length;
     const current: Run = {

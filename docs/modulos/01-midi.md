@@ -64,7 +64,7 @@ type NoteEvent = {
 - Pedal de sustain: Fer no tiene; la app no lo requiere. Si se conecta uno, se respeta CC64.
 - Al tocar notas por salida MIDI, **la app debe ignorar el eco** si el teclado las regresa (filtro por tiempo y nota).
 - **Hecho (semana 2):** `src/audio/output.ts` y `src/audio/routing.ts`. Lo que tocas en el teclado no se repite en sus bocinas (ya suena solo); lo del ratón y el teclado de PC suena por la salida elegida, y si eligiste el teclado pero no está conectado, por la laptop. Filtro de eco de 40 ms en `src/midi/echo.ts`. Program Change todavía no se manda. **Probado con el PSR-E383 el 2026-10-31.**
-- **Hecho (semana 4):** el clic del metrónomo sale por el **canal 10** (batería) con las notas 34 y 33, agendado con la marca de tiempo de `MIDIOutput.send(data, timestamp)` (`sendDrumToKeyboard` en `src/midi/connection.ts`). La entrada solo califica el canal 1, así que si el teclado regresa esas notas no se confunden con las del alumno.
+- **Hecho (semana 4):** el clic del metrónomo sale por el **canal 10** (batería) con las notas 34 y 33 (desde el 2026-10-31, cada sonido del metrónomo usa sus propias notas de batería), agendado con la marca de tiempo de `MIDIOutput.send(data, timestamp)` (`sendDrumToKeyboard` en `src/midi/connection.ts`). La entrada solo califica el canal 1, así que si el teclado regresa esas notas no se confunden con las del alumno.
 
 ## Sin teclado físico
 - Ratón: clic en el teclado virtual.

@@ -101,3 +101,9 @@
 | 2026-10-31 | El nivel más bajo de MP3 a piano se llama "Básico", no "Fácil" | La guía de redacción evita decir que algo es fácil |
 | 2026-10-31 | La unidad de acordes es la unidad 11 con `extra: true` y `despuesDe: 9`; sus lecciones son `ua-l01` a `ua-l05` y se muestran como A.1–A.5 | Va después de la Unidad 9 como pide el temario sin bloquear la 10; no cuenta para las mejoras de Bit, que son diez |
 | 2026-10-31 | La tabla de acordes vive en `src/music/chords.ts` y la usan el detector y la explicación automática | Un solo detector para toda la app |
+| 2026-10-31 | El metrónomo tiene su propia pestaña (`/metronomo`) y sale de Herramientas; la barra pasa a 9 pestañas con menos relleno | Pedido de Fer; es la herramienta que más se usa al practicar |
+| 2026-10-31 | 8 sonidos de metrónomo: sintetizados con Tone.js en la laptop y como notas de batería del canal 10 por el teclado; el sonido elegido vale también en la práctica y la calibración | Sin archivos de audio nuevos; un solo ajuste para todo lo que marca el pulso |
+| 2026-10-31 | Acentos por pulso, subida automática, compases mudos y temporizador solo en la pestaña Metrónomo, no en la práctica calificada | En la práctica el pulso debe ser parejo para que la calificación sea justa |
+| 2026-10-31 | Se suman 5/4 y 12/8 a los compases; 12/8 marca cuatro negras con puntillo y la práctica lo trata como compuesto | Aparecen en piezas reales y el lector de MusicXML ya los reconoce |
+| 2026-10-31 | Tu pulso compara cada nota con el punto más cercano de la rejilla (pulso o subdivisión), con las ventanas de la exigencia y la latencia calibrada; no hay partitura | Es práctica libre de pulso: lo que importa es cuándo tocas, no qué nota |
+| 2026-10-31 | La pantalla recibe cada pulso cuando el clic sale por las bocinas (con la latencia de salida), no cuando el audio lo agenda | Si no, las luces se adelantan al sonido y tocar con la luz se califica como atrasado |

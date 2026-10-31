@@ -8,6 +8,7 @@ import { ConnectionScreen } from './screens/connection/ConnectionScreen';
 import { LibraryScreen } from './screens/library/LibraryScreen';
 import { SettingsScreen } from './screens/settings/SettingsScreen';
 import { ToolsScreen } from './screens/tools/ToolsScreen';
+import { MetronomeScreen } from './screens/metronome/MetronomeScreen';
 import { NotFoundScreen } from './screens/not-found/NotFoundScreen';
 import { PdfImportScreen } from './screens/editor/PdfImportScreen';
 import { RouteScreen } from './screens/lessons/RouteScreen';
@@ -43,6 +44,7 @@ export function App() {
           <Route path="partituras/importar-pdf" element={<PdfImportScreen />} />
           <Route path="partituras/:id" element={<Suspense fallback={loading}><ScoreScreen /></Suspense>} />
           <Route path="herramientas" element={<ToolsScreen />} />
+          <Route path="metronomo" element={<MetronomeScreen />} />
           <Route path="ajustes" element={<SettingsScreen />} />
           <Route path="*" element={<NotFoundScreen />} />
         </Route>

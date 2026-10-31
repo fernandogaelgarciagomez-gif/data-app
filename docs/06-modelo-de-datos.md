@@ -90,7 +90,7 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 
 | Clave | Contenido |
 |---|---|
-| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`) |
+| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output, sound, pattern, trainer, silent, timerMin, pulseCheck, pulseGrid}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`) |
 | `data.perfil` | id del perfil activo |
 | `data.midi.entrada` | último teclado MIDI elegido |
 | `data.lectura.mejor.{clave}.{nivel}` | récord de Encuentra la nota en Herramientas → Lectura |

@@ -11,6 +11,7 @@ const SECTIONS = [
   { to: '/partituras', label: 'Partituras' },
   { to: '/libre', label: 'Tocar libre' },
   { to: '/herramientas', label: 'Herramientas' },
+  { to: '/metronomo', label: 'Metrónomo' },
   { to: '/progreso', label: 'Progreso' },
   { to: '/conexion', label: 'Mi teclado' },
   { to: '/ajustes', label: 'Ajustes' },
@@ -22,7 +23,7 @@ function SectionTab({ to, label, end }: { to: string; label: string; end?: boole
       to={to}
       end={end}
       className={({ isActive }) =>
-        `relative shrink-0 rounded-t-md px-2.5 py-2.5 font-datos text-[11px] uppercase tracking-[0.12em] transition-colors ${
+        `relative shrink-0 rounded-t-md px-2 py-2.5 font-datos text-[11px] uppercase tracking-[0.08em] transition-colors ${
           isActive
             ? 'bg-gradient-to-b from-primario/20 to-transparent text-texto'
             : 'text-texto-2 hover:bg-superficie-2/50 hover:text-texto'

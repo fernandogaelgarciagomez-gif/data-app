@@ -1,7 +1,7 @@
 # 10. Pruebas
 
 ## Estado (29 de octubre de 2026)
-`pnpm test` corre **240 pruebas unitarias** y todas pasan:
+`pnpm test` corre **251 pruebas unitarias** y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -14,8 +14,9 @@
 | `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 72 partituras del contenido**, y repeticiones desenrolladas |
 | `src/practice/grader.test.ts` | Motor de calificación: perfecta, ±50/150/300 ms, extras, omitidas, equivocadas, acordes, latencia, otros tempos |
 | `src/practice/latency.test.ts` | Calibración de latencia: emparejar toques con clics, mediana, toques sueltos, rechazos (pocos, dispersos, fuera de rango) |
-| `src/practice/metronome.test.ts` | Metrónomo: límites de tempo, pulsos por compás, compás del MusicXML, tap tempo, nota y fuerza del clic por MIDI |
+| `src/practice/metronome.test.ts` | Metrónomo: límites de tempo, pulsos por compás (también 5/4 y 12/8), compás del MusicXML, tap tempo, nota y fuerza del clic por MIDI para cada sonido, patrón de acentos, subida automática, compases mudos y nombre del tempo |
 | `src/practice/session.test.ts` | Sesión del modo tiempo: tramo de compases, una mano (la otra la toca la app), mapa de compases, tramo más débil, subida automática, compases y fracción de compás del MusicXML |
+| `src/practice/pulse.test.ts` | Tu pulso: diferencia con el pulso o la subdivisión más cercana, a tiempo, adelantada, atrasada o fuera, ventanas a tempo rápido y resumen de la tendencia |
 | `src/practice/waitMode.test.ts` | Modo espera: aciertos, errores, acordes, resultado |
 | `src/lessons/notes.test.ts` | Pasos Pruébalo (en orden, alguna, todas en 61 teclas, rango, acorde, fuerza, octava equivocada), juego de lectura, rondas de oído y que todas las notas de las 45 lecciones se puedan leer |
 | `src/progress/rules.test.ts` | Racha (días seguidos, riesgo, cambio de mes), últimos 7 días, tiempo de práctica, candados, estrellas de la lección, unidades completas, logros |

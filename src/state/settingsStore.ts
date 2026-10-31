@@ -3,7 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import type { SoundOutput } from '../audio/routing';
 import type { KeyboardSize, Naming } from '../music/notes';
 import type { Level } from '../practice/grader';
-import type { Meter, Subdivision } from '../practice/metronome';
+import type { BeatState, Meter, MetronomeSound, SilentBars, Subdivision, Trainer } from '../practice/metronome';
 import { safeStorage } from './storage';
 
 type SettingsState = {
@@ -14,8 +14,28 @@ type SettingsState = {
   soundOutput: SoundOutput;
   /** Volumen de la laptop, 0–100. */
   laptopVolume: number;
-  /** Metrónomo suelto de Herramientas; el volumen y la salida también se usan en la práctica y la calibración. */
-  metronome: { bpm: number; meter: Meter; subdivision: Subdivision; volume: number; output: SoundOutput };
+  /**
+   * Pestaña Metrónomo. El volumen, la salida y el sonido también se usan en la práctica y la calibración;
+   * el patrón de acentos, la subida automática, los compases mudos y el temporizador solo en la pestaña.
+   */
+  metronome: {
+    bpm: number;
+    meter: Meter;
+    subdivision: Subdivision;
+    volume: number;
+    output: SoundOutput;
+    sound: MetronomeSound;
+    /** Acento, normal o silencio por pulso; null = acento en el 1. */
+    pattern: BeatState[] | null;
+    trainer: Trainer;
+    silent: SilentBars;
+    /** Minutos del temporizador; 0 = sin temporizador. */
+    timerMin: number;
+    /** Revisar si cada nota tocada cae a tiempo con el pulso. */
+    pulseCheck: boolean;
+    /** Contra qué se compara: el pulso o la subdivisión elegida. */
+    pulseGrid: 'beat' | 'sub';
+  };
   /** Exigencia del modo tiempo: ventanas de docs/modulos/03-practica.md. */
   level: Level;
   /** Compases de conteo antes de empezar, 0–2. */
@@ -44,7 +64,20 @@ export const useSettingsStore = create<SettingsState>()(
       showKeyLabels: true,
       soundOutput: 'keyboard',
       laptopVolume: 80,
-      metronome: { bpm: 80, meter: '4/4', subdivision: 1, volume: 70, output: 'keyboard' },
+      metronome: {
+        bpm: 80,
+        meter: '4/4',
+        subdivision: 1,
+        volume: 70,
+        output: 'keyboard',
+        sound: 'electronico',
+        pattern: null,
+        trainer: { on: false, every: 4, step: 5, target: 120 },
+        silent: { on: false, play: 2, mute: 2 },
+        timerMin: 0,
+        pulseCheck: true,
+        pulseGrid: 'beat',
+      },
       level: 'beginner',
       countInBars: 1,
       latencyMs: 0,

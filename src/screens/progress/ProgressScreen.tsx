@@ -119,7 +119,7 @@ export function ProgressScreen() {
             );
           })}
         </div>
-        <p className="mt-3 text-xs text-texto-2">Oído fino, Compositor e Investigador llegan con sus herramientas.</p>
+        <p className="mt-3 text-xs text-texto-2">Compositor e Investigador llegan con composición y con la lectura de PDF.</p>
       </Card>
 
       <Card title="Respaldo" delay={160}>

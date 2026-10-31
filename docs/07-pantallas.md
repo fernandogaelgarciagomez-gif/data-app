@@ -35,7 +35,7 @@ Bienvenida ─► Cuenta ─► Elegir perfil ─► Conexión ─► Inicio
 | Acerca de | Créditos, licencias, libros guía |
 
 ## Lo que ya existe en el prototipo (29 de octubre de 2026)
-Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña por sección, más el avatar del perfil activo y el indicador de conexión del teclado. Desde la semana 5 son 8 pestañas, más compactas para que quepan a 1366 px.
+Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña por sección, más el avatar del perfil activo y el indicador de conexión del teclado. Desde el 2026-10-31 son 9 pestañas (se sumó Metrónomo), con menos relleno y espaciado de letras para que quepan a 1366 px.
 
 | Pestaña | Ruta | Contenido |
 |---|---|---|
@@ -45,7 +45,8 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 | Tocar libre | `/libre` | Pentagrama en vivo con lo que tocas (modo libre) |
 | Partituras | `/partituras`, `/partituras/:id`, `/partituras/mias/:id`, `/partituras/mias/:id/editar` y `/partituras/importar-pdf` | Tarjeta "Tus partituras" para importar (arrastrar o elegir) con la lista de lo importado; biblioteca por unidad y visor con cursor. Botón ℹ Explicación en cada partitura y ✎ Corregir en las importadas (editor con la lista de notas por compás y mano). Leer un PDF: páginas, progreso y revisión junto al PDF. Modos espera, tiempo y "solo ver". En modo tiempo, segunda fila de herramientas: velocidad, manos, desde/hasta, repetir, subir sola, metrónomo. Resultados con estrellas y, en modo tiempo, mapa de compases y sugerencia. La partitura abierta cabe completa en la pantalla, sin scroll de página (ver abajo) |
 | Progreso | `/progreso` | Racha, minutos por día de la semana, lecciones, estrellas, Bit, logros y respaldo (exportar e importar) |
-| Herramientas | `/herramientas` | Pestañas internas (`?vista=`): Metrónomo (semana 4, con el clic por el teclado, la laptop o ambos), Acordes (detector y diccionario con las teclas iluminadas), Oído (intervalos, acordes y melodías para repetir), Lectura (Encuentra la nota en 60 s, con las notas que más costaron) y MP3 a piano |
+| Metrónomo | `/metronomo` | Pestaña propia (pedido de Fer): tempo con barra y botones, palabra italiana del tempo, tap, pulsos grandes que se tocan para cambiar entre acento, normal y silencio, compás, tiempo y tiempo transcurrido; 8 sonidos con vista previa, volumen y salida (teclado, laptop o ambos); compases 2/4, 3/4, 4/4, 5/4, 6/8 y 12/8 con subdivisión en corcheas, tresillos o semicorcheas; subida automática del tempo, compases mudos y temporizador; **Tu pulso** dice si cada nota tocada cayó a tiempo, con una regla de antes y después y un resumen. Atajos: Espacio, ↑ y ↓ |
+| Herramientas | `/herramientas` | Pestañas internas (`?vista=`): Acordes (detector y diccionario con las teclas iluminadas), Oído (intervalos, acordes y melodías para repetir), Lectura (Encuentra la nota en 60 s, con las notas que más costaron) y MP3 a piano |
 | Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, sonido del clic del metrónomo, exigencia y conteo previo del modo tiempo, latencia guardada con enlace a calibrar, perfiles (crear, editar, usar, borrar), tocar sin teclado |
 
 Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), y Resultados como pantalla aparte (por ahora aparecen encima de la partitura). El selector de perfil sale al abrir la app si hay más de un perfil. En Herramientas falta composición. La calibración de latencia está en Mi teclado → Latencia.

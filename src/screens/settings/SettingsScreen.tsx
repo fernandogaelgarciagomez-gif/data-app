@@ -9,7 +9,7 @@ import { useMidiStore } from '../../state/midiStore';
 import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
-import { ClickOutputToggle } from '../../ui/Metronome';
+import { ClickOutputToggle, ClickSoundPicker } from '../../ui/Metronome';
 import { ProfilesCard } from './ProfilesCard';
 import { Toggle } from '../../ui/Toggle';
 
@@ -108,8 +108,16 @@ export function SettingsScreen() {
               className="accent-primario"
             />
           </label>
-          <div className="mt-4">
+          <div className="mt-4 space-y-4">
             <ClickOutputToggle />
+            <ClickSoundPicker />
+            <p className="text-xs text-texto-2">
+              Acentos, compases, subida automática y más en la pestaña{' '}
+              <Link to="/metronomo" className="text-primario hover:underline">
+                Metrónomo
+              </Link>
+              .
+            </p>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button variant="secondary" onClick={testSound}>

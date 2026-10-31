@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { BPM_MAX, BPM_MIN, clampBpm, clicksPerBar, clickToMidi, meterFrom, naturalSubdivision, tapTempo } from './metronome';
+import {
+  barMuted,
+  beatsPerClick,
+  BPM_MAX,
+  BPM_MIN,
+  clampBpm,
+  clicksPerBar,
+  clickToMidi,
+  meterFrom,
+  naturalSubdivision,
+  nextBeatState,
+  patternFor,
+  tapTempo,
+  tempoMarking,
+  trainerBpm,
+} from './metronome';
 
 describe('metrónomo', () => {
   it('limita el tempo a 40–200 BPM y lo redondea', () => {
@@ -20,7 +35,8 @@ describe('metrónomo', () => {
   it('lee el compás del MusicXML y usa 4/4 si no lo conoce', () => {
     expect(meterFrom(3, 4)).toBe('3/4');
     expect(meterFrom(6, 8)).toBe('6/8');
-    expect(meterFrom(5, 4)).toBe('4/4');
+    expect(meterFrom(5, 4)).toBe('5/4');
+    expect(meterFrom(7, 8)).toBe('4/4');
   });
 
   it('calcula el tap tempo con los últimos cuatro toques', () => {
@@ -41,5 +57,49 @@ describe('metrónomo', () => {
   it('una pausa de más de 2 s reinicia el tap tempo', () => {
     expect(tapTempo([0, 600, 1200, 5000])).toBeNull();
     expect(tapTempo([0, 600, 1200, 5000, 6000])).toBe(60);
+  });
+
+  it('5/4 marca cinco pulsos y 12/8 cuatro negras con puntillo', () => {
+    expect(clicksPerBar('5/4')).toBe(5);
+    expect(clicksPerBar('12/8')).toBe(4);
+    expect(naturalSubdivision('12/8')).toBe(3);
+    expect(beatsPerClick('12/8')).toBe(1.5);
+    expect(beatsPerClick('3/4')).toBe(1);
+  });
+
+  it('cada sonido usa sus notas de batería por el teclado', () => {
+    expect(clickToMidi('accent', 100, 'madera')).toEqual({ note: 76, velocity: 120 });
+    expect(clickToMidi('beat', 100, 'madera')?.note).toBe(77);
+    expect(clickToMidi('sub', 100, 'tambor')?.note).toBe(42);
+  });
+
+  it('el patrón de acentos se ajusta al compás y cambia acento → normal → silencio', () => {
+    expect(patternFor(null, 3)).toEqual(['accent', 'beat', 'beat']);
+    expect(patternFor(['accent', 'mute'], 3)).toEqual(['accent', 'beat', 'beat']);
+    expect(patternFor(['beat', 'accent', 'mute'], 3)).toEqual(['beat', 'accent', 'mute']);
+    expect(nextBeatState('accent')).toBe('beat');
+    expect(nextBeatState('beat')).toBe('mute');
+    expect(nextBeatState('mute')).toBe('accent');
+  });
+
+  it('la subida automática sube cada N compases sin pasar de la meta', () => {
+    const trainer = { on: true, every: 4, step: 5, target: 100 };
+    expect(trainerBpm(80, 3, trainer)).toBe(80);
+    expect(trainerBpm(80, 4, trainer)).toBe(85);
+    expect(trainerBpm(80, 12, trainer)).toBe(95);
+    expect(trainerBpm(80, 40, trainer)).toBe(100);
+    expect(trainerBpm(80, 40, { ...trainer, on: false })).toBe(80);
+  });
+
+  it('los compases mudos callan en ciclo', () => {
+    const silent = { on: true, play: 2, mute: 1 };
+    expect([0, 1, 2, 3, 4, 5].map((bar) => barMuted(bar, silent))).toEqual([false, false, true, false, false, true]);
+    expect(barMuted(2, { ...silent, on: false })).toBe(false);
+  });
+
+  it('nombra el tempo en italiano', () => {
+    expect(tempoMarking(50)).toBe('Largo');
+    expect(tempoMarking(90)).toBe('Andante');
+    expect(tempoMarking(132)).toBe('Allegro');
   });
 });

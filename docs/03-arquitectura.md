@@ -99,7 +99,8 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /state         estado global con Zustand (MIDI, teclas, ajustes)            ← semana 1
   /ui            componentes comunes, teclado virtual, haces, pestañas        ← semanas 1–2
   /screens       una carpeta por pantalla (home, connection, free-play,
-                 library, score, lesson, lessons, progress, tools, settings)  ← semanas 1–5
+                 library, score, lesson, lessons, progress, tools, metronome,
+                 settings)                                                    ← semanas 1–7
   /audio         Tone.js: piano Salamander, salida de sonido (teclado/laptop),
                  reloj y clic del metrónomo (clock.ts)                        ← semanas 2 y 4
   /score         VexFlow (pentagrama en vivo), OSMD (partitura con cursor),

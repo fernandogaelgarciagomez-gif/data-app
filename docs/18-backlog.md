@@ -80,6 +80,8 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 ## Semana 7
 - [x] MP3 a piano en el navegador con Basic Pitch, en tres niveles (2026-10-31). Probado con un audio generado: tempo, tonalidad y acordes exactos. Falta probarlo con canciones reales, la separación de voz con Demucs en el servidor y probarlo con el PSR-E383.
 - [x] Detector de acordes con diccionario, oído (intervalos, acordes y melodías, con el logro Oído fino) y lectura a primera vista contrarreloj (2026-10-31). Falta probarlos con el PSR-E383.
+- [x] Metrónomo en su propia pestaña con 8 sonidos, acentos por pulso, 5/4 y 12/8, semicorcheas, subida automática, compases mudos y temporizador (pedido de Fer, 2026-10-31). Falta oír los sonidos por el PSR-E383.
+- [x] Tu pulso en el metrónomo: cada nota tocada se califica como a tiempo, adelantada o atrasada, con resumen (pedido de Fer, 2026-10-31). Probado con el teclado de la computadora; falta con el PSR-E383.
 - [ ] Composición y exportar (primer recorte del plan si no da el tiempo).
 - [x] Contenido: unidad extra de acordes con su canción (Canta con Bit) y su cápsula (2026-10-31).
 - [ ] Contenido: canciones del temario por verificar y revisión del maestro.
