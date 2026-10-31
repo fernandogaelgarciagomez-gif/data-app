@@ -37,7 +37,7 @@ docker build -t data-servidor --build-arg AUDIVERIS_DEB_URL=<url del .deb para U
 docker run -p 8000:8000 data-servidor
 ```
 
-O con `docker compose up`, después de poner la URL en `AUDIVERIS_DEB_URL`. La URL exacta cambia con cada versión de Audiveris: búscala en sus releases. Todavía no se ha construido la imagen ni se ha probado con PDFs reales.
+O con `docker compose up`, después de poner la URL en `AUDIVERIS_DEB_URL`. Desde la raíz del proyecto, `docker compose up` levanta también la app en `localhost:8080`, ya apuntada a este servidor. La URL exacta cambia con cada versión de Audiveris: búscala en sus releases. Todavía no se ha construido la imagen ni se ha probado con PDFs reales.
 
 ## Hugging Face Spaces
 1. Crea un Space de tipo **Docker** con tu cuenta.

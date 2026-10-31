@@ -9,9 +9,11 @@ import './index.css';
 import { App } from './App';
 import { connectKeysToBus } from './state/keysStore';
 import { startMidiIfAllowed } from './midi/connection';
+import { startPwa } from './pwa/register';
 
 connectKeysToBus();
 void startMidiIfAllowed();
+startPwa();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

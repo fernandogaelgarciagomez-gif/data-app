@@ -10,6 +10,7 @@ import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { ClickOutputToggle, ClickSoundPicker } from '../../ui/Metronome';
+import { OfflineCard } from './OfflineCard';
 import { ProfilesCard } from './ProfilesCard';
 import { Toggle } from '../../ui/Toggle';
 
@@ -174,6 +175,8 @@ export function SettingsScreen() {
             <span className="font-datos text-primario">{noteName((pcOctave + 1) * 12, settings.naming)}</span>.
           </p>
         </Card>
+
+        <OfflineCard delay={200} />
       </div>
     </div>
   );

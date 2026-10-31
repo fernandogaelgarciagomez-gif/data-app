@@ -2,10 +2,12 @@ import * as Tone from 'tone';
 import { useAudioStore } from '../state/audioStore';
 
 // Muestras Salamander Grand Piano (CC-BY 3.0, Alexander Holm), alojadas por el proyecto Tone.js.
-// En la semana 8 se copian dentro de la app para que funcione sin internet.
+// El service worker las guarda la primera vez que suenan con internet (vite.config.ts); Ajustes → Sin internet las descarga todas.
 const SAMPLES_URL = 'https://tonejs.github.io/audio/salamander/';
 const SAMPLE_NOTES = ['A0', 'C1', 'D#1', 'F#1', 'A1', 'C2', 'D#2', 'F#2', 'A2', 'C3', 'D#3', 'F#3', 'A3', 'C4', 'D#4', 'F#4', 'A4', 'C5', 'D#5', 'F#5', 'A5', 'C6', 'D#6', 'F#6', 'A6', 'C7', 'D#7', 'F#7', 'A7', 'C8'];
 const SAMPLE_FILES = Object.fromEntries(SAMPLE_NOTES.map((note) => [note, `${note.replace('#', 's')}.mp3`]));
+/** Direcciones de las 30 muestras, para guardarlas antes de quedarse sin internet. */
+export const SAMPLE_URLS = Object.values(SAMPLE_FILES).map((file) => `${SAMPLES_URL}${file}`);
 
 let sampler: Tone.Sampler | null = null;
 let synth: Tone.PolySynth | null = null;

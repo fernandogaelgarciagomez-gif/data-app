@@ -112,3 +112,8 @@
 | 2026-10-31 | Al componer, una nota soltada antes de la siguiente se alarga si el hueco es menor que el 40 % del espacio entre ataques | Al tocar legato casi siempre se suelta la tecla un poco antes; sin esto la partitura se llena de silencios cortos |
 | 2026-10-31 | PDF con el diálogo de impresión del navegador ("Guardar como PDF"), con la partitura dibujada por OSMD en tinta negra | No agrega otra biblioteca y el resultado es vectorial |
 | 2026-10-31 | La armadura del MIDI exportado se escribe a mano | @tonejs/midi 2.0.28 la codifica mal (suma 7 en lugar de restarlo) |
+| 2026-10-31 | PWA con vite-plugin-pwa y `registerType: 'prompt'`: la versión nueva se aplica cuando el alumno pulsa Actualizar | Recargar sola podría cortar una lección o una grabación |
+| 2026-10-31 | Las muestras del piano no se copian al repositorio: el service worker las guarda al sonar y Ajustes → Sin internet las descarga todas; reemplaza la decisión del 2026-10-29 | Evita subir 30 archivos de audio y funciona igual sin internet después de abrir la app una vez con conexión |
+| 2026-10-31 | Se guardan para sin internet también las lecciones, las partituras, las cápsulas y el modelo de MP3 a piano (5.9 MB en total) | Todo lo que la app ofrece debe abrir sin red; es poco para una laptop |
+| 2026-10-31 | Ícono nuevo con el rombo y el punto del logotipo de la barra, en morado y rosa | El de 3 teclas cian era de la versión 1 del diseño |
+| 2026-10-31 | Respaldo local con un `docker-compose.yml` en la raíz que levanta la app (nginx, puerto 8080) y el servidor (8000); el de `servidor/` sigue para el servidor solo | Un solo comando el día de la demo |

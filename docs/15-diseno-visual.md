@@ -49,7 +49,7 @@ Contraste: texto principal sobre fondo ≥ 12:1; todos los colores de estado ≥
 | Datos (BPM, %, compás, nota) | JetBrains Mono 500 | 13–20 px |
 
 ## Logotipo
-"DATA" en mayúsculas con Space Grotesk espaciado amplio; la letra A central puede llevar una línea horizontal tipo tecla. Versión icono: cuadrado con 3 teclas estilizadas y un punto cian. **[PENDIENTE: diseño final]**
+"DATA" en mayúsculas con Space Grotesk espaciado amplio; la letra A central puede llevar una línea horizontal tipo tecla. Versión icono (2026-10-31): el mismo símbolo de la barra de arriba, un rombo morado (`primario`) con un punto rosa (`secundario`) que brilla, sobre el fondo oscuro; fuente en `public/icono.svg` y `public/iconos/maskable.svg`, y PNG de 192, 512 y 180 px para instalar la app. Reemplaza el de 3 teclas cian de la versión 1. **[PENDIENTE: diseño final del logotipo]**
 
 ## Componentes
 | Componente | Estilo |

@@ -1,0 +1,81 @@
+// Ajustes → Sin internet (docs/03-arquitectura.md): qué tan lista está la app para el día sin red y un botón para terminar de prepararla.
+import { useCallback, useEffect, useState } from 'react';
+import { offlineStatus, preparePiano, type OfflineStatus } from '../../pwa/offline';
+import { Button } from '../../ui/Button';
+import { Card } from '../../ui/Card';
+
+function Row({ ok, label, detail }: { ok: boolean; label: string; detail: string }) {
+  return (
+    <li className="flex items-start gap-3">
+      {/* Forma además de color, como en la calificación */}
+      <span className={`font-datos ${ok ? 'text-ok' : 'text-tarde'}`} aria-hidden="true">
+        {ok ? '✓' : '○'}
+      </span>
+      <span>
+        <span className="font-titulo">{label}</span> <span className="text-sm text-texto-2">· {detail}</span>
+      </span>
+    </li>
+  );
+}
+
+export function OfflineCard({ delay = 0 }: { delay?: number }) {
+  const [status, setStatus] = useState<OfflineStatus | null>(null);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const refresh = useCallback(() => {
+    offlineStatus().then(setStatus, () => setStatus(null));
+  }, []);
+  useEffect(refresh, [refresh]);
+
+  const prepare = async () => {
+    setMessage(null);
+    setProgress({ done: 0, total: status?.pianoTotal ?? 0 });
+    const failed = await preparePiano((done, total) => setProgress({ done, total }));
+    setProgress(null);
+    if (failed > 0) setMessage(`No se pudieron descargar ${failed} sonidos. Revisa tu conexión e inténtalo otra vez.`);
+    refresh();
+  };
+
+  const pianoReady = status !== null && status.piano === status.pianoTotal;
+
+  return (
+    <Card title="Sin internet" delay={delay} className="lg:col-span-2">
+      <p className="text-sm text-texto-2">
+        Data funciona sin internet una vez que la abriste con conexión. Lo único que necesita internet es leer partituras en PDF, a menos que el servidor de
+        partituras corra en esta computadora.
+      </p>
+      {!status ? (
+        <p className="mt-3 font-datos text-sm text-texto-2">Revisando…</p>
+      ) : !status.supported ? (
+        <p className="mt-3 text-sm text-tarde">Este navegador no deja guardar la app (¿ventana privada?). Ábrela en una ventana normal de Chrome, Edge o Brave.</p>
+      ) : (
+        <>
+          <ul className="mt-4 space-y-2">
+            <Row
+              ok={status.app}
+              label="La app"
+              detail={status.app ? 'guardada: lecciones, partituras, herramientas y MP3 a piano' : import.meta.env.DEV ? 'solo en la versión compilada (pnpm build y pnpm preview)' : 'se está guardando; recarga la página en un momento'}
+            />
+            <Row
+              ok={pianoReady}
+              label="El sonido de piano"
+              detail={pianoReady ? `${status.piano} de ${status.pianoTotal} sonidos guardados` : `${status.piano} de ${status.pianoTotal} sonidos guardados; sin ellos suena un sintetizador`}
+            />
+          </ul>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            {!pianoReady && (
+              <Button variant="secondary" onClick={() => void prepare()} disabled={progress !== null}>
+                {progress ? `Descargando ${progress.done} de ${progress.total}…` : 'Guardar el sonido de piano'}
+              </Button>
+            )}
+            {message && <p className="text-sm text-tarde">{message}</p>}
+          </div>
+          <p className="mt-3 text-xs text-texto-2">
+            Para instalarla como programa, usa el botón de instalar en la barra de direcciones del navegador. El sonido por el teclado no necesita nada de esto.
+          </p>
+        </>
+      )}
+    </Card>
+  );
+}

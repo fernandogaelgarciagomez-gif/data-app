@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.claude
+.vitest
+coverage
+servidor
+referencias
+revision
+*.docx
+~$*
+.env
+.env.*
+!.env.example

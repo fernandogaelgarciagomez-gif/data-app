@@ -1,0 +1,28 @@
+# Respaldo local para el día sin internet: docker compose up (desde la raíz del proyecto).
+# App en http://localhost:8080 y servidor de partituras en http://localhost:8000.
+# El servidor solo, sin la app: docker compose up servidor (o desde la carpeta servidor).
+services:
+  app:
+    build:
+      context: .
+      args:
+        VITE_SERVIDOR_URL: http://localhost:8000
+    ports:
+      - "8080:80"
+    depends_on:
+      - servidor
+    restart: unless-stopped
+
+  servidor:
+    build:
+      context: ./servidor
+      args:
+        # URL del .deb de Audiveris para Ubuntu 22.04 (github.com/Audiveris/audiveris/releases); ver servidor/README.md
+        AUDIVERIS_DEB_URL: ${AUDIVERIS_DEB_URL:-}
+    ports:
+      - "8000:8000"
+    environment:
+      ALLOWED_ORIGINS: http://localhost:8080,http://localhost:5173,http://localhost:4173
+      # Sin Audiveris instalado, usa el motor de prueba: OMR_ENGINE=fake docker compose up
+      OMR_ENGINE: ${OMR_ENGINE:-audiveris}
+    restart: unless-stopped

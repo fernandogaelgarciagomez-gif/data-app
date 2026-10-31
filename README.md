@@ -14,9 +14,18 @@ pnpm dev
 Abre <http://localhost:5173> en **Chrome, Edge o Brave** (Web MIDI no existe en Safari ni en Firefox) y conecta el teclado por USB. Sin teclado puedes tocar con el ratón o con las teclas `A S D F G H J K` (negras en `W E T Y U`, octava con `Z` / `X`).
 
 ```bash
-pnpm test    # pruebas unitarias
-pnpm build   # revisión de tipos y versión de producción
+pnpm test     # pruebas unitarias
+pnpm build    # revisión de tipos y versión de producción (con el service worker)
+pnpm preview  # sirve la versión de producción en localhost:4173 para probarla sin internet
 ```
+
+Respaldo para el día sin internet, con la app y el servidor de partituras (necesita Docker Desktop):
+
+```bash
+docker compose up
+```
+
+La app queda en <http://localhost:8080>. Sin Audiveris configurado, usa `OMR_ENGINE=fake docker compose up` (ver `servidor/README.md`).
 
 ## Dónde está cada cosa
 
@@ -31,4 +40,4 @@ pnpm build   # revisión de tipos y versión de producción
 
 ## Estado
 
-Semanas 1 a 4 del plan de 8 semanas (`docs/08-plan-de-trabajo.md`): conexión del teclado, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación, modo espera, metrónomo (pestaña Herramientas), modo tiempo con loop, velocidad y manos, resultados por compás y calibración de latencia (Mi teclado → Latencia). Semana 5: lecciones jugables con su ruta, progreso guardado en el navegador (IndexedDB), racha, logros, Bit que evoluciona y perfiles locales (falta Supabase). Semana 6: importar MusicXML y MIDI, explicación automática de cualquier partitura, editor de corrección y servidor de partituras para PDF (sin desplegar). Semana 7: detector de acordes, entrenamiento de oído, lectura a primera vista, MP3 a piano y composición (grabar, escuchar, editar y exportar a MusicXML, MIDI y PDF) en la pestaña Herramientas. Contenido: borrador de las 10 unidades y de la unidad extra de acordes. Todo lo programado se probó con el Yamaha PSR-E383 el 31 de octubre de 2026 y funciona.
+Semanas 1 a 4 del plan de 8 semanas (`docs/08-plan-de-trabajo.md`): conexión del teclado, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación, modo espera, metrónomo (pestaña Herramientas), modo tiempo con loop, velocidad y manos, resultados por compás y calibración de latencia (Mi teclado → Latencia). Semana 5: lecciones jugables con su ruta, progreso guardado en el navegador (IndexedDB), racha, logros, Bit que evoluciona y perfiles locales (falta Supabase). Semana 6: importar MusicXML y MIDI, explicación automática de cualquier partitura, editor de corrección y servidor de partituras para PDF (sin desplegar). Semana 7: detector de acordes, entrenamiento de oído, lectura a primera vista, MP3 a piano y composición (grabar, escuchar, editar y exportar a MusicXML, MIDI y PDF) en la pestaña Herramientas. Semana 8: funciona sin internet como app instalable (PWA) y hay respaldo local con Docker. Contenido: borrador de las 10 unidades y de la unidad extra de acordes. Todo lo programado se probó con el Yamaha PSR-E383 el 31 de octubre de 2026 y funciona.

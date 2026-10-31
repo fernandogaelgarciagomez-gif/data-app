@@ -42,7 +42,7 @@ Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `pa
 | MIDI archivos | @tonejs/midi | Leer/escribir .mid | MIT |
 | Audio → notas | @spotify/basic-pitch, con TensorFlow.js; el modelo va en `public/modelos/basic-pitch/` | Transcripción en navegador | Apache-2.0 |
 | Base local | Dexie (IndexedDB) | Progreso, biblioteca | Apache-2.0 |
-| Offline | vite-plugin-pwa *(planeado, semana 8)* | Instalable y offline | MIT |
+| Offline | vite-plugin-pwa 2.0 (Workbox) | Instalable y sin internet | MIT |
 | Markdown | Código propio (`src/ui/Markdown.tsx`) | Títulos, párrafos, negritas y cursivas de lecciones y cápsulas | — |
 | Pruebas | Vitest; Playwright *(planeado)* | Unitarias y de interfaz | MIT / Apache-2.0 |
 | Servidor | Python 3.11 + FastAPI | API de OMR y separación | MIT |
@@ -65,9 +65,18 @@ Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `pa
 | App (frontend) | Vercel | Gratis, despliegue automático desde GitHub privado |
 | Cuentas, perfiles, progreso | Supabase | Auth + base de datos gratis; funciona con Vercel |
 | OMR (Audiveris) y Demucs | Hugging Face Spaces con Docker | CPU gratis con bastante RAM; la laptop (Ryzen, 8 GB) se queda corta para Demucs |
-| Respaldo para la demo | Docker en la laptop de Fer | Si no hay internet en la sede |
+| Respaldo para la demo | Docker en la laptop de Fer: `docker compose up` en la raíz levanta la app (localhost:8080) y el servidor de partituras (localhost:8000) | Si no hay internet en la sede |
 
 El progreso se guarda en IndexedDB, así que funciona sin internet. La sincronización con Supabase llega cuando exista el proyecto (`modulos/12-cuentas.md`).
+
+## Sin internet (PWA, 2026-10-31)
+- `vite-plugin-pwa` genera el service worker al compilar (`pnpm build`); en `pnpm dev` no hay service worker. Configuración en `vite.config.ts`, registro en `src/pwa/register.ts`.
+- Al abrir la app con internet se guarda todo: el código, las fuentes, las 45 lecciones, las 72 partituras, las cápsulas y el modelo de MP3 a piano (unos 190 archivos, 5.9 MB).
+- Las 30 muestras del piano Salamander vienen del sitio de Tone.js: se guardan en el caché `piano-salamander` la primera vez que suenan, o todas de una vez con **Ajustes → Sin internet → Guardar el sonido de piano**. Esa tarjeta dice si la app y el piano ya están listos (`src/pwa/offline.ts`).
+- Una versión nueva se descarga sola, pero se aplica hasta que el alumno pulsa **Actualizar** en el aviso de abajo a la izquierda, para no recargar la página a media lección.
+- Es instalable como programa (manifiesto con nombre, colores e íconos en `public/iconos/`).
+- Sin internet solo falta leer PDF (y la separación de voz cuando exista), a menos que el servidor corra en la misma computadora con Docker.
+- Probado el 2026-10-31 con `pnpm preview`: con el servidor apagado, la lección 1.1 y una partitura abren desde el caché.
 
 ## Equipo de desarrollo
 HP 15, AMD Ryzen, 8 GB RAM. Suficiente para el frontend y Audiveris; Demucs local es lento (varios minutos por canción) y justo de memoria.

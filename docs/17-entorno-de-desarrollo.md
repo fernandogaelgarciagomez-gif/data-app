@@ -29,11 +29,12 @@ Estado en la laptop (revisado el 2026-10-28):
 pnpm install
 pnpm dev                   # app en localhost:5173
 pnpm test                  # Vitest
-pnpm build                 # revisa tipos y genera dist/
+pnpm build                 # revisa tipos y genera dist/ (con el service worker de la PWA)
+pnpm preview               # sirve dist/ en localhost:4173: así se prueba la app sin internet
 pnpm contenido:revisar     # revisa las lecciones y regenera revision/guion-lecciones.md
 pnpm contenido:partituras  # regenera las partituras MusicXML de los ejercicios
 pnpm e2e                   # Playwright (todavía no configurado)
-docker compose up          # servidor en localhost:8000 (desde la carpeta servidor; ver servidor/README.md)
+docker compose up          # respaldo local: app en localhost:8080 y servidor en localhost:8000 (desde la raíz)
 servidor\.venv\Scripts\python -m pytest -q   # pruebas del servidor (desde servidor/)
 ```
 Web MIDI no funciona en el navegador integrado de la app de Claude: para probar con el teclado, abre `localhost:5173` en Chrome o Brave.
@@ -47,7 +48,8 @@ Web MIDI no funciona en el navegador integrado de la app de Claude: para probar 
 
 ## Despliegue
 - Frontend: Vercel conectado a `data-app` (rama `main` = producción, ramas = previews).
-- Servidor: Hugging Face Space (Docker) con la carpeta `servidor/`; respaldo local con `docker compose`. Los pasos están en `servidor/README.md`.
+- Servidor: Hugging Face Space (Docker) con la carpeta `servidor/`. Los pasos están en `servidor/README.md`.
+- Respaldo local para el día sin internet: `docker compose up` en la raíz construye la app (`Dockerfile`, nginx con `docker/nginx.conf`) apuntada al servidor local y el servidor de partituras. Sin la URL de Audiveris, usa `OMR_ENGINE=fake docker compose up`. Ojo: la app en `localhost:8080` es otro sitio para el navegador que `localhost:5173` o Vercel, así que tiene su propio progreso; pásalo con Progreso → Respaldo (exportar e importar).
 - Base de datos: Supabase, cuando exista el proyecto (migraciones SQL en una carpeta `supabase/` que todavía no existe).
 
 ## Convenciones

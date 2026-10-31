@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { ConnectionBadge } from './ConnectionBadge';
 import { ProfileBadge } from './ProfileBadge';
 import { ProfilePicker, Toasts } from './ProgressOverlay';
+import { UpdateBanner } from './UpdateBanner';
 import { SciFiBackground } from './SciFiBackground';
 
 // Una pestaña por sección de la app
@@ -98,6 +99,7 @@ export function AppShell() {
       </main>
 
       <Toasts />
+      <UpdateBanner />
       <ProfilePicker />
 
       {!fitScreen && (

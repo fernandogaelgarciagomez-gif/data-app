@@ -87,7 +87,8 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Contenido: canciones del temario por verificar y revisión del maestro.
 
 ## Semana 8
-- [ ] PWA offline y respaldo Docker local.
+- [x] PWA offline (2026-10-31): service worker con vite-plugin-pwa, toda la app y el contenido guardados, muestras del piano en caché, aviso de versión nueva, tarjeta Ajustes → Sin internet e íconos nuevos con el logotipo actual. Probado con `pnpm preview` y el servidor apagado.
+- [x] Respaldo Docker local (2026-10-31): `Dockerfile` de la app con nginx y `docker-compose.yml` en la raíz con la app y el servidor. *Sin probar: Docker Desktop no arrancó el 2026-10-31; falta construir las imágenes (`docker compose build`) y la del servidor con Audiveris.*
 - [ ] Bit 3D y videos de manos.
 - [ ] Pulido visual sci-fi.
 - [ ] Pruebas con 3–5 principiantes; corregir.
