@@ -52,5 +52,5 @@ Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacc
 - Probadores: compañeros de la universidad, amigos y familia de Fer; alumnos del maestro de música.
 
 ## Equipos de prueba
-- Yamaha PSR-E383 (principal). Primera prueba de conexión hecha el 2026-10-28 con una página sencilla que muestra cada evento y un resumen por canal; resultados en `modulos/01-midi.md`.
+- Yamaha PSR-E383 (principal). Primera prueba de conexión hecha el 2026-10-28 con una página sencilla que muestra cada evento y un resumen por canal; resultados en `modulos/01-midi.md`. El 2026-10-31 Fer probó la app completa con el PSR-E383 y todo lo programado funciona; todavía no se midieron las metas en números (detección < 2 s, latencia < 50 ms, desfase del metrónomo).
 - Si se consigue otro teclado MIDI prestado, probar compatibilidad; si no, usar un teclado MIDI virtual en la PC (por ejemplo VMPK + loopMIDI).

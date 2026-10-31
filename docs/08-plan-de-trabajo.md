@@ -13,15 +13,15 @@ Semanas contadas desde el inicio; se ajusta cuando se sepa la fecha del concurso
 | 7 | MP3 a piano, herramientas (acordes, oído, lectura), composición | Canciones finales, cápsulas | Las 10 unidades completas |
 | 8 | PWA offline, Docker, pulido visual, Bit 3D, pruebas con usuarios, bugs | Presentación, video, póster, videos de manos | **Prototipo completo** |
 
-Cuentas y perfiles (Supabase) entran en la semana 5, junto al motor de lecciones.
+Cuentas y perfiles entraban en la semana 5. Se hicieron los perfiles locales; Supabase queda pendiente hasta que exista el proyecto (decisión del 2026-10-29).
 
-## Avance (al 29 de octubre de 2026)
+## Avance (al 31 de octubre de 2026)
 | Semana | Código | Contenido |
 |---|---|---|
-| 1 | ✅ Proyecto base, Web MIDI, teclado virtual, ratón y teclado de PC, pantalla "Mi teclado". Falta: publicar en Vercel y probar con el PSR-E383 | ✅ Borrador Unidades 1–2 |
-| 2 | ✅ Pentagrama en vivo (VexFlow), partituras con cursor (OSMD), sonido de piano y salida MIDI. Extra: rediseño morado y navegación por pestañas. Falta: probar la salida MIDI con el teclado | ✅ Borrador Unidad 3 |
+| 1 | ✅ Proyecto base, Web MIDI, teclado virtual, ratón y teclado de PC, pantalla "Mi teclado". Probado con el PSR-E383 el 2026-10-31. Falta: publicar en Vercel | ✅ Borrador Unidades 1–2 |
+| 2 | ✅ Pentagrama en vivo (VexFlow), partituras con cursor (OSMD), sonido de piano y salida MIDI. Extra: rediseño morado y navegación por pestañas. Salida MIDI probada con el teclado el 2026-10-31 | ✅ Borrador Unidad 3 |
 | 3 | ✅ Lectura de MusicXML, motor de calificación con pruebas, modo espera en Partituras | ✅ Borrador Unidades 4–5 |
-| 4 | ✅ Metrónomo (pestaña Herramientas), modo tiempo con conteo previo, loop A–B, velocidad, manos, resultados con mapa de compases y calibración de latencia. Extra: la partitura abierta cabe en la pantalla. Falta: probar todo con el PSR-E383 (demo interna) | ✅ Borrador Unidad 6 |
+| 4 | ✅ Metrónomo (pestaña Herramientas), modo tiempo con conteo previo, loop A–B, velocidad, manos, resultados con mapa de compases y calibración de latencia. Extra: la partitura abierta cabe en la pantalla. **Demo interna** con el PSR-E383 el 2026-10-31: todo funciona | ✅ Borrador Unidad 6 |
 | 5 | ✅ Motor de lecciones con todos los pasos (menos oído), ruta con candados y estrellas, progreso en IndexedDB, racha, minutos, logros, Bit 2D que evoluciona, perfiles locales y narración con la voz del navegador. Extra: paso de oído y notas dobles en las partituras. Falta: Supabase (necesita el proyecto de Fer) y audios de Piper | ✅ Borrador Unidades 7–8 (canciones propias hasta verificar las del temario) |
 | 6 | ✅ Importar MusicXML, .mxl y MIDI; explicación automática; editor de corrección; cliente del OMR para PDF; servidor OMR (código y pruebas, sin desplegar). Extra: staccato, matices y repeticiones en el generador y en la calificación. Falta: imagen de Docker con Audiveris y PDFs reales | ✅ Borrador Unidades 9–10 (canciones propias hasta verificar). Falta la unidad extra de acordes |
 | 7 | Siguiente: MP3 a piano, herramientas (acordes, oído, lectura), composición | Unidad de acordes, canciones finales, cápsulas |

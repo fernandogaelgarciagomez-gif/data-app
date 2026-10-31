@@ -24,6 +24,8 @@ Casi todo corre en el navegador. Solo leer PDFs (OMR) y separar la voz de un MP3
 ```
 
 ## Stack
+Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `package.json`).
+
 | Capa | Herramienta | Uso | Licencia |
 |---|---|---|---|
 | Lenguaje | TypeScript | Todo el frontend | — |
@@ -36,24 +38,24 @@ Casi todo corre en el navegador. Solo leer PDFs (OMR) y separar la voz de un MP3
 | Partitura en vivo | VexFlow | Notas sueltas al tocar | MIT |
 | Audio | Tone.js | Reloj, metrónomo, reproducción | MIT |
 | Muestras | Salamander Grand Piano | Sonido de piano | CC-BY 3.0 |
-| Teoría | tonal.js | Escalas, intervalos, acordes | MIT |
+| Teoría | Código propio (`src/music/`, `src/import/explain.ts`) | Nombres de notas, intervalos, detector de acordes (se descartó tonal.js, ver `14-decisiones.md`) | — |
 | MIDI archivos | @tonejs/midi | Leer/escribir .mid | MIT |
-| Audio → notas | @spotify/basic-pitch | Transcripción en navegador | Apache-2.0 |
+| Audio → notas | @spotify/basic-pitch *(planeado, semana 7)* | Transcripción en navegador | Apache-2.0 |
 | Base local | Dexie (IndexedDB) | Progreso, biblioteca | Apache-2.0 |
-| Offline | vite-plugin-pwa | Instalable y offline | MIT |
-| Markdown | react-markdown | Texto de lecciones | MIT |
-| Pruebas | Vitest + Playwright | Unitarias y de interfaz | MIT / Apache-2.0 |
+| Offline | vite-plugin-pwa *(planeado, semana 8)* | Instalable y offline | MIT |
+| Markdown | Código propio (`src/ui/Markdown.tsx`) | Títulos, párrafos, negritas y cursivas de lecciones y cápsulas | — |
+| Pruebas | Vitest; Playwright *(planeado)* | Unitarias y de interfaz | MIT / Apache-2.0 |
 | Servidor | Python 3.11 + FastAPI | API de OMR y separación | MIT |
 | OMR | Audiveris (Java) | PDF → MusicXML | AGPL-3.0 |
-| OMR respaldo | oemer | Fotos/escaneos | MIT |
-| Separación | Demucs | Voz, bajo, batería, resto | MIT |
+| OMR respaldo | oemer *(planeado)* | Fotos/escaneos | MIT |
+| Separación | Demucs *(planeado, semana 7)* | Voz, bajo, batería, resto | MIT |
 | Contenedores | Docker Compose | Levantar el servidor con un comando | Apache-2.0 |
-| Cuentas y datos en línea | Supabase (Auth + Postgres) | Cuentas, perfiles, progreso sincronizado | Apache-2.0 (servicio con plan gratuito) |
+| Cuentas y datos en línea | Supabase (Auth + Postgres) *(planeado)* | Cuentas, perfiles, progreso sincronizado | Apache-2.0 (servicio con plan gratuito) |
 | Hosting frontend | Vercel | Publicar la app | Servicio, plan gratuito |
 | Hosting servidor pesado | Hugging Face Spaces (Docker, CPU gratuita) | OMR y Demucs | Servicio, plan gratuito |
-| Voz | Piper TTS (pre-generado) | Narración masculina en español | MIT |
-| 3D en la app | Three.js / React Three Fiber | Teclado 3D y vistas de manos | MIT |
-| 3D videos | Blender | Animaciones de manos renderizadas | GPL (herramienta) |
+| Voz | Piper TTS (pre-generado) *(planeado; mientras tanto `speechSynthesis`)* | Narración masculina en español | MIT |
+| 3D en la app | Three.js / React Three Fiber *(planeado, semana 8)* | Teclado 3D y vistas de manos | MIT |
+| 3D videos | Blender *(planeado)* | Animaciones de manos renderizadas | GPL (herramienta) |
 
 **Licencia del proyecto:** repositorio privado por ahora (sin licencia = todos los derechos reservados). Se elige licencia antes de publicarlo. **[PENDIENTE]**
 
@@ -65,7 +67,7 @@ Casi todo corre en el navegador. Solo leer PDFs (OMR) y separar la voz de un MP3
 | OMR (Audiveris) y Demucs | Hugging Face Spaces con Docker | CPU gratis con bastante RAM; la laptop (Ryzen, 8 GB) se queda corta para Demucs |
 | Respaldo para la demo | Docker en la laptop de Fer | Si no hay internet en la sede |
 
-La app funciona offline: el progreso se guarda en IndexedDB y se sincroniza con Supabase al haber conexión.
+El progreso se guarda en IndexedDB, así que funciona sin internet. La sincronización con Supabase llega cuando exista el proyecto (`modulos/12-cuentas.md`).
 
 ## Equipo de desarrollo
 HP 15, AMD Ryzen, 8 GB RAM. Suficiente para el frontend y Audiveris; Demucs local es lento (varios minutos por canción) y justo de memoria.
@@ -107,8 +109,8 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /lessons       formato y carga del contenido, comparar notas de los pasos   ← semana 5
   /import        MusicXML, .mxl, MIDI, modelo editable, explicación automática,
                  editor, cliente del servidor OMR                              ← semana 6
-  /mp3           Basic Pitch, limpieza, arreglista
-  /tools         oído, lectura, acordes, composición
+  /mp3           Basic Pitch, limpieza, arreglista                            ← semana 7 (no existe todavía)
+  /tools         oído, lectura, acordes, composición                          ← semana 7 (no existe todavía)
   /progress      IndexedDB (Dexie), perfiles, intentos, logros, racha, minutos ← semana 5
 /public/contenido   lecciones JSON, MusicXML, cápsulas .md, imágenes
 /scripts/contenido  generar partituras y revisar lecciones (pnpm contenido:*)
@@ -121,7 +123,7 @@ El servidor (FastAPI y Audiveris; Demucs llega en la semana 7) vive en la carpet
 ## Navegadores
 | Navegador | Soporte |
 |---|---|
-| Chrome / Edge escritorio | Completo (objetivo). Chrome probado con el PSR-E383 el 2026-10-28 |
+| Chrome / Edge escritorio | Completo (objetivo). Chrome probado con el PSR-E383 el 2026-10-28 (conexión) y el 2026-10-31 (la app completa) |
 | Brave escritorio | Completo (usa Chromium). Probado con el PSR-E383 el 2026-10-28 |
 | Navegador integrado de apps (por ejemplo, el panel de Claude) | Puede bloquear el permiso de Web MIDI; no sirve para probar |
 | Firefox | Web MIDI con permiso de complemento; no se garantiza |

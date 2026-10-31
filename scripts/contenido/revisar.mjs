@@ -113,7 +113,7 @@ for (const u of unidades) {
 
 md.push('## Material pendiente', '',
   `Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientras falten, la app debe mostrar el texto sin imagen.`, '',
-  `**Imágenes SVG** (\`contenido/imagenes/\`, ${imagenes.size}):`, '', ...[...imagenes].map((x) => `- [ ] ${x}`), '',
+  `**Imágenes SVG** (\`public/contenido/imagenes/\`, ${imagenes.size}):`, '', ...[...imagenes].map((x) => `- [ ] ${x}`), '',
   `**Videos de manos** (\`contenido/videos/\`, de la lista de \`modulos/11-mascota-y-narracion.md\`):`, '', ...[...videos].map((x) => `- [ ] ${x}`), '',
   '## Checklist de prueba', '',
   '- [ ] Fer probó la Unidad 1 en el teclado como alumno y anotó dudas.',

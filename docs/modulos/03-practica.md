@@ -64,7 +64,8 @@
 - **Ajustes:** exigencia (principiante, intermedio, avanzado) y conteo previo (0, 1 o 2 compases) en la pestaña Ajustes.
 - **Código:** `src/practice/session.ts` (tramo, manos, mapa de compases, sugerencia, subida automática; 9 pruebas) y `src/screens/score/useTimedPractice.ts` (reloj, cursor, calificación en vivo). El reloj es el del metrónomo (`src/audio/clock.ts`).
 - **Repeticiones:** la línea de tiempo desenrolla las barras de repetición (`playbackOrder` en `src/score/timeline.ts`) y el cursor de OSMD también las sigue; el visor cuenta el tiempo como suena para que el modo tiempo no se pierda al repetir. En el mapa de compases y en Desde/Hasta cada compás aparece una vez. Las casillas de primera y segunda vez todavía no se leen.
-- **Pendiente:** modo escuchar, calificación de duración y dinámica, colorear las notas en la partitura, y probar todo con el PSR-E383 (en el navegador integrado solo se probó con el teclado de la PC).
+- **Probado con el PSR-E383 (2026-10-31):** modo espera, modo tiempo, herramientas y resultados funcionan con el teclado real.
+- **Pendiente:** modo escuchar, calificación de duración y dinámica y colorear las notas en la partitura.
 
 ## Criterios de aceptación
 - [ ] Tocando con un MIDI grabado perfecto, la precisión es 100 %.

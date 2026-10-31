@@ -9,6 +9,14 @@
   ],
   "pasos": [
     {
+      "tipo": "quiz",
+      "repaso": true,
+      "pregunta": "Un repaso antes de escuchar. ¿Qué intervalo hay entre estas notas?",
+      "opciones": ["Quinta", "Cuarta", "Sexta"],
+      "correcta": 0,
+      "pentagrama": { "clave": "sol", "notas": ["C4/h", "G4/h"] }
+    },
+    {
       "tipo": "explicacion",
       "texto": "Los músicos reconocen los intervalos con el oído. Un truco es recordar canciones. Cumpleaños feliz empieza con una segunda. La marcha de La guerra de las galaxias salta una quinta."
     },

@@ -26,7 +26,7 @@ Para cualquier partitura cargada:
 - Tonalidad: "Está en Sol mayor: todos los Fa se tocan Fa♯."
 - Compás y tempo: "3/4 — se cuenta 1 2 3, como un vals."
 - Rango de notas y posición de mano sugerida.
-- Acordes por compás (tonal.js `Chord.detect` sobre las notas de cada compás/tiempo).
+- Acordes por compás (detector propio sobre las notas de cada compás; ver "Estado").
 - Símbolos encontrados con explicación al hacer clic (ligadura, staccato, matices, repeticiones).
 - Digitación sugerida si no trae: algoritmo simple por posición de 5 dedos; cambio de posición cuando el salto excede la mano.
 - Nivel de dificultad estimado (por rango, velocidad, acordes, alteraciones).
@@ -43,7 +43,7 @@ MusicXML, MIDI y PDF (impresión del render de OSMD).
 - **Editor de corrección (hecho):** `/partituras/mias/:id/editar`, desde "✎ Corregir". Se elige el compás y la nota (por mano) y se cambia: ↑ ↓ un semitono (Mayús = octava), duración (teclas 1–5), "Tocar para reemplazar" (la nota o el acorde que toques en el teclado), agregar después, agregar en un compás vacío, pasar a la otra mano y borrar (Supr). Alargar una nota recorre las siguientes. También se cambian el título y el tempo. Al guardar, la partitura se reescribe solo con notas y ritmos.
 - **PDF (cliente hecho, servidor aparte):** si `VITE_SERVIDOR_URL` está configurada, la tarjeta acepta PDF y abre `/partituras/importar-pdf`: elegir páginas (máximo 10), enviar al servidor, ver el progreso y pasar a la **revisión**, que es el mismo editor con el PDF a la izquierda y los compases de baja confianza (menos de 0.7) marcados en ámbar.
 - **Servidor (código hecho, sin desplegar):** carpeta `servidor/` con FastAPI: `/salud`, `/omr`, `/estado`, `/resultado`, cola de un trabajo a la vez, límite de 20 MB y 10 páginas, borrado a la hora. Llama a Audiveris en modo batch y saca el MusicXML del .mxl. La confianza por compás se estima: un compás cuya duración no cuadra vale 0.4. Tiene un motor de prueba (`OMR_ENGINE=fake`) y 6 pruebas con pytest. El flujo completo (PDF → servidor de prueba → revisión con el compás dudoso en ámbar) se probó en el navegador. Falta construir la imagen de Docker con Audiveris, probar PDFs reales y subirlo a Hugging Face.
-- **Código:** `src/import/` (`model.ts` modelo editable y escritor de MusicXML, `midi.ts`, `mxl.ts`, `explain.ts`, `edit.ts`, `library.ts`, `omr.ts`), `src/screens/editor/` y `src/screens/library/ImportCard.tsx`. 26 pruebas.
+- **Código:** `src/import/` (`model.ts` modelo editable y escritor de MusicXML, `midi.ts`, `mxl.ts`, `explain.ts`, `edit.ts`, `library.ts`, `omr.ts`), `src/screens/editor/` y `src/screens/library/ImportCard.tsx`. 22 pruebas.
 - **Pendiente:** fotos (recorte y enderezado), digitación sugerida, exportar a MIDI y PDF, y probar el OMR con PDFs reales.
 
 ## Criterios de aceptación

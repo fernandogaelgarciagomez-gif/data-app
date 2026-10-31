@@ -51,7 +51,7 @@ Prioridades: **P0** imprescindible para la demo · **P1** muy deseable · **P2**
 | Resolución mínima | 1366×768 |
 | Idioma | Español (México) |
 | Accesibilidad | Colores de calificación con forma además de color; letra mínima 14 px; navegable con teclado de computadora |
-| Privacidad | Progreso y perfiles en la cuenta del usuario (Supabase); PDFs y MP3 solo se procesan, no se guardan en el servidor |
+| Privacidad | Progreso y perfiles en el navegador (IndexedDB); con cuenta, se sincronizan con Supabase (pendiente, `modulos/12-cuentas.md`). PDFs y MP3 solo se procesan, no se guardan en el servidor |
 | Sonido | Sale principalmente por las bocinas del teclado (salida MIDI); laptop como opción |
 | Nomenclatura | Do-Re-Mi por defecto; A-B-C-D (cifrado americano) como opción |
 | Teclado virtual | 61 teclas por defecto; 88 como opción |

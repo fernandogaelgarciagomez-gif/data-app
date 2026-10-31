@@ -135,7 +135,7 @@ Fuentes: Teoría III · Aaron p. 37–42
 | 10.4 Signos de repetición | Barra de repetición, D.C., casillas | Pieza con repeticiones |
 Canciones: Barcarola (Offenbach, 6/8), Sobre las olas (Rosas, vals) y pieza final: Minueto en Fa K. 2 (Mozart). Cultura: qué hace un director de orquesta.
 
-*Borrador:* las canciones son propias hasta verificar las del temario: **Barcarola de Bit** (6/8, dos manos) y **La despedida de Bit**, la pieza final, con matices, staccato y una repetición de los compases 1–4. La dinámica se practica con pasos Pruébalo de fuerza (suave y fuerte); la partitura con matices se toca en modo espera porque la fuerza todavía no se califica dentro de una partitura. Las casillas de primera y segunda vez y el D.C. quedan para después.
+*Borrador:* las canciones son propias hasta verificar las del temario: **Barcarola de Bit** (6/8, dos manos; en 10.1 se practica como ejercicio) y **La despedida de Bit**, la canción de la unidad y pieza final, con matices, staccato y una repetición de los compases 1–4. La dinámica se practica con pasos Pruébalo de fuerza (suave y fuerte); la partitura con matices se toca en modo espera porque la fuerza todavía no se califica dentro de una partitura. Las casillas de primera y segunda vez y el D.C. quedan para después.
 
 ### Unidad extra · Acordes para acompañar canciones
 Lecciones de acordes para tocar y cantar (estilo pop/urbano), justo después de la Unidad 9.

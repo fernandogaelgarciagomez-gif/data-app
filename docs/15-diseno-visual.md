@@ -41,7 +41,7 @@ Contraste: texto principal sobre fondo ≥ 12:1; todos los colores de estado ≥
 - Nota actual con halo cian; notas calificadas con su color de estado + forma.
 - Opción "Papel": partitura con fondo claro para quien lea mejor así.
 
-## Tipografía (Google Fonts, licencia OFL)
+## Tipografía (licencia OFL, instaladas con `@fontsource` para funcionar sin internet)
 | Uso | Fuente | Tamaño |
 |---|---|---|
 | Títulos y logotipo | Space Grotesk 600–700 | 24–40 px |

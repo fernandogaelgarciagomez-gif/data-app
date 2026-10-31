@@ -91,3 +91,7 @@
 | 2026-10-29 | Las repeticiones se desenrollan al calificar; las casillas y el D.C. todavía no | Las barras simples cubren la Unidad 10; lo demás llega con piezas que lo necesiten |
 | 2026-10-29 | La fuerza se califica con pasos Pruébalo, no dentro de una partitura | La calificación de dinámica en partituras es opcional en el módulo de práctica |
 | 2026-10-29 | El guion de revisión se llama `revision/guion-lecciones.md` y cubre todas las unidades | Ya no son solo las Unidades 1 y 2 |
+| 2026-10-31 | La Barcarola de Bit es un `ejercicio` de la lección 10.1; la canción de la Unidad 10 es La despedida de Bit | Mantener la regla de una canción por unidad, en la última lección |
+| 2026-10-31 | Repaso: al menos un paso con `repaso: true` en cada unidad, en lugar de "cada 3 lecciones" | Es lo que ya hacían las lecciones; se agregaron los que faltaban en las Unidades 8 y 9 |
+| 2026-10-31 | Markdown de lecciones y cápsulas con un componente propio (`src/ui/Markdown.tsx`), no react-markdown | Solo se usan títulos, párrafos, negritas y cursivas |
+| 2026-10-31 | `VITE_SERVIDOR_URL` va vacía en `.env.example` | Copiarlo tal cual no debe ofrecer leer PDF sin servidor |

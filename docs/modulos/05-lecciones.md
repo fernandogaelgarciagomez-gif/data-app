@@ -34,7 +34,7 @@ Duración objetivo: 10–15 minutos por lección.
 - La siguiente lección se desbloquea al completar todos los pasos obligatorios.
 - Se puede repetir cualquier lección ya desbloqueada.
 - Botón "Saltar unidad" con prueba de nivel (para quien ya sabe).
-- Repaso: cada 3 lecciones, un paso mezcla conceptos anteriores.
+- Repaso: cada unidad tiene al menos un paso que mezcla conceptos anteriores, marcado con `"repaso": true`.
 - Retroalimentación con texto amable y concreto ("Te adelantaste en el compás 3").
 
 ## Imágenes y animaciones

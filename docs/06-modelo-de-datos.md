@@ -1,6 +1,6 @@
 # 6. Modelo de datos
 
-Lecciones = archivos del proyecto (JSON + MusicXML + Markdown). Datos del usuario = IndexedDB. No hay base de datos en línea en el prototipo.
+Lecciones = archivos del proyecto (JSON + MusicXML + Markdown). Datos del usuario = IndexedDB, por perfil. La copia en línea con Supabase está planeada pero todavía no existe (`modulos/12-cuentas.md`).
 
 ## Contenido
 ```
@@ -70,7 +70,7 @@ Cualquier paso acepta `"repaso": true` para marcar que repasa lecciones anterior
 - En un `pruebalo` que espera `C4`, si el alumno toca otro Do, la app sospecha transposición del teclado (ver `modulos/01-midi.md`).
 
 ## IndexedDB (Dexie)
-Base `data`, versión 1 (`src/progress/db.ts`). Todas las tablas van por perfil.
+Base `data` (`src/progress/db.ts`), versión 2: la versión 1 creó las primeras cinco tablas y la 2 agregó `biblioteca`. Todas las tablas van por perfil.
 
 | Tabla | Clave | Campos |
 |---|---|---|
@@ -98,9 +98,9 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 | Método y ruta | Entrada | Salida |
 |---|---|---|
 | POST /omr | multipart: archivo, paginas | `{ tareaId }` |
-| POST /separar | multipart: audio | `{ tareaId }` |
-| GET /estado/{tareaId} | — | `{ estado: "en_cola"|"procesando"|"listo"|"error", progreso: 0-100 }` |
+| POST /separar *(semana 7)* | multipart: audio | `{ tareaId }` |
+| GET /estado/{tareaId} | — | `{ estado: "en_cola"|"procesando"|"listo"|"error", progreso: 0-100, mensaje? }` |
 | GET /resultado/{tareaId} | — | OMR: JSON `{ musicxml, confianza: number[] }` (confianza por compás, 0–1). Separar: ZIP con WAVs |
-| GET /salud | — | `{ ok: true, audiveris: "x.y", demucs: "x.y" }` |
+| GET /salud | — | `{ ok, audiveris: "x.y", motor: "audiveris" \| "fake" }`; con Demucs se agrega su versión |
 
-Límites: 20 MB por archivo, 1 tarea pesada a la vez, borrar archivos tras 1 hora.
+Límites: 20 MB y 10 páginas por archivo, 1 tarea pesada a la vez, borrar archivos tras 1 hora. Hoy existen `/salud`, `/omr`, `/estado` y `/resultado` (`servidor/README.md`).

@@ -49,7 +49,7 @@
       "minimo": 80
     },
     {
-      "tipo": "cancion",
+      "tipo": "ejercicio",
       "partitura": "barcarola-de-bit.musicxml",
       "tempo": 90,
       "modo": "tiempo",

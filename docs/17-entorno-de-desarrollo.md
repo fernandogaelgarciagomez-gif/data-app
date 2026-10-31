@@ -1,7 +1,7 @@
 # 17. Entorno de desarrollo
 
 ## Equipo
-HP 15, AMD Ryzen, 8 GB RAM, Windows 11. Chrome y Brave actualizados. Yamaha PSR-E383 por cable USB A-B (conexión probada el 2026-10-28; ver `modulos/01-midi.md`).
+HP 15, AMD Ryzen, 8 GB RAM, Windows 11. Chrome y Brave actualizados. Yamaha PSR-E383 por cable USB A-B (conexión probada el 2026-10-28 y la app completa el 2026-10-31; ver `modulos/01-midi.md`).
 
 En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services) y no necesita nada más. La parte de **audio USB** del teclado marca error (código 10) sin el driver de Yamaha ("Yamaha Steinberg USB Driver"); Data no la usa. Solo haría falta para grabar el sonido del teclado en la laptop.
 
@@ -9,7 +9,7 @@ En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services)
 | Repo | Contenido |
 |---|---|
 | `data-app` | Frontend (React + Vite + TS), `/docs` y `/servidor` (FastAPI + Audiveris, Docker). El servidor iba a ser el repositorio `data-servidor`; quedó como carpeta del mismo repositorio |
-| `data-contenido` (opcional) | Lecciones, MusicXML, audios de narración, renders |
+| `data-contenido` | Descartado: el contenido vive en `public/contenido/` de `data-app` (decisión del 2026-10-29) |
 
 ## Herramientas
 Node 24 LTS, pnpm, Git, Docker Desktop, VS Code (ESLint, Prettier, Tailwind IntelliSense), MuseScore 4 (para escribir y revisar MusicXML), Blender 4, Python 3.11, Piper TTS.
@@ -43,12 +43,12 @@ Web MIDI no funciona en el navegador integrado de la app de Claude: para probar 
 |---|---|
 | `VITE_SUPABASE_URL` | Proyecto Supabase |
 | `VITE_SUPABASE_ANON_KEY` | Llave pública de Supabase |
-| `VITE_SERVIDOR_URL` | URL del servidor OMR/Demucs. Va en `.env.local`; si está vacía, la app no ofrece leer PDF |
+| `VITE_SERVIDOR_URL` | URL del servidor OMR/Demucs. Va en `.env.local`; si está vacía, la app no ofrece leer PDF. En `.env.example` va vacía; con el servidor local es `http://localhost:8000` |
 
 ## Despliegue
 - Frontend: Vercel conectado a `data-app` (rama `main` = producción, ramas = previews).
 - Servidor: Hugging Face Space (Docker) con la carpeta `servidor/`; respaldo local con `docker compose`. Los pasos están en `servidor/README.md`.
-- Base de datos: Supabase (migraciones SQL en `data-app/supabase/`).
+- Base de datos: Supabase, cuando exista el proyecto (migraciones SQL en una carpeta `supabase/` que todavía no existe).
 
 ## Convenciones
 - Ramas: `feat/…`, `fix/…`, `contenido/…`.

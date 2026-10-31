@@ -568,14 +568,15 @@
 
 **Objetivos:** Reconocer de oído la segunda, la tercera, la quinta y la octava; Tocar el Vals de las terceras.
 
-1. **Bit:** Los músicos reconocen los intervalos con el oído. Un truco es recordar canciones. Cumpleaños feliz empieza con una segunda. La marcha de La guerra de las galaxias salta una quinta.
-2. **Bit:** Bit va a tocar dos notas, una después de otra. Tú eliges la distancia. Si dudas, pulsa Otra vez. Puedes cantar las notas en voz baja.
-3. **Segunda, tercera, quinta u octava:** la app toca un intervalo y el alumno elige entre 2M, 3M, 5J, 8J; 10 rondas, mínimo 8 aciertos
-4. **Bit:** ¡Buen oído! Ahora la canción de la unidad: el **Vals de las terceras**. La mano derecha toca terceras todo el tiempo y al final una quinta. Cuenta en tres.
-5. **Ejercicio:** `vals-de-las-terceras.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-6. **Canción:** `vals-de-las-terceras.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
-7. **Cápsula:** `capsulas/intervalos-en-canciones.md` (216 palabras)
-8. **Bit:** ¡Terminaste la Unidad 8! Mira detrás de mí: ahora dejo una estela de luz al caminar. En la Unidad 9 vas a tocar tres notas juntas.
+1. **Quiz:** Un repaso antes de escuchar. ¿Qué intervalo hay entre estas notas? _[pentagrama, clave sol: Do4, Sol4]_ → **Quinta** ✓ / Cuarta / Sexta
+2. **Bit:** Los músicos reconocen los intervalos con el oído. Un truco es recordar canciones. Cumpleaños feliz empieza con una segunda. La marcha de La guerra de las galaxias salta una quinta.
+3. **Bit:** Bit va a tocar dos notas, una después de otra. Tú eliges la distancia. Si dudas, pulsa Otra vez. Puedes cantar las notas en voz baja.
+4. **Segunda, tercera, quinta u octava:** la app toca un intervalo y el alumno elige entre 2M, 3M, 5J, 8J; 10 rondas, mínimo 8 aciertos
+5. **Bit:** ¡Buen oído! Ahora la canción de la unidad: el **Vals de las terceras**. La mano derecha toca terceras todo el tiempo y al final una quinta. Cuenta en tres.
+6. **Ejercicio:** `vals-de-las-terceras.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+7. **Canción:** `vals-de-las-terceras.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+8. **Cápsula:** `capsulas/intervalos-en-canciones.md` (216 palabras)
+9. **Bit:** ¡Terminaste la Unidad 8! Mira detrás de mí: ahora dejo una estela de luz al caminar. En la Unidad 9 vas a tocar tres notas juntas.
 
 ## Unidad 9 · Tríadas y acompañamiento
 
@@ -617,7 +618,7 @@
 2. **Bit:** La letra sola es un acorde mayor: C es Do mayor. Si lleva una m minúscula, es menor: Am es La menor. Así, una canción puede decir C, Am, F, G.
 3. **Quiz:** ¿Qué acorde es F? → **Fa mayor** ✓ / Fa menor / Sol mayor
 4. **Quiz:** ¿Qué acorde es Dm? → **Re menor** ✓ / Re mayor / Do menor
-5. **Pruébalo:** Toca el acorde G. → _juntas: Sol, Si, Re_  
+5. **Pruébalo *(repaso)*:** Toca el acorde G. → _juntas: Sol, Si, Re_  
    Pista: G es Sol mayor: Sol, Si y Re.
 6. **Pruébalo:** Toca el acorde Am. → _juntas: La, Do, Mi_  
    Pista: Am es La menor: La, Do y Mi.
@@ -654,7 +655,7 @@
 5. **Ritmo:** `u10-l01-seis-octavos.musicxml` a 90 BPM, con la tecla Do4, mínimo 80 %
 6. **Bit:** Una **barcarola** es la canción de los gondoleros de Venecia. Siempre va en 6/8, como el vaivén de la barca. Toca la Barcarola de Bit a dos manos.
 7. **Ejercicio:** `barcarola-de-bit.musicxml` a 72 BPM, modo espera, mano ambas, mínimo 80 %
-8. **Canción:** `barcarola-de-bit.musicxml` a 90 BPM, modo tiempo, mano ambas, mínimo 80 %
+8. **Ejercicio:** `barcarola-de-bit.musicxml` a 90 BPM, modo tiempo, mano ambas, mínimo 80 %
 9. **Bit:** ¡Ya te meces en seis octavos! En la siguiente lección vas a tocar notas cortas y saltarinas.
 
 ### u10-l02 · Staccato (11 min)
@@ -701,7 +702,7 @@
 
 Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientras falten, la app debe mostrar el texto sin imagen.
 
-**Imágenes SVG** (`contenido/imagenes/`, 69):
+**Imágenes SVG** (`public/contenido/imagenes/`, 69):
 
 - [ ] teclado-blancas-negras.svg
 - [ ] teclado-grupos.svg

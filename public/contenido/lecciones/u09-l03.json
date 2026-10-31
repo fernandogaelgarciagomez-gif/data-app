@@ -31,6 +31,7 @@
     },
     {
       "tipo": "pruebalo",
+      "repaso": true,
       "instruccion": "Toca el acorde G.",
       "acorde": ["G", "B", "D"],
       "pista": "G es Sol mayor: Sol, Si y Re."

@@ -23,9 +23,12 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Hacer los 4 videos de manos: postura, mano curva, posición de Do y legato.
 - [ ] Revisión del maestro de música.
 
+### Documento del proyecto final
+- [x] Actualizar `Proyecto_final_Data.docx` con el avance real (2026-10-31): avance al 31 de octubre, resultados, conclusiones, estado de los objetivos, bibliotecas, metodología y canciones del Anexo A. Faltan los datos del equipo, los logotipos y actualizar la tabla de contenido al abrirlo en Word.
+
 ## Semana 1
-- [ ] Como alumno, conecto mi teclado y la app lo reconoce → indicador verde en < 2 s. *Programado (pantalla "Mi teclado", `/conexion`); falta probarlo con el PSR-E383 en Chrome y medir el tiempo.*
-- [ ] Como alumno, toco una tecla y se ilumina en el teclado virtual con su nombre → < 50 ms. *Programado y probado con ratón y teclado de PC (retraso de entrega < 1 ms); falta medirlo con el teclado real.*
+- [x] Como alumno, conecto mi teclado y la app lo reconoce → indicador verde en < 2 s. *Probado con el PSR-E383 el 2026-10-31: lo reconoce. Falta medir el tiempo exacto.*
+- [x] Como alumno, toco una tecla y se ilumina en el teclado virtual con su nombre → < 50 ms. *Probado con el PSR-E383 el 2026-10-31. Con ratón y teclado de PC el retraso de entrega es < 1 ms; falta medirlo con el teclado real.*
 - [x] Como alumno sin teclado, toco con ratón o teclado de PC. Probado en el navegador el 2026-10-29.
 - [ ] Proyecto base: Vite, TS, Tailwind con tokens de diseño, rutas, despliegue en Vercel. *Hecho todo menos el despliegue: falta crear el repositorio en GitHub y conectarlo a Vercel (cuentas de Fer). `vercel.json` ya está listo.*
 - [x] Contenido: borrador Unidades 1–2 (`public/contenido/`, guion en `revision/guion-lecciones.md`). Falta la prueba de Fer en el teclado.
@@ -33,7 +36,7 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 ## Semana 2
 - [x] Lo que toco aparece en el pentagrama (modo libre). Pestaña "Tocar libre" (`/libre`), gran pentagrama con VexFlow; probado con ratón y teclado de PC el 2026-10-29.
 - [x] Cargar un MusicXML y verlo con cursor. Pestaña "Partituras" (`/partituras`) con las 9 partituras de la Unidad 2; el cursor marca en el teclado la tecla siguiente y puede "avanzar al tocar".
-- [ ] Sonido por el teclado (salida MIDI) y por la laptop. *Programado: salida elegible en Ajustes (Teclado, Laptop o Ambos) y piano Salamander en la laptop, que ya funciona. Falta probar la salida MIDI con el PSR-E383.*
+- [x] Sonido por el teclado (salida MIDI) y por la laptop. Salida elegible en Ajustes (Teclado, Laptop o Ambos) y piano Salamander en la laptop. Salida MIDI probada con el PSR-E383 el 2026-10-31.
 - [x] Pestañas: una por sección de la app (Inicio, Mi teclado, Tocar libre, Partituras, Ajustes) y pestañas internas en "Mi teclado" (pedido de Fer).
 - [x] Contenido: borrador de la Unidad 3 (2026-10-29). Falta que Fer pruebe las Unidades 2 y 3.
 
@@ -42,16 +45,16 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Lectura de MusicXML a la línea de tiempo de notas esperadas (`src/score/timeline.ts`, 6 pruebas).
 - [x] Modo espera en Partituras: tecla roja si te equivocas, aciertos, errores, tiempo y resultado con estrellas. Probado con la Oda a la alegría el 2026-10-29.
 - [x] Contenido: borrador de las Unidades 4 y 5 (2026-10-29). Falta la prueba de Fer.
-- [x] La partitura abierta se ve completa sin bajar: partitura, controles y teclado en una sola pantalla (pedido de Fer, 2026-10-29). Falta ver en Chrome que el desplazamiento suave siga al cursor.
+- [x] La partitura abierta se ve completa sin bajar: partitura, controles y teclado en una sola pantalla (pedido de Fer, 2026-10-29). Probado en Chrome con el PSR-E383 el 2026-10-31.
 
 ## Semana 4
-- [x] Metrónomo suelto con `Tone.Transport`: tempo, tap tempo, compases, subdivisión, acento, volumen (pestaña Herramientas, 2026-10-29). El clic suena por el teclado (canal 10) desde el 2026-10-29. Falta oírlo en el PSR-E383 y medir el desfase de 5 minutos.
-- [x] Modo tiempo con metrónomo y conteo previo (2026-10-29). Probado con el teclado de la PC; falta con el PSR-E383.
+- [x] Metrónomo suelto con `Tone.Transport`: tempo, tap tempo, compases, subdivisión, acento, volumen (pestaña Herramientas, 2026-10-29). El clic suena por el teclado (canal 10) desde el 2026-10-29. Probado en el PSR-E383 el 2026-10-31; falta medir el desfase de 5 minutos.
+- [x] Modo tiempo con metrónomo y conteo previo (2026-10-29). Probado con el PSR-E383 el 2026-10-31.
 - [x] Loop A–B, velocidad, manos separadas, repetir y subida automática (2026-10-29).
 - [x] Resultados con mapa de compases, sugerencia del tramo más débil y mejor intento (2026-10-29). Aparecen encima de la partitura; la pantalla aparte llega con el motor de lecciones.
-- [x] Calibración de latencia en Mi teclado → Latencia (2026-10-29). Probada con toques simulados (60 ms tarde → 52 ms ±2); falta calibrar con el PSR-E383.
+- [x] Calibración de latencia en Mi teclado → Latencia (2026-10-29). Probada con toques simulados (60 ms tarde → 52 ms ±2); calibrada con el PSR-E383 el 2026-10-31.
 - [x] Contenido: borrador de la Unidad 6, con 4 lecciones, 9 partituras y la cápsula "Un minueto con el autor equivocado" (2026-10-29). Falta la prueba de Fer.
-- [ ] **Demo interna:** tocar y calificar una canción con el PSR-E383 en modo tiempo.
+- [x] **Demo interna:** tocar y calificar una canción con el PSR-E383 en modo tiempo. Hecha el 2026-10-31: todo funciona.
 
 ## Semana 5
 - [x] Motor de lecciones con todos los tipos de paso menos `oido` (2026-10-29). Lección 1.1 completada de principio a fin en el navegador y paso de ritmo de la 2.3 aprobado en modo tiempo.

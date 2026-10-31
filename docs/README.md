@@ -1,9 +1,9 @@
 # Data — Documentación del proyecto
 
-> Versión 1.5 · 29 de octubre de 2026 · Autor: Fer
-> **Código:** semanas 1 a 4 del plan programadas y casi toda la 5 (motor de lecciones, ruta, progreso en IndexedDB, logros, Bit 2D, perfiles locales): conexión MIDI, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación, modo espera, metrónomo, modo tiempo con loop, velocidad y manos, resultados por compás y calibración de latencia y 6 (importar MusicXML y MIDI, explicación automática, editor de corrección y servidor de partituras sin desplegar) (avance por semana en `08-plan-de-trabajo.md`). 205 pruebas unitarias más 6 del servidor.
+> Versión 1.6 · 31 de octubre de 2026 · Autor: Fer
+> **Código:** semanas 1 a 6 del plan programadas, menos Supabase (semana 5) y la imagen de Docker del servidor (semana 6): conexión MIDI, teclado virtual, pentagrama en vivo, partituras con cursor, sonido, motor de calificación, modo espera, metrónomo, modo tiempo con loop, velocidad y manos, resultados por compás, calibración de latencia, motor de lecciones, ruta, progreso en IndexedDB, logros, Bit 2D, perfiles locales, importar MusicXML y MIDI, explicación automática, editor de corrección y servidor de partituras sin desplegar (avance por semana en `08-plan-de-trabajo.md`). 205 pruebas unitarias más 6 del servidor. Probado con el PSR-E383 el 2026-10-31: todo funciona.
 > **Contenido:** borrador de las 10 unidades (40 lecciones, 62 partituras) en `../public/contenido/`; guion para probarlas en `../revision/guion-lecciones.md`.
-> **Pendiente:** datos del concurso, licencia, revisión del maestro, prueba con ACMP encendido (`12-preguntas-abiertas.md`) y pruebas con el PSR-E383 de lo programado.
+> **Pendiente:** datos del concurso, licencia, revisión del maestro, prueba con ACMP encendido (`12-preguntas-abiertas.md`), medir con el teclado las metas en números (detección < 2 s, latencia < 50 ms, desfase del metrónomo) y publicar en Vercel.
 
 **Data** es una app web para aprender piano desde cero. Su guía es **Bit**, un oso androide original.
 

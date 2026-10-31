@@ -26,4 +26,4 @@ Regla: la teoría y la música antigua son libres; los textos, ejercicios y edic
 - [ ] Aviso de uso personal en Importar y MP3 a piano.
 
 ## Nota sobre AGPL
-Audiveris es AGPL-3.0: si el servidor se ofrece por internet, hay que publicar su código. Como el proyecto será open source, no es problema.
+Audiveris es AGPL-3.0. El servidor lo usa sin modificarlo, como un programa aparte que se llama por línea de comandos, así que basta con indicar qué versión se usa y dónde está su código (el repositorio de Audiveris); el código de Data no tiene que abrirse por eso. Si algún día se modifica Audiveris y se ofrece por internet, hay que publicar esas modificaciones. La licencia de Data sigue pendiente (`12-preguntas-abiertas.md`).
