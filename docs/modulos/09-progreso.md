@@ -26,7 +26,7 @@ Todo en IndexedDB. Botón "Exportar mi progreso" (archivo JSON) e "Importar prog
 ## Estado (29 de octubre de 2026)
 - **Hecho:** pestaña **Progreso** (`/progreso`) con racha, minutos de la semana (gráfica de 7 días), lecciones, estrellas, Bit con sus mejoras, logros y respaldo (exportar e importar JSON del perfil activo). Inicio muestra la lección que sigue, la racha, los minutos de hoy y el recordatorio si la racha está por romperse; Bit se duerme con 3 días o más sin practicar.
 - **Tiempo de práctica:** cada nota suma la pausa desde la nota anterior si fue de un minuto o menos; se guarda cada 15 s y al ocultar la página.
-- **Logros activos:** Primera nota, Primera canción (un paso `cancion` o una partitura de tipo canción con ≥ 80 %), Manos juntas, Semana musical y Perfecto (100 % en modo tiempo). Oído fino, Compositor e Investigador llegan con sus herramientas. Al ganar uno sale un aviso abajo a la derecha.
+- **Logros activos:** Primera nota, Primera canción (un paso `cancion` o una partitura de tipo canción con ≥ 80 %), Manos juntas, Semana musical Perfecto (100 % en modo tiempo) y Oído fino (20 intervalos seguidos en Herramientas → Oído). Compositor e Investigador llegan con composición y con el OMR desplegado. Al ganar uno sale un aviso abajo a la derecha.
 - **Código:** `src/progress/rules.ts` (racha, candados, estrellas, logros; 12 pruebas), `src/progress/progress.ts` y `src/progress/db.ts` (IndexedDB con Dexie; 8 pruebas con `fake-indexeddb`).
 - **Pendiente:** precisión promedio semanal y "notas difíciles".
 

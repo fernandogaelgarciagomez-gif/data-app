@@ -95,3 +95,9 @@
 | 2026-10-31 | Repaso: al menos un paso con `repaso: true` en cada unidad, en lugar de "cada 3 lecciones" | Es lo que ya hacían las lecciones; se agregaron los que faltaban en las Unidades 8 y 9 |
 | 2026-10-31 | Markdown de lecciones y cápsulas con un componente propio (`src/ui/Markdown.tsx`), no react-markdown | Solo se usan títulos, párrafos, negritas y cursivas |
 | 2026-10-31 | `VITE_SERVIDOR_URL` va vacía en `.env.example` | Copiarlo tal cual no debe ofrecer leer PDF sin servidor |
+| 2026-10-31 | MP3 a piano corre en el navegador con `@spotify/basic-pitch`; el modelo se copia a `public/modelos/` y TensorFlow.js se descarga solo al convertir | Funciona sin servidor y sin subir el audio; la app principal no crece |
+| 2026-10-31 | Sin Demucs, la melodía es la nota más aguda de cada momento de la mezcla, con un aviso al alumno | La separación necesita el servidor, que todavía no está desplegado |
+| 2026-10-31 | Acordes del arreglo: uno de la tonalidad por compás (dos en el nivel completo), elegido por las notas que suenan y el bajo | Son acordes que un principiante puede tocar; uno fuera de la tonalidad casi siempre es un error de escucha |
+| 2026-10-31 | El nivel más bajo de MP3 a piano se llama "Básico", no "Fácil" | La guía de redacción evita decir que algo es fácil |
+| 2026-10-31 | La unidad de acordes es la unidad 11 con `extra: true` y `despuesDe: 9`; sus lecciones son `ua-l01` a `ua-l05` y se muestran como A.1–A.5 | Va después de la Unidad 9 como pide el temario sin bloquear la 10; no cuenta para las mejoras de Bit, que son diez |
+| 2026-10-31 | La tabla de acordes vive en `src/music/chords.ts` y la usan el detector y la explicación automática | Un solo detector para toda la app |

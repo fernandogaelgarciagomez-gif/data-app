@@ -3,7 +3,7 @@
 import { create } from 'zustand';
 import { readStored, writeStored } from '../state/storage';
 import { db, type Attempt, type ImportedScore, type LessonProgress, type PracticeDay, type Profile } from './db';
-import { ACHIEVEMENTS, activityGap, completedUnits, earnedAchievements, localDay, streakDays, type UnitInfo } from './rules';
+import { ACHIEVEMENTS, activityGap, completedUnits, earnedAchievements, localDay, streakDays, type AchievementId, type UnitInfo } from './rules';
 
 const ACTIVE_PROFILE_KEY = 'data.perfil';
 const FLUSH_MS = 15_000;
@@ -196,6 +196,16 @@ export async function checkAchievements(): Promise<void> {
   await db.logros.bulkPut(fresh.map((logroId) => ({ perfilId, logroId, fecha })));
   set((current) => ({ achievements: { ...current.achievements, ...Object.fromEntries(fresh.map((id) => [id, fecha])) } }));
   for (const id of fresh) pushToast(`Logro desbloqueado: ${ACHIEVEMENTS.find((item) => item.id === id)?.titulo ?? id}`);
+}
+
+/** Otorga un logro que no sale de los intentos ni de las lecciones (por ejemplo, "Oído fino" en Herramientas). */
+export async function grantAchievement(id: AchievementId): Promise<void> {
+  const perfilId = get().profileId;
+  if (perfilId === null || id in get().achievements) return;
+  const fecha = Date.now();
+  await db.logros.put({ perfilId, logroId: id, fecha });
+  set((current) => ({ achievements: { ...current.achievements, [id]: fecha } }));
+  pushToast(`Logro desbloqueado: ${ACHIEVEMENTS.find((item) => item.id === id)?.titulo ?? id}`);
 }
 
 // ---------- Tiempo de práctica ----------

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { unitLabel } from '../../lessons/content';
 import { loadLibrary, type ScoreEntry, type ScoreKind } from '../../score/library';
 import { Card } from '../../ui/Card';
 import { ImportCard } from './ImportCard';
@@ -32,7 +33,7 @@ export function LibraryScreen() {
       {units.map((unit) => (
         <section key={unit} aria-labelledby={`unidad-${unit}`}>
           <h2 id={`unidad-${unit}`} className="etiqueta mb-3">
-            Unidad {unit}
+            {unitLabel(unit)}
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {entries!

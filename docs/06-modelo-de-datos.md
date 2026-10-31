@@ -16,9 +16,11 @@ Lecciones = archivos del proyecto (JSON + MusicXML + Markdown). Datos del usuari
 ### unidades.json
 ```json
 [
-  { "id": 2, "titulo": "Pentagrama y clave de Sol", "lecciones": ["u02-l01","u02-l02","u02-l03","u02-l04"], "icono": "pentagrama" }
+  { "id": 2, "titulo": "Pentagrama y clave de Sol", "lecciones": ["u02-l01","u02-l02","u02-l03","u02-l04"], "icono": "pentagrama" },
+  { "id": 11, "titulo": "Acordes para acompañar canciones", "lecciones": ["ua-l01","…","ua-l05"], "icono": "acorde", "extra": true, "despuesDe": 9 }
 ]
 ```
+Una unidad con `"extra": true` es opcional: no bloquea la ruta principal, se abre al completar la unidad `despuesDe` y no cuenta para las mejoras de Bit ni para "Continuar". Sus lecciones llevan el prefijo `ua-` y se muestran como A.1, A.2…
 
 ### Lección
 ```json
@@ -79,7 +81,7 @@ Base `data` (`src/progress/db.ts`), versión 2: la versión 1 creó las primeras
 | intentos | ++id (índices perfilId, [perfilId+partituraId]) | partituraId, leccionId?, fecha, bpm, modo, manos, completa, cancion, precision, estrellas, conteos{ok,tarde,error,omitida,extra}?, compases[]? |
 | logros | [perfilId+logroId] | fecha |
 | sesiones | [perfilId+fecha] | minutos (fecha local AAAA-MM-DD) |
-| biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf), musicxml, tempo, fecha, editada? |
+| biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf, mp3), musicxml, tempo, fecha, editada? |
 
 No se guarda el archivo original (PDF o MIDI): solo el MusicXML. Todavía no existe `grabaciones` (semana 7): `++id`, titulo, fecha, eventos[], bpm, musicxml. El respaldo JSON del perfil incluye la biblioteca.
 
@@ -91,6 +93,7 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 | `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`) |
 | `data.perfil` | id del perfil activo |
 | `data.midi.entrada` | último teclado MIDI elegido |
+| `data.lectura.mejor.{clave}.{nivel}` | récord de Encuentra la nota en Herramientas → Lectura |
 
 `data.practica` (el mejor intento antes de IndexedDB) ya no se usa.
 

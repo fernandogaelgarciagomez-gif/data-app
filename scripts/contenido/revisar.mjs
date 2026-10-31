@@ -35,20 +35,22 @@ const es = (n) => {
 };
 const lista = (a) => a.map(es).join(', ');
 
-const numeros = unidades.map((u) => u.id);
-const titulo = numeros.length === 1 ? `Unidad ${numeros[0]}` : `Unidades ${numeros.slice(0, -1).join(', ')} y ${numeros.at(-1)}`;
+const numeros = unidades.filter((u) => !u.extra).map((u) => u.id);
+const titulo = (numeros.length === 1 ? `Unidad ${numeros[0]}` : `Unidades ${numeros.slice(0, -1).join(', ')} y ${numeros.at(-1)}`) + (unidades.some((u) => u.extra) ? ' y unidad extra' : '');
 const md = [`# Guion de revisión · ${titulo}`, '',
   '> Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado antes de que exista la app y para la revisión del maestro.',
   '> Si cambias algo, cámbialo en el JSON: este archivo se vuelve a generar.', ''];
 
 let total = 0;
-const ids = unidades.flatMap((u) => u.lecciones);
+// La cadena de "desbloquea" va por la ruta principal; cada unidad extra tiene la suya
+const ids = unidades.filter((u) => !u.extra).flatMap((u) => u.lecciones);
 for (const u of unidades) {
-  md.push(`## Unidad ${u.id} · ${u.titulo}`, '');
+  md.push(`## ${u.extra ? `Unidad extra (se abre al terminar la Unidad ${u.despuesDe})` : `Unidad ${u.id}`} · ${u.titulo}`, '');
   for (const lid of u.lecciones) {
     const L = JSON.parse(leer(`lecciones/${lid}.json`));
     if (L.id !== lid) problemas.push(`${lid}: id distinto (${L.id})`);
-    const sig = ids[ids.indexOf(lid) + 1];
+    const cadena = u.extra ? u.lecciones : ids;
+    const sig = cadena[cadena.indexOf(lid) + 1];
     if (sig && L.desbloquea !== sig) problemas.push(`${lid}: desbloquea ${L.desbloquea}, se esperaba ${sig}`);
     total += L.duracionMin;
     md.push(`### ${lid} · ${L.titulo} (${L.duracionMin} min)`, '', `**Objetivos:** ${L.objetivos.join('; ')}.`, '');
@@ -123,5 +125,5 @@ md.push('## Material pendiente', '',
 
 mkdirSync(dirname(salida), { recursive: true });
 writeFileSync(salida, md.join('\n'), 'utf8');
-console.log(`Lecciones: ${ids.length} · minutos totales: ${total} · imágenes: ${imagenes.size} · videos: ${videos.size}`);
+console.log(`Lecciones: ${unidades.flatMap((u) => u.lecciones).length} · minutos totales: ${total} · imágenes: ${imagenes.size} · videos: ${videos.size}`);
 console.log(problemas.length ? `PROBLEMAS (${problemas.length}):\n- ${problemas.join('\n- ')}` : 'Sin problemas.');

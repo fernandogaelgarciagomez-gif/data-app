@@ -3,8 +3,10 @@ import {
   activityGap,
   completedUnits,
   earnedAchievements,
+  isLessonOpen,
   isUnlocked,
   lastDays,
+  lessonAfter,
   lessonStars,
   localDay,
   nextLesson,
@@ -77,6 +79,25 @@ describe('lecciones', () => {
       { id: 2, lecciones: ['c'] },
     ];
     expect(completedUnits(units, new Set(['a', 'b']))).toEqual([1]);
+  });
+
+  it('la unidad extra se abre al completar su unidad previa y no bloquea la ruta principal', () => {
+    const units = [
+      { id: 9, lecciones: ['u9a', 'u9b'] },
+      { id: 10, lecciones: ['u10a'] },
+      { id: 11, lecciones: ['xa', 'xb'], extra: true, despuesDe: 9 },
+    ];
+    expect(isLessonOpen('xa', units, new Set(['u9a']))).toBe(false);
+    expect(isLessonOpen('xa', units, new Set(['u9a', 'u9b']))).toBe(true);
+    expect(isLessonOpen('xb', units, new Set(['u9a', 'u9b']))).toBe(false);
+    expect(isLessonOpen('xb', units, new Set(['u9a', 'u9b', 'xa']))).toBe(true);
+    // La Unidad 10 sigue a la 9 aunque la extra esté sin hacer
+    expect(isLessonOpen('u10a', units, new Set(['u9a', 'u9b']))).toBe(true);
+    expect(lessonAfter('u9b', units)).toBe('u10a');
+    expect(lessonAfter('xa', units)).toBe('xb');
+    expect(lessonAfter('xb', units)).toBeUndefined();
+    // No cuenta para las mejoras de Bit
+    expect(completedUnits(units, new Set(['u9a', 'u9b', 'xa', 'xb']))).toEqual([9]);
   });
 });
 

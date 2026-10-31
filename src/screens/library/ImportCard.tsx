@@ -7,7 +7,7 @@ import { useProgressStore } from '../../progress/progress';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 
-const ORIGIN = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF' } as const;
+const ORIGIN = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF', mp3: 'MP3 a piano' } as const;
 
 /** "Tus partituras": importar MusicXML, MIDI o PDF y la lista de lo importado. */
 export function ImportCard() {

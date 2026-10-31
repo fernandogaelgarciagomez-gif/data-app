@@ -1,7 +1,10 @@
 // Explicación automática de una partitura (docs/modulos/06-importar.md): tonalidad, compás, tempo, rango,
 // posición de la mano, acordes probables, símbolos y dificultad. Sin pantalla, para poder probarla.
+import { detectChord } from '../music/chords';
 import { noteName, type Naming } from '../music/notes';
 import type { ExpectedNote, ParsedScore } from '../score/timeline';
+
+export { detectChord };
 
 export type ScoreInfo = { title: string; composer: string; tempo: number | null; fifths: number; mode: 'major' | 'minor' };
 
@@ -78,39 +81,6 @@ export function handPosition(notes: ExpectedNote[], hand: 'right' | 'left', nami
     return `${who}: ${range}. Cabe en una posición de cinco dedos, con el ${anchor}.`;
   }
   return `${who}: ${range}. No cabe en cinco dedos: la mano tendrá que moverse o pasar el pulgar.`;
-}
-
-const PC_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
-const CHORDS: { suffix: string; intervals: number[] }[] = [
-  { suffix: '7', intervals: [0, 4, 7, 10] },
-  { suffix: 'maj7', intervals: [0, 4, 7, 11] },
-  { suffix: 'm7', intervals: [0, 3, 7, 10] },
-  { suffix: '', intervals: [0, 4, 7] },
-  { suffix: 'm', intervals: [0, 3, 7] },
-  { suffix: 'dim', intervals: [0, 3, 6] },
-  { suffix: 'aug', intervals: [0, 4, 8] },
-];
-
-/**
- * Acorde probable de un grupo de notas, en cifrado americano: el que cubre más notas, prefiriendo el bajo como raíz.
- * null si no hay suficientes notas para decirlo.
- */
-export function detectChord(midis: number[]): string | null {
-  const pcs = [...new Set(midis.map((midi) => midi % 12))];
-  if (pcs.length < 3) return null;
-  const bass = Math.min(...midis) % 12;
-  let best: { name: string; score: number } | null = null;
-  for (const root of pcs) {
-    for (const chord of CHORDS) {
-      const tones = chord.intervals.map((interval) => (root + interval) % 12);
-      if (!tones.every((tone) => pcs.includes(tone)) && !(chord.intervals.length === 3 && tones.filter((tone) => pcs.includes(tone)).length === 3)) continue;
-      const covered = pcs.filter((pc) => tones.includes(pc)).length;
-      const extra = pcs.length - covered;
-      const score = covered * 2 - extra * 2 + (root === bass ? 1 : 0) + chord.intervals.length * 0.1;
-      if (!best || score > best.score) best = { name: `${PC_NAMES[root]}${chord.suffix}`, score };
-    }
-  }
-  return best && best.score >= 5 ? best.name : null;
 }
 
 /** Acorde probable por compás (con las notas de las dos manos). */

@@ -40,7 +40,7 @@ Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `pa
 | Muestras | Salamander Grand Piano | Sonido de piano | CC-BY 3.0 |
 | Teoría | Código propio (`src/music/`, `src/import/explain.ts`) | Nombres de notas, intervalos, detector de acordes (se descartó tonal.js, ver `14-decisiones.md`) | — |
 | MIDI archivos | @tonejs/midi | Leer/escribir .mid | MIT |
-| Audio → notas | @spotify/basic-pitch *(planeado, semana 7)* | Transcripción en navegador | Apache-2.0 |
+| Audio → notas | @spotify/basic-pitch, con TensorFlow.js; el modelo va en `public/modelos/basic-pitch/` | Transcripción en navegador | Apache-2.0 |
 | Base local | Dexie (IndexedDB) | Progreso, biblioteca | Apache-2.0 |
 | Offline | vite-plugin-pwa *(planeado, semana 8)* | Instalable y offline | MIT |
 | Markdown | Código propio (`src/ui/Markdown.tsx`) | Títulos, párrafos, negritas y cursivas de lecciones y cápsulas | — |
@@ -109,8 +109,10 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /lessons       formato y carga del contenido, comparar notas de los pasos   ← semana 5
   /import        MusicXML, .mxl, MIDI, modelo editable, explicación automática,
                  editor, cliente del servidor OMR                              ← semana 6
-  /mp3           Basic Pitch, limpieza, arreglista                            ← semana 7 (no existe todavía)
-  /tools         oído, lectura, acordes, composición                          ← semana 7 (no existe todavía)
+  /mp3           Basic Pitch (transcribe.ts) y arreglista: tempo, tonalidad,
+                 melodía, acordes y tres niveles (arrange.ts)                 ← semana 7
+  /tools         reglas del oído y de la lectura (las pantallas van en
+                 screens/tools); los acordes viven en music/chords.ts         ← semana 7
   /progress      IndexedDB (Dexie), perfiles, intentos, logros, racha, minutos ← semana 5
 /public/contenido   lecciones JSON, MusicXML, cápsulas .md, imágenes
 /scripts/contenido  generar partituras y revisar lecciones (pnpm contenido:*)

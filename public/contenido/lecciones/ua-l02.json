@@ -1,0 +1,63 @@
+{
+  "id": "ua-l02",
+  "unidad": 11,
+  "titulo": "La progresión del reggaetón",
+  "duracionMin": 13,
+  "objetivos": ["Tocar la progresión i–VI–III–VII en La menor", "Saber que las progresiones de acordes no tienen dueño"],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "El reggaetón y el trap usan mucho otra progresión: **Am, F, C y G**. Son los acordes de la lección anterior en otro orden. Empieza en La menor y por eso suena más oscura. En números romanos es **i, VI, III, VII**."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca Am con la izquierda: La, Do y Mi juntos.",
+      "acorde": ["A2", "C3", "E3"],
+      "pista": "El meñique va en el La que está abajo del Do grave."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora F: el pulgar sube de Mi a Fa.",
+      "acorde": ["A2", "C3", "F3"],
+      "pista": "La, Do y Fa juntos."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora C: Sol, Do y Mi juntos. Baja el meñique y el pulgar una tecla.",
+      "acorde": ["G2", "C3", "E3"],
+      "pista": "El dedo 3 se queda en Do."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Y G: Sol, Si y Re juntos.",
+      "acorde": ["G2", "B2", "D3"],
+      "pista": "El meñique se queda en Sol. Los otros dos dedos bajan una tecla."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Estos acordes no tienen dueño: cualquiera los puede usar. Lo que tiene dueño es la melodía y la letra de cada canción. Por eso aquí practicas la progresión con ejercicios propios."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l02-progresion-menor.musicxml",
+      "tempo": 66,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l02-progresion-menor.musicxml",
+      "tempo": 66,
+      "modo": "tiempo",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Muy bien! Ya conoces las dos progresiones que más se oyen hoy. Ahora vas a darles movimiento con la mano izquierda."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "ua-l03"
+}

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { stopNarration } from '../../audio/narration';
-import { lessonNumber, lessonOrder, loadLesson, loadUnits, type Lesson, type Step, type Unit } from '../../lessons/content';
+import { lessonNumber, loadLesson, loadUnits, type Lesson, type Step, type Unit } from '../../lessons/content';
 import type { Hands } from '../../practice/session';
 import { completeLesson, useProgressStore } from '../../progress/progress';
-import { BIT_UPGRADES, completedUnits, isUnlocked, lessonStars } from '../../progress/rules';
+import { BIT_UPGRADES, completedUnits, isLessonOpen, lessonAfter, lessonStars } from '../../progress/rules';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
@@ -45,7 +45,6 @@ export function LessonScreen() {
 
   useEffect(() => stopNarration, []);
 
-  const order = useMemo(() => lessonOrder(units), [units]);
   const completed = useMemo(
     () => new Set(Object.values(progress.lessons).filter((item) => item.completada).map((item) => item.leccionId)),
     [progress.lessons],
@@ -62,7 +61,7 @@ export function LessonScreen() {
       </div>
     );
   }
-  if (!isUnlocked(lesson.id, order, completed)) {
+  if (!isLessonOpen(lesson.id, units, completed)) {
     return (
       <div className="space-y-4">
         <p className="font-titulo text-2xl">Esta lección todavía tiene candado.</p>
@@ -78,7 +77,7 @@ export function LessonScreen() {
   const done = index in results;
   const last = index === lesson.pasos.length - 1;
   const markDone = (result: StepResult = {}) => setResults((current) => (index in current && !result.stars ? current : { ...current, [index]: result }));
-  const nextId = order[order.indexOf(lesson.id) + 1];
+  const nextId = lessonAfter(lesson.id, units);
 
   const finish = async () => {
     const graded = Object.values(results).filter((result) => result.stars !== undefined);

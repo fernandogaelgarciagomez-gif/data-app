@@ -1,7 +1,7 @@
 # 10. Pruebas
 
 ## Estado (29 de octubre de 2026)
-`pnpm test` corre **205 pruebas unitarias** y todas pasan:
+`pnpm test` corre **240 pruebas unitarias** y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -11,23 +11,26 @@
 | `src/music/notes.test.ts` | Nombres de notas, teclas negras, lectura de "C4" / "F#4" / "Bb3" |
 | `src/audio/routing.test.ts` | Por dónde suena cada nota (teclado, laptop o ambos) |
 | `src/score/liveNotes.test.ts` | Pentagrama en vivo: acordes, claves, formato de VexFlow, octavas de OSMD |
-| `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 62 partituras del contenido**, y repeticiones desenrolladas |
+| `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 72 partituras del contenido**, y repeticiones desenrolladas |
 | `src/practice/grader.test.ts` | Motor de calificación: perfecta, ±50/150/300 ms, extras, omitidas, equivocadas, acordes, latencia, otros tempos |
 | `src/practice/latency.test.ts` | Calibración de latencia: emparejar toques con clics, mediana, toques sueltos, rechazos (pocos, dispersos, fuera de rango) |
 | `src/practice/metronome.test.ts` | Metrónomo: límites de tempo, pulsos por compás, compás del MusicXML, tap tempo, nota y fuerza del clic por MIDI |
 | `src/practice/session.test.ts` | Sesión del modo tiempo: tramo de compases, una mano (la otra la toca la app), mapa de compases, tramo más débil, subida automática, compases y fracción de compás del MusicXML |
 | `src/practice/waitMode.test.ts` | Modo espera: aciertos, errores, acordes, resultado |
-| `src/lessons/notes.test.ts` | Pasos Pruébalo (en orden, alguna, todas en 61 teclas, rango, acorde, fuerza, octava equivocada), juego de lectura, rondas de oído y que todas las notas de las 40 lecciones se puedan leer |
+| `src/lessons/notes.test.ts` | Pasos Pruébalo (en orden, alguna, todas en 61 teclas, rango, acorde, fuerza, octava equivocada), juego de lectura, rondas de oído y que todas las notas de las 45 lecciones se puedan leer |
 | `src/progress/rules.test.ts` | Racha (días seguidos, riesgo, cambio de mes), últimos 7 días, tiempo de práctica, candados, estrellas de la lección, unidades completas, logros |
 | `src/progress/progress.test.ts` | IndexedDB con `fake-indexeddb`: primer perfil (sin duplicados al abrir dos veces), intentos y mejor intento, lecciones, logros con aviso, minutos, perfiles separados y borrado, exportar e importar |
 | `src/import/import.test.ts` | Figuras, nombres con sostenidos o bemoles, MusicXML que la app vuelve a leer igual (silencios y ligaduras al cruzar la barra), clave de Fa para una sola mano grave, ida y vuelta de una partitura del contenido, MIDI (cuantizar, manos, acordes, sin batería) y .mxl |
 | `src/import/explain.test.ts` | Título, tempo y armadura; tonalidad, compás y tempo en palabras; acordes en cifrado; posición de la mano; símbolos; dificultad |
 | `src/import/edit.test.ts` | Editor: notas por compás, transponer, alargar y recorrer, reemplazar, borrar, agregar, cambiar de mano; páginas del PDF |
+| `src/music/chords.test.ts` | Detector de acordes: tríadas, séptimas, nombre en español, inversiones, teclas de un acorde, nombres de intervalos |
+| `src/tools/tools.test.ts` | Oído (intervalos, acordes, melodías y su largo) y lectura (teclas blancas del rango, estadísticas por nota) |
+| `src/mp3/arrange.test.ts` | MP3 a piano con una canción inventada: limpieza, tempo, tonalidad, simplificar, melodía, los tres niveles y piano solo |
 | `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |
 
 El servidor tiene sus propias pruebas con pytest (`servidor/tests/test_api.py`, 6 pruebas con el motor de prueba): salud, flujo completo hasta el resultado, rechazo de archivos que no son PDF y de más de 10 páginas, tareas que no existen, páginas y confianza por compás.
 
-Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. Pendientes: detector de acordes, cuantización, integración con grabaciones reales, Playwright y pruebas con personas.
+Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. Pendientes: cuantización del modo libre, integración con grabaciones reales, Playwright y pruebas con personas.
 
 ## Unitarias (Vitest)
 - Conversión MusicXML → notas esperadas (tiempos, manos, acordes).

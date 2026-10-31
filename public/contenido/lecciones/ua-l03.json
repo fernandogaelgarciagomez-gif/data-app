@@ -1,0 +1,72 @@
+{
+  "id": "ua-l03",
+  "unidad": 11,
+  "titulo": "Patrones de mano izquierda",
+  "duracionMin": 15,
+  "objetivos": ["Acompañar con bajo en blancas, en octavas y en arpegio"],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "La mano izquierda no siempre toca el acorde completo. Puede tocar solo la **fundamental**, la nota que le da nombre al acorde. El patrón más tranquilo es el **bajo en blancas**: dos notas por compás."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca una por una las fundamentales de C, G, Am y F.",
+      "esperado": ["C3", "G2", "A2", "F2"],
+      "repaso": true,
+      "pista": "Son Do, Sol, La y Fa. Todas están abajo del Do central."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l03-bajo-fundamental.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Un bajo con más fuerza son las **octavas**. El meñique toca la fundamental y el pulgar la misma nota una octava arriba. Mantén la mano abierta y muévela completa de un acorde al otro."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca una octava de Do: el meñique en Do2 y el pulgar en Do3.",
+      "acorde": ["C2", "C3"],
+      "pista": "De un Do al otro hay ocho teclas blancas, contando los dos."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l03-octavas.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El **arpegio** toca las notas una tras otra. Primero la fundamental, luego la quinta, la octava y otra vez la quinta. Así el acompañamiento fluye como en una balada. Van en corcheas: cuenta uno y dos y."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l03-arpegio.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l03-arpegio.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Tres patrones nuevos! Con ellos la misma progresión suena tranquila, fuerte o suave. En la siguiente lección se suma la mano derecha."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "ua-l04"
+}

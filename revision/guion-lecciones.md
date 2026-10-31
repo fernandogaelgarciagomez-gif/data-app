@@ -1,4 +1,4 @@
-# Guion de revisión · Unidades 1, 2, 3, 4, 5, 6, 7, 8, 9 y 10
+# Guion de revisión · Unidades 1, 2, 3, 4, 5, 6, 7, 8, 9 y 10 y unidad extra
 
 > Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado antes de que exista la app y para la revisión del maestro.
 > Si cambias algo, cámbialo en el JSON: este archivo se vuelve a generar.
@@ -697,6 +697,94 @@
 7. **Canción:** `despedida-de-bit.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
 8. **Cápsula:** `capsulas/director-de-orquesta.md` (233 palabras)
 9. **Bit:** ¡Terminaste las diez unidades! Ahora soy Bit versión diez, completo. Ya lees partituras, tocas con las dos manos y le pones expresión. Sigue tocando todos los días.
+
+## Unidad extra (se abre al terminar la Unidad 9) · Acordes para acompañar canciones
+
+### ua-l01 · Los cuatro acordes del pop (14 min)
+
+**Objetivos:** Tocar C, G, Am y F con la mano izquierda; Encadenar la progresión I–V–vi–IV sin saltos.
+
+1. **Bit:** Esta es la unidad de acordes. Muchas canciones de pop usan los mismos **cuatro acordes**: C, G, Am y F. En números romanos se escriben **I, V, vi y IV**. Con estos cuatro puedes acompañar cientos de canciones.
+2. **Pruébalo:** Con la izquierda, toca C: Do, Mi y Sol juntos, abajo del Do central. → _juntas: Do3, Mi3, Sol3_  
+   Pista: Pon el meñique en el Do que está una octava abajo del Do central.
+3. **Pruébalo:** Ahora G sin saltar: Si, Re y Sol juntos. → _juntas: Si2, Re3, Sol3_  
+   Pista: Desde C, el meñique baja a Si y el dedo 3 baja a Re. El pulgar se queda en Sol.
+4. **Bit:** El tercer acorde es **Am**, La menor. Desde C solo cambia una nota: el pulgar sube de Sol a La. El cuarto es **F**. Desde Am, el dedo 3 sube de Mi a Fa.
+5. **Pruébalo:** Toca Am: Do, Mi y La juntos. → _juntas: Do3, Mi3, La3_  
+   Pista: Es el acorde de C con el pulgar una tecla más arriba.
+6. **Pruébalo:** Toca F: Do, Fa y La juntos. → _juntas: Do3, Fa3, La3_  
+   Pista: Es Am con el dedo 3 una tecla más arriba.
+7. **Bit:** Ahora los cuatro seguidos, uno por compás: C, G, Am y F. Cuenta cuatro tiempos en cada uno. Cambia de acorde moviendo solo los dedos que hacen falta.
+8. **Ejercicio:** `ua-l01-cuatro-acordes.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+9. **Ejercicio:** `ua-l01-cuatro-acordes.musicxml` a 60 BPM, modo tiempo, mano izq, mínimo 80 %
+10. **Bit:** ¡Ya tienes la progresión más famosa del pop! En la siguiente lección suenan estos acordes en otro orden. Su color es más oscuro.
+
+### ua-l02 · La progresión del reggaetón (13 min)
+
+**Objetivos:** Tocar la progresión i–VI–III–VII en La menor; Saber que las progresiones de acordes no tienen dueño.
+
+1. **Bit:** El reggaetón y el trap usan mucho otra progresión: **Am, F, C y G**. Son los acordes de la lección anterior en otro orden. Empieza en La menor y por eso suena más oscura. En números romanos es **i, VI, III, VII**.
+2. **Pruébalo:** Toca Am con la izquierda: La, Do y Mi juntos. → _juntas: La2, Do3, Mi3_  
+   Pista: El meñique va en el La que está abajo del Do grave.
+3. **Pruébalo:** Ahora F: el pulgar sube de Mi a Fa. → _juntas: La2, Do3, Fa3_  
+   Pista: La, Do y Fa juntos.
+4. **Pruébalo:** Ahora C: Sol, Do y Mi juntos. Baja el meñique y el pulgar una tecla. → _juntas: Sol2, Do3, Mi3_  
+   Pista: El dedo 3 se queda en Do.
+5. **Pruébalo:** Y G: Sol, Si y Re juntos. → _juntas: Sol2, Si2, Re3_  
+   Pista: El meñique se queda en Sol. Los otros dos dedos bajan una tecla.
+6. **Bit:** Estos acordes no tienen dueño: cualquiera los puede usar. Lo que tiene dueño es la melodía y la letra de cada canción. Por eso aquí practicas la progresión con ejercicios propios.
+7. **Ejercicio:** `ua-l02-progresion-menor.musicxml` a 66 BPM, modo espera, mano izq, mínimo 80 %
+8. **Ejercicio:** `ua-l02-progresion-menor.musicxml` a 66 BPM, modo tiempo, mano izq, mínimo 80 %
+9. **Bit:** ¡Muy bien! Ya conoces las dos progresiones que más se oyen hoy. Ahora vas a darles movimiento con la mano izquierda.
+
+### ua-l03 · Patrones de mano izquierda (15 min)
+
+**Objetivos:** Acompañar con bajo en blancas, en octavas y en arpegio.
+
+1. **Bit:** La mano izquierda no siempre toca el acorde completo. Puede tocar solo la **fundamental**, la nota que le da nombre al acorde. El patrón más tranquilo es el **bajo en blancas**: dos notas por compás.
+2. **Pruébalo *(repaso)*:** Toca una por una las fundamentales de C, G, Am y F. → _en orden: Do3, Sol2, La2, Fa2_  
+   Pista: Son Do, Sol, La y Fa. Todas están abajo del Do central.
+3. **Ejercicio:** `ua-l03-bajo-fundamental.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+4. **Bit:** Un bajo con más fuerza son las **octavas**. El meñique toca la fundamental y el pulgar la misma nota una octava arriba. Mantén la mano abierta y muévela completa de un acorde al otro.
+5. **Pruébalo:** Toca una octava de Do: el meñique en Do2 y el pulgar en Do3. → _juntas: Do2, Do3_  
+   Pista: De un Do al otro hay ocho teclas blancas, contando los dos.
+6. **Ejercicio:** `ua-l03-octavas.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+7. **Bit:** El **arpegio** toca las notas una tras otra. Primero la fundamental, luego la quinta, la octava y otra vez la quinta. Así el acompañamiento fluye como en una balada. Van en corcheas: cuenta uno y dos y.
+8. **Ejercicio:** `ua-l03-arpegio.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+9. **Ejercicio:** `ua-l03-arpegio.musicxml` a 60 BPM, modo tiempo, mano izq, mínimo 80 %
+10. **Bit:** ¡Tres patrones nuevos! Con ellos la misma progresión suena tranquila, fuerte o suave. En la siguiente lección se suma la mano derecha.
+
+### ua-l04 · Ritmos de acompañamiento (15 min)
+
+**Objetivos:** Acompañar una balada, un reggaetón y una ranchera con los mismos acordes.
+
+1. **Bit:** Con los mismos acordes puedes tocar estilos distintos. Lo que cambia es el **ritmo**. Primero la **balada**. La izquierda toca la fundamental en redonda. La derecha toca el acorde en negras.
+2. **Ejercicio:** `ua-l04-balada.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+3. **Bit:** El reggaetón usa el ritmo **3-3-2**. De ocho corcheas se marcan la primera, la cuarta y la séptima. Cuenta en voz alta: uno dos tres, uno dos tres, uno dos.
+4. **Ritmo:** `ua-l04-tres-tres-dos.musicxml` a 80 BPM, con la tecla Do4, mínimo 80 %
+5. **Ejercicio:** `ua-l04-dembow.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+6. **Ejercicio:** `ua-l04-dembow.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+7. **Bit:** En el corrido y la ranchera se alternan **bajo y acorde**. En un compás de tres, la izquierda toca el bajo en el uno. La derecha toca el acorde en el dos y en el tres.
+8. **Ejercicio:** `ua-l04-ranchera.musicxml` a 90 BPM, modo espera, mano ambas, mínimo 80 %
+9. **Ejercicio:** `ua-l04-ranchera.musicxml` a 90 BPM, modo tiempo, mano ambas, mínimo 80 %
+10. **Bit:** ¡Tres estilos con los mismos acordes! En la última lección vas a leer cifrado arriba de una letra.
+
+### ua-l05 · Leer cifrado de canciones (15 min)
+
+**Objetivos:** Seguir el cifrado escrito arriba de una letra; Tocar Canta con Bit con melodía y acordes.
+
+1. **Bit:** En los cancioneros, los acordes van escritos **arriba de la letra**. Cada cifrado cae justo en la sílaba donde cambias de acorde. No necesitas pentagrama: sigues la letra y cambias cuando llega el cifrado.
+2. **Quiz:** Arriba de la letra dice: C, G, Am, F. ¿Qué acorde tocas después de G? → **Am** ✓ / F / C
+3. **Quiz:** ¿Qué quiere decir la m en Am? → **Que es un acorde menor** ✓ / Que es un acorde mayor / Que se toca con la mano derecha
+4. **Pruébalo:** Lee el cifrado y toca el acorde: F. → _juntas: Fa, La, Do_  
+   Pista: F es Fa mayor: Fa, La y Do.
+5. **Pruébalo:** Ahora toca Am. → _juntas: La, Do, Mi_  
+   Pista: Am es La menor: La, Do y Mi.
+6. **Bit:** Esta es la canción de la unidad: **Canta con Bit**. La izquierda sigue el cifrado C, G, Am y F, uno por compás. La derecha toca la melodía en la posición de Do. Si quieres, canta mientras tocas.
+7. **Ejercicio:** `canta-con-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+8. **Canción:** `canta-con-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+9. **Cápsula:** `capsulas/cuatro-acordes.md` (198 palabras)
+10. **Bit:** ¡Terminaste la unidad de acordes! Con cuatro acordes y un buen ritmo ya puedes acompañar canciones. Para practicar las tuyas, prueba MP3 a piano en Herramientas.
 
 ## Material pendiente
 

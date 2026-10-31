@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { lessonNumber, lessonOrder, loadLesson, loadUnits, type Unit } from '../../lessons/content';
+import { lessonNumber, loadLesson, loadUnits, mainOrder, type Unit } from '../../lessons/content';
 import { useProgressStore } from '../../progress/progress';
 import { completedUnits, localDay, nextLesson, streakAtRisk, streakDays } from '../../progress/rules';
 import { Bit } from '../../ui/Bit';
@@ -26,7 +26,7 @@ export function HomeScreen() {
   const [units, setUnits] = useState<Unit[]>([]);
   const [nextTitle, setNextTitle] = useState<string | null>(null);
 
-  const order = useMemo(() => lessonOrder(units), [units]);
+  const order = useMemo(() => mainOrder(units), [units]);
   const completed = useMemo(
     () => new Set(Object.values(progress.lessons).filter((item) => item.completada).map((item) => item.leccionId)),
     [progress.lessons],

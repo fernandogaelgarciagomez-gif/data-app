@@ -1,0 +1,67 @@
+{
+  "id": "ua-l01",
+  "unidad": 11,
+  "titulo": "Los cuatro acordes del pop",
+  "duracionMin": 14,
+  "objetivos": ["Tocar C, G, Am y F con la mano izquierda", "Encadenar la progresión I–V–vi–IV sin saltos"],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Esta es la unidad de acordes. Muchas canciones de pop usan los mismos **cuatro acordes**: C, G, Am y F. En números romanos se escriben **I, V, vi y IV**. Con estos cuatro puedes acompañar cientos de canciones."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Con la izquierda, toca C: Do, Mi y Sol juntos, abajo del Do central.",
+      "acorde": ["C3", "E3", "G3"],
+      "pista": "Pon el meñique en el Do que está una octava abajo del Do central."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora G sin saltar: Si, Re y Sol juntos.",
+      "acorde": ["B2", "D3", "G3"],
+      "pista": "Desde C, el meñique baja a Si y el dedo 3 baja a Re. El pulgar se queda en Sol."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El tercer acorde es **Am**, La menor. Desde C solo cambia una nota: el pulgar sube de Sol a La. El cuarto es **F**. Desde Am, el dedo 3 sube de Mi a Fa."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca Am: Do, Mi y La juntos.",
+      "acorde": ["C3", "E3", "A3"],
+      "pista": "Es el acorde de C con el pulgar una tecla más arriba."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Toca F: Do, Fa y La juntos.",
+      "acorde": ["C3", "F3", "A3"],
+      "pista": "Es Am con el dedo 3 una tecla más arriba."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Ahora los cuatro seguidos, uno por compás: C, G, Am y F. Cuenta cuatro tiempos en cada uno. Cambia de acorde moviendo solo los dedos que hacen falta."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l01-cuatro-acordes.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l01-cuatro-acordes.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "izq",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Ya tienes la progresión más famosa del pop! En la siguiente lección suenan estos acordes en otro orden. Su color es más oscuro."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "ua-l02"
+}

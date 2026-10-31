@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Accidental, Dot, Formatter, Renderer, Stave, StaveNote, Voice, VoiceMode } from 'vexflow/bravura';
 import type { Staff } from '../lessons/content';
+import { parseNote } from '../music/notes';
 
 const INK = '#ece6ff';
 const HIGHLIGHT = '#42e8ff';
@@ -17,11 +18,23 @@ function toStaveNote(text: string, clef: 'treble' | 'bass', highlight: boolean):
     if (dotted) Dot.buildAndAttach([rest], { all: true });
     return rest;
   }
-  const match = /^([A-G])([#bn]?)(\d)$/.exec(name);
-  if (!match) throw new Error(`Nota inválida: ${text}`);
-  const [, letter, accidental, octave] = match;
-  const note = new StaveNote({ keys: [`${letter.toLowerCase()}${accidental === 'n' ? '' : accidental}/${octave}`], duration, clef, dots: dotted ? 1 : 0 });
-  if (accidental) note.addModifier(new Accidental(accidental), 0);
+  // Acordes con "+": "C4+E4+G4/w"
+  const pitches = name.split('+').map((part) => {
+    const match = /^([A-G])([#bn]?)(\d)$/.exec(part);
+    if (!match) throw new Error(`Nota inválida: ${text}`);
+    return { letter: match[1], accidental: match[2], octave: match[3], midi: parseNote(`${match[1]}${match[2] === 'n' ? '' : match[2]}${match[3]}`) ?? 0 };
+  });
+  // VexFlow ordena las teclas de grave a agudo; así el índice de cada alteración coincide
+  pitches.sort((a, b) => a.midi - b.midi);
+  const note = new StaveNote({
+    keys: pitches.map(({ letter, accidental, octave }) => `${letter.toLowerCase()}${accidental === 'n' ? '' : accidental}/${octave}`),
+    duration,
+    clef,
+    dots: dotted ? 1 : 0,
+  });
+  pitches.forEach(({ accidental }, i) => {
+    if (accidental) note.addModifier(new Accidental(accidental), i);
+  });
   if (dotted) Dot.buildAndAttach([note], { all: true });
   const color = highlight ? HIGHLIGHT : INK;
   note.setStyle({ fillStyle: color, strokeStyle: color });

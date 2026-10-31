@@ -363,17 +363,44 @@ Object.assign(partituras, {
   'despedida-de-bit': { titulo: 'La despedida de Bit', compositor: 'Data', derechos: PROPIA, tempo: 80, dedos: true, repetir: [1, 4],
     derecha: '{mf}E4 G4! G4! E4 | F4 A4@5! A4@5! F4 | E4 D4 C4 D4 | E4/h D4/h | {f}G4 F4 E4 G4 | {dim}F4 E4 D4 F4 | {p}E4 D4 G4 B3@1 | C4/w',
     izquierda: 'C3/w | F3/w | C3/w | G3/w | C3/w | F3/w | G3/w | C3/w' },
+
+  // Unidad extra · Acordes para acompañar canciones (prefijo ua-). Las progresiones no tienen dueño; todo es original.
+  'ua-l01-cuatro-acordes': { titulo: 'Los cuatro acordes del pop', compositor: 'Data', derechos: PROPIA, tempo: 60, clave: 'fa',
+    notas: 'C3+E3+G3/w | B2+D3+G3/w | C3+E3+A3/w | C3+F3+A3/w | C3+E3+G3/w | B2+D3+G3/w | C3+E3+A3/w | C3+F3+A3/w' },
+  'ua-l02-progresion-menor': { titulo: 'Progresión menor', compositor: 'Data', derechos: PROPIA, tempo: 66, clave: 'fa',
+    notas: 'A2+C3+E3/w | A2+C3+F3/w | G2+C3+E3/w | G2+B2+D3/w | A2+C3+E3/w | A2+C3+F3/w | G2+C3+E3/w | G2+B2+D3/w' },
+  'ua-l03-bajo-fundamental': { titulo: 'Bajo en blancas', compositor: 'Data', derechos: PROPIA, tempo: 60, clave: 'fa',
+    notas: 'C3/h C3/h | G2/h G2/h | A2/h A2/h | F2/h F2/h | C3/h C3/h | G2/h G2/h | A2/h A2/h | F2/h F2/h' },
+  'ua-l03-octavas': { titulo: 'Bajo en octavas', compositor: 'Data', derechos: PROPIA, tempo: 60, clave: 'fa',
+    notas: 'C2+C3/h C2+C3/h | G2+G3/h G2+G3/h | A2+A3/h A2+A3/h | F2+F3/h F2+F3/h' },
+  'ua-l03-arpegio': { titulo: 'Arpegio de balada', compositor: 'Data', derechos: PROPIA, tempo: 60, clave: 'fa',
+    notas: 'C3/8 G3/8 C4/8 G3/8 C3/8 G3/8 C4/8 G3/8 | G2/8 D3/8 G3/8 D3/8 G2/8 D3/8 G3/8 D3/8 | A2/8 E3/8 A3/8 E3/8 A2/8 E3/8 A3/8 E3/8 | F2/8 C3/8 F3/8 C3/8 F2/8 C3/8 F3/8 C3/8' },
+  'ua-l04-balada': { titulo: 'Ritmo de balada', compositor: 'Data', derechos: PROPIA, tempo: 60,
+    derecha: 'C4+E4+G4 C4+E4+G4 C4+E4+G4 C4+E4+G4 | B3+D4+G4 B3+D4+G4 B3+D4+G4 B3+D4+G4 | C4+E4+A4 C4+E4+A4 C4+E4+A4 C4+E4+A4 | C4+F4+A4 C4+F4+A4 C4+F4+A4 C4+F4+A4',
+    izquierda: 'C3/w | G2/w | A2/w | F2/w' },
+  'ua-l04-tres-tres-dos': { titulo: 'Tres, tres, dos', compositor: 'Data', derechos: PROPIA, tempo: 80,
+    notas: 'C4/q. C4/q. C4 | C4/q. C4/q. C4 | C4/q. C4/q. C4 | C4/w' },
+  'ua-l04-dembow': { titulo: 'Ritmo 3-3-2', compositor: 'Data', derechos: PROPIA, tempo: 72,
+    derecha: 'A3+C4+E4/q. A3+C4+E4/q. A3+C4+E4 | A3+C4+F4/q. A3+C4+F4/q. A3+C4+F4 | G3+C4+E4/q. G3+C4+E4/q. G3+C4+E4 | G3+B3+D4/q. G3+B3+D4/q. G3+B3+D4',
+    izquierda: 'A2/w | F2/w | C3/w | G2/w' },
+  'ua-l04-ranchera': { titulo: 'Bajo y acorde', compositor: 'Data', derechos: PROPIA, tempo: 90, compas: [3, 4],
+    derecha: 'r C4+E4+G4 C4+E4+G4 | r B3+D4+G4 B3+D4+G4 | r B3+D4+G4 B3+D4+G4 | r C4+E4+G4 C4+E4+G4',
+    izquierda: 'C3 r/h | G2 r/h | G2 r/h | C3 r/h' },
+  'canta-con-bit': { titulo: 'Canta con Bit', compositor: 'Data', derechos: PROPIA, tempo: 72, dedos: true,
+    derecha: 'E4 D4 E4 G4 | G4 F4 D4/h | E4 C4 E4/h | F4 E4 F4/h | E4 D4 E4 G4 | G4 F4 D4/h | C4 E4 G4 E4 | F4 E4 D4/h | C4/w',
+    izquierda: 'C3+E3+G3/w | B2+D3+G3/w | C3+E3+A3/w | C3+F3+A3/w | C3+E3+G3/w | B2+D3+G3/w | C3+E3+A3/w | C3+F3+A3/w | C3+E3+G3/w' },
 });
 
 // Unidad de las canciones que no llevan el prefijo uNN en el nombre del archivo
-const UNIDAD_CANCION = { 'oda-alegria-facil': 2, 'vals-de-bit': 3, martinillo: 4, 'para-elisa-inicio': 5, 'minueto-en-sol': 6, 'son-de-bit': 7, 'vals-de-las-terceras': 8, 'tres-acordes': 9, 'progresion-canon': 9, 'barcarola-de-bit': 10, 'despedida-de-bit': 10 };
+const UNIDAD_CANCION = { 'oda-alegria-facil': 2, 'vals-de-bit': 3, martinillo: 4, 'para-elisa-inicio': 5, 'minueto-en-sol': 6, 'son-de-bit': 7, 'vals-de-las-terceras': 8, 'tres-acordes': 9, 'progresion-canon': 9, 'barcarola-de-bit': 10, 'despedida-de-bit': 10, 'canta-con-bit': 11 };
 
 const indice = [];
 for (const [nombre, def] of Object.entries(partituras)) {
   writeFileSync(join(out, `${nombre}.musicxml`), score(def), 'utf8');
   console.log(`ok ${nombre}.musicxml`);
-  const unidad = Number(/^u(\d\d)/.exec(nombre)?.[1] ?? UNIDAD_CANCION[nombre]);
-  const tipo = def.arreglo || UNIDAD_CANCION[nombre] ? 'cancion' : /ritmo|negras|blancas|redondas|silencios|ligaduras|acentos|^u07-l\d\d-(corcheas|puntillo|sincopa)$|seis-octavos/.test(nombre) ? 'ritmo' : 'ejercicio';
+  // ua- es la unidad extra de acordes, que va como unidad 11
+  const unidad = /^ua-/.test(nombre) ? 11 : Number(/^u(\d\d)/.exec(nombre)?.[1] ?? UNIDAD_CANCION[nombre]);
+  const tipo = def.arreglo || UNIDAD_CANCION[nombre] ? 'cancion' : /ritmo|negras|blancas|redondas|silencios|ligaduras|acentos|^u07-l\d\d-(corcheas|puntillo|sincopa)$|seis-octavos|tres-tres-dos/.test(nombre) ? 'ritmo' : 'ejercicio';
   indice.push({ id: nombre, archivo: `${nombre}.musicxml`, titulo: def.titulo, compositor: def.compositor, unidad, tipo, tempo: def.tempo });
 }
 // La biblioteca de la app lee este índice

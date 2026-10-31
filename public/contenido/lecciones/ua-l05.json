@@ -1,0 +1,67 @@
+{
+  "id": "ua-l05",
+  "unidad": 11,
+  "titulo": "Leer cifrado de canciones",
+  "duracionMin": 15,
+  "objetivos": ["Seguir el cifrado escrito arriba de una letra", "Tocar Canta con Bit con melodía y acordes"],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "En los cancioneros, los acordes van escritos **arriba de la letra**. Cada cifrado cae justo en la sílaba donde cambias de acorde. No necesitas pentagrama: sigues la letra y cambias cuando llega el cifrado."
+    },
+    {
+      "tipo": "quiz",
+      "pregunta": "Arriba de la letra dice: C, G, Am, F. ¿Qué acorde tocas después de G?",
+      "opciones": ["Am", "F", "C"],
+      "correcta": 0
+    },
+    {
+      "tipo": "quiz",
+      "repaso": true,
+      "pregunta": "¿Qué quiere decir la m en Am?",
+      "opciones": ["Que es un acorde menor", "Que es un acorde mayor", "Que se toca con la mano derecha"],
+      "correcta": 0
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Lee el cifrado y toca el acorde: F.",
+      "acorde": ["F", "A", "C"],
+      "pista": "F es Fa mayor: Fa, La y Do."
+    },
+    {
+      "tipo": "pruebalo",
+      "instruccion": "Ahora toca Am.",
+      "acorde": ["A", "C", "E"],
+      "pista": "Am es La menor: La, Do y Mi."
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "Esta es la canción de la unidad: **Canta con Bit**. La izquierda sigue el cifrado C, G, Am y F, uno por compás. La derecha toca la melodía en la posición de Do. Si quieres, canta mientras tocas."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "canta-con-bit.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "cancion",
+      "partitura": "canta-con-bit.musicxml",
+      "tempo": 72,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "capsula",
+      "markdown": "capsulas/cuatro-acordes.md"
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Terminaste la unidad de acordes! Con cuatro acordes y un buen ritmo ya puedes acompañar canciones. Para practicar las tuyas, prueba MP3 a piano en Herramientas."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true }
+}

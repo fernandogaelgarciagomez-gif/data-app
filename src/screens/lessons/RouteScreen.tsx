@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { lessonNumber, lessonOrder, loadLesson, loadUnits, type Lesson, type Unit } from '../../lessons/content';
+import { lessonNumber, lessonOrder, loadLesson, loadUnits, mainOrder, unitLabel, type Lesson, type Unit } from '../../lessons/content';
 import { useProgressStore } from '../../progress/progress';
-import { completedUnits, isUnlocked, nextLesson } from '../../progress/rules';
+import { completedUnits, isLessonOpen, nextLesson, unitComplete } from '../../progress/rules';
 import { ButtonLink } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { Stars } from '../score/ResultsPanel';
@@ -24,7 +24,7 @@ export function RouteScreen() {
       .catch(() => setError(true));
   }, []);
 
-  const order = useMemo(() => (units ? lessonOrder(units) : []), [units]);
+  const order = useMemo(() => (units ? mainOrder(units) : []), [units]);
   const completed = useMemo(
     () => new Set(Object.values(progress.lessons).filter((item) => item.completada).map((item) => item.leccionId)),
     [progress.lessons],
@@ -55,14 +55,19 @@ export function RouteScreen() {
       {units?.map((unit) => (
         <section key={unit.id} aria-labelledby={`unidad-${unit.id}`}>
           <h2 id={`unidad-${unit.id}`} className="mb-3 flex items-center gap-3">
-            <span className="etiqueta">Unidad {unit.id}</span>
+            <span className="etiqueta">{unitLabel(unit.id)}</span>
             <span className="font-titulo text-lg">{unit.titulo}</span>
-            {unitsDone.includes(unit.id) && <span className="font-datos text-xs text-ok">✓ completa</span>}
+            {unitComplete(unit, completed) && <span className="font-datos text-xs text-ok">✓ completa</span>}
           </h2>
+          {unit.extra && unit.despuesDe && (
+            <p className="-mt-1 mb-3 text-sm text-texto-2">
+              Opcional. Se abre al terminar la Unidad {unit.despuesDe} y no bloquea las demás.
+            </p>
+          )}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {unit.lecciones.map((id, i) => {
               const lesson = lessons[id];
-              const open = isUnlocked(id, order, completed);
+              const open = isLessonOpen(id, units, completed);
               const saved = progress.lessons[id];
               const body = (
                 <Card delay={i * 50} className={open ? '' : 'opacity-50'}>
@@ -88,7 +93,6 @@ export function RouteScreen() {
         </section>
       ))}
 
-      {units && units.length < 10 && <p className="text-sm text-texto-2">Las Unidades {units.length + 1} a 10 están en preparación.</p>}
     </div>
   );
 }

@@ -1,3 +1,5 @@
 # gl solo lo usa OpenSheetMusicDisplay para generar imágenes en Node; la app corre en el navegador.
 allowBuilds:
   gl: false
+# core-js (dependencia de TensorFlow.js, que usa Basic Pitch) solo muestra un mensaje al instalarse.
+  core-js: false

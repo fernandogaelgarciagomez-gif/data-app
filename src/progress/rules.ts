@@ -62,14 +62,43 @@ export function lessonStars(stepStars: number[]): number {
   return stepStars.length === 0 ? 3 : Math.min(...stepStars);
 }
 
-export type UnitInfo = { id: number; lecciones: string[] };
+export type UnitInfo = { id: number; lecciones: string[]; extra?: boolean; despuesDe?: number };
 
-/** Unidades con todas sus lecciones completadas. */
+const isComplete = (unit: UnitInfo, completed: Set<string>) => unit.lecciones.length > 0 && unit.lecciones.every((id) => completed.has(id));
+
+/** Unidades de la ruta principal con todas sus lecciones completadas (las extra no cuentan para Bit ni para los logros). */
 export function completedUnits(units: UnitInfo[], completed: Set<string>): number[] {
-  return units.filter((unit) => unit.lecciones.length > 0 && unit.lecciones.every((id) => completed.has(id))).map((unit) => unit.id);
+  return units.filter((unit) => !unit.extra && isComplete(unit, completed)).map((unit) => unit.id);
 }
 
-export type AchievementId = 'primera-nota' | 'primera-cancion' | 'manos-juntas' | 'semana-musical' | 'perfecto';
+/** La unidad (extra o no) tiene todas sus lecciones completadas. */
+export function unitComplete(unit: UnitInfo, completed: Set<string>): boolean {
+  return isComplete(unit, completed);
+}
+
+/**
+ * Una lección está abierta: en la ruta principal, si la anterior está completada; en una unidad extra, si la unidad
+ * `despuesDe` está completa y la lección anterior de la misma unidad también.
+ */
+export function isLessonOpen(lessonId: string, units: UnitInfo[], completed: Set<string>): boolean {
+  const extra = units.find((unit) => unit.extra && unit.lecciones.includes(lessonId));
+  if (!extra) return isUnlocked(lessonId, units.filter((unit) => !unit.extra).flatMap((unit) => unit.lecciones), completed);
+  if (completed.has(lessonId)) return true;
+  const index = extra.lecciones.indexOf(lessonId);
+  if (index > 0) return completed.has(extra.lecciones[index - 1]);
+  const before = units.find((unit) => unit.id === extra.despuesDe);
+  return before ? isComplete(before, completed) : true;
+}
+
+/** La lección que sigue a esta: dentro de su unidad extra, o en la ruta principal. */
+export function lessonAfter(lessonId: string, units: UnitInfo[]): string | undefined {
+  const extra = units.find((unit) => unit.extra && unit.lecciones.includes(lessonId));
+  const order = extra ? extra.lecciones : units.filter((unit) => !unit.extra).flatMap((unit) => unit.lecciones);
+  const index = order.indexOf(lessonId);
+  return index >= 0 ? order[index + 1] : undefined;
+}
+
+export type AchievementId = 'primera-nota' | 'primera-cancion' | 'manos-juntas' | 'semana-musical' | 'perfecto' | 'oido-fino';
 
 export const ACHIEVEMENTS: { id: AchievementId; titulo: string; condicion: string }[] = [
   { id: 'primera-nota', titulo: 'Primera nota', condicion: 'Toca tu primera nota' },
@@ -77,6 +106,7 @@ export const ACHIEVEMENTS: { id: AchievementId; titulo: string; condicion: strin
   { id: 'manos-juntas', titulo: 'Manos juntas', condicion: 'Completa la Unidad 4' },
   { id: 'semana-musical', titulo: 'Semana musical', condicion: 'Practica 7 días seguidos' },
   { id: 'perfecto', titulo: 'Perfecto', condicion: '100 % en cualquier pieza en modo tiempo' },
+  { id: 'oido-fino', titulo: 'Oído fino', condicion: '20 intervalos seguidos correctos en Herramientas → Oído' },
 ];
 
 export type AchievementContext = {

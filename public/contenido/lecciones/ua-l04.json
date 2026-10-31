@@ -1,0 +1,74 @@
+{
+  "id": "ua-l04",
+  "unidad": 11,
+  "titulo": "Ritmos de acompañamiento",
+  "duracionMin": 15,
+  "objetivos": ["Acompañar una balada, un reggaetón y una ranchera con los mismos acordes"],
+  "pasos": [
+    {
+      "tipo": "explicacion",
+      "texto": "Con los mismos acordes puedes tocar estilos distintos. Lo que cambia es el **ritmo**. Primero la **balada**. La izquierda toca la fundamental en redonda. La derecha toca el acorde en negras."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l04-balada.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "El reggaetón usa el ritmo **3-3-2**. De ocho corcheas se marcan la primera, la cuarta y la séptima. Cuenta en voz alta: uno dos tres, uno dos tres, uno dos."
+    },
+    {
+      "tipo": "ritmo",
+      "partitura": "ua-l04-tres-tres-dos.musicxml",
+      "tecla": "C4",
+      "tempo": 80,
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l04-dembow.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l04-dembow.musicxml",
+      "tempo": 72,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "En el corrido y la ranchera se alternan **bajo y acorde**. En un compás de tres, la izquierda toca el bajo en el uno. La derecha toca el acorde en el dos y en el tres."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l04-ranchera.musicxml",
+      "tempo": 90,
+      "modo": "espera",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "ua-l04-ranchera.musicxml",
+      "tempo": 90,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80
+    },
+    {
+      "tipo": "explicacion",
+      "texto": "¡Tres estilos con los mismos acordes! En la última lección vas a leer cifrado arriba de una letra."
+    }
+  ],
+  "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
+  "desbloquea": "ua-l05"
+}

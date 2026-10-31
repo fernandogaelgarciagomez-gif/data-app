@@ -23,7 +23,7 @@
 | 6 | Borrador listo (2026-10-29): 4 lecciones, 9 partituras y la cápsula del Barroco. Pasa la revisión automática de redacción. Falta lo mismo que en las Unidades 1–5 |
 | 7–8 | Borrador listo (2026-10-29): 8 lecciones, 9 partituras y 2 cápsulas (son y huapango; intervalos en canciones). Pasan la revisión automática de redacción. Las canciones del temario se reemplazaron por piezas propias hasta verificar sus melodías (ver abajo) |
 | 9–10 | Borrador listo (2026-10-29): 8 lecciones, 11 partituras y 2 cápsulas (los tres acordes; el director de orquesta). Pasan la revisión automática de redacción. Con esto, las 10 unidades tienen borrador |
-| Extra · Acordes | Por escribir |
+| Extra · Acordes | Borrador listo (2026-10-31): 5 lecciones (A.1–A.5), 10 partituras, la canción Canta con Bit y la cápsula de los cuatro acordes. Es opcional: se abre al terminar la Unidad 9 y no bloquea la 10. Pasa la revisión automática de redacción |
 
 ## Unidades y lecciones
 
@@ -138,7 +138,7 @@ Canciones: Barcarola (Offenbach, 6/8), Sobre las olas (Rosas, vals) y pieza fina
 *Borrador:* las canciones son propias hasta verificar las del temario: **Barcarola de Bit** (6/8, dos manos; en 10.1 se practica como ejercicio) y **La despedida de Bit**, la canción de la unidad y pieza final, con matices, staccato y una repetición de los compases 1–4. La dinámica se practica con pasos Pruébalo de fuerza (suave y fuerte); la partitura con matices se toca en modo espera porque la fuerza todavía no se califica dentro de una partitura. Las casillas de primera y segunda vez y el D.C. quedan para después.
 
 ### Unidad extra · Acordes para acompañar canciones
-Lecciones de acordes para tocar y cantar (estilo pop/urbano), justo después de la Unidad 9.
+Lecciones de acordes para tocar y cantar (estilo pop/urbano). Es opcional: se abre al terminar la Unidad 9 y no bloquea la 10.
 | Lección | Contenido |
 |---|---|
 | A.1 Los 4 acordes del pop | I–V–vi–IV en Do (C–G–Am–F) |

@@ -29,3 +29,10 @@ Función experimental: genera un arreglo aproximado para práctica personal.
 
 ## Sin servidor
 Si el servidor no está disponible: se transcribe la mezcla completa directamente (peor calidad) y se avisa.
+
+## Estado (31 de octubre de 2026)
+- **Hecho, en el navegador:** Herramientas → MP3 a piano (`/herramientas?vista=mp3`). Se sube un MP3, WAV, M4A u OGG (máx. 20 MB y 6 min), se pasa a mono a 22 050 Hz y Basic Pitch lo escucha con TensorFlow.js, que se descarga solo al convertir. El modelo va copiado en `public/modelos/basic-pitch/`.
+- **Arreglo** (`src/mp3/arrange.ts`, 10 pruebas): limpia notas de menos de 80 ms o débiles y une repeticiones; tempo por autocorrelación de los ataques (60–180 BPM) y compás de 3/4 o 4/4; tonalidad con perfiles de Krumhansl y opción de llevarla a Do, Sol o Fa (o La, Mi o Re menor); melodía con la nota más aguda de cada momento, sin encimarse y con los huecos cortos llenados; un acorde de la tonalidad por compás (dos en el nivel completo). Niveles: básico (fundamental en la izquierda), medio (acordes en bloque) y completo (bajo Alberti). Piano solo conserva todas las notas en dos manos. El tempo se puede corregir a mano y el arreglo cambia sin volver a escuchar el audio.
+- Se guarda en Tus partituras (origen `mp3`) y se practica y corrige como cualquier importada.
+- **Probado** con un audio generado en el navegador (Do, Sol, La menor y Fa a 100 BPM): salieron 100 BPM, 4/4, Do mayor y los acordes exactos.
+- **Pendiente:** separación de voz con Demucs (necesita el servidor desplegado; mientras tanto se avisa que se escucha la mezcla completa), probar con canciones reales y con el PSR-E383.

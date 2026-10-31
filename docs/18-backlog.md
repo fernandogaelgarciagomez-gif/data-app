@@ -9,8 +9,8 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Instalar pnpm: 12.16.1, el 2026-10-29.
 
 ### Contenido de las Unidades 1–10
-- [ ] Fer prueba las 40 lecciones en el teclado con `revision/guion-lecciones.md` y anota dudas.
-- [ ] Abrir las 62 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
+- [ ] Fer prueba las 45 lecciones en el teclado con `revision/guion-lecciones.md` y anota dudas.
+- [ ] Abrir las 72 partituras de `public/contenido/partituras/` en MuseScore 4 y revisar que se vean bien.
 - [ ] Ajustar los límites de fuerza (suave ≤ 55, fuerte ≥ 85) con el PSR-E383.
 - [ ] Verificar la melodía de "Los pollitos dicen" y si cabe en Do–Sol; si sí, agregarla a la Unidad 2.
 - [ ] Revisar las decisiones nuevas: canción y cápsula solo al final de cada unidad, y los campos nuevos de lección (`06-modelo-de-datos.md`).
@@ -74,14 +74,15 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Construir la imagen con Audiveris, medir con PDFs reales (≥ 95 % en un PDF de MuseScore) y subirlo a un Hugging Face Space. *Necesita la cuenta de Fer en Hugging Face.*
 - [x] Explicación automática de partituras (2026-10-29).
 - [x] Contenido: borrador de las Unidades 9–10, con 8 lecciones, 11 partituras y 2 cápsulas (2026-10-29). Las 10 unidades ya tienen borrador.
-- [ ] Contenido: unidad extra de acordes (A.1–A.5).
+- [x] Contenido: unidad extra de acordes (A.1–A.5), hecha en la semana 7 (2026-10-31).
 - [x] Staccato, matices y barras de repetición en el generador; repeticiones desenrolladas al calificar (2026-10-29).
 
 ## Semana 7
-- [ ] MP3 a piano (tres niveles).
-- [ ] Detector de acordes, oído, lectura.
-- [ ] Composición y exportar.
-- [ ] Contenido: canciones finales y cápsulas; revisión del maestro.
+- [x] MP3 a piano en el navegador con Basic Pitch, en tres niveles (2026-10-31). Probado con un audio generado: tempo, tonalidad y acordes exactos. Falta probarlo con canciones reales, la separación de voz con Demucs en el servidor y probarlo con el PSR-E383.
+- [x] Detector de acordes con diccionario, oído (intervalos, acordes y melodías, con el logro Oído fino) y lectura a primera vista contrarreloj (2026-10-31). Falta probarlos con el PSR-E383.
+- [ ] Composición y exportar (primer recorte del plan si no da el tiempo).
+- [x] Contenido: unidad extra de acordes con su canción (Canta con Bit) y su cápsula (2026-10-31).
+- [ ] Contenido: canciones del temario por verificar y revisión del maestro.
 
 ## Semana 8
 - [ ] PWA offline y respaldo Docker local.

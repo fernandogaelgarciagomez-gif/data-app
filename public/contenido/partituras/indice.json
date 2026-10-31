@@ -556,5 +556,95 @@
     "unidad": 10,
     "tipo": "cancion",
     "tempo": 80
+  },
+  {
+    "id": "ua-l01-cuatro-acordes",
+    "archivo": "ua-l01-cuatro-acordes.musicxml",
+    "titulo": "Los cuatro acordes del pop",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "ua-l02-progresion-menor",
+    "archivo": "ua-l02-progresion-menor.musicxml",
+    "titulo": "Progresión menor",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "ejercicio",
+    "tempo": 66
+  },
+  {
+    "id": "ua-l03-bajo-fundamental",
+    "archivo": "ua-l03-bajo-fundamental.musicxml",
+    "titulo": "Bajo en blancas",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "ua-l03-octavas",
+    "archivo": "ua-l03-octavas.musicxml",
+    "titulo": "Bajo en octavas",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "ua-l03-arpegio",
+    "archivo": "ua-l03-arpegio.musicxml",
+    "titulo": "Arpegio de balada",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "ua-l04-balada",
+    "archivo": "ua-l04-balada.musicxml",
+    "titulo": "Ritmo de balada",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "ejercicio",
+    "tempo": 60
+  },
+  {
+    "id": "ua-l04-tres-tres-dos",
+    "archivo": "ua-l04-tres-tres-dos.musicxml",
+    "titulo": "Tres, tres, dos",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "ritmo",
+    "tempo": 80
+  },
+  {
+    "id": "ua-l04-dembow",
+    "archivo": "ua-l04-dembow.musicxml",
+    "titulo": "Ritmo 3-3-2",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "ejercicio",
+    "tempo": 72
+  },
+  {
+    "id": "ua-l04-ranchera",
+    "archivo": "ua-l04-ranchera.musicxml",
+    "titulo": "Bajo y acorde",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "ejercicio",
+    "tempo": 90
+  },
+  {
+    "id": "canta-con-bit",
+    "archivo": "canta-con-bit.musicxml",
+    "titulo": "Canta con Bit",
+    "compositor": "Data",
+    "unidad": 11,
+    "tipo": "cancion",
+    "tempo": 72
   }
 ]

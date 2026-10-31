@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { getImported } from '../../import/library';
 import { useProgressStore } from '../../progress/progress';
+import { unitLabel } from '../../lessons/content';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 import { Button } from '../../ui/Button';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ScorePractice } from './ScorePractice';
 
-const ORIGIN_TEXT = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF' } as const;
+const ORIGIN_TEXT = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF', mp3: 'MP3 a piano' } as const;
 
 /** Partitura incluida (`/partituras/:id`) o importada por el alumno (`/partituras/mias/:id`). */
 export function ScoreScreen({ imported = false }: { imported?: boolean }) {
@@ -36,7 +37,7 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
       (entries) => {
         const found = entries.find((item) => item.id === id) ?? null;
         setEntry(found);
-        if (found) setSubtitle(`${found.compositor === 'Data' ? 'Ejercicio original de Data' : found.compositor} · Unidad ${found.unidad} · ${found.tempo} BPM`);
+        if (found) setSubtitle(`${found.compositor === 'Data' ? 'Ejercicio original de Data' : found.compositor} · ${unitLabel(found.unidad)} · ${found.tempo} BPM`);
       },
       () => setEntry(null),
     );

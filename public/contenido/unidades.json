@@ -58,5 +58,13 @@
     "titulo": "Expresión",
     "lecciones": ["u10-l01", "u10-l02", "u10-l03", "u10-l04"],
     "icono": "expresion"
+  },
+  {
+    "id": 11,
+    "titulo": "Acordes para acompañar canciones",
+    "lecciones": ["ua-l01", "ua-l02", "ua-l03", "ua-l04", "ua-l05"],
+    "icono": "acorde",
+    "extra": true,
+    "despuesDe": 9
   }
 ]

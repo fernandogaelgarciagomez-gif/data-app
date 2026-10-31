@@ -45,10 +45,10 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 | Tocar libre | `/libre` | Pentagrama en vivo con lo que tocas (modo libre) |
 | Partituras | `/partituras`, `/partituras/:id`, `/partituras/mias/:id`, `/partituras/mias/:id/editar` y `/partituras/importar-pdf` | Tarjeta "Tus partituras" para importar (arrastrar o elegir) con la lista de lo importado; biblioteca por unidad y visor con cursor. Botón ℹ Explicación en cada partitura y ✎ Corregir en las importadas (editor con la lista de notas por compás y mano). Leer un PDF: páginas, progreso y revisión junto al PDF. Modos espera, tiempo y "solo ver". En modo tiempo, segunda fila de herramientas: velocidad, manos, desde/hasta, repetir, subir sola, metrónomo. Resultados con estrellas y, en modo tiempo, mapa de compases y sugerencia. La partitura abierta cabe completa en la pantalla, sin scroll de página (ver abajo) |
 | Progreso | `/progreso` | Racha, minutos por día de la semana, lecciones, estrellas, Bit, logros y respaldo (exportar e importar) |
-| Herramientas | `/herramientas` | Metrónomo suelto (semana 4), con el sonido del clic por el teclado, la laptop o ambos. Las demás herramientas llegan en la semana 7 |
+| Herramientas | `/herramientas` | Pestañas internas (`?vista=`): Metrónomo (semana 4, con el clic por el teclado, la laptop o ambos), Acordes (detector y diccionario con las teclas iluminadas), Oído (intervalos, acordes y melodías para repetir), Lectura (Encuentra la nota en 60 s, con las notas que más costaron) y MP3 a piano |
 | Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, sonido del clic del metrónomo, exigencia y conteo previo del modo tiempo, latencia guardada con enlace a calibrar, perfiles (crear, editar, usar, borrar), tocar sin teclado |
 
-Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), y Resultados como pantalla aparte (por ahora aparecen encima de la partitura). El selector de perfil sale al abrir la app si hay más de un perfil. Herramientas existe solo con el metrónomo. La calibración de latencia está en Mi teclado → Latencia.
+Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), y Resultados como pantalla aparte (por ahora aparecen encima de la partitura). El selector de perfil sale al abrir la app si hay más de un perfil. En Herramientas falta composición. La calibración de latencia está en Mi teclado → Latencia.
 
 ## Pantalla de práctica (de arriba abajo)
 1. Barra: ← volver, título, BPM, modo, ▶/⏸, reiniciar.
