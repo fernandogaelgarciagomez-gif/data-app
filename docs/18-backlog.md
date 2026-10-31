@@ -82,7 +82,7 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Detector de acordes con diccionario, oído (intervalos, acordes y melodías, con el logro Oído fino) y lectura a primera vista contrarreloj (2026-10-31). Falta probarlos con el PSR-E383.
 - [x] Metrónomo en su propia pestaña con 8 sonidos, acentos por pulso, 5/4 y 12/8, semicorcheas, subida automática, compases mudos y temporizador (pedido de Fer, 2026-10-31). Falta oír los sonidos por el PSR-E383.
 - [x] Tu pulso en el metrónomo: cada nota tocada se califica como a tiempo, adelantada o atrasada, con resumen (pedido de Fer, 2026-10-31). Probado con el teclado de la computadora; falta con el PSR-E383.
-- [ ] Composición y exportar (primer recorte del plan si no da el tiempo).
+- [x] Composición y exportar (2026-10-31): pestaña Componer en Herramientas (grabar con metrónomo, escuchar, guardar en Mis composiciones y corregir en el editor) y exportar a MusicXML, MIDI y PDF desde Componer y desde Tus partituras; logro Compositor. Probado en el navegador con el teclado de la computadora; falta probarlo con el PSR-E383.
 - [x] Contenido: unidad extra de acordes con su canción (Canta con Bit) y su cápsula (2026-10-31).
 - [ ] Contenido: canciones del temario por verificar y revisión del maestro.
 

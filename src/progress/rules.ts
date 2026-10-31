@@ -98,7 +98,7 @@ export function lessonAfter(lessonId: string, units: UnitInfo[]): string | undef
   return index >= 0 ? order[index + 1] : undefined;
 }
 
-export type AchievementId = 'primera-nota' | 'primera-cancion' | 'manos-juntas' | 'semana-musical' | 'perfecto' | 'oido-fino';
+export type AchievementId = 'primera-nota' | 'primera-cancion' | 'manos-juntas' | 'semana-musical' | 'perfecto' | 'oido-fino' | 'compositor';
 
 export const ACHIEVEMENTS: { id: AchievementId; titulo: string; condicion: string }[] = [
   { id: 'primera-nota', titulo: 'Primera nota', condicion: 'Toca tu primera nota' },
@@ -107,6 +107,7 @@ export const ACHIEVEMENTS: { id: AchievementId; titulo: string; condicion: strin
   { id: 'semana-musical', titulo: 'Semana musical', condicion: 'Practica 7 días seguidos' },
   { id: 'perfecto', titulo: 'Perfecto', condicion: '100 % en cualquier pieza en modo tiempo' },
   { id: 'oido-fino', titulo: 'Oído fino', condicion: '20 intervalos seguidos correctos en Herramientas → Oído' },
+  { id: 'compositor', titulo: 'Compositor', condicion: 'Exporta una composición propia' },
 ];
 
 export type AchievementContext = {

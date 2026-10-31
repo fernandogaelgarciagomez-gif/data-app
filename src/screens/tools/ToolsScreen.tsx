@@ -7,8 +7,9 @@ const ChordTool = lazy(() => import('./ChordTool').then((m) => ({ default: m.Cho
 const EarTool = lazy(() => import('./EarTool').then((m) => ({ default: m.EarTool })));
 const ReadingTool = lazy(() => import('./ReadingTool').then((m) => ({ default: m.ReadingTool })));
 const Mp3Tool = lazy(() => import('./Mp3Tool').then((m) => ({ default: m.Mp3Tool })));
+const ComposeTool = lazy(() => import('./ComposeTool').then((m) => ({ default: m.ComposeTool })));
 
-const VIEWS = ['acordes', 'oido', 'lectura', 'mp3'] as const;
+const VIEWS = ['acordes', 'oido', 'lectura', 'componer', 'mp3'] as const;
 type View = (typeof VIEWS)[number];
 
 export function ToolsScreen() {
@@ -20,7 +21,7 @@ export function ToolsScreen() {
       <header>
         <p className="etiqueta mb-2">Utilidades</p>
         <h1 className="texto-neon font-titulo text-4xl font-bold">Herramientas</h1>
-        <p className="mt-1 text-texto-2">Detector de acordes, entrenamiento de oído, lectura a primera vista y MP3 a piano. El metrónomo tiene su propia pestaña.</p>
+        <p className="mt-1 text-texto-2">Detector de acordes, entrenamiento de oído, lectura a primera vista, composición y MP3 a piano. El metrónomo tiene su propia pestaña.</p>
       </header>
 
       <Tabs
@@ -31,6 +32,7 @@ export function ToolsScreen() {
           { id: 'acordes', label: 'Acordes' },
           { id: 'oido', label: 'Oído' },
           { id: 'lectura', label: 'Lectura' },
+          { id: 'componer', label: 'Componer' },
           { id: 'mp3', label: 'MP3 a piano' },
         ]}
       >
@@ -39,6 +41,7 @@ export function ToolsScreen() {
             {view === 'acordes' && <ChordTool />}
             {view === 'oido' && <EarTool />}
             {view === 'lectura' && <ReadingTool />}
+            {view === 'componer' && <ComposeTool />}
             {view === 'mp3' && <Mp3Tool />}
           </Suspense>
         </div>

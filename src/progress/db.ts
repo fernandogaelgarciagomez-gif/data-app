@@ -38,13 +38,13 @@ export type Attempt = {
 
 export type EarnedAchievement = { perfilId: number; logroId: string; fecha: number };
 
-/** Partitura importada por el alumno; se guarda como MusicXML (formato interno único). */
+/** Partitura importada o compuesta por el alumno; se guarda como MusicXML (formato interno único). */
 export type ImportedScore = {
   id?: number;
   perfilId: number;
   titulo: string;
   autor: string;
-  origen: 'musicxml' | 'midi' | 'pdf' | 'mp3';
+  origen: 'musicxml' | 'midi' | 'pdf' | 'mp3' | 'composicion';
   musicxml: string;
   tempo: number;
   fecha: number;

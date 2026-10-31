@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { getImported } from '../../import/library';
-import { useProgressStore } from '../../progress/progress';
+import { grantAchievement, useProgressStore } from '../../progress/progress';
 import { unitLabel } from '../../lessons/content';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 import { Button } from '../../ui/Button';
 import { ExplanationPanel } from './ExplanationPanel';
+import { ExportButtons } from './ExportButtons';
 import { ScorePractice } from './ScorePractice';
 
-const ORIGIN_TEXT = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF', mp3: 'MP3 a piano' } as const;
+const ORIGIN_TEXT = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF', mp3: 'MP3 a piano', composicion: '' } as const;
 
 /** Partitura incluida (`/partituras/:id`) o importada por el alumno (`/partituras/mias/:id`). */
 export function ScoreScreen({ imported = false }: { imported?: boolean }) {
@@ -17,17 +18,21 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
   const [entry, setEntry] = useState<ScoreEntry | null | undefined>(undefined);
   const [subtitle, setSubtitle] = useState('');
   const [explaining, setExplaining] = useState(false);
+  const [composition, setComposition] = useState(false);
 
   useEffect(() => {
     setEntry(undefined);
     setExplaining(false);
+    setComposition(false);
     if (imported) {
       if (profileId === null) return;
       getImported(Number(id)).then(
         (score) => {
           if (!score) return setEntry(null);
+          setComposition(score.origen === 'composicion');
           setEntry({ id: `mia-${score.id}`, archivo: '', titulo: score.titulo, compositor: score.autor, unidad: 0, tipo: 'ejercicio', tempo: score.tempo, xml: score.musicxml });
-          setSubtitle(`Importada de ${ORIGIN_TEXT[score.origen]}${score.autor ? ` · ${score.autor}` : ''}${score.editada ? ' · corregida' : ''} · ${score.tempo} BPM`);
+          const origin = score.origen === 'composicion' ? 'Tu composición' : `Importada de ${ORIGIN_TEXT[score.origen]}`;
+          setSubtitle(`${origin}${score.autor ? ` · ${score.autor}` : ''}${score.editada ? ' · corregida' : ''} · ${score.tempo} BPM`);
         },
         () => setEntry(null),
       );
@@ -71,6 +76,23 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
             <Button variant="secondary" className="px-3! py-1.5!" onClick={() => setExplaining(!explaining)} aria-pressed={explaining}>
               ℹ Explicación
             </Button>
+            {imported && entry.xml && (
+              <details className="relative">
+                <summary className="inline-flex cursor-pointer list-none items-center rounded-md border border-linea bg-superficie/60 px-3 py-1.5 text-sm hover:border-primario hover:text-primario">
+                  ⇩ Exportar
+                </summary>
+                <div className="tarjeta absolute right-0 z-20 mt-2 w-80">
+                  <div className="tarjeta-cuerpo p-4">
+                    <ExportButtons
+                      xml={entry.xml}
+                      title={entry.titulo}
+                      composer={entry.compositor}
+                      onExport={composition ? () => void grantAchievement('compositor') : undefined}
+                    />
+                  </div>
+                </div>
+              </details>
+            )}
             {imported && (
               <Link
                 to={`/partituras/mias/${id}/editar`}

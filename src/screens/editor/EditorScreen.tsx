@@ -53,6 +53,8 @@ export function EditorScreen() {
   const [listening, setListening] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
+  // Las composiciones nacen sin matices ni letra: no hace falta el aviso de lo que se pierde al guardar
+  const [composition, setComposition] = useState(false);
   const latest = useRef({ model, selection, listening });
   latest.current = { model, selection, listening };
 
@@ -60,6 +62,7 @@ export function EditorScreen() {
     if (profileId === null) return;
     getImported(Number(id)).then((score) => {
       if (!score) return setMissing(true);
+      setComposition(score.origen === 'composicion');
       const info = scoreInfo(score.musicxml);
       setModel(modelFromParsed(parseScore(score.musicxml), { title: score.titulo, composer: score.autor, tempo: score.tempo, fifths: info.fifths }));
     }, () => setMissing(true));
@@ -181,9 +184,11 @@ export function EditorScreen() {
           {saving ? 'Guardando…' : 'Guardar'}
         </Button>
       </header>
-      <p className="text-xs text-texto-2">
-        Al guardar, la partitura se vuelve a escribir solo con notas y ritmos: se pierden ligaduras de expresión, matices y letra.
-      </p>
+      {!composition && (
+        <p className="text-xs text-texto-2">
+          Al guardar, la partitura se vuelve a escribir solo con notas y ritmos: se pierden ligaduras de expresión, matices y letra.
+        </p>
+      )}
 
       <div className={`grid min-h-0 flex-1 gap-3 ${review.pdfUrl ? 'lg:grid-cols-2' : ''}`}>
         {review.pdfUrl && (

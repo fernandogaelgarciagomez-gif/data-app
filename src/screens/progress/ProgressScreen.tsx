@@ -119,7 +119,7 @@ export function ProgressScreen() {
             );
           })}
         </div>
-        <p className="mt-3 text-xs text-texto-2">Compositor e Investigador llegan con composición y con la lectura de PDF.</p>
+        <p className="mt-3 text-xs text-texto-2">Investigador llega con la lectura de PDF.</p>
       </Card>
 
       <Card title="Respaldo" delay={160}>

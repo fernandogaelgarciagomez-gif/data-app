@@ -49,7 +49,7 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 | Herramientas | `/herramientas` | Pestañas internas (`?vista=`): Acordes (detector y diccionario con las teclas iluminadas), Oído (intervalos, acordes y melodías para repetir), Lectura (Encuentra la nota en 60 s, con las notas que más costaron) y MP3 a piano |
 | Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, sonido del clic del metrónomo, exigencia y conteo previo del modo tiempo, latencia guardada con enlace a calibrar, perfiles (crear, editar, usar, borrar), tocar sin teclado |
 
-Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), y Resultados como pantalla aparte (por ahora aparecen encima de la partitura). El selector de perfil sale al abrir la app si hay más de un perfil. En Herramientas falta composición. La calibración de latencia está en Mi teclado → Latencia.
+Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), y Resultados como pantalla aparte (por ahora aparecen encima de la partitura). El selector de perfil sale al abrir la app si hay más de un perfil. La calibración de latencia está en Mi teclado → Latencia.
 
 ## Pantalla de práctica (de arriba abajo)
 1. Barra: ← volver, título, BPM, modo, ▶/⏸, reiniciar.

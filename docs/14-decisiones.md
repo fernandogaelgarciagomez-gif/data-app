@@ -107,3 +107,8 @@
 | 2026-10-31 | Se suman 5/4 y 12/8 a los compases; 12/8 marca cuatro negras con puntillo y la práctica lo trata como compuesto | Aparecen en piezas reales y el lector de MusicXML ya los reconoce |
 | 2026-10-31 | Tu pulso compara cada nota con el punto más cercano de la rejilla (pulso o subdivisión), con las ventanas de la exigencia y la latencia calibrada; no hay partitura | Es práctica libre de pulso: lo que importa es cuándo tocas, no qué nota |
 | 2026-10-31 | La pantalla recibe cada pulso cuando el clic sale por las bocinas (con la latencia de salida), no cuando el audio lo agenda | Si no, las luces se adelantan al sonido y tocar con la luz se califica como atrasado |
+| 2026-10-31 | Componer es una pestaña de Herramientas que graba con metrónomo y escribe la partitura al detener; para arreglar notas sueltas se usa el editor de corrección | Reutiliza el modelo editable, el generador de MusicXML y el editor que ya existían |
+| 2026-10-31 | Las composiciones se guardan en la misma tabla `biblioteca` con origen `composicion` y se muestran aparte como "Mis composiciones" | No hace falta otra versión de la base de datos y se practican y exportan igual que lo importado |
+| 2026-10-31 | Al componer, una nota soltada antes de la siguiente se alarga si el hueco es menor que el 40 % del espacio entre ataques | Al tocar legato casi siempre se suelta la tecla un poco antes; sin esto la partitura se llena de silencios cortos |
+| 2026-10-31 | PDF con el diálogo de impresión del navegador ("Guardar como PDF"), con la partitura dibujada por OSMD en tinta negra | No agrega otra biblioteca y el resultado es vectorial |
+| 2026-10-31 | La armadura del MIDI exportado se escribe a mano | @tonejs/midi 2.0.28 la codifica mal (suma 7 en lugar de restarlo) |

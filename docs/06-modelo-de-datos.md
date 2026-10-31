@@ -81,7 +81,7 @@ Base `data` (`src/progress/db.ts`), versión 2: la versión 1 creó las primeras
 | intentos | ++id (índices perfilId, [perfilId+partituraId]) | partituraId, leccionId?, fecha, bpm, modo, manos, completa, cancion, precision, estrellas, conteos{ok,tarde,error,omitida,extra}?, compases[]? |
 | logros | [perfilId+logroId] | fecha |
 | sesiones | [perfilId+fecha] | minutos (fecha local AAAA-MM-DD) |
-| biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf, mp3), musicxml, tempo, fecha, editada? |
+| biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf, mp3, composicion), musicxml, tempo, fecha, editada? |
 
 No se guarda el archivo original (PDF o MIDI): solo el MusicXML. Todavía no existe `grabaciones` (semana 7): `++id`, titulo, fecha, eventos[], bpm, musicxml. El respaldo JSON del perfil incluye la biblioteca.
 

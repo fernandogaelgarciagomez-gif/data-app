@@ -24,7 +24,7 @@ Cuentas y perfiles entraban en la semana 5. Se hicieron los perfiles locales; Su
 | 4 | ✅ Metrónomo (pestaña Herramientas), modo tiempo con conteo previo, loop A–B, velocidad, manos, resultados con mapa de compases y calibración de latencia. Extra: la partitura abierta cabe en la pantalla. **Demo interna** con el PSR-E383 el 2026-10-31: todo funciona | ✅ Borrador Unidad 6 |
 | 5 | ✅ Motor de lecciones con todos los pasos (menos oído), ruta con candados y estrellas, progreso en IndexedDB, racha, minutos, logros, Bit 2D que evoluciona, perfiles locales y narración con la voz del navegador. Extra: paso de oído y notas dobles en las partituras. Falta: Supabase (necesita el proyecto de Fer) y audios de Piper | ✅ Borrador Unidades 7–8 (canciones propias hasta verificar las del temario) |
 | 6 | ✅ Importar MusicXML, .mxl y MIDI; explicación automática; editor de corrección; cliente del OMR para PDF; servidor OMR (código y pruebas, sin desplegar). Extra: staccato, matices y repeticiones en el generador y en la calificación. Falta: imagen de Docker con Audiveris y PDFs reales | ✅ Borrador Unidades 9–10 (canciones propias hasta verificar). Falta la unidad extra de acordes |
-| 7 | ✅ Pestaña Herramientas con pestañas internas: detector de acordes con diccionario, entrenamiento de oído (intervalos, acordes y melodías, con el logro Oído fino), lectura a primera vista contrarreloj y MP3 a piano en el navegador con Basic Pitch (tres niveles, tempo, tonalidad y acordes). Extra: el metrónomo pasó a su propia pestaña con 8 sonidos, acentos por pulso, 5/4 y 12/8, subida automática, compases mudos y temporizador. Falta: composición y exportar, separación de voz con Demucs y probar todo con el PSR-E383 | ✅ Borrador de la unidad extra de acordes (A.1–A.5, 10 partituras y 1 cápsula). Siguen pendientes las canciones del temario por verificar |
+| 7 | ✅ Pestaña Herramientas con pestañas internas: detector de acordes con diccionario, entrenamiento de oído (intervalos, acordes y melodías, con el logro Oído fino), lectura a primera vista contrarreloj, MP3 a piano en el navegador con Basic Pitch (tres niveles, tempo, tonalidad y acordes) y composición con exportar a MusicXML, MIDI y PDF. Extra: el metrónomo pasó a su propia pestaña con 8 sonidos, acentos por pulso, 5/4 y 12/8, subida automática, compases mudos y temporizador. Falta: separación de voz con Demucs y probar todo con el PSR-E383 | ✅ Borrador de la unidad extra de acordes (A.1–A.5, 10 partituras y 1 cápsula). Siguen pendientes las canciones del temario por verificar |
 
 En todas las unidades falta la prueba de Fer en el teclado y la revisión del maestro (`18-backlog.md`).
 
@@ -34,7 +34,7 @@ Fer dedica 3–4 h diarias (≈ 21–28 h/semana). El plan necesita ~20 h/semana
 Rutina diaria sugerida: 2.5–3 h de código + 30–60 min como alumno (probar las lecciones nuevas en el teclado).
 
 ## Recortes si no da el tiempo (en orden)
-1. Composición y exportar.
+1. ~~Composición y exportar.~~ Hecha el 2026-10-31.
 2. Lectura a primera vista.
 3. MP3 a piano → solo "piano solo" o instrumentales.
 4. OMR de fotos (dejar solo PDF digital).

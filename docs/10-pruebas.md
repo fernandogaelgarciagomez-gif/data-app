@@ -1,7 +1,7 @@
 # 10. Pruebas
 
 ## Estado (29 de octubre de 2026)
-`pnpm test` corre **251 pruebas unitarias** y todas pasan:
+`pnpm test` corre **264 pruebas unitarias** y todas pasan (31 de octubre de 2026):
 
 | Archivo | Qué prueba |
 |---|---|
@@ -26,6 +26,7 @@
 | `src/import/edit.test.ts` | Editor: notas por compás, transponer, alargar y recorrer, reemplazar, borrar, agregar, cambiar de mano; páginas del PDF |
 | `src/music/chords.test.ts` | Detector de acordes: tríadas, séptimas, nombre en español, inversiones, teclas de un acorde, nombres de intervalos |
 | `src/tools/tools.test.ts` | Oído (intervalos, acordes, melodías y su largo) y lectura (teclas blancas del rango, estadísticas por nota) |
+| `src/compose/compose.test.ts` | Componer: de milisegundos a negras con conteo y latencia, legato por mano, cuantizar a la figura más corta, acordes, compases vacíos del principio, armadura; exportar a MIDI y volverlo a leer igual, del MusicXML al modelo y nombres de archivo válidos |
 | `src/mp3/arrange.test.ts` | MP3 a piano con una canción inventada: limpieza, tempo, tonalidad, simplificar, melodía, los tres niveles y piano solo |
 | `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |
 
