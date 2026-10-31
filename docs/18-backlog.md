@@ -89,7 +89,9 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 ## Semana 8
 - [x] PWA offline (2026-10-31): service worker con vite-plugin-pwa, toda la app y el contenido guardados, muestras del piano en caché, aviso de versión nueva, tarjeta Ajustes → Sin internet e íconos nuevos con el logotipo actual. Probado con `pnpm preview` y el servidor apagado.
 - [x] Respaldo Docker local (2026-10-31): `Dockerfile` de la app con nginx y `docker-compose.yml` en la raíz con la app y el servidor. *Sin probar: Docker Desktop no arrancó el 2026-10-31; falta construir las imágenes (`docker compose build`) y la del servidor con Audiveris.*
-- [ ] Bit 3D y videos de manos.
+- [x] Bit 3D (2026-10-31): hecho con three.js en el código, con las 10 mejoras, animaciones y respaldo 2D.
+- [x] Bit en toda la app (2026-10-31): explica junto al texto con la voz, celebra o da ánimo en los resultados, estrena la mejora al completar una unidad, mini Bit que reacciona mientras tocas (lecciones y partituras) y baila en Tocar libre; interruptor en Ajustes → Bit. *Falta probarlo con el PSR-E383.*
+- [ ] Videos de manos.
 - [ ] Pulido visual sci-fi.
 - [ ] Pruebas con 3–5 principiantes; corregir.
 - [ ] Video, póster y guion de demo.

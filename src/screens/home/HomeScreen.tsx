@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { lessonNumber, loadLesson, loadUnits, mainOrder, type Unit } from '../../lessons/content';
 import { useProgressStore } from '../../progress/progress';
 import { completedUnits, localDay, nextLesson, streakAtRisk, streakDays } from '../../progress/rules';
-import { Bit } from '../../ui/Bit';
+import { Bit3D } from '../../ui/Bit3D';
 import { ButtonLink } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 
@@ -81,7 +81,7 @@ export function HomeScreen() {
             </div>
           </div>
         </div>
-        <Bit level={level} mood={sleeping ? 'sleep' : 'normal'} />
+        <Bit3D level={level} mood={sleeping ? 'sleep' : 'normal'} />
       </section>
 
       <section className="grid gap-5 sm:grid-cols-3" aria-label="Hoy">

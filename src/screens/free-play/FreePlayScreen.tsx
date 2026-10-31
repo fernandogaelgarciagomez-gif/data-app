@@ -7,6 +7,7 @@ import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
+import { MiniBit } from '../../ui/MiniBit';
 
 export function FreePlayScreen() {
   const [chords, setChords] = useState<Chord[]>([]);
@@ -28,9 +29,13 @@ export function FreePlayScreen() {
           <h1 className="texto-neon font-titulo text-4xl font-bold">Tocar libre</h1>
           <p className="mt-1 text-texto-2">Toca lo que quieras: cada nota aparece en el pentagrama al instante.</p>
         </div>
-        <Button variant="secondary" onClick={() => setChords([])} disabled={chords.length === 0}>
-          Borrar pentagrama
-        </Button>
+        <div className="flex items-end gap-4">
+          <Button variant="secondary" onClick={() => setChords([])} disabled={chords.length === 0}>
+            Borrar pentagrama
+          </Button>
+          {/* Aquí no hay calificación: Bit baila con lo que tocas */}
+          <MiniBit view="full" dance size="size-28" className="-my-4" />
+        </div>
       </header>
 
       <Card title="Pentagrama en vivo">

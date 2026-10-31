@@ -7,9 +7,11 @@ import { completeLesson, useProgressStore } from '../../progress/progress';
 import { BIT_UPGRADES, completedUnits, isLessonOpen, lessonAfter, lessonStars } from '../../progress/rules';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 import { useSettingsStore } from '../../state/settingsStore';
+import { Bit3D } from '../../ui/Bit3D';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
-import { Stars } from '../score/ResultsPanel';
+import { MiniBit } from '../../ui/MiniBit';
+import { resultIntro, Stars } from '../score/ResultsPanel';
 import { ScorePractice } from '../score/ScorePractice';
 import { CapsuleStep, EarStep, ExplanationStep, PruebaloStep, QuizStep, ReadingStep } from './Steps';
 
@@ -20,6 +22,19 @@ const isScoreStep = (step: Step): step is Extract<Step, { tipo: 'ejercicio' | 'c
 
 type StepResult = { stars?: number; precision?: number };
 
+type Finished = { stars: number; precision: number; upgrade?: string; unit?: number; levelBefore: number; levelAfter: number };
+
+/** Bit al terminar la lección. Si completaste una unidad, estrena su mejora a media vuelta. */
+function FinishedBit({ finished }: { finished: Finished }) {
+  const [level, setLevel] = useState(finished.levelBefore);
+  useEffect(() => {
+    if (finished.levelAfter === finished.levelBefore) return;
+    const timer = window.setTimeout(() => setLevel(finished.levelAfter), 500);
+    return () => window.clearTimeout(timer);
+  }, [finished]);
+  return <Bit3D level={level} intro={finished.upgrade ? 'upgrade' : resultIntro(finished.stars, finished.precision)} className="mx-auto -my-4 size-56" />;
+}
+
 export function LessonScreen() {
   const { id = '' } = useParams();
   const navigate = useNavigate();
@@ -28,7 +43,7 @@ export function LessonScreen() {
   const [library, setLibrary] = useState<ScoreEntry[]>([]);
   const [index, setIndex] = useState(0);
   const [results, setResults] = useState<Record<number, StepResult>>({});
-  const [finished, setFinished] = useState<{ stars: number; upgrade?: string } | null>(null);
+  const [finished, setFinished] = useState<Finished | null>(null);
   const progress = useProgressStore();
   const narration = useSettingsStore((state) => state.narration);
   const setNarration = useSettingsStore((state) => state.setNarration);
@@ -87,7 +102,14 @@ export function LessonScreen() {
     await completeLesson(lesson.id, stars, precision);
     const unitsAfter = completedUnits(units, new Set([...completed, lesson.id]));
     const newUnit = unitsAfter.find((unit) => !unitsBefore.includes(unit));
-    setFinished({ stars, upgrade: newUnit ? BIT_UPGRADES[newUnit - 1] : undefined });
+    setFinished({
+      stars,
+      precision,
+      upgrade: newUnit ? BIT_UPGRADES[newUnit - 1] : undefined,
+      unit: newUnit,
+      levelBefore: unitsBefore.length,
+      levelAfter: unitsAfter.length,
+    });
   };
 
   const header = (
@@ -136,12 +158,13 @@ export function LessonScreen() {
       <div className="flex min-h-0 flex-1 items-center justify-center">
         <section className="tarjeta w-full max-w-xl text-center">
           <div className="tarjeta-cuerpo space-y-5 p-8">
+            <FinishedBit finished={finished} />
             <p className="etiqueta">Lección {lessonNumber(lesson.id)} completada</p>
             <h1 className="texto-neon font-titulo text-3xl font-bold">¡Terminaste {lesson.titulo}!</h1>
             <Stars count={finished.stars} />
             {finished.upgrade && (
-              <p className="text-acento">
-                ¡Completaste la unidad! Bit consiguió una mejora: <strong>{finished.upgrade}</strong>.
+              <p className="animate-entrar text-acento [animation-delay:1.2s] [animation-fill-mode:both]">
+                ¡Completaste la Unidad {finished.unit}! Bit estrenó una mejora: <strong>{finished.upgrade}</strong>.
               </p>
             )}
             <div className="flex flex-wrap justify-center gap-3">
@@ -219,6 +242,8 @@ export function LessonScreen() {
       {header}
       <section className="tarjeta min-h-0 flex-1">
         <div className="tarjeta-cuerpo overflow-y-auto">
+          {/* En las explicaciones ya está Bit grande junto al texto */}
+          {step.tipo !== 'explicacion' && <MiniBit size="size-20" className="absolute right-6 top-3 z-10" />}
           <div key={index} className="mx-auto max-w-2xl animate-entrar px-6 py-8">
             {step.tipo === 'explicacion' && <ExplanationStep step={step} done={done} onComplete={markDone} />}
             {step.tipo === 'pruebalo' && <PruebaloStep step={step} done={done} onComplete={markDone} />}

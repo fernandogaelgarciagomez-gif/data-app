@@ -44,7 +44,7 @@ Todo en IndexedDB. Botón "Exportar mi progreso" (archivo JSON) e "Importar prog
 | 9 | Teclado flotante propio |
 | 10 | "Bit v10": versión completa |
 
-En el prototipo, las mejoras de las Unidades 1–8 ya se ven en el boceto 2D de Bit (`src/ui/Bit.tsx`); las de 9 y 10 esperan el diseño final.
+Las 10 mejoras se ven en Bit 3D (`src/ui/Bit3D.tsx`, 2026-10-31). Al completar una unidad, la pantalla de fin de lección muestra a Bit estrenando la mejora. El boceto 2D (`src/ui/Bit.tsx`), que queda de respaldo sin WebGL, solo tiene las de las Unidades 1–8.
 
 ## Notificaciones
 Solo dentro de la app (sin correos ni push en el prototipo): recordatorio suave en Inicio si la racha está por romperse.

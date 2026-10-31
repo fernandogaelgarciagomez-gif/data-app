@@ -29,7 +29,27 @@
 - Es la "voz de Bit". Subtítulos siempre visibles; botón para silenciar o repetir.
 - El texto narrado es el mismo de la explicación (una sola fuente).
 - **Estado (2026-10-29):** las lecciones ya narran con `speechSynthesis` (`src/audio/narration.ts`): voz en español de México, Estados Unidos o latinoamericano si el sistema la tiene, a 0.95 de velocidad, sin leer los asteriscos del formato. Botón "🔊 Escuchar" en cada explicación y "🔊 Voz de Bit" para apagarla (se guarda en los ajustes). Los audios de Piper siguen pendientes; no se descargó el programa ni las voces.
-- **Bit 2D (2026-10-29):** `src/ui/Bit.tsx` dibuja el boceto con las mejoras por unidad y el estado "duerme" (visor apagado y zzz). Lo usan Inicio y Progreso.
+- **Bit 2D (2026-10-29):** `src/ui/Bit.tsx` dibuja el boceto con las mejoras por unidad y el estado "duerme" (visor apagado y zzz). Ahora es el respaldo del 3D.
+- **Bit 3D (2026-10-31):** `src/ui/Bit3D.tsx` lo muestra en Inicio y Progreso. Está armado con figuras de three.js en el código (`src/ui/bit3d/scene.ts`), sin modelo de Blender: cuerpo de placas, orejas de oso, hocico, visor curvo con ojos de luz cian, audífonos, antena e insignia ♯.
+  - Tiene las 10 mejoras (`src/ui/bit3d/parts.ts`), también la 9 (teclado flotante de una octava que se ilumina con lo que tocas) y la 10 (aro de luz rosa y placas con borde rosa).
+  - Animaciones: flota y respira, mira hacia el puntero, parpadea, saluda al abrir la pantalla y al hacerle clic, asiente con cada nota que tocas (y laten sus luces), y celebra con dos saltos, los brazos arriba, ojos felices (desde la Unidad 2) y la antena verde.
+  - Dormido: cabeza abajo, visor apagado y zzz; una nota lo despierta y celebra.
+  - three.js se descarga aparte (141 KB comprimido) y solo se dibuja cuando Bit se ve en pantalla. Mientras carga, o si el navegador no tiene WebGL, se ve el Bit 2D. Con "reducir movimiento" en el sistema no flota ni se balancea.
+  - Pendiente: hoja de personaje y modelo final en Blender si se quiere más detalle.
+- **Bit en toda la app (2026-10-31).** Regla: grande antes y después de tocar; chico mientras tocas, para no tapar la partitura ni el teclado.
+  | Dónde | Cómo aparece | Qué hace |
+  |---|---|---|
+  | Explicaciones de las lecciones | Grande, a la izquierda del texto | **Explica:** mientras habla su voz, mueve la boca, parpadea la antena y señala el texto |
+  | Resultados de partituras y pasos con partitura | Junto al resultado | **Celebra** con 3 estrellas, **Ánimo** (brazo arriba, cabeza de lado, antena ámbar) con menos de 60 %, saluda en los demás casos |
+  | Fin de lección | Grande, arriba | Lo mismo; si completaste una unidad, **estrena la mejora**: da una vuelta, a media vuelta aparece la mejora, un anillo de luz se expande y celebra |
+  | Pruébalo, preguntas, lectura y oído | Mini Bit (cabeza y hombros) en la esquina de la tarjeta | **Escucha:** antena y ojos verdes al acertar, ámbar al fallar (ladea la cabeza; nunca regaña) |
+  | Partituras (espera y tiempo) | Mini Bit al final de la barra de controles | Igual: asiente con cada nota y reacciona a cada acierto o error |
+  | Tocar libre | Bit completo y chico junto al título | Baila: un saltito por nota y un brazo arriba, alternando |
+  | Metrónomo | No aparece | Esa pestaña ya tiene luces de pulso |
+  - Las pantallas avisan con `bitReact()` (`src/ui/bit3d/reactions.ts`) y cada Bit en pantalla reacciona; la voz avisa cuándo habla (`src/audio/narration.ts`).
+  - Aunque Bit todavía no tenga la antena con luz (Unidad 1), la antena y los ojos se prenden un momento para avisar si acertaste.
+  - Mini Bit (`src/ui/MiniBit.tsx`): 64–80 px, dibujado a 30 cuadros por segundo, oculto en pantallas angostas. Un clic lo esconde y deja la luz de su antena para volver a mostrarlo; también en **Ajustes → Bit**, junto con la voz de Bit.
+  - La calificación usa la hora de cada mensaje MIDI, así que dibujar a Bit no cambia los resultados.
 
 ## 3D
 | Pieza | Herramienta | Prioridad |

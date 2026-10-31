@@ -44,6 +44,8 @@ type SettingsState = {
   latencyMs: number;
   /** Bit lee en voz alta las explicaciones de las lecciones. */
   narration: boolean;
+  /** Mini Bit en la esquina mientras tocas (lecciones, partituras y tocar libre). */
+  miniBit: boolean;
   setNaming: (naming: Naming) => void;
   setKeyboardSize: (size: KeyboardSize) => void;
   setShowKeyLabels: (show: boolean) => void;
@@ -54,6 +56,7 @@ type SettingsState = {
   setCountInBars: (bars: number) => void;
   setLatencyMs: (ms: number) => void;
   setNarration: (on: boolean) => void;
+  setMiniBit: (on: boolean) => void;
 };
 
 export const useSettingsStore = create<SettingsState>()(
@@ -82,6 +85,7 @@ export const useSettingsStore = create<SettingsState>()(
       countInBars: 1,
       latencyMs: 0,
       narration: true,
+      miniBit: true,
       setNaming: (naming) => set({ naming }),
       setKeyboardSize: (keyboardSize) => set({ keyboardSize }),
       setShowKeyLabels: (showKeyLabels) => set({ showKeyLabels }),
@@ -92,6 +96,7 @@ export const useSettingsStore = create<SettingsState>()(
       setCountInBars: (countInBars) => set({ countInBars }),
       setLatencyMs: (latencyMs) => set({ latencyMs }),
       setNarration: (narration) => set({ narration }),
+      setMiniBit: (miniBit) => set({ miniBit }),
     }),
     {
       name: 'data.ajustes',

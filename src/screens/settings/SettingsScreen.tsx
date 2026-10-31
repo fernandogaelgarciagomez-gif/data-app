@@ -164,6 +164,33 @@ export function SettingsScreen() {
           </p>
         </Card>
 
+        <Card title="Bit" delay={140}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Toggle
+              label="Voz de Bit"
+              value={settings.narration ? 'si' : 'no'}
+              options={[
+                { value: 'si', text: 'Encendida' },
+                { value: 'no', text: 'Apagada' },
+              ]}
+              onChange={(value) => settings.setNarration(value === 'si')}
+            />
+            <Toggle
+              label="Bit mientras tocas"
+              value={settings.miniBit ? 'si' : 'no'}
+              options={[
+                { value: 'si', text: 'Visible' },
+                { value: 'no', text: 'Escondido' },
+              ]}
+              onChange={(value) => settings.setMiniBit(value === 'si')}
+            />
+          </div>
+          <p className="mt-3 text-sm text-texto-2">
+            Mientras tocas, Bit va chico en una esquina: su antena se pone verde cuando aciertas y ámbar cuando fallas. Dale clic para
+            esconderlo; queda la luz de su antena para volver a mostrarlo.
+          </p>
+        </Card>
+
         <ProfilesCard />
 
         <Card title="Tocar sin teclado" delay={160} className="lg:col-span-2">

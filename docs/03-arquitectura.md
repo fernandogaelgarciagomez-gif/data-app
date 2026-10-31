@@ -54,7 +54,7 @@ Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `pa
 | Hosting frontend | Vercel | Publicar la app | Servicio, plan gratuito |
 | Hosting servidor pesado | Hugging Face Spaces (Docker, CPU gratuita) | OMR y Demucs | Servicio, plan gratuito |
 | Voz | Piper TTS (pre-generado) *(planeado; mientras tanto `speechSynthesis`)* | Narración masculina en español | MIT |
-| 3D en la app | Three.js / React Three Fiber *(planeado, semana 8)* | Teclado 3D y vistas de manos | MIT |
+| 3D en la app | three.js 0.187 (sin React Three Fiber) | Bit 3D; después, teclado 3D | MIT |
 | 3D videos | Blender *(planeado)* | Animaciones de manos renderizadas | GPL (herramienta) |
 
 **Licencia del proyecto:** repositorio privado por ahora (sin licencia = todos los derechos reservados). Se elige licencia antes de publicarlo. **[PENDIENTE]**

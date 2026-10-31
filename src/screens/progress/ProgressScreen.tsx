@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadUnits, type Unit } from '../../lessons/content';
 import { exportProgress, importProgress, useProgressStore } from '../../progress/progress';
 import { ACHIEVEMENTS, BIT_UPGRADES, completedUnits, lastDays, localDay, streakDays } from '../../progress/rules';
-import { Bit } from '../../ui/Bit';
+import { Bit3D } from '../../ui/Bit3D';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 
@@ -95,7 +95,7 @@ export function ProgressScreen() {
         </Card>
 
         <Card title="Bit" delay={80}>
-          <Bit level={unitsDone.length} className="size-56" />
+          <Bit3D level={unitsDone.length} className="mx-auto size-56" />
           <p className="mt-2 text-center text-sm text-texto-2">
             {unitsDone.length === 0
               ? 'Completa la Unidad 1 para darle a Bit su primera mejora: antena con luz.'

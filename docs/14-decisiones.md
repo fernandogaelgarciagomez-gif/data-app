@@ -117,3 +117,5 @@
 | 2026-10-31 | Se guardan para sin internet también las lecciones, las partituras, las cápsulas y el modelo de MP3 a piano (5.9 MB en total) | Todo lo que la app ofrece debe abrir sin red; es poco para una laptop |
 | 2026-10-31 | Ícono nuevo con el rombo y el punto del logotipo de la barra, en morado y rosa | El de 3 teclas cian era de la versión 1 del diseño |
 | 2026-10-31 | Respaldo local con un `docker-compose.yml` en la raíz que levanta la app (nginx, puerto 8080) y el servidor (8000); el de `servidor/` sigue para el servidor solo | Un solo comando el día de la demo |
+| 2026-10-31 | Bit 3D armado con figuras de three.js en el código, sin Blender ni React Three Fiber; el 2D queda de respaldo | Se puede programar y ajustar sin un modelo hecho a mano, pesa menos y no depende de que la librería de React soporte React 19 |
+| 2026-10-31 | Bit grande antes y después de tocar (explicaciones, resultados, fin de lección) y mini Bit en una orilla mientras tocas, que se esconde con un clic o en Ajustes; no aparece en el Metrónomo | La atención al tocar va en la partitura y las teclas; Bit acompaña sin tapar nada y el alumno decide si lo quiere ver |

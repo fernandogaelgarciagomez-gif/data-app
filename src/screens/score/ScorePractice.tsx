@@ -14,6 +14,8 @@ import { BeatLights } from '../../ui/BeatLights';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Toggle } from '../../ui/Toggle';
+import { bitReact } from '../../ui/bit3d/reactions';
+import { MiniBit } from '../../ui/MiniBit';
 import { ResultsPanel, type Stat } from './ResultsPanel';
 import { useTimedPractice, type PracticeOutcome } from './useTimedPractice';
 
@@ -126,6 +128,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
   const [pendingStart, setPendingStart] = useState(false);
   const viewer = useRef<ScoreViewerHandle>(null);
   const naming = useSettingsStore((state) => state.naming);
+  const miniBit = useSettingsStore((state) => state.miniBit);
 
   const flashWrong = (midi: number) => {
     setWrongKey(midi);
@@ -235,6 +238,8 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
         setWait(step.state);
         if (step.wrong) flashWrong(event.midi);
         if (step.advance) viewer.current?.next();
+        if (step.wrong) bitReact('miss');
+        else if (step.advance) bitReact('good');
       }),
     [],
   );
@@ -292,6 +297,16 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
   }
 
   const live = timed.live?.counts;
+
+  // Bit reacciona en el modo tiempo: verde al tocar a tiempo, ámbar al equivocarte o tocar de más
+  const lastCounts = useRef(live);
+  useEffect(() => {
+    const before = lastCounts.current;
+    lastCounts.current = live;
+    if (!live || !before) return;
+    if (live.wrong + live.extra > before.wrong + before.extra) bitReact('miss');
+    else if (live.onTime > before.onTime) bitReact('good');
+  }, [live]);
   const passedText = lessonMode ? `Necesitas ${minimo} % para seguir.` : undefined;
 
   let results: ReactNode = null;
@@ -348,7 +363,10 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
       {header}
 
       <section className="tarjeta">
-        <div className="tarjeta-cuerpo space-y-3 px-4 py-3">
+        {/* El mini Bit va fijo en la esquina con su espacio apartado: si fuera parte de la fila, un aviso largo
+            lo mandaría a otra línea y toda la pantalla brincaría */}
+        <div className={`tarjeta-cuerpo space-y-3 px-4 py-3 ${miniBit ? 'sm:pr-24' : 'sm:pr-12'}`}>
+          <MiniBit className="absolute right-4 top-3" />
           <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
             {lockedMode ? (
               <div>
@@ -438,7 +456,8 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
               </>
             )}
 
-            <p className="ml-auto min-h-6 font-datos text-sm" aria-live="polite">
+            {/* Ancho base fijo: el texto se acomoda adentro y la fila no cambia según lo largo del aviso */}
+            <p className="min-h-6 flex-[1_1_8rem] text-right font-datos text-sm" aria-live="polite">
               {hint}
             </p>
           </div>

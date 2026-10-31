@@ -25,8 +25,11 @@ import { StaticStaff } from '../../score/StaticStaff';
 import { vexKey } from '../../score/liveNotes';
 import { useKeysStore } from '../../state/keysStore';
 import { useSettingsStore } from '../../state/settingsStore';
+import { Bit3D } from '../../ui/Bit3D';
+import { bitReact } from '../../ui/bit3d/reactions';
 import { Button } from '../../ui/Button';
 import { Markdown } from '../../ui/Markdown';
+import { useBitLevel } from '../../ui/useBitLevel';
 
 type StepProps<T extends Step['tipo']> = { step: Extract<Step, { tipo: T }>; done: boolean; onComplete: () => void };
 
@@ -36,6 +39,7 @@ function Done({ text = '¡Eso es!' }: { text?: string }) {
 
 export function ExplanationStep({ step, onComplete }: StepProps<'explicacion'>) {
   const narration = useSettingsStore((state) => state.narration);
+  const level = useBitLevel();
 
   useEffect(() => {
     onComplete();
@@ -50,14 +54,18 @@ export function ExplanationStep({ step, onComplete }: StepProps<'explicacion'>) 
     return stopClock;
   }, [step.metronomo]);
 
+  // Bit explica a un lado del texto: mueve la boca mientras habla su voz y lo señala
   return (
-    <div className="space-y-5">
-      <Markdown text={step.texto} className="text-xl leading-relaxed" />
-      <div className="flex flex-wrap items-center gap-3 text-sm text-texto-2">
-        <Button variant="secondary" onClick={() => narrate(step.texto)}>
-          🔊 Escuchar
-        </Button>
-        {step.metronomo && <span className="font-datos text-acento">Metrónomo a {step.metronomo} BPM</span>}
+    <div className="flex gap-6">
+      <Bit3D level={level} intro="none" className="-ml-8 -mt-6 hidden size-44 shrink-0 sm:block" title="Bit" />
+      <div className="min-w-0 flex-1 space-y-5">
+        <Markdown text={step.texto} className="text-xl leading-relaxed" />
+        <div className="flex flex-wrap items-center gap-3 text-sm text-texto-2">
+          <Button variant="secondary" onClick={() => narrate(step.texto)}>
+            🔊 Escuchar
+          </Button>
+          {step.metronomo && <span className="font-datos text-acento">Metrónomo a {step.metronomo} BPM</span>}
+        </div>
       </div>
     </div>
   );
@@ -87,6 +95,7 @@ export function PruebaloStep({ step, done, onComplete }: StepProps<'pruebalo'>) 
         if (result.outcome === 'ignored') return;
         latest.current = result.state;
         setState(result.state);
+        bitReact(result.outcome === 'wrong' ? 'miss' : 'good');
         if (result.outcome === 'wrong') setFeedback(`${result.reason === 'nota' ? `Esa fue ${noteName(event.midi, naming)}. ` : ''}${WRONG_TEXT[result.reason!]}`);
         else setFeedback(null);
         if (result.outcome === 'done') onComplete();
@@ -125,8 +134,12 @@ export function QuizStep({ step, done, onComplete }: StepProps<'quiz'>) {
     if (right) return;
     if (index === step.correcta) {
       setRight(true);
+      bitReact('good');
       onComplete();
-    } else setWrong((current) => [...current, index]);
+    } else {
+      setWrong((current) => [...current, index]);
+      bitReact('miss');
+    }
   };
 
   return (
@@ -183,11 +196,13 @@ export function ReadingStep({ step, done, onComplete }: StepProps<'lectura'>) {
           const next = count + 1;
           setStreak(next);
           setMiss(null);
+          bitReact('good');
           if (next >= step.aciertos) onComplete();
           else setTarget(nextReadingNote(pool, current));
         } else {
           setStreak(0);
           setMiss(event.midi);
+          bitReact('miss');
         }
       }),
     [step],
@@ -269,6 +284,7 @@ export function EarStep({ step, done, onComplete }: StepProps<'oido'>) {
     if (answer || finished) return;
     setAnswer(code);
     const nextHits = hits + (code === round.code ? 1 : 0);
+    bitReact(code === round.code ? 'good' : 'miss');
     setHits(nextHits);
     window.setTimeout(() => {
       const nextCount = count + 1;

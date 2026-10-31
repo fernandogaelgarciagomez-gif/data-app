@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { describeSpan, SUGGESTED_SPEED, type MeasureScore } from '../../practice/session';
+import { Bit3D } from '../../ui/Bit3D';
 import { Button } from '../../ui/Button';
+import { useBitLevel } from '../../ui/useBitLevel';
 
 export function Stars({ count }: { count: number }) {
   return (
@@ -61,11 +63,18 @@ type ResultsPanelProps = {
   onPractice?: (from: number, to: number, speed?: number) => void;
 };
 
+/** Bit celebra con 3 estrellas y da ánimo con menos de 60 % (docs/modulos/11-mascota-y-narracion.md). */
+export function resultIntro(stars: number, precision: number) {
+  return stars === 3 ? 'celebrate' : precision < 0.6 ? 'cheer' : 'wave';
+}
+
 export function ResultsPanel({ passed, stars, precision, stats, map, span, best, onRetry, onClose, onPractice }: ResultsPanelProps) {
+  const level = useBitLevel();
   return (
     <section className="tarjeta w-full max-w-3xl" aria-labelledby="resultado">
       <div className="tarjeta-cuerpo space-y-4 p-5">
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <Bit3D level={level} intro={resultIntro(stars, precision)} className="-my-3 hidden size-32 shrink-0 sm:block" />
           <div>
             <p className="etiqueta">Resultado</p>
             <h2 id="resultado" className="font-titulo text-2xl font-bold">
