@@ -1,16 +1,15 @@
 import { useEffect, useRef } from 'react';
+import { prefersReducedMotion, useSettingsStore } from '../state/settingsStore';
 
 type Star = { x: number; y: number; z: number; speed: number; phase: number };
 
 const STAR_COUNT = 110;
 
-function prefersReducedMotion(): boolean {
-  return typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
 /** Estrellas que suben despacio y titilan, dibujadas en un canvas. */
 function Starfield() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Al cambiar Ajustes → Pantalla → Movimiento, las estrellas se vuelven a dibujar quietas o en movimiento
+  const motion = useSettingsStore((state) => state.motion);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -71,7 +70,7 @@ function Starfield() {
       cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [motion]);
 
   return <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />;
 }

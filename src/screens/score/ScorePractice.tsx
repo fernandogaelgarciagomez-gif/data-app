@@ -129,6 +129,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
   const viewer = useRef<ScoreViewerHandle>(null);
   const naming = useSettingsStore((state) => state.naming);
   const miniBit = useSettingsStore((state) => state.miniBit);
+  const paper = useSettingsStore((state) => state.paperScore);
 
   const flashWrong = (midi: number) => {
     setWrongKey(midi);
@@ -395,7 +396,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
 
             {timedMode ? (
               <>
-                <Button onClick={timed.running ? timed.stop : () => void timed.start()} disabled={!score} className="min-w-32">
+                <Button onClick={timed.running ? timed.stop : () => void timed.start()} disabled={!score} className="min-w-32" data-sonido="no">
                   {timed.running ? '⏹ Detener' : '▶ Empezar'}
                 </Button>
                 <div className="flex h-10 items-center">
@@ -496,8 +497,8 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
 
       <section className="tarjeta min-h-40 flex-1">
         <div className="tarjeta-cuerpo">
-          <div className="absolute inset-0 overflow-y-auto px-4 py-2">
-            <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} />
+          <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''}`}>
+            <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} />
           </div>
 
           {(results ?? overlay) && (

@@ -1,6 +1,6 @@
 # 4. Plan de contenidos
 
-10 unidades de nivel principiante, unas 40 lecciones. Los tres libros son el **mapa** de qué enseñar y en qué orden; todo el texto y los ejercicios son propios (ver `05-derechos-de-autor.md`).
+10 unidades de nivel principiante con 40 lecciones, más una unidad extra de acordes con 5 (45 en total). Los tres libros son el **mapa** de qué enseñar y en qué orden; todo el texto y los ejercicios son propios (ver `05-derechos-de-autor.md`).
 
 ## Libros guía
 | Libro | Rol |
@@ -16,7 +16,7 @@
 4. Revisión del maestro de música que conoce Fer (por unidad).
 5. Se marca como lista.
 
-## Estado del contenido (29 de octubre de 2026)
+## Estado del contenido (31 de octubre de 2026)
 | Unidades | Estado |
 |---|---|
 | 1–5 | Borrador listo: 20 lecciones en `public/contenido/lecciones/`, 33 partituras y 5 cápsulas. Pasan la revisión automática de redacción. Falta la prueba de Fer, la revisión del maestro, las imágenes y los videos |
@@ -199,5 +199,5 @@ Todas se transcriben y arreglan de forma propia; se verifica cada fuente antes d
 | Avanzado 3 | Improvisación, modos, rearmonización, tensiones, transporte, modulación | Teoría IX–X |
 
 ## Cápsulas de cultura (borrador de lista)
-Cristofori y el piano · Guido d'Arezzo · El vals · El canon · 12 notas por octava · Bach · Son y huapango · Intervalos famosos · Tres acordes · El director de orquesta.
+Cristofori y el piano · Guido d'Arezzo · El vals · El canon · 12 notas por octava · Bach · Son y huapango · Intervalos famosos · Tres acordes · El director de orquesta · Cuatro acordes (unidad extra). Las 11 están escritas en `public/contenido/capsulas/`.
 Se pueden reutilizar o enlazar con la cuenta de historia de la música de Fer (confirmado: se conectan).

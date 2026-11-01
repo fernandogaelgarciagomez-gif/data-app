@@ -20,7 +20,7 @@
 | Celebra | 3 estrellas o logro | Salto, visor con estrellas |
 | Ánimo | Menos de 60 % | Pulgar arriba, "otra vez, despacio" |
 | Duerme | 3+ días sin practicar | Visor apagado, "zzz" |
-- **Producción:** modelo en Blender → glTF para la app (Three.js) y renders en PNG/WebM para estados simples. Versión 2D (SVG) como respaldo ligero.
+- **Producción:** el plan era un modelo en Blender → glTF. Se hizo con figuras de three.js en el código (decisión del 2026-10-31, ver abajo); la versión 2D queda de respaldo ligero.
 - **Pendiente de diseño:** hoja de personaje con vistas frente, perfil y 3/4; paleta según `15-diseno-visual.md`.
 
 ## Narración
@@ -34,7 +34,7 @@
   - Tiene las 10 mejoras (`src/ui/bit3d/parts.ts`), también la 9 (teclado flotante de una octava que se ilumina con lo que tocas) y la 10 (aro de luz rosa y placas con borde rosa).
   - Animaciones: flota y respira, mira hacia el puntero, parpadea, saluda al abrir la pantalla y al hacerle clic, asiente con cada nota que tocas (y laten sus luces), y celebra con dos saltos, los brazos arriba, ojos felices (desde la Unidad 2) y la antena verde.
   - Dormido: cabeza abajo, visor apagado y zzz; una nota lo despierta y celebra.
-  - three.js se descarga aparte (141 KB comprimido) y solo se dibuja cuando Bit se ve en pantalla. Mientras carga, o si el navegador no tiene WebGL, se ve el Bit 2D. Con "reducir movimiento" en el sistema no flota ni se balancea.
+  - three.js se descarga aparte (141 KB comprimido) y solo se dibuja cuando Bit se ve en pantalla. Mientras carga, o si el navegador no tiene WebGL, se ve el Bit 2D. Con "reducir movimiento" en el sistema, o con Ajustes → Pantalla → Movimiento → Tranquilo, no flota ni se balancea.
   - Pendiente: hoja de personaje y modelo final en Blender si se quiere más detalle.
 - **Bit en toda la app (2026-10-31).** Regla: grande antes y después de tocar; chico mientras tocas, para no tapar la partitura ni el teclado.
   | Dónde | Cómo aparece | Qué hace |
@@ -55,9 +55,9 @@
 | Pieza | Herramienta | Prioridad |
 |---|---|---|
 | Videos cortos de manos (postura, posiciones, paso del pulgar, acordes) | Blender, render WebM de 5–15 s | P1 |
-| Bit en 3D | Blender → glTF → React Three Fiber | P1 |
-| Teclado 3D (vista alternativa) | React Three Fiber | P2 |
-| Notas cayendo en 3D estilo cascada | React Three Fiber | P2 |
+| Bit en 3D | three.js en el código, sin React Three Fiber (**hecho**, 2026-10-31) | P1 |
+| Teclado 3D (vista alternativa) | three.js | P2 |
+| Notas cayendo en 3D estilo cascada | three.js | P2 |
 Los videos se renderizan una vez y se sirven como archivos.
 
 ### Lista de videos de manos

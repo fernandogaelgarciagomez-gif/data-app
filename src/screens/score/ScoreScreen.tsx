@@ -5,6 +5,7 @@ import { grantAchievement, useProgressStore } from '../../progress/progress';
 import { unitLabel } from '../../lessons/content';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 import { Button } from '../../ui/Button';
+import { Notice } from '../../ui/Notice';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExportButtons } from './ExportButtons';
 import { ScorePractice } from './ScorePractice';
@@ -51,12 +52,7 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
   if (entry === undefined) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (entry === null) {
     return (
-      <div className="space-y-4">
-        <p className="text-error">No encontramos esa partitura.</p>
-        <Link to="/partituras" className="text-primario hover:underline">
-          ← Volver a Partituras
-        </Link>
-      </div>
+      <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Partituras' }} />
     );
   }
 

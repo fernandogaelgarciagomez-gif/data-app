@@ -37,14 +37,15 @@ MusicXML, MIDI y PDF (impresión del render de OSMD).
 ## Avisos
 "Las partituras que importas se guardan solo en tu computadora. Úsalas para tu práctica personal."
 
-## Estado (29 de octubre de 2026)
+## Estado (31 de octubre de 2026)
 - **Importar (hecho):** tarjeta **Tus partituras** al principio de Partituras: arrastrar el archivo o elegirlo. MusicXML (.musicxml, .xml) se guarda tal cual; .mxl se descomprime en el navegador sin librerías (`DecompressionStream`); MIDI se lee con `@tonejs/midi`, se ignora la batería, se cuantiza a semicorcheas, se separa en manos por el Do central (de Do4 hacia arriba, derecha) y se escribe como MusicXML. Se guarda en IndexedDB (tabla `biblioteca`, por perfil) y se abre en `/partituras/mias/:id` con la misma práctica que las incluidas. Probado en el navegador con un MIDI hecho a mano y con un MusicXML del contenido.
 - **Explicación automática (hecha):** botón **ℹ Explicación** en cualquier partitura, incluida o importada: tonalidad y notas alteradas, compás y cómo se cuenta, tempo con su palabra italiana, rango de cada mano y si cabe en cinco dedos, acorde probable por compás en cifrado americano, símbolos que aparecen (ligaduras, staccato, acentos, calderón, matices, repeticiones, digitación) y dificultad de 1 a 5. El detector de acordes es propio (mayor, menor, disminuido, aumentado y séptimas), no tonal.js.
 - **Editor de corrección (hecho):** `/partituras/mias/:id/editar`, desde "✎ Corregir". Se elige el compás y la nota (por mano) y se cambia: ↑ ↓ un semitono (Mayús = octava), duración (teclas 1–5), "Tocar para reemplazar" (la nota o el acorde que toques en el teclado), agregar después, agregar en un compás vacío, pasar a la otra mano y borrar (Supr). Alargar una nota recorre las siguientes. También se cambian el título y el tempo. Al guardar, la partitura se reescribe solo con notas y ritmos.
 - **PDF (cliente hecho, servidor aparte):** si `VITE_SERVIDOR_URL` está configurada, la tarjeta acepta PDF y abre `/partituras/importar-pdf`: elegir páginas (máximo 10), enviar al servidor, ver el progreso y pasar a la **revisión**, que es el mismo editor con el PDF a la izquierda y los compases de baja confianza (menos de 0.7) marcados en ámbar.
 - **Servidor (código hecho, sin desplegar):** carpeta `servidor/` con FastAPI: `/salud`, `/omr`, `/estado`, `/resultado`, cola de un trabajo a la vez, límite de 20 MB y 10 páginas, borrado a la hora. Llama a Audiveris en modo batch y saca el MusicXML del .mxl. La confianza por compás se estima: un compás cuya duración no cuadra vale 0.4. Tiene un motor de prueba (`OMR_ENGINE=fake`) y 6 pruebas con pytest. El flujo completo (PDF → servidor de prueba → revisión con el compás dudoso en ámbar) se probó en el navegador. Falta construir la imagen de Docker con Audiveris, probar PDFs reales y subirlo a Hugging Face.
 - **Código:** `src/import/` (`model.ts` modelo editable y escritor de MusicXML, `midi.ts`, `mxl.ts`, `explain.ts`, `edit.ts`, `library.ts`, `omr.ts`), `src/screens/editor/` y `src/screens/library/ImportCard.tsx`. 22 pruebas.
-- **Pendiente:** fotos (recorte y enderezado), digitación sugerida, exportar a MIDI y PDF, y probar el OMR con PDFs reales.
+- **Exportar (hecho, 2026-10-31):** botón ⇩ Exportar en las partituras de Tus partituras: MusicXML, MIDI y PDF (detalle en `08-herramientas.md`).
+- **Pendiente:** fotos (recorte y enderezado), digitación sugerida y probar el OMR con PDFs reales.
 
 ## Criterios de aceptación
 - [ ] Un PDF exportado de MuseScore de 1 página: ≥ 95 % de notas correctas.

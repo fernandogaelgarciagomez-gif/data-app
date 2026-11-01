@@ -120,8 +120,20 @@ export function SettingsScreen() {
               .
             </p>
           </div>
+          <div className="mt-4">
+            <Toggle
+              label="Sonidos de la interfaz"
+              value={settings.uiSounds ? 'si' : 'no'}
+              options={[
+                { value: 'si', text: 'Encendidos' },
+                { value: 'no', text: 'Apagados' },
+              ]}
+              onChange={(value) => settings.setUiSounds(value === 'si')}
+            />
+            <p className="mt-2 text-xs text-texto-2">Un clic suave por la laptop al usar botones y pestañas.</p>
+          </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Button variant="secondary" onClick={testSound}>
+            <Button variant="secondary" onClick={testSound} data-sonido="no">
               ▶ Probar sonido
             </Button>
             <p className="text-xs text-texto-2">{PIANO_TEXT[piano]}</p>
@@ -188,6 +200,45 @@ export function SettingsScreen() {
           <p className="mt-3 text-sm text-texto-2">
             Mientras tocas, Bit va chico en una esquina: su antena se pone verde cuando aciertas y ámbar cuando fallas. Dale clic para
             esconderlo; queda la luz de su antena para volver a mostrarlo.
+          </p>
+        </Card>
+
+        <Card title="Pantalla" delay={150}>
+          {/* El tamaño del texto va en su propia fila: a 150 % sus cuatro botones no caben en media tarjeta */}
+          <Toggle
+            label="Tamaño del texto"
+            value={settings.textScale}
+            options={[
+              { value: 100, text: '100%' },
+              { value: 115, text: '115%' },
+              { value: 130, text: '130%' },
+              { value: 150, text: '150%' },
+            ]}
+            onChange={settings.setTextScale}
+          />
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Toggle
+              label="Partitura"
+              value={settings.paperScore ? 'papel' : 'oscura'}
+              options={[
+                { value: 'oscura', text: 'Oscura' },
+                { value: 'papel', text: 'Papel' },
+              ]}
+              onChange={(value) => settings.setPaperScore(value === 'papel')}
+            />
+            <Toggle
+              label="Movimiento"
+              value={settings.motion}
+              options={[
+                { value: 'full', text: 'Completo' },
+                { value: 'calm', text: 'Tranquilo' },
+              ]}
+              onChange={settings.setMotion}
+            />
+          </div>
+          <p className="mt-3 text-sm text-texto-2">
+            Papel pone la partitura sobre fondo claro, para quien lea mejor así. Tranquilo deja quietos el fondo, las tarjetas y a Bit;
+            también pasa solo si tu sistema pide reducir el movimiento.
           </p>
         </Card>
 

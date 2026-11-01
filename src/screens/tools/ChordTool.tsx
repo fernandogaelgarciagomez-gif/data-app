@@ -112,7 +112,7 @@ function Dictionary({ onShow }: { onShow: (midis: number[]) => void }) {
               {chordName(root, quality, naming)} <span className="font-datos text-lg text-acento">({chordSymbol(root, quality)})</span>
             </p>
             <p className="mt-1 text-texto-2">Notas: {keys.map((midi) => noteName(midi, naming, false)).join(', ')}</p>
-            <Button variant="secondary" className="mt-3" onClick={() => playChord(keys)}>
+            <Button variant="secondary" className="mt-3" onClick={() => playChord(keys)} data-sonido="no">
               🔊 Escuchar
             </Button>
           </div>

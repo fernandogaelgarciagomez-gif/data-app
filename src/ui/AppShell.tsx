@@ -1,9 +1,15 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { useSettingsStore } from '../state/settingsStore';
+import { APP_VERSION } from '../version';
 import { ConnectionBadge } from './ConnectionBadge';
 import { ProfileBadge } from './ProfileBadge';
 import { ProfilePicker, Toasts } from './ProgressOverlay';
 import { UpdateBanner } from './UpdateBanner';
 import { SciFiBackground } from './SciFiBackground';
+
+// Ancho de la orilla desvanecida de las pestañas, en px
+const FADE = 24;
 
 // Una pestaña por sección de la app
 const SECTIONS = [
@@ -24,7 +30,7 @@ function SectionTab({ to, label, end }: { to: string; label: string; end?: boole
       to={to}
       end={end}
       className={({ isActive }) =>
-        `relative shrink-0 rounded-t-md px-2 py-2.5 font-datos text-[11px] uppercase tracking-[0.08em] transition-colors ${
+        `relative shrink-0 rounded-t-md px-2 py-2.5 font-datos text-[0.6875rem] uppercase tracking-[0.08em] transition-colors ${
           isActive
             ? 'bg-gradient-to-b from-primario/20 to-transparent text-texto'
             : 'text-texto-2 hover:bg-superficie-2/50 hover:text-texto'
@@ -45,9 +51,82 @@ function SectionTab({ to, label, end }: { to: string; label: string; end?: boole
   );
 }
 
+/** Tamaño de texto y movimiento de Ajustes → Pantalla, aplicados a toda la página. */
+function useScreenSettings() {
+  const textScale = useSettingsStore((state) => state.textScale);
+  const motion = useSettingsStore((state) => state.motion);
+  useEffect(() => {
+    document.documentElement.style.fontSize = `${textScale}%`;
+  }, [textScale]);
+  useEffect(() => {
+    if (motion === 'calm') document.documentElement.dataset.movimiento = 'tranquilo';
+    else delete document.documentElement.dataset.movimiento;
+  }, [motion]);
+}
+
+/** Desplaza las pestañas lo justo para que la activa se vea completa, fuera de la orilla desvanecida. */
+function revealActive(nav: HTMLElement) {
+  const tab = nav.querySelector('[aria-current="page"]');
+  if (!tab) return;
+  const box = nav.getBoundingClientRect();
+  const target = tab.getBoundingClientRect();
+  if (target.left < box.left + FADE) nav.scrollLeft -= box.left + FADE - target.left;
+  else if (target.right > box.right - FADE) nav.scrollLeft += target.right - (box.right - FADE);
+}
+
+/** Pestañas de secciones: si no caben, se desvanecen en la orilla donde hay más y la activa queda a la vista. */
+function SectionNav({ pathname }: { pathname: string }) {
+  const nav = useRef<HTMLElement>(null);
+  const [edges, setEdges] = useState({ left: false, right: false });
+
+  useEffect(() => {
+    const element = nav.current;
+    if (!element) return;
+    const update = () =>
+      setEdges({
+        left: element.scrollLeft > 1,
+        right: element.scrollLeft + element.clientWidth < element.scrollWidth - 1,
+      });
+    const onResize = () => {
+      revealActive(element);
+      update();
+    };
+    update();
+    element.addEventListener('scroll', update, { passive: true });
+    const observer = new ResizeObserver(onResize);
+    observer.observe(element);
+    return () => {
+      element.removeEventListener('scroll', update);
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    // Después del primer dibujo: antes, el ancho de las pestañas todavía puede cambiar
+    const frame = requestAnimationFrame(() => nav.current && revealActive(nav.current));
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+
+  const mask = `linear-gradient(to right, ${edges.left ? 'transparent' : 'black'}, black ${FADE}px, black calc(100% - ${FADE}px), ${edges.right ? 'transparent' : 'black'})`;
+
+  return (
+    <nav
+      ref={nav}
+      className="flex min-w-0 flex-1 gap-0.5 self-end overflow-x-auto overflow-y-hidden [scrollbar-width:none]"
+      style={{ maskImage: mask, WebkitMaskImage: mask }}
+      aria-label="Secciones"
+    >
+      {SECTIONS.map((item) => (
+        <SectionTab key={item.to} {...item} />
+      ))}
+    </nav>
+  );
+}
+
 export function AppShell() {
   const { pathname } = useLocation();
   const section = pathname.split('/')[1] ?? '';
+  useScreenSettings();
   // Una partitura o una lección abierta ocupa justo la pantalla: sin scroll de página ni pie.
   const fitScreen = /^\/(partituras|lecciones)\/[^/]+/.test(pathname);
 
@@ -64,11 +143,7 @@ export function AppShell() {
             </span>
             <span className="texto-neon font-titulo text-xl font-bold tracking-[0.35em] animate-parpadeo">DATA</span>
           </Link>
-          <nav className="flex min-w-0 flex-1 gap-0.5 self-end overflow-x-auto overflow-y-hidden [scrollbar-width:none]" aria-label="Secciones">
-            {SECTIONS.map((item) => (
-              <SectionTab key={item.to} {...item} />
-            ))}
-          </nav>
+          <SectionNav pathname={pathname} />
           <div className="flex items-center gap-3 pb-3">
             <ProfileBadge />
             <ConnectionBadge />
@@ -103,8 +178,8 @@ export function AppShell() {
       <ProfilePicker />
 
       {!fitScreen && (
-        <footer className="mx-auto w-full max-w-6xl px-4 pb-6 font-datos text-[11px] uppercase tracking-[0.2em] text-texto-2/60">
-          Data · prototipo v0.2 · gratis y en español · sonido de piano: Salamander Grand Piano (CC-BY 3.0)
+        <footer className="mx-auto w-full max-w-6xl px-4 pb-6 font-datos text-[0.6875rem] uppercase tracking-[0.2em] text-texto-2/60">
+          Data · prototipo v{APP_VERSION} · gratis y en español · sonido de piano: Salamander Grand Piano (CC-BY 3.0)
         </footer>
       )}
     </div>

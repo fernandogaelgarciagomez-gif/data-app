@@ -22,13 +22,14 @@ Duración objetivo: 10–15 minutos por lección.
 | `ritmo` | Tocar un ritmo con una sola tecla | Alcanza el mínimo |
 | `capsula` | Texto de cultura | "Siguiente" |
 
-## Estado (29 de octubre de 2026)
-- **Motor de lecciones (hecho):** pestaña **Lecciones** (`/lecciones`, la ruta) y `/lecciones/:id` (la lección). Las 40 lecciones de las Unidades 1–10 se pueden jugar completas.
+## Estado (31 de octubre de 2026)
+- **Motor de lecciones (hecho):** pestaña **Lecciones** (`/lecciones`, la ruta) y `/lecciones/:id` (la lección). Las 45 lecciones se pueden jugar completas: las 40 de las Unidades 1–10 y las 5 de la unidad extra de acordes (A.1–A.5), que se abre al terminar la Unidad 9.
 - **Pasos:** `explicacion` (texto con negritas, botón 🔊 y metrónomo de fondo si lo pide), `pruebalo` (`esperado` en orden, `algunaDe`, `todas` según el teclado de 61 u 88, `acorde`, `rango`, `fuerza`, pentagrama dibujado con VexFlow y pista después de dos errores; si tocas el nombre correcto en otra octava, avisa de la transposición), `quiz` (se puede reintentar), `ejercicio` y `cancion` (la misma práctica de Partituras con el modo, el tempo, la mano y el mínimo del paso), `ritmo` (modo tiempo; las partituras de ritmo ya usan la tecla del paso), `lectura` (notas blancas al azar del rango, en clave de Sol, de Fa o solo el nombre; N aciertos seguidos) `capsula` (markdown) y `oido` (la app toca dos notas por la salida de sonido elegida, con botón Otra vez; el alumno elige el intervalo; si no llega al mínimo, repite).
 - **Reglas:** la lección se abre si la anterior está completada; "Siguiente" se habilita al resolver el paso; se puede volver a pasos ya hechos; las estrellas de la lección son las del paso calificado más bajo (3 si no tiene). Al completar una unidad, Bit consigue su mejora.
 - **Narración:** Bit lee cada explicación con `speechSynthesis` del navegador (voz en español de México si existe); se apaga con "🔊 Voz de Bit". Los audios de Piper TTS siguen pendientes.
 - **Código:** `src/lessons/content.ts` (formato y carga), `src/lessons/notes.ts` (comparar notas, pasos Pruébalo, lectura y oído; 11 pruebas, una revisa todas las notas de las lecciones), `src/screens/lesson/` y `src/screens/lessons/RouteScreen.tsx`.
-- **Pendiente:** imágenes SVG y videos (mientras no existan, el paso muestra solo el texto), "Saltar unidad" con prueba de nivel y la pantalla de resultados aparte.
+- **Bit en las lecciones (2026-10-31):** explica junto al texto con su voz, el mini Bit reacciona en Pruébalo, preguntas, lectura y oído, y al final celebra o estrena su mejora (`11-mascota-y-narracion.md`).
+- **Pendiente:** imágenes SVG y videos (mientras no existan, el paso muestra solo el texto), "Saltar unidad" con prueba de nivel y la pantalla de resultados aparte (hoy hay una pantalla de fin de lección).
 
 ## Reglas
 - La siguiente lección se desbloquea al completar todos los pasos obligatorios.

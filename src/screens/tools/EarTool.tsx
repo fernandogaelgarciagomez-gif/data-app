@@ -80,7 +80,7 @@ function Quiz({ mode, level, harmonic }: { mode: 'intervalos' | 'acordes'; level
         {mode === 'acordes' ? 'Bit toca un acorde. ¿Cómo suena?' : `Bit toca dos notas ${harmonic ? 'juntas' : 'una después de otra'}. ¿Qué distancia hay?`}
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => play(round)}>🔊 {score.total === 0 && !answer ? 'Escuchar' : 'Otra vez'}</Button>
+        <Button onClick={() => play(round)} data-sonido="no">🔊 {score.total === 0 && !answer ? 'Escuchar' : 'Otra vez'}</Button>
         {answer && (
           <Button variant="secondary" onClick={next}>
             Siguiente →
@@ -175,7 +175,7 @@ function Echo() {
         Bit toca {length} notas con la mano en posición de Do (de Do4 a Sol4). Repítelas en el teclado. Si aciertas, la siguiente trae una nota más.
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => playGroups(melody.map((midi) => [midi]))}>🔊 Escuchar</Button>
+        <Button onClick={() => playGroups(melody.map((midi) => [midi]))} data-sonido="no">🔊 Escuchar</Button>
         <span className="font-datos text-sm">
           Nota {Math.min(index + 1, melody.length)} de {melody.length}
         </span>

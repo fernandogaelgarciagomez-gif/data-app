@@ -40,7 +40,7 @@ function MeasureMap({ map, onPractice }: { map: MeasureScore[]; onPractice: (fro
             title={measure.score === null ? `Compás ${measure.number}: sin notas` : `Compás ${measure.number}: ${Math.round(measure.score * 100)} %`}
             className={`flex size-10 flex-col items-center justify-center rounded border font-datos text-xs transition hover:scale-110 ${measureColor(measure.score)}`}
           >
-            <span className="text-[9px] opacity-70">{measure.number}</span>
+            <span className="text-[0.5625rem] opacity-70">{measure.number}</span>
             <span>{measure.score === null ? '–' : Math.round(measure.score * 100)}</span>
           </button>
         ))}

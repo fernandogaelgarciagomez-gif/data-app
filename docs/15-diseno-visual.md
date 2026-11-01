@@ -39,6 +39,7 @@ Contraste: texto principal sobre fondo ≥ 12:1; todos los colores de estado ≥
 ## Partitura
 - Pentagrama en líneas `--texto` al 85 % sobre `--superficie`; notas en `--texto`.
 - Nota actual con halo cian; notas calificadas con su color de estado + forma.
+- Número de compás solo al inicio de cada renglón: en cada compás se encimaba con la digitación de la primera nota.
 - Opción "Papel": partitura con fondo claro para quien lea mejor así.
 
 ## Tipografía (licencia OFL, instaladas con `@fontsource` para funcionar sin internet)
@@ -61,16 +62,18 @@ Contraste: texto principal sobre fondo ≥ 12:1; todos los colores de estado ≥
 | Barra de progreso | Segmentada, como batería |
 | Teclado virtual | Teclas blancas lavanda mate, negras violeta oscuro; tecla presionada con degradado morado-magenta y halo; escenario de haces de luz encima |
 | Fondo | Ver "Movimiento": nebulosas, estrellas, piso de cuadrícula y líneas de escaneo |
-| Transiciones | Barrido de línea de escaneo al cambiar de pantalla (desactivable) |
+| Transiciones | Barrido de línea de escaneo al cambiar de pantalla (se quita con Movimiento → Tranquilo) |
+| Pestañas de secciones | Si no caben, se desvanecen en la orilla donde hay más y la pestaña activa se desplaza a la vista |
+| Avisos | "No encontramos…" y "todavía tiene candado" van en una tarjeta centrada con un botón para volver |
 
 ## Sonido de interfaz
-Clics y confirmaciones cortos y sintéticos, a bajo volumen; desactivables.
+Clics y confirmaciones cortos y sintéticos, a bajo volumen; desactivables en Ajustes → Sonido (`src/audio/ui.ts`). Un tono de 1760 Hz al usar botones, pestañas y enlaces, y dos tonos subiendo (1320 y 1980 Hz) en el botón principal. Suenan solo por la laptop, con su volumen. Los botones que tocan música por sí mismos (Escuchar, Probar sonido, Iniciar el metrónomo, Empezar en modo tiempo, los sonidos del metrónomo) llevan `data-sonido="no"` para no mezclarse con ella.
 
 ## Modo claro
-No en el prototipo; solo la opción "Papel" para la partitura.
+No en el prototipo; solo la opción "Papel" para la partitura (Ajustes → Pantalla → Partitura: fondo `#F7F3EA` y tinta `#1A1130`).
 
 ## Accesibilidad
 - Estados con color + forma.
 - Navegación completa con teclado de computadora; foco visible en cian.
-- "Reducir movimiento" respeta la preferencia del sistema.
-- Tamaño de texto ajustable (100–150 %).
+- "Reducir movimiento" respeta la preferencia del sistema; además, Ajustes → Pantalla → Movimiento → Tranquilo deja quietos el fondo, los barridos, los bordes que giran y a Bit aunque el sistema no lo pida.
+- Tamaño de texto ajustable (100–150 %) en Ajustes → Pantalla: cambia el tamaño base de la página, así que crece todo lo que está en `rem`; todo el texto de la app está en `rem` (también las pestañas y los datos chicos). La partitura y el pentagrama tienen su propio tamaño.

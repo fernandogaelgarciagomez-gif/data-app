@@ -8,9 +8,10 @@ type ToggleProps<T extends string | number> = {
 /** Grupo de botones donde solo uno está activo. */
 export function Toggle<T extends string | number>({ label, value, options, onChange }: ToggleProps<T>) {
   return (
-    <fieldset className="flex flex-col gap-1.5">
+    // min-w-0: un fieldset no se encoge por debajo de su contenido y, con texto grande, se encimaba con el de al lado
+    <fieldset className="flex min-w-0 flex-col gap-1.5">
       <legend className="etiqueta mb-1.5">{label}</legend>
-      <div className="flex rounded-md border border-linea bg-fondo/40 p-0.5">
+      <div className="flex flex-wrap rounded-md border border-linea bg-fondo/40 p-0.5">
         {options.map((option) => (
           <button
             key={option.value}

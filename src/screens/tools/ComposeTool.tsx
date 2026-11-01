@@ -320,7 +320,7 @@ export function ComposeTool() {
                 className="rounded border border-linea bg-fondo/60 px-3 py-1.5 font-titulo"
               />
             </label>
-            <Button variant="secondary" onClick={() => (playing ? stopPlayback() : void play())} disabled={empty}>
+            <Button variant="secondary" onClick={() => (playing ? stopPlayback() : void play())} disabled={empty} data-sonido="no">
               {playing ? '■ Parar' : '▶ Escuchar'}
             </Button>
           </div>

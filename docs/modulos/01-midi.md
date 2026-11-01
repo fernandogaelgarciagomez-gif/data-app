@@ -74,7 +74,7 @@ type NoteEvent = {
 ## Pantalla de prueba
 Tocas cualquier tecla: se ilumina en el teclado virtual con su nombre en español (Do4, Fa♯3), la fuerza en una barra y un indicador "conectado".
 
-**Hecho (semana 1):** pestaña "Mi teclado" con pestañas internas: Estado (mensajes de la tabla de abajo), Última nota (nombre, fuerza, nota MIDI, retraso de entrega y fuente), Canales (conteo de mensajes por canal, útil para la prueba con ACMP) e Historial. El acceso MIDI se pide en esta pantalla; al abrir la app solo se conecta si ya había permiso.
+**Hecho (semana 1):** pestaña "Mi teclado" con pestañas internas: Estado (mensajes de la tabla de abajo), Última nota (nombre, fuerza, nota MIDI, retraso de entrega y fuente), Canales (conteo de mensajes por canal, útil para la prueba con ACMP), Historial y Latencia (calibración, desde la semana 4). El acceso MIDI se pide en esta pantalla; al abrir la app solo se conecta si ya había permiso.
 
 ## Errores y mensajes
 | Situación | Mensaje |
@@ -82,7 +82,7 @@ Tocas cualquier tecla: se ilumina en el teclado virtual con su nombre en españo
 | Navegador sin Web MIDI | "Tu navegador no puede leer teclados. Usa Chrome o Edge." |
 | Permiso denegado | "Necesitamos permiso para leer tu teclado." + botón reintentar |
 | Ningún dispositivo | "Conecta tu teclado por USB y enciéndelo." + ilustración del puerto |
-| Desconexión durante práctica | Pausa automática y aviso |
+| Desconexión durante práctica | Pausa automática y aviso *(pendiente: hoy solo cambia el indicador de conexión de arriba)* |
 
 ## Criterios de aceptación
 Con el PSR-E383 todo funciona (prueba del 2026-10-31); faltan las mediciones en números.

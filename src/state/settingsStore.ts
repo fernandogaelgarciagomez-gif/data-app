@@ -46,6 +46,14 @@ type SettingsState = {
   narration: boolean;
   /** Mini Bit en la esquina mientras tocas (lecciones, partituras y tocar libre). */
   miniBit: boolean;
+  /** Tamaño del texto de toda la app, en % (docs/15-diseno-visual.md: 100–150). */
+  textScale: TextScale;
+  /** Partitura con fondo claro, para quien lea mejor así. */
+  paperScore: boolean;
+  /** Clics cortos al usar botones, pestañas y enlaces (src/audio/ui.ts). */
+  uiSounds: boolean;
+  /** 'calm' deja quieto el fondo, sin barridos ni bordes que giran, aunque el sistema no pida reducir movimiento. */
+  motion: Motion;
   setNaming: (naming: Naming) => void;
   setKeyboardSize: (size: KeyboardSize) => void;
   setShowKeyLabels: (show: boolean) => void;
@@ -57,7 +65,14 @@ type SettingsState = {
   setLatencyMs: (ms: number) => void;
   setNarration: (on: boolean) => void;
   setMiniBit: (on: boolean) => void;
+  setTextScale: (scale: TextScale) => void;
+  setPaperScore: (on: boolean) => void;
+  setMotion: (motion: Motion) => void;
+  setUiSounds: (on: boolean) => void;
 };
+
+export type TextScale = 100 | 115 | 130 | 150;
+export type Motion = 'full' | 'calm';
 
 export const useSettingsStore = create<SettingsState>()(
   persist(
@@ -86,6 +101,10 @@ export const useSettingsStore = create<SettingsState>()(
       latencyMs: 0,
       narration: true,
       miniBit: true,
+      textScale: 100,
+      paperScore: false,
+      motion: 'full',
+      uiSounds: true,
       setNaming: (naming) => set({ naming }),
       setKeyboardSize: (keyboardSize) => set({ keyboardSize }),
       setShowKeyLabels: (showKeyLabels) => set({ showKeyLabels }),
@@ -97,6 +116,10 @@ export const useSettingsStore = create<SettingsState>()(
       setLatencyMs: (latencyMs) => set({ latencyMs }),
       setNarration: (narration) => set({ narration }),
       setMiniBit: (miniBit) => set({ miniBit }),
+      setTextScale: (textScale) => set({ textScale }),
+      setPaperScore: (paperScore) => set({ paperScore }),
+      setMotion: (motion) => set({ motion }),
+      setUiSounds: (uiSounds) => set({ uiSounds }),
     }),
     {
       name: 'data.ajustes',
@@ -109,3 +132,9 @@ export const useSettingsStore = create<SettingsState>()(
     },
   ),
 );
+
+/** Movimiento reducido: lo pide el sistema o se eligió "Tranquilo" en Ajustes → Pantalla. */
+export function prefersReducedMotion(): boolean {
+  const system = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return system || useSettingsStore.getState().motion === 'calm';
+}

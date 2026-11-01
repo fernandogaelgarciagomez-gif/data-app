@@ -1,7 +1,7 @@
 # 10. Pruebas
 
-## Estado (29 de octubre de 2026)
-`pnpm test` corre **270 pruebas unitarias** y todas pasan (31 de octubre de 2026):
+## Estado (1 de noviembre de 2026)
+`pnpm test` corre **273 pruebas unitarias** en 28 archivos y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -10,6 +10,7 @@
 | `src/midi/pcKeyboard.test.ts` | Teclado de la computadora: notas, teclas negras, octavas, repetición automática |
 | `src/music/notes.test.ts` | Nombres de notas, teclas negras, lectura de "C4" / "F#4" / "Bb3" |
 | `src/audio/routing.test.ts` | Por dónde suena cada nota (teclado, laptop o ambos) |
+| `src/audio/ui.test.ts` | Sonidos de interfaz: qué clic toca cada botón o enlace, el de confirmar del botón principal y los que se callan |
 | `src/score/liveNotes.test.ts` | Pentagrama en vivo: acordes, claves, formato de VexFlow, octavas de OSMD |
 | `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 72 partituras del contenido**, y repeticiones desenrolladas |
 | `src/practice/grader.test.ts` | Motor de calificación: perfecta, ±50/150/300 ms, extras, omitidas, equivocadas, acordes, latencia, otros tempos |
@@ -59,5 +60,5 @@ Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacc
 - Probadores: compañeros de la universidad, amigos y familia de Fer; alumnos del maestro de música.
 
 ## Equipos de prueba
-- Yamaha PSR-E383 (principal). Primera prueba de conexión hecha el 2026-10-28 con una página sencilla que muestra cada evento y un resumen por canal; resultados en `modulos/01-midi.md`. El 2026-10-31 Fer probó la app completa con el PSR-E383 y todo lo programado funciona; todavía no se midieron las metas en números (detección < 2 s, latencia < 50 ms, desfase del metrónomo).
+- Yamaha PSR-E383 (principal). Primera prueba de conexión hecha el 2026-10-28 con una página sencilla que muestra cada evento y un resumen por canal; resultados en `modulos/01-midi.md`. El 2026-10-31 Fer probó con el PSR-E383 lo de las semanas 1 a 6 y funciona; falta probar con el teclado lo de las semanas 7 y 8 (herramientas, Componer, Bit 3D y el pulido visual), y todavía no se midieron las metas en números (detección < 2 s, latencia < 50 ms, desfase del metrónomo).
 - Si se consigue otro teclado MIDI prestado, probar compatibilidad; si no, usar un teclado MIDI virtual en la PC (por ejemplo VMPK + loopMIDI).

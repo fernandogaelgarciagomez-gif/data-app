@@ -70,11 +70,11 @@ export function RouteScreen() {
               const open = isLessonOpen(id, units, completed);
               const saved = progress.lessons[id];
               const body = (
-                <Card delay={i * 50} className={open ? '' : 'opacity-50'}>
+                <Card delay={i * 50} className={`h-full ${open ? '' : 'opacity-50'}`}>
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-datos text-[11px] uppercase tracking-[0.18em] text-secundario">Lección {lessonNumber(id)}</p>
+                    <p className="font-datos text-[0.6875rem] uppercase tracking-[0.18em] text-secundario">Lección {lessonNumber(id)}</p>
                     {!open && <span aria-label="Con candado">🔒</span>}
-                    {id === next && open && !saved?.completada && <span className="font-datos text-[10px] text-acento">SIGUE</span>}
+                    {id === next && open && !saved?.completada && <span className="font-datos text-[0.625rem] text-acento">SIGUE</span>}
                   </div>
                   <h3 className="mt-1.5 font-titulo text-lg font-semibold">{lesson?.titulo ?? '…'}</h3>
                   <p className="mt-1 text-sm text-texto-2">{lesson ? `${lesson.duracionMin} min · ${lesson.pasos.length} pasos` : ''}</p>
@@ -82,11 +82,13 @@ export function RouteScreen() {
                 </Card>
               );
               return open ? (
-                <Link key={id} to={`/lecciones/${id}`} className="block rounded-sm focus-visible:outline-offset-4">
+                <Link key={id} to={`/lecciones/${id}`} className="block h-full rounded-sm focus-visible:outline-offset-4">
                   {body}
                 </Link>
               ) : (
-                <div key={id}>{body}</div>
+                <div key={id} className="h-full">
+                  {body}
+                </div>
               );
             })}
           </div>

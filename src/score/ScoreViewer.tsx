@@ -2,7 +2,22 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 're
 import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
 import { osmdPitchToMidi } from './osmdNotes';
 
+// Tinta sobre la tarjeta oscura y sobre papel (Ajustes → Pantalla → Partitura)
 const INK = '#ece6ff';
+const PAPER_INK = '#1a1130';
+
+/**
+ * Centra el cursor solo dentro del contenedor con scroll más cercano. scrollIntoView también movía la página:
+ * cuando la pantalla no alcanza (texto grande o laptop chica), escondía la cabecera de la partitura.
+ */
+function centerInScroller(element: HTMLElement) {
+  let scroller = element.parentElement;
+  while (scroller && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+  if (!scroller) return;
+  const box = scroller.getBoundingClientRect();
+  const target = element.getBoundingClientRect();
+  scroller.scrollTo({ top: scroller.scrollTop + target.top - box.top - (box.height - target.height) / 2, behavior: 'smooth' });
+}
 
 export type CursorState = {
   /** Notas MIDI que tocan en la posición del cursor (sin silencios). */
@@ -25,10 +40,12 @@ type ScoreViewerProps = {
   /** URL del MusicXML o el MusicXML mismo (empieza con <?xml). */
   source: string;
   onCursorChange: (state: CursorState) => void;
+  /** Tinta oscura para dibujar sobre fondo claro. */
+  paper?: boolean;
 };
 
 /** Partitura completa con cursor, dibujada con OpenSheetMusicDisplay. */
-export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(function ScoreViewer({ source, onCursorChange }, ref) {
+export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(function ScoreViewer({ source, onCursorChange, paper = false }, ref) {
   const container = useRef<HTMLDivElement>(null);
   const osmd = useRef<OpenSheetMusicDisplay | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +71,7 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       beat: stamps.current[position.current] ?? stamps.current[stamps.current.length - 1] ?? 0,
     });
     // Mantiene el cursor a la vista dentro del contenedor con scroll
-    cursor.cursorElement?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+    if (cursor.cursorElement) centerInScroller(cursor.cursorElement);
   };
 
   useImperativeHandle(ref, () => ({
@@ -100,6 +117,7 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
     setLoading(true);
     setError(null);
 
+    const ink = paper ? PAPER_INK : INK;
     const display = new OpenSheetMusicDisplay(element, {
       autoResize: true,
       backend: 'svg',
@@ -111,9 +129,11 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       // Las partituras del contenido no traen barras: OSMD une las corcheas por tiempo
       autoBeam: true,
       defaultFontFamily: 'Space Grotesk',
-      defaultColorMusic: INK,
-      defaultColorLabel: INK,
-      defaultColorTitle: INK,
+      defaultColorMusic: ink,
+      defaultColorLabel: ink,
+      defaultColorTitle: ink,
+      // Con número en cada compás, el número se encimaba con la digitación de la primera nota
+      drawMeasureNumbersOnlyAtSystemStart: true,
       // follow de OSMD solo desplaza la ventana; el cursor se sigue a mano en report()
       cursorsOptions: [{ type: 0, color: '#b46cff', alpha: 0.35, follow: false }],
     });
@@ -158,7 +178,7 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       display.clear();
       osmd.current = null;
     };
-  }, [source]); // report solo lee refs
+  }, [source, paper]); // report solo lee refs
 
   return (
     <div className="relative">

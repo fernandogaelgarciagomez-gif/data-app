@@ -62,6 +62,7 @@ export function ClickSoundPicker({ showLabel = true }: { showLabel?: boolean }) 
           <button
             key={item.id}
             type="button"
+            data-sonido="no"
             aria-pressed={sound === item.id}
             onClick={() => {
               setMetronome({ sound: item.id });
@@ -205,7 +206,7 @@ function PulseCheck({ running, runId, beatClock }: { running: boolean; runId: nu
                     />
                   ))}
                 </div>
-                <div className="mt-1 flex justify-between font-datos text-[11px] text-texto-2">
+                <div className="mt-1 flex justify-between font-datos text-[0.6875rem] text-texto-2">
                   <span>◀ antes</span>
                   <span>pulso</span>
                   <span>después ▶</span>
@@ -422,7 +423,7 @@ export function Metronome() {
               ))}
             </div>
             <div className="flex gap-2">
-              <Button onClick={running ? stop : start} className="min-w-32">
+              <Button onClick={running ? stop : start} className="min-w-32" data-sonido="no">
                 {running ? '⏸ Detener' : '▶ Iniciar'}
               </Button>
               <Button variant="secondary" onClick={tap} title="Toca 4 veces al ritmo que quieras">

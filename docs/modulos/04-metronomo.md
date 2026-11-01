@@ -8,7 +8,7 @@
 - Indicador visual: círculo que parpadea; número del tiempo actual.
 - Volumen independiente del de la música.
 - Programado con `Tone.Transport` (no con `setInterval`) para que no se desfase.
-- Herramienta suelta en "Herramientas" y también incrustado en la pantalla de práctica.
+- Pestaña propia (**Metrónomo**, antes estaba en Herramientas) y también incrustado en la práctica en modo tiempo.
 
 ## Estado (31 de octubre de 2026)
 - **Pestaña propia (2026-10-31, pedido de Fer):** el metrónomo salió de Herramientas a su pestaña **Metrónomo** (`/metronomo`), con más opciones:

@@ -1,7 +1,7 @@
 # 17. Entorno de desarrollo
 
 ## Equipo
-HP 15, AMD Ryzen, 8 GB RAM, Windows 11. Chrome y Brave actualizados. Yamaha PSR-E383 por cable USB A-B (conexión probada el 2026-10-28 y la app completa el 2026-10-31; ver `modulos/01-midi.md`).
+HP 15, AMD Ryzen, 8 GB RAM, Windows 11. Chrome y Brave actualizados. Yamaha PSR-E383 por cable USB A-B (conexión probada el 2026-10-28 y lo de las semanas 1 a 6 el 2026-10-31; ver `modulos/01-midi.md`).
 
 En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services) y no necesita nada más. La parte de **audio USB** del teclado marca error (código 10) sin el driver de Yamaha ("Yamaha Steinberg USB Driver"); Data no la usa. Solo haría falta para grabar el sonido del teclado en la laptop.
 
@@ -20,7 +20,7 @@ Estado en la laptop (revisado el 2026-10-28):
 |---|---|
 | Node | ✅ 24.15 instalado |
 | Git | ✅ 2.54 instalado |
-| Docker | ✅ 29.6 instalado |
+| Docker | ✅ 29.6 instalado. Docker Desktop no arrancó el 2026-10-31 y seguía apagado el 2026-11-01: todavía no se ha construido ninguna imagen |
 | Python 3.11 | ✅ 3.11.9 instalado el 2026-10-29, solo para el usuario, con pip 24.0. Está en el PATH antes que el alias de la Microsoft Store, así que `python` abre el Python real |
 | pnpm | ✅ 12.16.1 instalado el 2026-10-29. En Windows hay que usar `npm install -g --allow-scripts=pnpm pnpm`: sin su script de instalación, el comando `pnpm.cmd` no funciona |
 
@@ -33,7 +33,7 @@ pnpm build                 # revisa tipos y genera dist/ (con el service worker 
 pnpm preview               # sirve dist/ en localhost:4173: así se prueba la app sin internet
 pnpm contenido:revisar     # revisa las lecciones y regenera revision/guion-lecciones.md
 pnpm contenido:partituras  # regenera las partituras MusicXML de los ejercicios
-pnpm e2e                   # Playwright (todavía no configurado)
+# pnpm e2e                 # Playwright: planeado, todavía no hay script ni dependencia
 docker compose up          # respaldo local: app en localhost:8080 y servidor en localhost:8000 (desde la raíz)
 servidor\.venv\Scripts\python -m pytest -q   # pruebas del servidor (desde servidor/)
 ```

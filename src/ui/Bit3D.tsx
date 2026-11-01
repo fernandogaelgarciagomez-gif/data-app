@@ -3,6 +3,7 @@
 // pantallas (src/ui/bit3d/reactions.ts), mueve la boca cuando habla la voz de Bit y despierta si tocas.
 import { useEffect, useRef, useState } from 'react';
 import { midiBus } from '../midi/bus';
+import { prefersReducedMotion } from '../state/settingsStore';
 import { Bit } from './Bit';
 import type { BitMood } from './bit3d/parts';
 import { onBitReaction, onBitTalking } from './bit3d/reactions';
@@ -43,8 +44,7 @@ export function Bit3D({ level = 0, mood = 'normal', className = 'mx-auto size-72
     import('./bit3d/scene')
       .then(({ createBitScene }) => {
         if (cancelled || !canvasRef.current) return;
-        const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-        const scene = createBitScene(canvasRef.current, { level, mood: moodRef.current, reducedMotion, view, fps, dance, greet: intro === 'wave' });
+        const scene = createBitScene(canvasRef.current, { level, mood: moodRef.current, reducedMotion: prefersReducedMotion(), view, fps, dance, greet: intro === 'wave' });
         sceneRef.current = scene;
         if (intro === 'celebrate') scene.celebrate();
         else if (intro === 'cheer') scene.cheer();

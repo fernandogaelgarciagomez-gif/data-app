@@ -24,6 +24,7 @@ import { parseScore } from '../../score/timeline';
 import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
+import { Notice } from '../../ui/Notice';
 
 const DURATIONS = [
   { beats: 0.25, text: 'Semicorchea', key: '1' },
@@ -119,12 +120,7 @@ export function EditorScreen() {
 
   if (missing) {
     return (
-      <div className="space-y-4">
-        <p className="text-error">No encontramos esa partitura.</p>
-        <Link to="/partituras" className="text-primario hover:underline">
-          ← Volver a Partituras
-        </Link>
-      </div>
+      <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Partituras' }} />
     );
   }
   if (!model) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
@@ -152,7 +148,7 @@ export function EditorScreen() {
         }`}
       >
         {event.midis.map((midi) => noteName(midi, naming)).join('+')}
-        <span className="block text-[10px] text-texto-2">{figure}</span>
+        <span className="block text-[0.625rem] text-texto-2">{figure}</span>
       </button>
     );
   };

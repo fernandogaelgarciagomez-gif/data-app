@@ -22,7 +22,7 @@ export function LibraryScreen() {
       <header>
         <p className="etiqueta mb-2">Biblioteca</p>
         <h1 className="texto-neon font-titulo text-4xl font-bold">Partituras</h1>
-        <p className="mt-1 text-texto-2">Abre una partitura y síguela con el cursor. Con "Avanzar al tocar", avanza sola cuando tocas las notas.</p>
+        <p className="mt-1 text-texto-2">Abre una partitura y síguela con el cursor. En modo espera, avanza sola cuando tocas la nota correcta.</p>
       </header>
 
       <ImportCard />
@@ -39,9 +39,9 @@ export function LibraryScreen() {
             {entries!
               .filter((entry) => entry.unidad === unit)
               .map((entry, i) => (
-                <Link key={entry.id} to={`/partituras/${entry.id}`} className="block rounded-sm focus-visible:outline-offset-4">
-                  <Card delay={i * 60}>
-                    <p className="font-datos text-[11px] uppercase tracking-[0.18em] text-secundario">{KIND_TEXT[entry.tipo]}</p>
+                <Link key={entry.id} to={`/partituras/${entry.id}`} className="block h-full rounded-sm focus-visible:outline-offset-4">
+                  <Card delay={i * 60} className="h-full">
+                    <p className="font-datos text-[0.6875rem] uppercase tracking-[0.18em] text-secundario">{KIND_TEXT[entry.tipo]}</p>
                     <h3 className="mt-1.5 font-titulo text-lg font-semibold">{entry.titulo}</h3>
                     <p className="mt-1 text-sm text-texto-2">
                       {entry.compositor === 'Data' ? 'Ejercicio original' : entry.compositor} · {entry.tempo} BPM

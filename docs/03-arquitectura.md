@@ -48,7 +48,7 @@ Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `pa
 | Servidor | Python 3.11 + FastAPI | API de OMR y separación | MIT |
 | OMR | Audiveris (Java) | PDF → MusicXML | AGPL-3.0 |
 | OMR respaldo | oemer *(planeado)* | Fotos/escaneos | MIT |
-| Separación | Demucs *(planeado, semana 7)* | Voz, bajo, batería, resto | MIT |
+| Separación | Demucs *(planeado; no entró en la semana 7)* | Voz, bajo, batería, resto | MIT |
 | Contenedores | Docker Compose | Levantar el servidor con un comando | Apache-2.0 |
 | Cuentas y datos en línea | Supabase (Auth + Postgres) *(planeado)* | Cuentas, perfiles, progreso sincronizado | Apache-2.0 (servicio con plan gratuito) |
 | Hosting frontend | Vercel | Publicar la app | Servicio, plan gratuito |
@@ -71,7 +71,7 @@ El progreso se guarda en IndexedDB, así que funciona sin internet. La sincroniz
 
 ## Sin internet (PWA, 2026-10-31)
 - `vite-plugin-pwa` genera el service worker al compilar (`pnpm build`); en `pnpm dev` no hay service worker. Configuración en `vite.config.ts`, registro en `src/pwa/register.ts`.
-- Al abrir la app con internet se guarda todo: el código, las fuentes, las 45 lecciones, las 72 partituras, las cápsulas y el modelo de MP3 a piano (unos 190 archivos, 5.9 MB).
+- Al abrir la app con internet se guarda todo: el código, las fuentes, las 45 lecciones, las 72 partituras, las cápsulas y el modelo de MP3 a piano (200 archivos, 6.4 MB al 2026-11-01).
 - Las 30 muestras del piano Salamander vienen del sitio de Tone.js: se guardan en el caché `piano-salamander` la primera vez que suenan, o todas de una vez con **Ajustes → Sin internet → Guardar el sonido de piano**. Esa tarjeta dice si la app y el piano ya están listos (`src/pwa/offline.ts`).
 - Una versión nueva se descarga sola, pero se aplica hasta que el alumno pulsa **Actualizar** en el aviso de abajo a la izquierda, para no recargar la página a media lección.
 - Es instalable como programa (manifiesto con nombre, colores e íconos en `public/iconos/`).
@@ -106,12 +106,14 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /midi          conexión Web MIDI, mensajes, bus de eventos, teclado de PC   ← semana 1
   /music         nombres de notas, rangos de teclado                          ← semana 1
   /state         estado global con Zustand (MIDI, teclas, ajustes)            ← semana 1
-  /ui            componentes comunes, teclado virtual, haces, pestañas        ← semanas 1–2
+  /ui            componentes comunes, teclado virtual, haces, pestañas, Bit 2D y
+                 3D (bit3d/), avisos                                          ← semanas 1–2 y 8
   /screens       una carpeta por pantalla (home, connection, free-play,
-                 library, score, lesson, lessons, progress, tools, metronome,
-                 settings)                                                    ← semanas 1–7
+                 library, score, editor, lesson, lessons, progress, tools,
+                 metronome, settings, not-found)                              ← semanas 1–7
   /audio         Tone.js: piano Salamander, salida de sonido (teclado/laptop),
-                 reloj y clic del metrónomo (clock.ts)                        ← semanas 2 y 4
+                 reloj y clic del metrónomo (clock.ts), voz de Bit
+                 (narration.ts) y sonidos de interfaz (ui.ts)                 ← semanas 2, 4, 5 y 8
   /score         VexFlow (pentagrama en vivo), OSMD (partitura con cursor),
                  biblioteca                                                   ← semana 2
   /practice      motor de calificación, modo espera, reglas del metrónomo,
@@ -123,7 +125,10 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
                  melodía, acordes y tres niveles (arrange.ts)                 ← semana 7
   /tools         reglas del oído y de la lectura (las pantallas van en
                  screens/tools); los acordes viven en music/chords.ts         ← semana 7
+  /compose       componer: de lo grabado a partitura; exportar a MIDI y PDF    ← semana 7
+  /pwa           registro del service worker y estado sin internet            ← semana 8
   /progress      IndexedDB (Dexie), perfiles, intentos, logros, racha, minutos ← semana 5
+  version.ts     versión de la app, sale de package.json                      ← semana 8
 /public/contenido   lecciones JSON, MusicXML, cápsulas .md, imágenes
 /scripts/contenido  generar partituras y revisar lecciones (pnpm contenido:*)
 /revision           guion legible de las lecciones para probarlas y para el maestro
@@ -135,7 +140,7 @@ El servidor (FastAPI y Audiveris; Demucs llega en la semana 7) vive en la carpet
 ## Navegadores
 | Navegador | Soporte |
 |---|---|
-| Chrome / Edge escritorio | Completo (objetivo). Chrome probado con el PSR-E383 el 2026-10-28 (conexión) y el 2026-10-31 (la app completa) |
+| Chrome / Edge escritorio | Completo (objetivo). Chrome probado con el PSR-E383 el 2026-10-28 (conexión) y el 2026-10-31 (lo de las semanas 1 a 6) |
 | Brave escritorio | Completo (usa Chromium). Probado con el PSR-E383 el 2026-10-28 |
 | Navegador integrado de apps (por ejemplo, el panel de Claude) | Puede bloquear el permiso de Web MIDI; no sirve para probar |
 | Firefox | Web MIDI con permiso de complemento; no se garantiza |

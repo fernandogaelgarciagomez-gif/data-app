@@ -87,7 +87,7 @@ export function ProgressScreen() {
                   style={{ height: `${Math.max(3, (day.minutos / maxMinutes) * 120)}px` }}
                   title={`${day.fecha}: ${Math.round(day.minutos)} min`}
                 />
-                <span className={`font-datos text-[11px] ${day.fecha === today ? 'text-acento' : 'text-texto-2'}`}>{weekday(day.fecha)}</span>
+                <span className={`font-datos text-[0.6875rem] ${day.fecha === today ? 'text-acento' : 'text-texto-2'}`}>{weekday(day.fecha)}</span>
               </div>
             ))}
           </div>

@@ -11,6 +11,7 @@ import { Bit3D } from '../../ui/Bit3D';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { MiniBit } from '../../ui/MiniBit';
+import { Notice } from '../../ui/Notice';
 import { resultIntro, Stars } from '../score/ResultsPanel';
 import { ScorePractice } from '../score/ScorePractice';
 import { CapsuleStep, EarStep, ExplanationStep, PruebaloStep, QuizStep, ReadingStep } from './Steps';
@@ -68,23 +69,17 @@ export function LessonScreen() {
   if (lesson === undefined || !progress.ready || units.length === 0) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (lesson === null) {
     return (
-      <div className="space-y-4">
-        <p className="text-error">No encontramos esa lección.</p>
-        <Link to="/lecciones" className="text-primario hover:underline">
-          ← Volver a las lecciones
-        </Link>
-      </div>
+      <Notice title="No encontramos esa lección." back={{ to: '/lecciones', label: 'Volver a las lecciones' }} />
     );
   }
   if (!isLessonOpen(lesson.id, units, completed)) {
     return (
-      <div className="space-y-4">
-        <p className="font-titulo text-2xl">Esta lección todavía tiene candado.</p>
-        <p className="text-texto-2">Termina la lección anterior para abrirla.</p>
-        <Link to="/lecciones" className="text-primario hover:underline">
-          ← Volver a las lecciones
-        </Link>
-      </div>
+      <Notice
+        icon="🔒"
+        title="Esta lección todavía tiene candado."
+        text="Termina la lección anterior para abrirla."
+        back={{ to: '/lecciones', label: 'Volver a las lecciones' }}
+      />
     );
   }
 

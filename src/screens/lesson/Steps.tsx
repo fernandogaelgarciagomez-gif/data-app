@@ -61,7 +61,7 @@ export function ExplanationStep({ step, onComplete }: StepProps<'explicacion'>) 
       <div className="min-w-0 flex-1 space-y-5">
         <Markdown text={step.texto} className="text-xl leading-relaxed" />
         <div className="flex flex-wrap items-center gap-3 text-sm text-texto-2">
-          <Button variant="secondary" onClick={() => narrate(step.texto)}>
+          <Button variant="secondary" onClick={() => narrate(step.texto)} data-sonido="no">
             🔊 Escuchar
           </Button>
           {step.metronomo && <span className="font-datos text-acento">Metrónomo a {step.metronomo} BPM</span>}
@@ -316,7 +316,7 @@ export function EarStep({ step, done, onComplete }: StepProps<'oido'>) {
         Escucha dos notas y elige la distancia entre ellas. Necesitas {goal} de {step.rondas}.
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => playInterval(round.root, round.top)} disabled={finished}>
+        <Button onClick={() => playInterval(round.root, round.top)} disabled={finished} data-sonido="no">
           🔊 {count === 0 && !answer ? 'Escuchar' : 'Otra vez'}
         </Button>
         <span className="font-datos text-sm">

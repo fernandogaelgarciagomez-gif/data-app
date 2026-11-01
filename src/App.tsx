@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { startSoundRouting } from './audio/output';
+import { startUiSounds } from './audio/ui';
 import { startPcKeyboard } from './midi/pcKeyboard';
 import { AppShell } from './ui/AppShell';
 import { HomeScreen } from './screens/home/HomeScreen';
@@ -26,6 +27,7 @@ const loading = <p className="font-datos text-sm text-texto-2">Cargando…</p>;
 export function App() {
   useEffect(() => startPcKeyboard(), []);
   useEffect(() => startSoundRouting(), []);
+  useEffect(() => startUiSounds(), []);
   useEffect(() => startProgress(), []);
 
   return (

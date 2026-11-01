@@ -16,14 +16,14 @@ const BASE =
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant };
 
 export function Button({ variant = 'primary', className = '', ...props }: ButtonProps) {
-  return <button type="button" className={`${BASE} ${STYLES[variant]} ${className}`} {...props} />;
+  return <button type="button" data-sonido={variant === 'primary' ? 'confirmar' : undefined} className={`${BASE} ${STYLES[variant]} ${className}`} {...props} />;
 }
 
 type ButtonLinkProps = { to: string; variant?: Variant; children: ReactNode };
 
 export function ButtonLink({ to, variant = 'primary', children }: ButtonLinkProps) {
   return (
-    <Link to={to} className={`${BASE} ${STYLES[variant]}`}>
+    <Link to={to} data-sonido={variant === 'primary' ? 'confirmar' : undefined} className={`${BASE} ${STYLES[variant]}`}>
       {children}
     </Link>
   );

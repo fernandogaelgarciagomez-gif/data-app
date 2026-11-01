@@ -83,14 +83,14 @@ Base `data` (`src/progress/db.ts`), versión 2: la versión 1 creó las primeras
 | sesiones | [perfilId+fecha] | minutos (fecha local AAAA-MM-DD) |
 | biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf, mp3, composicion), musicxml, tempo, fecha, editada? |
 
-No se guarda el archivo original (PDF o MIDI): solo el MusicXML. Todavía no existe `grabaciones` (semana 7): `++id`, titulo, fecha, eventos[], bpm, musicxml. El respaldo JSON del perfil incluye la biblioteca.
+No se guarda el archivo original (PDF, MIDI o MP3): solo el MusicXML. La tabla `grabaciones` que se había planeado no hizo falta: lo que se graba en Componer se guarda en `biblioteca` con origen `composicion` (2026-10-31). El respaldo JSON del perfil incluye la biblioteca.
 
 ### localStorage
 Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la sesión) y son de la computadora, no del perfil:
 
 | Clave | Contenido |
 |---|---|
-| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output, sound, pattern, trainer, silent, timerMin, pulseCheck, pulseGrid}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`) |
+| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output, sound, pattern, trainer, silent, timerMin, pulseCheck, pulseGrid}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`), mini Bit (`miniBit`), tamaño de texto (`textScale`: 100, 115, 130 o 150), partitura en papel (`paperScore`), movimiento (`motion`: `full` o `calm`) y sonidos de interfaz (`uiSounds`). Un campo que falta en lo guardado toma su valor por defecto |
 | `data.perfil` | id del perfil activo |
 | `data.midi.entrada` | último teclado MIDI elegido |
 | `data.lectura.mejor.{clave}.{nivel}` | récord de Encuentra la nota en Herramientas → Lectura |
@@ -101,7 +101,7 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 | Método y ruta | Entrada | Salida |
 |---|---|---|
 | POST /omr | multipart: archivo, paginas | `{ tareaId }` |
-| POST /separar *(semana 7)* | multipart: audio | `{ tareaId }` |
+| POST /separar *(planeado, con Demucs)* | multipart: audio | `{ tareaId }` |
 | GET /estado/{tareaId} | — | `{ estado: "en_cola"|"procesando"|"listo"|"error", progreso: 0-100, mensaje? }` |
 | GET /resultado/{tareaId} | — | OMR: JSON `{ musicxml, confianza: number[] }` (confianza por compás, 0–1). Separar: ZIP con WAVs |
 | GET /salud | — | `{ ok, audiveris: "x.y", motor: "audiveris" \| "fake" }`; con Demucs se agrega su versión |

@@ -5,6 +5,7 @@ import { completedUnits, localDay, nextLesson, streakAtRisk, streakDays } from '
 import { Bit3D } from '../../ui/Bit3D';
 import { ButtonLink } from '../../ui/Button';
 import { Card } from '../../ui/Card';
+import { APP_VERSION } from '../../version';
 
 const EQ_BARS = [0.6, 1, 0.75, 0.9, 0.5, 0.85, 0.65, 1, 0.7, 0.55, 0.95, 0.6];
 const SLEEP_DAYS = 3;
@@ -51,7 +52,7 @@ export function HomeScreen() {
     <div className="space-y-12">
       <section className="grid items-center gap-10 pt-4 lg:grid-cols-[1.2fr_1fr]">
         <div className="space-y-6">
-          <p className="etiqueta">Prototipo v0.3 · semana 5</p>
+          <p className="etiqueta">Prototipo v{APP_VERSION}</p>
           <h1 className="resplandor">
             <span className="texto-neon block font-titulo text-7xl font-bold tracking-[0.25em] sm:text-8xl">DATA</span>
           </h1>

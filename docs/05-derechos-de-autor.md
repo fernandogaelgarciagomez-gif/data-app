@@ -15,7 +15,7 @@ Regla: la teoría y la música antigua son libres; los textos, ejercicios y edic
 | Bach, Mozart, Beethoven, Petzold… | Sí | Transcripciones propias o de IMSLP con licencia libre |
 | Canciones comerciales modernas | No | Solo vía MP3 → piano, uso personal, nunca incluidas |
 | PDFs del usuario | Uso personal | Solo en su laptop |
-| Muestras Salamander | Sí, con atribución | Pantalla "Acerca de" |
+| Muestras Salamander | Sí, con atribución | En el pie de cada página; también irá en la pantalla "Acerca de" cuando exista |
 | Modelo de Basic Pitch (Spotify) | Sí, Apache-2.0 | Copia en `public/modelos/basic-pitch/` con su nota de origen |
 | Librerías (OSMD, Tone.js, etc.) | Sí, según licencia | Archivo de licencias de terceros |
 
@@ -24,7 +24,7 @@ Regla: la teoría y la música antigua son libres; los textos, ejercicios y edic
 - [ ] (Opcional) Escribir a la editorial de Michael Aaron.
 - [ ] Descargar edición antigua de Beyer Op. 101 de IMSLP y verificar licencia.
 - [ ] Pantalla de créditos y archivo `TERCEROS.md`.
-- [ ] Aviso de uso personal en Importar (en MP3 a piano ya está, 2026-10-31).
+- [x] Aviso de uso personal en Importar (tarjeta Tus partituras) y en MP3 a piano (2026-10-31).
 
 ## Nota sobre AGPL
 Audiveris es AGPL-3.0. El servidor lo usa sin modificarlo, como un programa aparte que se llama por línea de comandos, así que basta con indicar qué versión se usa y dónde está su código (el repositorio de Audiveris); el código de Data no tiene que abrirse por eso. Si algún día se modifica Audiveris y se ofrece por internet, hay que publicar esas modificaciones. La licencia de Data sigue pendiente (`12-preguntas-abiertas.md`).
