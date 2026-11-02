@@ -34,7 +34,11 @@
 | `src/mp3/arrange.test.ts` | MP3 a piano con una canción inventada: limpieza, tempo, tonalidad, simplificar, melodía, los tres niveles y piano solo |
 | `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |
 
-El servidor tiene sus propias pruebas con pytest (`servidor/tests/test_api.py`, 6 pruebas con el motor de prueba): salud, flujo completo hasta el resultado, rechazo de archivos que no son PDF y de más de 10 páginas, tareas que no existen, páginas y confianza por compás.
+El servidor tiene sus propias pruebas con pytest (`servidor/tests/test_api.py`, 7 pruebas sin Audiveris real): salud, flujo completo hasta el resultado, rechazo de archivos que no son PDF y de más de 10 páginas, tareas que no existen, páginas, confianza por compás y cómo se le pasan a Audiveris las páginas y el PDF.
+
+**Lectura de PDF medida (2026-11-02):** Audiveris 5.11.0 en la imagen de Docker, con 4 partituras del contenido grabadas a PDF digital con LilyPond y comparadas contra su MusicXML (169 notas, una página cada una, 15–18 s por página). Alturas: 100 %. Altura y figura: 92.9 % (85–100 % por partitura), por debajo de la meta de 95 %, porque toma el dedo 3 de la digitación como tresillo; las dos partituras afectadas, sin digitación, dan 100 %. La confianza por compás no siempre lo marca: en Martinillo no marcó ningún compás. Faltan PDFs de MuseScore y escaneados.
+
+**Respaldo con Docker probado (2026-11-02):** con el contenedor de la app apagado, Brave abre las lecciones y dibuja la partitura desde el service worker; de un PDF elegido en la app llega al editor con las notas correctas (en el navegador integrado de Claude, donde el service worker no se registra); y Audiveris lee un PDF en un contenedor sin red. No se probó la laptop completa sin wifi ni el sonido de piano sin internet.
 
 Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. Pendientes: cuantización del modo libre, integración con grabaciones reales, Playwright y pruebas con personas.
 

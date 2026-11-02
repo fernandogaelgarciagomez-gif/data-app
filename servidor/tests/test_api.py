@@ -6,7 +6,7 @@ os.environ["OMR_ENGINE"] = "fake"
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.main import app, parse_pages  # noqa: E402
-from app.omr import FAKE_SCORE, measure_confidence  # noqa: E402
+from app.omr import FAKE_SCORE, AudiverisEngine, measure_confidence  # noqa: E402
 
 client = TestClient(app)
 PDF = b"%PDF-1.4\n% partitura de prueba\n"
@@ -55,3 +55,16 @@ def test_paginas():
 
 def test_confianza():
     assert measure_confidence(FAKE_SCORE) == [1.0, 0.4, 1.0]
+
+
+def test_audiveris_recibe_el_pdf_separado_de_las_paginas(monkeypatch, tmp_path):
+    calls = []
+
+    def fake_run(args, **_kwargs):
+        calls.append(args)
+        (tmp_path / "salida" / "partitura.musicxml").write_text(FAKE_SCORE, encoding="utf-8")
+
+    monkeypatch.setattr("app.omr.subprocess.run", fake_run)
+    pdf = tmp_path / "partitura.pdf"
+    assert AudiverisEngine("audiveris").read(pdf, [1, 3], tmp_path) == FAKE_SCORE
+    assert calls[0][-4:] == ["-sheets", "1 3", "--", str(pdf)]

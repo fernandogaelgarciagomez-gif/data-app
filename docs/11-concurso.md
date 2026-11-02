@@ -25,7 +25,8 @@ Unos 6 minutos, pensado para el prototipo como está hoy. Se ajusta cuando se se
 
 ### Antes de la demo
 - [ ] Abrir la app con internet al menos una vez y revisar **Ajustes → Sin internet**: la app y el sonido de piano guardados.
-- [ ] Si se va a usar el respaldo: con internet y Docker Desktop encendido, construir las imágenes (`docker compose build`) y probar `docker compose up` sin red. Sin esto, el plan B de "No hay internet" no sirve para leer PDF.
+- [ ] Si se va a usar el respaldo: abrir Docker con `docker/abrir-docker.ps1`, correr `docker compose up -d` y probar con el wifi apagado. Las imágenes ya están construidas en esta laptop (2026-11-02); en otra computadora hay que construirlas antes, con internet. Sin esto, el plan B de "No hay internet" no sirve para leer PDF.
+- [ ] Para la demo de PDF, llevar uno limpio y sin digitación: Audiveris toma el dedo 3 como tresillo (`10-pruebas.md`).
 - [ ] Elegir licencia y publicar el repositorio antes de decir "es código abierto" (`12-preguntas-abiertas.md`). Si todavía no está, decir "será de código abierto" en el paso 8 y en el póster.
 - [ ] Perfil de demo con las Unidades 1 y 2 completas (crearlo antes y guardarlo con Progreso → Respaldo), para que la ruta muestre estrellas y Bit tenga sus mejoras.
 - [ ] Calibrar la latencia en Mi teclado → Latencia con el teclado y la laptop del día.

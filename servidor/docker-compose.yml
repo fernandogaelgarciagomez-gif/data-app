@@ -4,8 +4,8 @@ services:
     build:
       context: .
       args:
-        # Pega aquí la URL del .deb de Audiveris para Ubuntu 22.04 (github.com/Audiveris/audiveris/releases)
-        AUDIVERIS_DEB_URL: ${AUDIVERIS_DEB_URL:-}
+        # .deb de Audiveris para Ubuntu 22.04 (github.com/Audiveris/audiveris/releases)
+        AUDIVERIS_DEB_URL: ${AUDIVERIS_DEB_URL:-https://github.com/Audiveris/audiveris/releases/download/5.11.0/Audiveris-5.11.0-ubuntu22.04-x86_64.deb}
     ports:
       - "8000:8000"
     environment:

@@ -22,7 +22,7 @@ Estado en la laptop (revisado el 2026-10-28):
 |---|---|
 | Node | ✅ 24.15 instalado |
 | Git | ✅ 2.54 instalado |
-| Docker | ✅ 29.6 instalado. Docker Desktop no arrancó el 2026-10-31 y seguía apagado el 2026-11-01: todavía no se ha construido ninguna imagen |
+| Docker | ✅ 29.6 instalado (Docker Desktop 4.80.0). Se cierra al abrir con "El sistema no tiene acceso al archivo", porque no puede borrar los sockets que dejó la vez anterior (`Docker\run\dockerInference` y `docker-secrets-engine\engine.sock`, en `AppData\Local`). Pasa en cada reinicio. Hay que abrirlo con `docker/abrir-docker.ps1`, que aparta esos sockets en `Docker\sockets-viejos` sin borrarlos. Nunca elegir "Reset to factory defaults": borra las imágenes y los datos, también los de otros proyectos. Hay una actualización descargada, sin instalar ni probar si lo corrige |
 | Python 3.11 | ✅ 3.11.9 instalado el 2026-10-29, solo para el usuario, con pip 24.0. Está en el PATH antes que el alias de la Microsoft Store, así que `python` abre el Python real |
 | pnpm | ✅ 12.16.1 instalado el 2026-10-29. En Windows hay que usar `npm install -g --allow-scripts=pnpm pnpm`: sin su script de instalación, el comando `pnpm.cmd` no funciona |
 
@@ -51,7 +51,7 @@ Web MIDI no funciona en el navegador integrado de la app de Claude: para probar 
 ## Despliegue
 - Frontend: Vercel conectado a `data-app` (rama `main` = producción, ramas = previews). Publicada desde el 2026-11-02 en <https://data-app-mocha.vercel.app>: cada `git push` a `main` la actualiza. La app es pública aunque el repositorio sea privado. Se importó solo la app, sin `VITE_SERVIDOR_URL`, así que ahí no se lee PDF hasta desplegar el servidor.
 - Servidor: Hugging Face Space (Docker) con la carpeta `servidor/`. Los pasos están en `servidor/README.md`.
-- Respaldo local para el día sin internet: `docker compose up` en la raíz construye la app (`Dockerfile`, nginx con `docker/nginx.conf`) apuntada al servidor local y el servidor de partituras. La primera vez necesita internet para descargar y construir las imágenes: hay que hacerlo antes de la demo. Sin la URL de Audiveris, usa `$env:OMR_ENGINE="fake"; docker compose up` en PowerShell (`OMR_ENGINE=fake docker compose up` en Git Bash). Ojo: la app en `localhost:8080` es otro sitio para el navegador que `localhost:5173` o Vercel, así que tiene su propio progreso; pásalo con Progreso → Respaldo (exportar e importar).
+- Respaldo local para el día sin internet: `docker compose up` en la raíz construye la app (`Dockerfile`, nginx con `docker/nginx.conf`) apuntada al servidor local y el servidor de partituras. La primera vez necesita internet para descargar y construir las imágenes: hay que hacerlo antes de la demo. La versión de Audiveris (5.11.0) ya viene indicada en `docker-compose.yml`; para probar sin Audiveris, usa `$env:OMR_ENGINE="fake"; docker compose up` en PowerShell (`OMR_ENGINE=fake docker compose up` en Git Bash). Los contenedores tienen `restart: unless-stopped`: se levantan solos al abrir Docker hasta que se paren con `docker compose stop`. Ojo: la app en `localhost:8080` es otro sitio para el navegador que `localhost:5173` o Vercel, así que tiene su propio progreso; pásalo con Progreso → Respaldo (exportar e importar).
 - Base de datos: Supabase, cuando exista el proyecto (migraciones SQL en una carpeta `supabase/` que todavía no existe).
 
 ## Convenciones

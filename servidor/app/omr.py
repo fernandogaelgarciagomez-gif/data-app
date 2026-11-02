@@ -35,12 +35,14 @@ class AudiverisEngine:
         args = [self.command, "-batch", "-export", "-output", str(output)]
         if pages:
             args += ["-sheets", " ".join(str(page) for page in pages)]
-        args.append(str(pdf))
+        # Sin "--", -sheets toma también la ruta del PDF como si fuera un número de página
+        args += ["--", str(pdf)]
         try:
             subprocess.run(args, check=True, capture_output=True, timeout=TIMEOUT_SECONDS)
         except subprocess.TimeoutExpired as error:
             raise OmrError("La partitura tardó demasiado en leerse. Prueba con menos páginas.") from error
         except subprocess.CalledProcessError as error:
+            print(f"Audiveris terminó con {error.returncode}: {error.stdout[-2000:]!r} {error.stderr[-2000:]!r}", flush=True)
             raise OmrError("Audiveris no pudo leer el PDF. Revisa que sea una partitura clara.") from error
         exported = sorted(output.rglob("*.mxl")) + sorted(output.rglob("*.musicxml"))
         if not exported:

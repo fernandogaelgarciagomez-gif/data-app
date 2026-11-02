@@ -71,7 +71,7 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Importar MusicXML, .mxl y MIDI a la biblioteca del perfil (2026-10-29).
 - [x] Revisión y editor de corrección (2026-10-29). La revisión junto al PDF espera al servidor.
 - [x] Servidor OMR: código en `servidor/` con FastAPI, Audiveris, Dockerfile, docker-compose y motor de prueba; 6 pruebas (2026-10-29).
-- [ ] Construir la imagen con Audiveris, medir con PDFs reales (≥ 95 % en un PDF de MuseScore) y subirlo a un Hugging Face Space. *Necesita la cuenta de Fer en Hugging Face.*
+- [ ] Construir la imagen con Audiveris, medir con PDFs reales (≥ 95 % en un PDF de MuseScore) y subirlo a un Hugging Face Space. *Imagen construida y lectura medida con 4 PDFs de LilyPond el 2026-11-02: 100 % en alturas y 92.9 % en altura y figura, por el dedo 3 leído como tresillo (`10-pruebas.md`). Se corrigió que ningún PDF se podía leer porque `-sheets` tomaba la ruta del PDF como página. Faltan PDFs de MuseScore y escaneados, y subirlo: necesita la cuenta de Fer en Hugging Face.*
 - [x] Explicación automática de partituras (2026-10-29).
 - [x] Contenido: borrador de las Unidades 9–10, con 8 lecciones, 11 partituras y 2 cápsulas (2026-10-29). Las 10 unidades ya tienen borrador.
 - [x] Contenido: unidad extra de acordes (A.1–A.5), hecha en la semana 7 (2026-10-31).
@@ -88,7 +88,7 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 
 ## Semana 8
 - [x] PWA offline (2026-10-31): service worker con vite-plugin-pwa, toda la app y el contenido guardados, muestras del piano en caché, aviso de versión nueva, tarjeta Ajustes → Sin internet e íconos nuevos con el logotipo actual. Probado con `pnpm preview` y el servidor apagado.
-- [x] Respaldo Docker local (2026-10-31): `Dockerfile` de la app con nginx y `docker-compose.yml` en la raíz con la app y el servidor. *Sin probar: Docker Desktop no arrancó el 2026-10-31; falta construir las imágenes (`docker compose build`) y la del servidor con Audiveris.*
+- [x] Respaldo Docker local (2026-10-31): `Dockerfile` de la app con nginx y `docker-compose.yml` en la raíz con la app y el servidor. *Construido y probado el 2026-11-02 con Audiveris 5.11.0 (`10-pruebas.md`). Docker Desktop se abre con `docker/abrir-docker.ps1` (`17-entorno-de-desarrollo.md`). Falta probar la laptop completa con el wifi apagado.*
 - [x] Bit 3D (2026-10-31): hecho con three.js en el código, con las 10 mejoras, animaciones y respaldo 2D.
 - [x] Bit en toda la app (2026-10-31): explica junto al texto con la voz, celebra o da ánimo en los resultados, estrena la mejora al completar una unidad, mini Bit que reacciona mientras tocas (lecciones y partituras) y baila en Tocar libre; interruptor en Ajustes → Bit. *Falta probarlo con el PSR-E383.*
 - [ ] Videos de manos.
