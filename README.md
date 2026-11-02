@@ -2,6 +2,8 @@
 
 App web gratuita y en español para aprender piano desde cero con un teclado real conectado por USB: escucha lo que tocas, lo escribe en la partitura y te dice si fue la nota correcta y a tiempo. La guía es **Bit**, un oso androide original.
 
+Publicada en <https://data-app-mocha.vercel.app>.
+
 ## Cómo correrla
 
 Necesitas Node 24 y pnpm.

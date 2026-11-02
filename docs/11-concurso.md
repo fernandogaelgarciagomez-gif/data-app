@@ -53,7 +53,7 @@ Contenido para un póster vertical de 60 × 90 cm con el estilo de la app (fondo
 6. **Resultados:** la tabla de la prueba de conexión (Tabla 7 del proyecto final) y, cuando existan, las de las pruebas con principiantes: tiempo para terminar la Unidad 1 y precisión.
 7. **Bit:** imagen grande de Bit 3D con sus mejoras por unidad.
 8. **Impacto:** gratis, en español, sin internet, código abierto; con un teclado y una computadora basta.
-9. **Pie:** código QR a la app publicada en Vercel (cuando exista) y créditos (Salamander Grand Piano, OSMD, VexFlow, Tone.js).
+9. **Pie:** código QR a la app publicada (<https://data-app-mocha.vercel.app>, o el dominio final si se elige otro) y créditos (Salamander Grand Piano, OSMD, VexFlow, Tone.js).
 
 Las capturas se toman de la app con el perfil de demo, a 1920×1080.
 

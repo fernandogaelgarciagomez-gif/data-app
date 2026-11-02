@@ -5,7 +5,9 @@ HP 15, AMD Ryzen, 8 GB RAM, Windows 11. Chrome y Brave actualizados. Yamaha PSR-
 
 En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services) y no necesita nada más. La parte de **audio USB** del teclado marca error (código 10) sin el driver de Yamaha ("Yamaha Steinberg USB Driver"); Data no la usa. Solo haría falta para grabar el sonido del teclado en la laptop.
 
-## Repositorios (GitHub, privados; todavía sin crear)
+## Repositorios (GitHub, privado)
+Creado el 2026-11-02: <https://github.com/fernandogaelgarciagomez-gif/data-app>.
+
 | Repo | Contenido |
 |---|---|
 | `data-app` | Frontend (React + Vite + TS), `/docs` y `/servidor` (FastAPI + Audiveris, Docker). El servidor iba a ser el repositorio `data-servidor`; quedó como carpeta del mismo repositorio |
@@ -47,7 +49,7 @@ Web MIDI no funciona en el navegador integrado de la app de Claude: para probar 
 | `VITE_SERVIDOR_URL` | URL del servidor OMR/Demucs. Va en `.env.local`; si está vacía, la app no ofrece leer PDF. En `.env.example` va vacía; con el servidor local es `http://localhost:8000` |
 
 ## Despliegue
-- Frontend: Vercel conectado a `data-app` (rama `main` = producción, ramas = previews).
+- Frontend: Vercel conectado a `data-app` (rama `main` = producción, ramas = previews). Publicada desde el 2026-11-02 en <https://data-app-mocha.vercel.app>: cada `git push` a `main` la actualiza. La app es pública aunque el repositorio sea privado. Se importó solo la app, sin `VITE_SERVIDOR_URL`, así que ahí no se lee PDF hasta desplegar el servidor.
 - Servidor: Hugging Face Space (Docker) con la carpeta `servidor/`. Los pasos están en `servidor/README.md`.
 - Respaldo local para el día sin internet: `docker compose up` en la raíz construye la app (`Dockerfile`, nginx con `docker/nginx.conf`) apuntada al servidor local y el servidor de partituras. La primera vez necesita internet para descargar y construir las imágenes: hay que hacerlo antes de la demo. Sin la URL de Audiveris, usa `$env:OMR_ENGINE="fake"; docker compose up` en PowerShell (`OMR_ENGINE=fake docker compose up` en Git Bash). Ojo: la app en `localhost:8080` es otro sitio para el navegador que `localhost:5173` o Vercel, así que tiene su propio progreso; pásalo con Progreso → Respaldo (exportar e importar).
 - Base de datos: Supabase, cuando exista el proyecto (migraciones SQL en una carpeta `supabase/` que todavía no existe).

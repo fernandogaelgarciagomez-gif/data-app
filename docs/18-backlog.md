@@ -30,7 +30,7 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Como alumno, conecto mi teclado y la app lo reconoce → indicador verde en < 2 s. *Probado con el PSR-E383 el 2026-10-31: lo reconoce. Falta medir el tiempo exacto.*
 - [x] Como alumno, toco una tecla y se ilumina en el teclado virtual con su nombre → < 50 ms. *Probado con el PSR-E383 el 2026-10-31. Con ratón y teclado de PC el retraso de entrega es < 1 ms; falta medirlo con el teclado real.*
 - [x] Como alumno sin teclado, toco con ratón o teclado de PC. Probado en el navegador el 2026-10-29.
-- [ ] Proyecto base: Vite, TS, Tailwind con tokens de diseño, rutas, despliegue en Vercel. *Hecho todo menos el despliegue: falta crear el repositorio en GitHub y conectarlo a Vercel (cuentas de Fer). `vercel.json` ya está listo.*
+- [x] Proyecto base: Vite, TS, Tailwind con tokens de diseño, rutas, despliegue en Vercel. *Repositorio privado en GitHub y app publicada en <https://data-app-mocha.vercel.app> el 2026-11-02.*
 - [x] Contenido: borrador Unidades 1–2 (`public/contenido/`, guion en `revision/guion-lecciones.md`). Falta la prueba de Fer en el teclado.
 
 ## Semana 2

@@ -18,7 +18,7 @@ Cuentas y perfiles entraban en la semana 5. Se hicieron los perfiles locales; Su
 ## Avance (al 1 de noviembre de 2026)
 | Semana | Código | Contenido |
 |---|---|---|
-| 1 | ✅ Proyecto base, Web MIDI, teclado virtual, ratón y teclado de PC, pantalla "Mi teclado". Probado con el PSR-E383 el 2026-10-31. Falta: publicar en Vercel | ✅ Borrador Unidades 1–2 |
+| 1 | ✅ Proyecto base, Web MIDI, teclado virtual, ratón y teclado de PC, pantalla "Mi teclado". Probado con el PSR-E383 el 2026-10-31. Publicada en Vercel el 2026-11-02 | ✅ Borrador Unidades 1–2 |
 | 2 | ✅ Pentagrama en vivo (VexFlow), partituras con cursor (OSMD), sonido de piano y salida MIDI. Extra: rediseño morado y navegación por pestañas. Salida MIDI probada con el teclado el 2026-10-31 | ✅ Borrador Unidad 3 |
 | 3 | ✅ Lectura de MusicXML, motor de calificación con pruebas, modo espera en Partituras | ✅ Borrador Unidades 4–5 |
 | 4 | ✅ Metrónomo (pestaña Herramientas), modo tiempo con conteo previo, loop A–B, velocidad, manos, resultados con mapa de compases y calibración de latencia. Extra: la partitura abierta cabe en la pantalla. **Demo interna** con el PSR-E383 el 2026-10-31: todo funciona | ✅ Borrador Unidad 6 |
