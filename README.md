@@ -17,6 +17,7 @@ Abre <http://localhost:5173> en **Chrome, Edge o Brave** (Safari no tiene Web MI
 
 ```bash
 pnpm test     # pruebas unitarias
+pnpm e2e      # pruebas de interfaz con Playwright (la primera vez: pnpm exec playwright install chromium)
 pnpm build    # revisión de tipos y versión de producción (con el service worker)
 pnpm preview  # sirve la versión de producción en localhost:4173 para probarla sin internet
 ```

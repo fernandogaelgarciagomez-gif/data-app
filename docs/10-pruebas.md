@@ -40,7 +40,7 @@ El servidor tiene sus propias pruebas con pytest (`servidor/tests/test_api.py`, 
 
 **Respaldo con Docker probado (2026-11-02):** con el contenedor de la app apagado, Brave abre las lecciones y dibuja la partitura desde el service worker; de un PDF elegido en la app llega al editor con las notas correctas (en el navegador integrado de Claude, donde el service worker no se registra); y Audiveris lee un PDF en un contenedor sin red. No se probó la laptop completa sin wifi ni el sonido de piano sin internet.
 
-Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. Pendientes: cuantización del modo libre, integración con grabaciones reales, Playwright y pruebas con personas.
+Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 13 pruebas de interfaz con Playwright (abajo). Pendientes: cuantización del modo libre, integración con grabaciones reales y pruebas con personas.
 
 ## Unitarias (Vitest)
 - Conversión MusicXML → notas esperadas (tiempos, manos, acordes).
@@ -56,8 +56,18 @@ Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacc
 - MP3: 5 canciones de prueba de dominio público o propias.
 
 ## Interfaz (Playwright)
-- Flujo completo: bienvenida → conexión (MIDI simulado) → lección 1.1 → resultados.
-- Importar MusicXML y practicar.
+`pnpm e2e` (2026-11-02, unos 2 minutos) compila la versión de producción aparte, en `.playwright/`, y la prueba en Chromium a 1366×768. La primera vez hay que instalar el navegador con `pnpm exec playwright install chromium`. El teclado es un Web MIDI simulado con el nombre del PSR-E383, que apaga las notas con 0x90 y velocidad 0 (`e2e/support.ts`); las pruebas fallan si la página tiene un error no atrapado. El servidor de partituras también se simula.
+
+| Archivo | Qué prueba |
+|---|---|
+| `e2e/keyboard.spec.ts` | Reconocer el teclado y escribir la nota; solo cuenta el canal 1; detectarlo al conectarlo después; sin Web MIDI, avisar y tocar con el teclado de la computadora |
+| `e2e/lesson.spec.ts` | De Inicio a terminar la lección 1.1, con el avance guardado al recargar y los candados; una nota del acompañamiento no aprueba un paso; el respaldo lleva el progreso a otro navegador |
+| `e2e/import.spec.ts` | Importar un MusicXML y practicarlo en modo espera hasta el resultado; rechazar un archivo que no es partitura; leer un PDF (páginas, progreso, revisión, error de lectura y servidor apagado) |
+| `e2e/offline.spec.ts` | Abrir lecciones y dibujar una partitura sin internet, desde el service worker |
+
+Se comprobó que detectan errores: al quitar a propósito el filtro de canal y la importación del respaldo, sus pruebas fallan.
+
+Sin cubrir: modo tiempo y su calificación en pantalla (la calificación sí tiene pruebas unitarias), herramientas, MP3 a piano y Componer. Tampoco sustituyen la prueba con el PSR-E383, porque el teclado es simulado.
 
 ## Pruebas con personas
 - 3–5 principiantes (amigos, familia, compañeros) hacen la Unidad 1–2 sin ayuda.

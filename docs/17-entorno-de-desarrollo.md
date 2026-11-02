@@ -35,7 +35,7 @@ pnpm build                 # revisa tipos y genera dist/ (con el service worker 
 pnpm preview               # sirve dist/ en localhost:4173: así se prueba la app sin internet
 pnpm contenido:revisar     # revisa las lecciones y regenera revision/guion-lecciones.md
 pnpm contenido:partituras  # regenera las partituras MusicXML de los ejercicios
-# pnpm e2e                 # Playwright: planeado, todavía no hay script ni dependencia
+pnpm e2e                   # Playwright; la primera vez: pnpm exec playwright install chromium
 docker compose up          # respaldo local: app en localhost:8080 y servidor en localhost:8000 (desde la raíz)
 .venv\Scripts\python -m pytest -q   # pruebas del servidor (desde servidor/)
 ```

@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "e2e": "playwright test",
     "contenido:partituras": "node scripts/contenido/gen-musicxml.mjs public/contenido/partituras",
     "contenido:revisar": "node scripts/contenido/revisar.mjs public/contenido revision/guion-lecciones.md"
   },
@@ -30,6 +31,7 @@
     "zustand": "^5.0.16"
   },
   "devDependencies": {
+    "@playwright/test": "1.64.1",
     "@tailwindcss/vite": "^4.3.3",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
