@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test as base, expect, type Page } from '@playwright/test';
 
 export { expect };
@@ -11,15 +12,21 @@ export const THREE_GROUPS = BLACK_KEYS.filter((midi) => [6, 8, 10].includes(midi
 
 declare global {
   interface Window {
-    fakeMidi: { send: (bytes: number[]) => void; plugIn: () => void; sent: number[][] };
+    fakeMidi: {
+      /** Entrega un mensaje; `timeStamp` es la hora del teclado, que Web MIDI manda aparte de cuándo llega. */
+      send: (bytes: number[], timeStamp?: number) => void;
+      plugIn: () => void;
+      /** Lo que la app le mandó al teclado, con la hora para la que lo agendó. */
+      sent: { bytes: number[]; at?: number }[];
+    };
   }
 }
 
 /** Web MIDI simulado: un puerto con el nombre del PSR-E383, que entrega los mensajes como lo hace el navegador. */
 function installFakeMidi({ connected, name }: { connected: boolean; name: string }) {
-  const sent: number[][] = [];
+  const sent: { bytes: number[]; at?: number }[] = [];
   const input = { id: 'entrada-1', name, state: 'connected', onmidimessage: null as ((event: unknown) => void) | null };
-  const output = { id: 'salida-1', name, state: 'connected', send: (bytes: number[]) => void sent.push([...bytes]) };
+  const output = { id: 'salida-1', name, state: 'connected', send: (bytes: number[], at?: number) => void sent.push({ bytes: [...bytes], at }) };
   const access = {
     inputs: new Map(connected ? [[input.id, input]] : []),
     outputs: new Map(connected ? [[output.id, output]] : []),
@@ -31,7 +38,7 @@ function installFakeMidi({ connected, name }: { connected: boolean; name: string
     (descriptor.name as string) === 'midi' ? Promise.resolve({ state: 'granted' } as PermissionStatus) : query(descriptor);
   window.fakeMidi = {
     sent,
-    send: (bytes) => input.onmidimessage?.({ data: new Uint8Array(bytes), timeStamp: performance.now() }),
+    send: (bytes, timeStamp = performance.now()) => input.onmidimessage?.({ data: new Uint8Array(bytes), timeStamp }),
     plugIn: () => {
       access.inputs.set(input.id, input);
       access.outputs.set(output.id, output);
@@ -75,6 +82,23 @@ export async function tap(page: Page, midi: number, { velocity = 80, channel = 1
 /** Toca varias teclas seguidas y comprueba que Data ya contó cada una. */
 export async function tapAll(page: Page, notes: number[]): Promise<void> {
   for (const midi of notes) await tap(page, midi);
+}
+
+const PITCH_CLASSES: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+export type ScoreNote = { midi: number; startBeats: number };
+
+/** Las notas de una partitura de una sola voz, en orden, sacadas del mismo archivo que usa la app. */
+export function notesOf(file: string): ScoreNote[] {
+  const xml = readFileSync(file, 'utf-8');
+  const divisions = Number(/<divisions>(\d+)<\/divisions>/.exec(xml)?.[1] ?? 1);
+  let beat = 0;
+  return [...xml.matchAll(/<note>.*?<\/note>/gs)].map(([note]) => {
+    const [, step, alter, octave] = /<step>([A-G])<\/step>\s*(?:<alter>(-?\d)<\/alter>\s*)?<octave>(\d)<\/octave>/.exec(note)!;
+    const parsed = { midi: (Number(octave) + 1) * 12 + PITCH_CLASSES[step] + Number(alter ?? 0), startBeats: beat };
+    beat += Number(/<duration>(\d+)<\/duration>/.exec(note)![1]) / divisions;
+    return parsed;
+  });
 }
 
 const next = (page: Page) => page.getByRole('button', { name: 'Siguiente ▶' });

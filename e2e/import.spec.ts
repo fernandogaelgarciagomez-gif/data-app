@@ -1,20 +1,13 @@
 import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
-import { expect, tap, test } from './support';
+import { expect, notesOf, tap, test } from './support';
 
 const SCORE_FILE = 'public/contenido/partituras/oda-alegria-facil.musicxml';
-const STEPS: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-
-/** Las notas de la partitura en orden, sacadas del mismo archivo que se importa. */
-function notesOf(file: string): number[] {
-  const pitches = readFileSync(file, 'utf-8').matchAll(/<step>([A-G])<\/step>\s*(?:<alter>(-?\d)<\/alter>\s*)?<octave>(\d)<\/octave>/g);
-  return [...pitches].map(([, step, alter, octave]) => (Number(octave) + 1) * 12 + STEPS[step] + Number(alter ?? 0));
-}
 
 const stat = (page: Page, label: string) => page.locator('dt', { hasText: label }).locator('+ dd');
 
 test('importar un MusicXML y practicarlo en modo espera hasta el resultado', async ({ page }) => {
-  const notes = notesOf(SCORE_FILE);
+  const notes = notesOf(SCORE_FILE).map((note) => note.midi);
   expect(notes).toHaveLength(30);
 
   await page.goto('/partituras');
