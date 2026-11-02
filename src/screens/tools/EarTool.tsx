@@ -120,7 +120,7 @@ function Quiz({ mode, level, harmonic }: { mode: 'intervalos' | 'acordes'; level
               Era {mode === 'acordes' ? 'un acorde' : 'una'} {answerName(mode, round.answer)}. Escúchalo otra vez y sigue.
             </p>
           ))}
-        {mode === 'intervalos' && <p className="text-xs text-texto-2">Logro "Oído fino": {SHARP_EAR_STREAK} intervalos seguidos sin error.</p>}
+        {mode === 'intervalos' && <p className="text-sm text-texto-2">Logro "Oído fino": {SHARP_EAR_STREAK} intervalos seguidos sin error.</p>}
       </div>
     </div>
   );

@@ -87,7 +87,7 @@ export function Mp3Tool() {
           Sube una canción y Bit la convierte en una partitura para piano que puedes practicar. Funciona mejor con canciones de voz clara y pocos
           instrumentos. No es una partitura oficial: puede tener errores, y la puedes corregir en el editor.
         </p>
-        <p className="mt-2 text-xs text-texto-2">
+        <p className="mt-2 text-sm text-texto-2">
           Úsalo solo para tu práctica personal. El audio se procesa en tu computadora y no se sube a internet; los arreglos de canciones con derechos
           no se comparten.
         </p>
@@ -127,7 +127,7 @@ export function Mp3Tool() {
         </div>
 
         {kind === 'voz' && (
-          <p className="mt-3 text-xs text-tarde">
+          <p className="mt-3 text-sm text-tarde">
             Sin el servidor de separación, Bit escucha la mezcla completa: la melodía sale de las notas más agudas y puede confundirse con otros
             instrumentos.
           </p>
@@ -206,7 +206,7 @@ export function Mp3Tool() {
             </div>
           </dl>
           {arrangement.chords.length > 0 && (
-            <p className="mt-3 break-words font-datos text-xs text-acento">Acordes: {arrangement.chords.slice(0, 24).join(' · ')}{arrangement.chords.length > 24 ? ' …' : ''}</p>
+            <p className="mt-3 break-words font-datos text-sm text-acento">Acordes: {arrangement.chords.slice(0, 24).join(' · ')}{arrangement.chords.length > 24 ? ' …' : ''}</p>
           )}
           <div className="mt-5 flex flex-wrap gap-3">
             <Button onClick={save} disabled={saving}>

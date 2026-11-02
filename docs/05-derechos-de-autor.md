@@ -15,7 +15,7 @@ Regla: la teoría y la música antigua son libres; los textos, ejercicios y edic
 | Bach, Mozart, Beethoven, Petzold… | Sí | Transcripciones propias o de IMSLP con licencia libre |
 | Canciones comerciales modernas | No | Solo vía MP3 → piano, uso personal, nunca incluidas |
 | PDFs del usuario | Uso personal | Solo en su laptop |
-| Muestras Salamander | Sí, con atribución | En el pie de cada página; también irá en la pantalla "Acerca de" cuando exista |
+| Muestras Salamander | Sí, con atribución | En el pie de página (no sale en una lección ni en una partitura abierta, que ocupan toda la ventana); también irá en la pantalla "Acerca de" cuando exista |
 | Modelo de Basic Pitch (Spotify) | Sí, Apache-2.0 | Copia en `public/modelos/basic-pitch/` con su nota de origen |
 | Librerías (OSMD, Tone.js, etc.) | Sí, según licencia | Archivo de licencias de terceros |
 

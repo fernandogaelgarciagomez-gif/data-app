@@ -1,7 +1,7 @@
 # 10. Pruebas
 
 ## Estado (1 de noviembre de 2026)
-`pnpm test` corre **273 pruebas unitarias** en 28 archivos y todas pasan:
+`pnpm test` corre **277 pruebas unitarias** en 29 archivos y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -19,6 +19,7 @@
 | `src/practice/session.test.ts` | Sesión del modo tiempo: tramo de compases, una mano (la otra la toca la app), mapa de compases, tramo más débil, subida automática, compases y fracción de compás del MusicXML |
 | `src/practice/pulse.test.ts` | Tu pulso: diferencia con el pulso o la subdivisión más cercana, a tiempo, adelantada, atrasada o fuera, ventanas a tempo rápido y resumen de la tendencia |
 | `src/practice/waitMode.test.ts` | Modo espera: aciertos, errores, acordes, resultado |
+| `src/lessons/images/images.test.tsx` | Imágenes de las lecciones: existen las 69 que piden las lecciones y no sobra ninguna, cada una con su descripción, las de teclado y las demás se dibujan como SVG, y un nombre que no existe no dibuja nada |
 | `src/lessons/notes.test.ts` | Pasos Pruébalo (en orden, alguna, todas en 61 teclas, rango, acorde, fuerza, octava equivocada), juego de lectura, rondas de oído y que todas las notas de las 45 lecciones se puedan leer |
 | `src/progress/rules.test.ts` | Racha (días seguidos, riesgo, cambio de mes), últimos 7 días, tiempo de práctica, candados, estrellas de la lección, unidades completas, logros |
 | `src/progress/progress.test.ts` | IndexedDB con `fake-indexeddb`: primer perfil (sin duplicados al abrir dos veces), intentos y mejor intento, lecciones, logros con aviso, minutos, perfiles separados y borrado, exportar e importar |
@@ -42,7 +43,7 @@ Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacc
 - Motor de calificación con secuencias MIDI sintéticas: perfecta, desplazada ±50/150/300 ms, notas extra, omitidas, acordes dispersos.
 - Filtro de canal: con el ritmo del acompañamiento mezclado (canales 9 y 10), la calificación no cambia.
 - Notas apagadas que llegan como `0x90` con velocidad 0 (así lo hace el PSR-E383).
-- Detector de acordes con 50 casos (mayores, menores, inversiones, séptimas).
+- Detector de acordes con 50 casos (mayores, menores, inversiones, séptimas). Es la meta; hoy son 7 pruebas.
 - Cuantización del modo libre.
 
 ## Integración

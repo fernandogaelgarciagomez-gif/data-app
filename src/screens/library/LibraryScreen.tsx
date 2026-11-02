@@ -41,7 +41,7 @@ export function LibraryScreen() {
               .map((entry, i) => (
                 <Link key={entry.id} to={`/partituras/${entry.id}`} className="block h-full rounded-sm focus-visible:outline-offset-4">
                   <Card delay={i * 60} className="h-full">
-                    <p className="font-datos text-[0.6875rem] uppercase tracking-[0.18em] text-secundario">{KIND_TEXT[entry.tipo]}</p>
+                    <p className="font-datos text-sm uppercase tracking-[0.18em] text-secundario">{KIND_TEXT[entry.tipo]}</p>
                     <h3 className="mt-1.5 font-titulo text-lg font-semibold">{entry.titulo}</h3>
                     <p className="mt-1 text-sm text-texto-2">
                       {entry.compositor === 'Data' ? 'Ejercicio original' : entry.compositor} · {entry.tempo} BPM

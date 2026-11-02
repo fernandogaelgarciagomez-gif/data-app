@@ -48,7 +48,7 @@ export function Tabs<T extends string>({ tabs, selected, onSelect, label, childr
               aria-controls={`${baseId}-panel`}
               tabIndex={active ? 0 : -1}
               onClick={() => onSelect(tab.id)}
-              className={`relative flex shrink-0 items-center gap-2 px-4 py-2.5 font-datos text-xs uppercase tracking-[0.16em] transition-colors ${
+              className={`relative flex shrink-0 items-center gap-2 px-4 py-2.5 font-datos text-sm uppercase tracking-[0.1em] transition-colors ${
                 active ? 'text-texto' : 'text-texto-2 hover:text-texto'
               }`}
             >

@@ -16,7 +16,7 @@ Función experimental: genera un arreglo aproximado para práctica personal.
 6. **Tonalidad:** algoritmo de perfiles (Krumhansl) sobre todas las notas.
 7. **Acordes:** por tiempo o compás, cromagrama de "otros" + bajo → acorde más probable dentro de la tonalidad.
 8. **Arreglo en tres niveles:**
-   - Fácil: melodía (mano derecha) + nota fundamental del acorde en blancas (izquierda). Transpuesta a Do/Sol/Fa si la original es difícil.
+   - Básico: melodía (mano derecha) + nota fundamental del acorde en blancas (izquierda). Transpuesta a Do/Sol/Fa si la original es difícil.
    - Medio: melodía + acordes en bloque en la izquierda.
    - Completo: melodía + acompañamiento en arpegio o bajo Alberti.
 9. Rango: mano derecha Do4–Sol5, izquierda Do3–Si3 (ajusta por octavas).

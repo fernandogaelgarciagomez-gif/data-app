@@ -20,6 +20,7 @@ import { startProgress } from './progress/start';
 const FreePlayScreen = lazy(() => import('./screens/free-play/FreePlayScreen').then((m) => ({ default: m.FreePlayScreen })));
 const ScoreScreen = lazy(() => import('./screens/score/ScoreScreen').then((m) => ({ default: m.ScoreScreen })));
 const EditorScreen = lazy(() => import('./screens/editor/EditorScreen').then((m) => ({ default: m.EditorScreen })));
+const ImagesScreen = lazy(() => import('./screens/images/ImagesScreen').then((m) => ({ default: m.ImagesScreen })));
 const LessonScreen = lazy(() => import('./screens/lesson/LessonScreen').then((m) => ({ default: m.LessonScreen })));
 
 const loading = <p className="font-datos text-sm text-texto-2">Cargando…</p>;
@@ -48,6 +49,7 @@ export function App() {
           <Route path="herramientas" element={<ToolsScreen />} />
           <Route path="metronomo" element={<MetronomeScreen />} />
           <Route path="ajustes" element={<SettingsScreen />} />
+          <Route path="imagenes" element={<Suspense fallback={loading}><ImagesScreen /></Suspense>} />
           <Route path="*" element={<NotFoundScreen />} />
         </Route>
       </Routes>

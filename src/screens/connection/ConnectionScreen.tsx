@@ -188,7 +188,7 @@ function ChannelPanel() {
           </tbody>
         </table>
       )}
-      <p className="mt-3 text-xs text-texto-2">
+      <p className="mt-3 text-sm text-texto-2">
         Prueba pendiente: enciende el acompañamiento (ACMP) del teclado y anota qué canales aparecen.
       </p>
       {channels.length > 0 && (

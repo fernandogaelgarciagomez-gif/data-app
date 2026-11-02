@@ -14,9 +14,9 @@ Un solo trabajo a la vez. Los archivos se borran una hora después.
 **Confianza por compás:** Audiveris no la reporta, así que se estima. Un compás cuya duración no coincide con el compás de la pieza vale 0.4; si coincide, vale 1. La app marca en ámbar los compases con menos de 0.7.
 
 ## Desarrollo sin Audiveris
-Con Python 3.11:
+Con Python 3.11, desde esta carpeta y en PowerShell:
 
-```bash
+```powershell
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 .venv\Scripts\python -m pytest -q
@@ -24,8 +24,8 @@ python -m venv .venv
 
 Para correrlo con el motor de prueba, que siempre devuelve la misma partitura de 3 compases:
 
-```bash
-set OMR_ENGINE=fake
+```powershell
+$env:OMR_ENGINE = "fake"
 .venv\Scripts\python -m uvicorn app.main:app --port 8000
 ```
 

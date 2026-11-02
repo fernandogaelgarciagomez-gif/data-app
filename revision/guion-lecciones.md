@@ -1,6 +1,6 @@
 # Guion de revisión · Unidades 1, 2, 3, 4, 5, 6, 7, 8, 9 y 10 y unidad extra
 
-> Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado antes de que exista la app y para la revisión del maestro.
+> Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado y para la revisión del maestro.
 > Si cambias algo, cámbialo en el JSON: este archivo se vuelve a generar.
 
 ## Unidad 1 · El teclado y el sonido
@@ -788,81 +788,9 @@
 
 ## Material pendiente
 
-Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientras falten, la app debe mostrar el texto sin imagen.
+**Imágenes:** 69 de 69 dibujadas en `src/lessons/images/`; se revisan todas juntas en la app, en `/imagenes`.
 
-**Imágenes SVG** (`public/contenido/imagenes/`, 69):
-
-- [ ] teclado-blancas-negras.svg
-- [ ] teclado-grupos.svg
-- [ ] do-grupo-dos.svg
-- [ ] do-central.svg
-- [ ] do-re-mi.svg
-- [ ] fa-sol-la-si.svg
-- [ ] grave-agudo.svg
-- [ ] octava.svg
-- [ ] propiedades-sonido.svg
-- [ ] dedos-numeros.svg
-- [ ] pentagrama.svg
-- [ ] pentagrama-lineas.svg
-- [ ] pentagrama-espacios.svg
-- [ ] pentagrama-altura.svg
-- [ ] linea-adicional.svg
-- [ ] clave-sol.svg
-- [ ] clave-sol-segunda-linea.svg
-- [ ] do-central-pentagrama.svg
-- [ ] do-a-sol-pentagrama.svg
-- [ ] figura-negra.svg
-- [ ] figura-blanca.svg
-- [ ] figura-redonda.svg
-- [ ] figuras-equivalencias.svg
-- [ ] compas.svg
-- [ ] indicacion-compas.svg
-- [ ] doble-barra.svg
-- [ ] clave-fa.svg
-- [ ] clave-fa-cuarta-linea.svg
-- [ ] do-central-clave-fa.svg
-- [ ] do-a-sol-clave-fa.svg
-- [ ] silencio-negra.svg
-- [ ] silencio-blanca.svg
-- [ ] silencio-redonda.svg
-- [ ] tres-cuartos.svg
-- [ ] blanca-puntillo.svg
-- [ ] legato.svg
-- [ ] ligadura-valor.svg
-- [ ] acento.svg
-- [ ] movimiento-paralelo.svg
-- [ ] movimiento-contrario.svg
-- [ ] semitono.svg
-- [ ] tono.svg
-- [ ] sostenido.svg
-- [ ] bemol.svg
-- [ ] enarmonia.svg
-- [ ] becuadro.svg
-- [ ] escala-do.svg
-- [ ] patron-escala.svg
-- [ ] escala-re.svg
-- [ ] posicion-sol-derecha.svg
-- [ ] sol-a-re-clave-sol.svg
-- [ ] posicion-sol-izquierda.svg
-- [ ] escala-sol.svg
-- [ ] armadura-sol.svg
-- [ ] paso-pulgar.svg
-- [ ] transportar.svg
-- [ ] corchea.svg
-- [ ] corcheas-barra.svg
-- [ ] negra-puntillo.svg
-- [ ] sincopa.svg
-- [ ] intervalos-do.svg
-- [ ] intervalos-pentagrama.svg
-- [ ] melodico-armonico.svg
-- [ ] triada-do.svg
-- [ ] cifrado.svg
-- [ ] acordes-izquierda.svg
-- [ ] staccato.svg
-- [ ] matices.svg
-- [ ] repeticion.svg
-
-**Videos de manos** (`contenido/videos/`, de la lista de `modulos/11-mascota-y-narracion.md`):
+**Videos de manos** (`public/contenido/videos/`, de la lista de `modulos/11-mascota-y-narracion.md`). Todavía no existen; mientras falten, la app muestra el texto sin video:
 
 - [ ] manos/01-postura.webm
 - [ ] manos/02-mano-curva.webm
@@ -873,5 +801,14 @@ Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientr
 
 - [ ] Fer probó la Unidad 1 en el teclado como alumno y anotó dudas.
 - [ ] Fer probó la Unidad 2 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la Unidad 3 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la Unidad 4 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la Unidad 5 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la Unidad 6 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la Unidad 7 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la Unidad 8 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la Unidad 9 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la Unidad 10 en el teclado como alumno y anotó dudas.
+- [ ] Fer probó la unidad extra en el teclado como alumno y anotó dudas.
 - [ ] Las partituras abren bien en MuseScore 4.
 - [ ] Revisión del maestro de música.

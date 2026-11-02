@@ -44,7 +44,7 @@ export function ClickOutputToggle() {
         onChange={(value) => setMetronome({ output: value })}
       />
       {output !== 'laptop' && !hasOutput && (
-        <p className="mt-2 text-xs text-tarde">El teclado no está conectado: mientras tanto, el clic suena en la laptop.</p>
+        <p className="mt-2 text-sm text-tarde">El teclado no está conectado: mientras tanto, el clic suena en la laptop.</p>
       )}
     </div>
   );
@@ -206,7 +206,7 @@ function PulseCheck({ running, runId, beatClock }: { running: boolean; runId: nu
                     />
                   ))}
                 </div>
-                <div className="mt-1 flex justify-between font-datos text-[0.6875rem] text-texto-2">
+                <div className="mt-1 flex justify-between font-datos text-sm text-texto-2">
                   <span>◀ antes</span>
                   <span>pulso</span>
                   <span>después ▶</span>
@@ -243,7 +243,7 @@ function PulseCheck({ running, runId, beatClock }: { running: boolean; runId: nu
                     : '¡Vas parejo con el pulso!'}
               </p>
             )}
-            <p className="text-xs text-texto-2">
+            <p className="text-sm text-texto-2">
               Cuenta cualquier tecla, también en los pulsos y compases en silencio. Usa la exigencia y la latencia de Ajustes.
             </p>
           </>
@@ -434,7 +434,7 @@ export function Metronome() {
 
           <div className="flex flex-col items-center gap-4">
             <BeatPads pattern={pattern} current={barIsMuted ? null : beatInBar} onToggle={togglePad} />
-            <p className="text-center text-xs text-texto-2">Toca un pulso para cambiarlo: acento, normal o silencio.</p>
+            <p className="text-center text-sm text-texto-2">Toca un pulso para cambiarlo: acento, normal o silencio.</p>
             <div className="grid w-full max-w-sm grid-cols-3 gap-2 text-center font-datos">
               <div>
                 <p className="etiqueta">Compás</p>
@@ -479,7 +479,7 @@ export function Metronome() {
               />
             </label>
             <ClickOutputToggle />
-            <p className="text-xs text-texto-2">
+            <p className="text-sm text-texto-2">
               El sonido y el volumen se usan también en la práctica en modo tiempo y en la calibración. Por el teclado, cada sonido es una nota de
               batería distinta.
             </p>
@@ -495,7 +495,7 @@ export function Metronome() {
               onChange={(value) => setMetronome({ meter: value, subdivision: 1, pattern: null })}
             />
             <Toggle label="Subdivisión" value={subdivision} options={subdivisionOptions} onChange={(value) => setMetronome({ subdivision: value })} />
-            <p className="text-xs text-texto-2">
+            <p className="text-sm text-texto-2">
               {compound
                 ? `En ${meter} el metrónomo marca negras con puntillo: ${perBar} pulsos de tres corcheas.`
                 : `En ${meter} el metrónomo marca ${perBar} pulsos por compás.`}
@@ -537,7 +537,7 @@ export function Metronome() {
                 </span>
               </label>
             </div>
-            <p className="text-xs text-texto-2">Empieza en el tempo de arriba y se detiene al llegar a la meta.</p>
+            <p className="text-sm text-texto-2">Empieza en el tempo de arriba y se detiene al llegar a la meta.</p>
           </div>
         </Card>
 
@@ -571,7 +571,7 @@ export function Metronome() {
         </Card>
       </div>
 
-      <p className="text-xs text-texto-2">Atajos: Espacio inicia o detiene · ↑ ↓ cambian 1 BPM · con Mayús, 5 BPM.</p>
+      <p className="text-sm text-texto-2">Atajos: Espacio inicia o detiene · ↑ ↓ cambian 1 BPM · con Mayús, 5 BPM.</p>
     </div>
   );
 }

@@ -23,8 +23,8 @@
 | `--ok` | #3DFFA2 | A tiempo ✓ |
 | `--tarde` | #FFC23D | Fuera de tiempo ◷ |
 | `--error` | #FF4D6D | Error ✗ |
-| `--omitida` | #5E5675 | Omitida ○ |
-Contraste: texto principal sobre fondo ≥ 12:1; todos los colores de estado ≥ 4.5:1 sobre `--superficie`.
+| `--omitida` | #8579A3 | Omitida ○ |
+Contraste (medido el 2026-11-02): texto principal sobre fondo, 17.4:1; sobre `--superficie`, `--ok` 14.7:1, `--tarde` 11.9:1 y `--error` 6.0:1 y `--omitida` 4.8:1. Todos quedan en 4.5:1 o más, también sobre `--superficie-2` y `--fondo`.
 
 ## Movimiento
 | Elemento | Efecto |
@@ -47,7 +47,9 @@ Contraste: texto principal sobre fondo ≥ 12:1; todos los colores de estado ≥
 |---|---|---|
 | Títulos y logotipo | Space Grotesk 600–700 | 24–40 px |
 | Texto | Inter 400–500 | 16 px (mín. 14) |
-| Datos (BPM, %, compás, nota) | JetBrains Mono 500 | 13–20 px |
+| Datos (BPM, %, compás, nota) | JetBrains Mono 500 | 14–20 px |
+
+Mínimo de 14 px en toda la interfaz (2026-11-02). Excepciones: los nombres dentro de las teclas del teclado virtual (7 a 11 px, según el ancho de la tecla), la carita del avatar de oso, y el texto dentro de las imágenes y las partituras, que crece y se encoge con el dibujo.
 
 ## Logotipo
 "DATA" en mayúsculas con Space Grotesk espaciado amplio; la letra A central puede llevar una línea horizontal tipo tecla. Versión icono (2026-10-31): el mismo símbolo de la barra de arriba, un rombo morado (`primario`) con un punto rosa (`secundario`) que brilla, sobre el fondo oscuro; fuente en `public/icono.svg` y `public/iconos/maskable.svg`, y PNG de 192, 512 y 180 px para instalar la app. Reemplaza el de 3 teclas cian de la versión 1. **[PENDIENTE: diseño final del logotipo]**

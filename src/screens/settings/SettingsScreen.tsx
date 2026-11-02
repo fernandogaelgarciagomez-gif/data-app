@@ -90,7 +90,7 @@ export function SettingsScreen() {
             onChange={settings.setSoundOutput}
           />
           {settings.soundOutput !== 'laptop' && !hasOutput && (
-            <p className="mt-2 text-xs text-tarde">
+            <p className="mt-2 text-sm text-tarde">
               El teclado no está conectado: mientras tanto, el sonido sale por la laptop.
             </p>
           )}
@@ -112,7 +112,7 @@ export function SettingsScreen() {
           <div className="mt-4 space-y-4">
             <ClickOutputToggle />
             <ClickSoundPicker />
-            <p className="text-xs text-texto-2">
+            <p className="text-sm text-texto-2">
               Acentos, compases, subida automática y más en la pestaña{' '}
               <Link to="/metronomo" className="text-primario hover:underline">
                 Metrónomo
@@ -130,13 +130,13 @@ export function SettingsScreen() {
               ]}
               onChange={(value) => settings.setUiSounds(value === 'si')}
             />
-            <p className="mt-2 text-xs text-texto-2">Un clic suave por la laptop al usar botones y pestañas.</p>
+            <p className="mt-2 text-sm text-texto-2">Un clic suave por la laptop al usar botones y pestañas.</p>
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             <Button variant="secondary" onClick={testSound} data-sonido="no">
               ▶ Probar sonido
             </Button>
-            <p className="text-xs text-texto-2">{PIANO_TEXT[piano]}</p>
+            <p className="text-sm text-texto-2">{PIANO_TEXT[piano]}</p>
           </div>
         </Card>
 
@@ -163,7 +163,7 @@ export function SettingsScreen() {
               onChange={settings.setCountInBars}
             />
           </div>
-          <p className="mt-3 text-xs text-texto-2">
+          <p className="mt-3 text-sm text-texto-2">
             A tiempo: ±{WINDOWS[settings.level].onTime} ms. Fuera de tiempo: hasta ±{WINDOWS[settings.level].late} ms; más allá, la nota no cuenta.
           </p>
           <p className="mt-3 flex flex-wrap items-center gap-3 text-sm">

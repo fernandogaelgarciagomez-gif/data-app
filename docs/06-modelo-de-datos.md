@@ -10,8 +10,8 @@ Lecciones = archivos del proyecto (JSON + MusicXML + Markdown). Datos del usuari
   /partituras/u02-ej1.musicxml
   /partituras/oda-alegria-facil.musicxml
   /capsulas/guido-de-arezzo.md
-  /imagenes/pentagrama.svg
 ```
+Las imágenes no son archivos: el campo `imagen` de un paso (`"octava.svg"`) es el nombre de una imagen dibujada en `src/lessons/images/` (decisión del 2026-11-01).
 
 ### unidades.json
 ```json
@@ -33,10 +33,10 @@ Una unidad con `"extra": true` es opcional: no bloquea la ruta principal, se abr
   "pasos": [
     { "tipo": "explicacion", "texto": "La música se escribe en el **pentagrama**…", "imagen": "pentagrama.svg" },
     { "tipo": "pruebalo", "instruccion": "Toca el Do central", "esperado": ["C4"] },
-    { "tipo": "quiz", "pregunta": "¿Esta nota está en línea o espacio?", "opciones": ["Línea","Espacio"], "correcta": 0, "imagen": "q1.svg" },
+    { "tipo": "quiz", "pregunta": "¿Esta nota está en línea o espacio?", "opciones": ["Línea","Espacio"], "correcta": 0, "pentagrama": { "clave": "sol", "notas": ["E4/w"] } },
     { "tipo": "ejercicio", "partitura": "u02-ej1.musicxml", "tempo": 60, "modo": "espera", "manos": "der", "minimo": 80 },
     { "tipo": "ejercicio", "partitura": "u02-ej2.musicxml", "tempo": 70, "modo": "tiempo", "minimo": 80 },
-    { "tipo": "cancion", "partitura": "oda-alegria-facil.musicxml", "tempo": 80 },
+    { "tipo": "cancion", "partitura": "oda-alegria-facil.musicxml", "tempo": 80, "modo": "tiempo" },
     { "tipo": "capsula", "markdown": "capsulas/guido-de-arezzo.md" }
   ],
   "ayudas": { "nombresNotas": true, "colores": true, "dedos": true },
@@ -44,14 +44,14 @@ Una unidad con `"extra": true` es opcional: no bloquea la ruta principal, se abr
 }
 ```
 
-Tipos adicionales: `oido` (`{ "modo": "intervalo", "opciones": ["2M","3M","5J","8J"], "rondas": 10, "aciertos": 8, "titulo": "…" }`; `aciertos` es opcional y vale el 80 % de las rondas; códigos `2m 2M 3m 3M 4J 5J 6M 8J`; la app toca el intervalo hacia arriba desde una nota de Do4 a Sol4), `lectura` (`{ "rango": ["C4","G4"], "clave": "sol", "aciertos": 10 }`), `ritmo` (`{ "partitura": "...", "tecla": "C4" }`).
+Tipos adicionales: `oido` (`{ "modo": "intervalo", "opciones": ["2M","3M","5J","8J"], "rondas": 10, "aciertos": 8, "titulo": "…" }`; `aciertos` es opcional y vale el 80 % de las rondas; códigos `2m 2M 3m 3M 4J 5J 6M 8J`; la app toca el intervalo hacia arriba desde una nota de Do4 a Sol4), `lectura` (`{ "rango": ["C4","G4"], "clave": "sol", "aciertos": 10 }`), `ritmo` (`{ "partitura": "...", "tecla": "C4", "tempo": 60 }`).
 
 ### Campos de cada paso
 | Tipo | Campos (`?` = opcional) |
 |---|---|
-| `explicacion` | `texto` (markdown, máx. 60 palabras; es también lo que se narra), `imagen?`, `video?`, `metronomo?` (BPM: suena el clic mientras se muestra) |
-| `pruebalo` | `instruccion` y **uno** de: `esperado` (notas en orden), `algunaDe` (basta tocar una), `todas` (todas las teclas con esos nombres, en cualquier orden). Además: `rango?`, `fuerza?`, `pentagrama?`, `pista?` |
-| `quiz` | `pregunta`, `opciones`, `correcta` (índice desde 0), `imagen?` o `pentagrama?` |
+| `explicacion` | `texto` (markdown, máx. 60 palabras; es también lo que se narra), `imagen?`, `video?` (la pantalla todavía no lo muestra), `metronomo?` (BPM: suena el clic mientras se muestra) |
+| `pruebalo` | `instruccion` y **uno** de: `esperado` (notas en orden), `algunaDe` (basta tocar una), `todas` (todas las teclas con esos nombres, en cualquier orden), `acorde` (todas presionadas a la vez). Además: `rango?`, `fuerza?`, `pentagrama?`, `pista?` |
+| `quiz` | `pregunta`, `opciones`, `correcta` (índice desde 0), `pentagrama?`. `imagen?` está en el formato, pero la pantalla todavía no la dibuja y ninguna lección la usa |
 | `ejercicio`, `cancion` | `partitura`, `tempo`, `modo` (`espera` o `tiempo`), `manos?` (`der`, `izq`, `ambas`), `minimo?` (80 por defecto) |
 | `lectura` | `rango`, `clave` (`sol`, `fa` o `ninguna`), `aciertos`, `titulo?` |
 | `ritmo` | `partitura`, `tecla`, `tempo`, `minimo?` |

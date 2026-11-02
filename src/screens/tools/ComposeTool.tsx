@@ -298,7 +298,7 @@ export function ComposeTool() {
             )}
           </p>
         </div>
-        {raw && !busy && <p className="mt-2 text-xs text-texto-2">Si grabas otra vez, se reemplaza lo que tienes sin guardar.</p>}
+        {raw && !busy && <p className="mt-2 text-sm text-texto-2">Si grabas otra vez, se reemplaza lo que tienes sin guardar.</p>}
         {message && <p className="mt-3 text-tarde">{message}</p>}
 
         {busy && (
@@ -336,7 +336,7 @@ export function ComposeTool() {
               <ScoreViewer ref={viewer} source={previewXml} onCursorChange={noop} />
             </div>
           )}
-          <p className="mt-2 text-xs text-texto-2">
+          <p className="mt-2 text-sm text-texto-2">
             Si una nota quedó mal, cámbiale la figura más corta o el compás arriba; para arreglar notas sueltas, guárdala y ábrela en el editor.
           </p>
 

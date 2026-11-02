@@ -40,7 +40,7 @@ export function ConnectionBadge() {
   return (
     <Link
       to="/conexion"
-      className="flex items-center gap-2.5 rounded-md border border-linea bg-superficie/60 px-3 py-1.5 font-datos text-xs uppercase tracking-[0.14em] text-texto-2 transition hover:border-primario hover:text-texto hover:shadow-[0_0_14px_rgb(180_108_255/0.3)]"
+      className="flex items-center gap-2.5 rounded-md border border-linea bg-superficie/60 px-3 py-1.5 font-datos text-sm uppercase tracking-[0.04em] text-texto-2 transition hover:border-primario hover:text-texto hover:shadow-[0_0_14px_rgb(180_108_255/0.3)]"
       aria-label={`Teclado: ${LABELS[status]}. Ir a la pantalla de conexión`}
     >
       <StatusDot status={status} />

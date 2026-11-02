@@ -57,7 +57,7 @@ export function RouteScreen() {
           <h2 id={`unidad-${unit.id}`} className="mb-3 flex items-center gap-3">
             <span className="etiqueta">{unitLabel(unit.id)}</span>
             <span className="font-titulo text-lg">{unit.titulo}</span>
-            {unitComplete(unit, completed) && <span className="font-datos text-xs text-ok">✓ completa</span>}
+            {unitComplete(unit, completed) && <span className="font-datos text-sm text-ok">✓ completa</span>}
           </h2>
           {unit.extra && unit.despuesDe && (
             <p className="-mt-1 mb-3 text-sm text-texto-2">
@@ -72,9 +72,9 @@ export function RouteScreen() {
               const body = (
                 <Card delay={i * 50} className={`h-full ${open ? '' : 'opacity-50'}`}>
                   <div className="flex items-start justify-between gap-2">
-                    <p className="font-datos text-[0.6875rem] uppercase tracking-[0.18em] text-secundario">Lección {lessonNumber(id)}</p>
+                    <p className="font-datos text-sm uppercase tracking-[0.18em] text-secundario">Lección {lessonNumber(id)}</p>
                     {!open && <span aria-label="Con candado">🔒</span>}
-                    {id === next && open && !saved?.completada && <span className="font-datos text-[0.625rem] text-acento">SIGUE</span>}
+                    {id === next && open && !saved?.completada && <span className="font-datos text-sm text-acento">SIGUE</span>}
                   </div>
                   <h3 className="mt-1.5 font-titulo text-lg font-semibold">{lesson?.titulo ?? '…'}</h3>
                   <p className="mt-1 text-sm text-texto-2">{lesson ? `${lesson.duracionMin} min · ${lesson.pasos.length} pasos` : ''}</p>

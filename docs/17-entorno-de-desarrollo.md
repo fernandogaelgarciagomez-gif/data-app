@@ -5,7 +5,7 @@ HP 15, AMD Ryzen, 8 GB RAM, Windows 11. Chrome y Brave actualizados. Yamaha PSR-
 
 En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services) y no necesita nada más. La parte de **audio USB** del teclado marca error (código 10) sin el driver de Yamaha ("Yamaha Steinberg USB Driver"); Data no la usa. Solo haría falta para grabar el sonido del teclado en la laptop.
 
-## Repositorios (GitHub, privados)
+## Repositorios (GitHub, privados; todavía sin crear)
 | Repo | Contenido |
 |---|---|
 | `data-app` | Frontend (React + Vite + TS), `/docs` y `/servidor` (FastAPI + Audiveris, Docker). El servidor iba a ser el repositorio `data-servidor`; quedó como carpeta del mismo repositorio |
@@ -35,7 +35,7 @@ pnpm contenido:revisar     # revisa las lecciones y regenera revision/guion-lecc
 pnpm contenido:partituras  # regenera las partituras MusicXML de los ejercicios
 # pnpm e2e                 # Playwright: planeado, todavía no hay script ni dependencia
 docker compose up          # respaldo local: app en localhost:8080 y servidor en localhost:8000 (desde la raíz)
-servidor\.venv\Scripts\python -m pytest -q   # pruebas del servidor (desde servidor/)
+.venv\Scripts\python -m pytest -q   # pruebas del servidor (desde servidor/)
 ```
 Web MIDI no funciona en el navegador integrado de la app de Claude: para probar con el teclado, abre `localhost:5173` en Chrome o Brave.
 
@@ -49,12 +49,12 @@ Web MIDI no funciona en el navegador integrado de la app de Claude: para probar 
 ## Despliegue
 - Frontend: Vercel conectado a `data-app` (rama `main` = producción, ramas = previews).
 - Servidor: Hugging Face Space (Docker) con la carpeta `servidor/`. Los pasos están en `servidor/README.md`.
-- Respaldo local para el día sin internet: `docker compose up` en la raíz construye la app (`Dockerfile`, nginx con `docker/nginx.conf`) apuntada al servidor local y el servidor de partituras. Sin la URL de Audiveris, usa `OMR_ENGINE=fake docker compose up`. Ojo: la app en `localhost:8080` es otro sitio para el navegador que `localhost:5173` o Vercel, así que tiene su propio progreso; pásalo con Progreso → Respaldo (exportar e importar).
+- Respaldo local para el día sin internet: `docker compose up` en la raíz construye la app (`Dockerfile`, nginx con `docker/nginx.conf`) apuntada al servidor local y el servidor de partituras. La primera vez necesita internet para descargar y construir las imágenes: hay que hacerlo antes de la demo. Sin la URL de Audiveris, usa `$env:OMR_ENGINE="fake"; docker compose up` en PowerShell (`OMR_ENGINE=fake docker compose up` en Git Bash). Ojo: la app en `localhost:8080` es otro sitio para el navegador que `localhost:5173` o Vercel, así que tiene su propio progreso; pásalo con Progreso → Respaldo (exportar e importar).
 - Base de datos: Supabase, cuando exista el proyecto (migraciones SQL en una carpeta `supabase/` que todavía no existe).
 
 ## Convenciones
 - Ramas: `feat/…`, `fix/…`, `contenido/…`.
 - Commits en español, en presente: "agrega metrónomo".
-- Código en inglés o español **[decisión: código en inglés, textos de la app en español]**.
+- Código en inglés; textos de la app en español.
 - Pull request a `main` aunque trabajes solo (sirve de bitácora).
 - Tareas en GitHub Issues + Projects con las columnas: Pendiente, En curso, Probar en teclado, Hecho.

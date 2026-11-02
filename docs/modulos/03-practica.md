@@ -57,7 +57,7 @@
 
 ## Estado (1 de noviembre de 2026)
 - **Motor de calificación:** `src/practice/grader.ts` (14 pruebas), conectado al modo tiempo.
-- **Modo espera:** en la pantalla de Partituras (`src/practice/waitMode.ts`, 8 pruebas).
+- **Modo espera:** en la pantalla de Partituras (`src/practice/waitMode.ts`, 6 pruebas).
 - **Solo ver:** el cursor se mueve con ← y →, sin calificar. No es el modo Escuchar: la app todavía no toca la partitura sola.
 - **Modo tiempo (hecho):** botón ▶ Empezar o Espacio; conteo previo con luces amarillas ("Prepárate… 4, 3, 2, 1"); metrónomo con acento (se puede apagar); el cursor avanza solo y llega a cada nota 0.25 tiempos antes para que se vea qué sigue; el teclado ilumina las notas de la posición; cada nota se califica al momento (contadores A tiempo, Tarde, Errores y tecla roja si no era). Al final se califica con el motor y salen los resultados. R vuelve a empezar.
 - **Herramientas (hechas, solo en modo tiempo):** velocidad 50–120 % en pasos de 5 %; manos (ambas, derecha, izquierda; solo aparece si la partitura usa las dos), la otra mano la toca la app por la salida de sonido elegida; loop A–B con "Desde" y "Hasta" (compases); "Repetir" vuelve a empezar el tramo con su conteo y muestra la precisión de cada pasada; "Subir sola" sube 5 % cuando la pasada sale con ≥ 90 %, sin pasar del 100 %.

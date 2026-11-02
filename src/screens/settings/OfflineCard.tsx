@@ -71,7 +71,7 @@ export function OfflineCard({ delay = 0 }: { delay?: number }) {
             )}
             {message && <p className="text-sm text-tarde">{message}</p>}
           </div>
-          <p className="mt-3 text-xs text-texto-2">
+          <p className="mt-3 text-sm text-texto-2">
             Para instalarla como programa, usa el botón de instalar en la barra de direcciones del navegador. El sonido por el teclado no necesita nada de esto.
           </p>
         </>

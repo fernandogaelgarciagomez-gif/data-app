@@ -28,6 +28,7 @@ import { useSettingsStore } from '../../state/settingsStore';
 import { Bit3D } from '../../ui/Bit3D';
 import { bitReact } from '../../ui/bit3d/reactions';
 import { Button } from '../../ui/Button';
+import { LessonImage } from '../../lessons/images';
 import { Markdown } from '../../ui/Markdown';
 import { useBitLevel } from '../../ui/useBitLevel';
 
@@ -58,14 +59,18 @@ export function ExplanationStep({ step, onComplete }: StepProps<'explicacion'>) 
   return (
     <div className="flex gap-6">
       <Bit3D level={level} intro="none" className="-ml-8 -mt-6 hidden size-44 shrink-0 sm:block" title="Bit" />
-      <div className="min-w-0 flex-1 space-y-5">
-        <Markdown text={step.texto} className="text-xl leading-relaxed" />
-        <div className="flex flex-wrap items-center gap-3 text-sm text-texto-2">
-          <Button variant="secondary" onClick={() => narrate(step.texto)} data-sonido="no">
-            🔊 Escuchar
-          </Button>
-          {step.metronomo && <span className="font-datos text-acento">Metrónomo a {step.metronomo} BPM</span>}
+      {/* Con imagen: a la derecha del texto en pantallas anchas; abajo en las angostas, después del botón Escuchar */}
+      <div className={`grid min-w-0 flex-1 items-center gap-5 ${step.imagen ? 'lg:grid-cols-[1fr_1.15fr]' : ''}`}>
+        <div className="space-y-5">
+          <Markdown text={step.texto} className="text-xl leading-relaxed" />
+          <div className="flex flex-wrap items-center gap-3 text-sm text-texto-2">
+            <Button variant="secondary" onClick={() => narrate(step.texto)} data-sonido="no">
+              🔊 Escuchar
+            </Button>
+            {step.metronomo && <span className="font-datos text-acento">Metrónomo a {step.metronomo} BPM</span>}
+          </div>
         </div>
+        {step.imagen && <LessonImage name={step.imagen} className="[&_svg]:max-h-56" />}
       </div>
     </div>
   );

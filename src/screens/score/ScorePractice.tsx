@@ -368,7 +368,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
             lo mandaría a otra línea y toda la pantalla brincaría */}
         <div className={`tarjeta-cuerpo space-y-3 px-4 py-3 ${miniBit ? 'sm:pr-24' : 'sm:pr-12'}`}>
           <MiniBit className="absolute right-4 top-3" />
-          <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+          <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
             {lockedMode ? (
               <div>
                 <p className="etiqueta mb-1.5">Modo</p>
@@ -437,7 +437,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
                   </Button>
                 </div>
                 {mode === 'espera' && (
-                  <dl className="flex gap-6 font-datos">
+                  <dl className="flex gap-4 font-datos">
                     <div>
                       <dt className="etiqueta">Correctas</dt>
                       <dd className="text-xl text-ok">{wait.correct}</dd>
@@ -458,7 +458,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
             )}
 
             {/* Ancho base fijo: el texto se acomoda adentro y la fila no cambia según lo largo del aviso */}
-            <p className="min-h-6 flex-[1_1_8rem] text-right font-datos text-sm" aria-live="polite">
+            <p className="min-h-6 flex-[1_1_6rem] text-right font-datos text-sm" aria-live="polite">
               {hint}
             </p>
           </div>
@@ -495,7 +495,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
         </div>
       </section>
 
-      <section className="tarjeta min-h-40 flex-1">
+      <section className="tarjeta min-h-32 flex-1">
         <div className="tarjeta-cuerpo">
           <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''}`}>
             <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} />

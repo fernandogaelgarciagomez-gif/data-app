@@ -81,17 +81,17 @@ export function ProgressScreen() {
           <div className="flex h-44 items-end gap-3">
             {week.map((day) => (
               <div key={day.fecha} className="flex flex-1 flex-col items-center gap-1">
-                <span className="font-datos text-xs text-texto-2">{Math.round(day.minutos)}</span>
+                <span className="font-datos text-sm text-texto-2">{Math.round(day.minutos)}</span>
                 <div
                   className={`w-full rounded-t ${day.minutos >= 5 ? 'bg-gradient-to-t from-primario to-secundario' : 'bg-linea'}`}
                   style={{ height: `${Math.max(3, (day.minutos / maxMinutes) * 120)}px` }}
                   title={`${day.fecha}: ${Math.round(day.minutos)} min`}
                 />
-                <span className={`font-datos text-[0.6875rem] ${day.fecha === today ? 'text-acento' : 'text-texto-2'}`}>{weekday(day.fecha)}</span>
+                <span className={`font-datos text-sm ${day.fecha === today ? 'text-acento' : 'text-texto-2'}`}>{weekday(day.fecha)}</span>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs text-texto-2">Un día cuenta para la racha con 5 minutos tocando.</p>
+          <p className="mt-3 text-sm text-texto-2">Un día cuenta para la racha con 5 minutos tocando.</p>
         </Card>
 
         <Card title="Bit" delay={80}>
@@ -113,13 +113,13 @@ export function ProgressScreen() {
                 <span className={`text-2xl ${date ? 'text-tarde drop-shadow-[0_0_8px_var(--color-tarde)]' : 'text-linea'}`}>★</span>
                 <div>
                   <p className="font-titulo font-semibold">{achievement.titulo}</p>
-                  <p className="text-xs text-texto-2">{date ? `Desde el ${new Date(date).toLocaleDateString('es-MX')}` : achievement.condicion}</p>
+                  <p className="text-sm text-texto-2">{date ? `Desde el ${new Date(date).toLocaleDateString('es-MX')}` : achievement.condicion}</p>
                 </div>
               </div>
             );
           })}
         </div>
-        <p className="mt-3 text-xs text-texto-2">Investigador llega con la lectura de PDF.</p>
+        <p className="mt-3 text-sm text-texto-2">Investigador llega con la lectura de PDF.</p>
       </Card>
 
       <Card title="Respaldo" delay={160}>
@@ -144,7 +144,7 @@ export function ProgressScreen() {
           />
           {message && <p className="text-sm text-acento">{message}</p>}
         </div>
-        <p className="mt-2 text-xs text-texto-2">Importar reemplaza el progreso del perfil activo.</p>
+        <p className="mt-2 text-sm text-texto-2">Importar reemplaza el progreso del perfil activo.</p>
       </Card>
     </div>
   );

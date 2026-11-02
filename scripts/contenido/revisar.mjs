@@ -1,7 +1,8 @@
 // Revisa las lecciones contra la guía de redacción y genera el guion legible.
 // Uso: node revisar.mjs <carpeta-contenido> <archivo-guion.md>
-import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const [dir, salida] = process.argv.slice(2);
 const leer = (p) => readFileSync(join(dir, p), 'utf8');
@@ -38,7 +39,7 @@ const lista = (a) => a.map(es).join(', ');
 const numeros = unidades.filter((u) => !u.extra).map((u) => u.id);
 const titulo = (numeros.length === 1 ? `Unidad ${numeros[0]}` : `Unidades ${numeros.slice(0, -1).join(', ')} y ${numeros.at(-1)}`) + (unidades.some((u) => u.extra) ? ' y unidad extra' : '');
 const md = [`# Guion de revisión · ${titulo}`, '',
-  '> Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado antes de que exista la app y para la revisión del maestro.',
+  '> Generado con `pnpm contenido:revisar` desde `public/contenido/lecciones/*.json`. Para probar las lecciones en el teclado y para la revisión del maestro.',
   '> Si cambias algo, cámbialo en el JSON: este archivo se vuelve a generar.', ''];
 
 let total = 0;
@@ -113,17 +114,26 @@ for (const u of unidades) {
   }
 }
 
+// Las imágenes se dibujan en el código (src/lessons/images/): se buscan sus nombres ahí
+const carpetaImagenes = join(dirname(fileURLToPath(import.meta.url)), '../../src/lessons/images');
+const dibujadas = new Set(
+  readdirSync(carpetaImagenes)
+    .filter((f) => f.endsWith('.tsx'))
+    .flatMap((f) => [...readFileSync(join(carpetaImagenes, f), 'utf8').matchAll(/'([a-z0-9-]+\.svg)':/g)].map((m) => m[1])),
+);
+const faltan = [...imagenes].filter((x) => !dibujadas.has(x));
+faltan.forEach((x) => problemas.push(`imagen sin dibujar: ${x}`));
+
 md.push('## Material pendiente', '',
-  `Las lecciones hacen referencia a estos archivos, que todavía no existen. Mientras falten, la app debe mostrar el texto sin imagen.`, '',
-  `**Imágenes SVG** (\`public/contenido/imagenes/\`, ${imagenes.size}):`, '', ...[...imagenes].map((x) => `- [ ] ${x}`), '',
-  `**Videos de manos** (\`contenido/videos/\`, de la lista de \`modulos/11-mascota-y-narracion.md\`):`, '', ...[...videos].map((x) => `- [ ] ${x}`), '',
+  `**Imágenes:** ${imagenes.size - faltan.length} de ${imagenes.size} dibujadas en \`src/lessons/images/\`; se revisan todas juntas en la app, en \`/imagenes\`.`, '',
+  ...(faltan.length ? ['Faltan:', '', ...faltan.map((x) => `- [ ] ${x}`), ''] : []),
+  `**Videos de manos** (\`public/contenido/videos/\`, de la lista de \`modulos/11-mascota-y-narracion.md\`). Todavía no existen; mientras falten, la app muestra el texto sin video:`, '', ...[...videos].map((x) => `- [ ] ${x}`), '',
   '## Checklist de prueba', '',
-  '- [ ] Fer probó la Unidad 1 en el teclado como alumno y anotó dudas.',
-  '- [ ] Fer probó la Unidad 2 en el teclado como alumno y anotó dudas.',
+  ...unidades.map((u) => `- [ ] Fer probó ${u.extra ? 'la unidad extra' : `la Unidad ${u.id}`} en el teclado como alumno y anotó dudas.`),
   '- [ ] Las partituras abren bien en MuseScore 4.',
   '- [ ] Revisión del maestro de música.', '');
 
 mkdirSync(dirname(salida), { recursive: true });
 writeFileSync(salida, md.join('\n'), 'utf8');
-console.log(`Lecciones: ${unidades.flatMap((u) => u.lecciones).length} · minutos totales: ${total} · imágenes: ${imagenes.size} · videos: ${videos.size}`);
+console.log(`Lecciones: ${unidades.flatMap((u) => u.lecciones).length} · minutos totales: ${total} · imágenes: ${imagenes.size - faltan.length}/${imagenes.size} dibujadas · videos: ${videos.size}`);
 console.log(problemas.length ? `PROBLEMAS (${problemas.length}):\n- ${problemas.join('\n- ')}` : 'Sin problemas.');

@@ -115,7 +115,7 @@ export function LatencyPanel() {
             <div className="flex flex-wrap items-center gap-4">
               <p>
                 Tu latencia: <span className="texto-neon font-datos text-2xl">{result.latencyMs} ms</span>{' '}
-                <span className="text-xs text-texto-2">(±{result.spreadMs} ms, {result.pairs} toques)</span>
+                <span className="text-sm text-texto-2">(±{result.spreadMs} ms, {result.pairs} toques)</span>
               </p>
               <Button onClick={() => setLatencyMs(result.latencyMs)} disabled={result.latencyMs === latencyMs}>
                 {result.latencyMs === latencyMs ? 'Guardada' : 'Guardar'}
@@ -127,7 +127,7 @@ export function LatencyPanel() {
         </div>
       )}
 
-      <p className="mt-4 font-datos text-xs text-texto-2">
+      <p className="mt-4 font-datos text-sm text-texto-2">
         Latencia guardada: <span className="text-texto">{latencyMs} ms</span>
         {latencyMs !== 0 && (
           <button type="button" className="ml-3 text-primario hover:underline" onClick={() => setLatencyMs(0)}>

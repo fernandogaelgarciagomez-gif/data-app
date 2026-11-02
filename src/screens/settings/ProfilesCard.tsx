@@ -57,7 +57,7 @@ export function ProfilesCard() {
             <li key={profile.id} className="flex flex-wrap items-center gap-3 py-2">
               <Avatar name={profile.avatar} />
               <span className="font-titulo">{profile.nombre}</span>
-              {profile.id === profileId && <span className="font-datos text-xs text-acento">ACTIVO</span>}
+              {profile.id === profileId && <span className="font-datos text-sm text-acento">ACTIVO</span>}
               <div className="ml-auto flex flex-wrap gap-2">
                 {profile.id !== profileId && (
                   <Button variant="secondary" className="px-3! py-1.5!" onClick={() => void chooseProfile(profile.id!)}>

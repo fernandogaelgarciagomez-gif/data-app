@@ -38,9 +38,9 @@ function MeasureMap({ map, onPractice }: { map: MeasureScore[]; onPractice: (fro
             type="button"
             onClick={() => onPractice(measure.number, measure.number)}
             title={measure.score === null ? `Compás ${measure.number}: sin notas` : `Compás ${measure.number}: ${Math.round(measure.score * 100)} %`}
-            className={`flex size-10 flex-col items-center justify-center rounded border font-datos text-xs transition hover:scale-110 ${measureColor(measure.score)}`}
+            className={`flex size-12 flex-col items-center justify-center rounded border font-datos text-sm leading-tight transition hover:scale-110 ${measureColor(measure.score)}`}
           >
-            <span className="text-[0.5625rem] opacity-70">{measure.number}</span>
+            <span className="opacity-70">{measure.number}</span>
             <span>{measure.score === null ? '–' : Math.round(measure.score * 100)}</span>
           </button>
         ))}
@@ -85,7 +85,7 @@ export function ResultsPanel({ passed, stars, precision, stats, map, span, best,
           <div>
             <p className="etiqueta">Precisión</p>
             <p className="texto-neon font-datos text-4xl">{Math.round(precision * 100)}%</p>
-            {best && <p className="font-datos text-xs text-texto-2">{best}</p>}
+            {best && <p className="font-datos text-sm text-texto-2">{best}</p>}
           </div>
           <dl className="flex flex-wrap gap-x-6 gap-y-2 font-datos">
             {stats.map((stat) => (

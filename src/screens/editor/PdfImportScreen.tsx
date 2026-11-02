@@ -76,7 +76,7 @@ export function PdfImportScreen() {
   return (
     <div className="space-y-6">
       <header>
-        <Link to="/partituras" className="font-datos text-xs uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
+        <Link to="/partituras" className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
           ← Partituras
         </Link>
         <h1 className="texto-neon mt-2 font-titulo text-4xl font-bold">Leer un PDF</h1>
@@ -108,7 +108,7 @@ export function PdfImportScreen() {
               <div className="h-full bg-gradient-to-r from-primario to-secundario transition-all" style={{ width: `${progress}%` }} />
             </div>
           )}
-          <p className="mt-3 text-xs text-texto-2">Cada página tarda entre 30 segundos y 3 minutos. Después vas a revisar el resultado junto al PDF.</p>
+          <p className="mt-3 text-sm text-texto-2">Cada página tarda entre 30 segundos y 3 minutos. Después vas a revisar el resultado junto al PDF.</p>
           {error && <p className="mt-3 text-sm text-error">{error}</p>}
         </Card>
         <section className="tarjeta h-[60vh]">

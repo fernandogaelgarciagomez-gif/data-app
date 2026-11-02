@@ -110,7 +110,7 @@ export function LessonScreen() {
   const header = (
     <header className="space-y-2">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <Link to="/lecciones" className="font-datos text-xs uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
+        <Link to="/lecciones" className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
           ← Lecciones
         </Link>
         <h1 className="font-titulo text-2xl font-bold">
@@ -122,7 +122,7 @@ export function LessonScreen() {
             if (narration) stopNarration();
             setNarration(!narration);
           }}
-          className="ml-auto font-datos text-xs text-texto-2 hover:text-primario"
+          className="ml-auto font-datos text-sm text-texto-2 hover:text-primario"
           aria-pressed={narration}
         >
           {narration ? '🔊 Voz de Bit' : '🔇 Voz apagada'}
@@ -141,7 +141,7 @@ export function LessonScreen() {
             />
           ))}
         </div>
-        <span className="font-datos text-xs text-texto-2">
+        <span className="font-datos text-sm text-texto-2">
           Paso {index + 1} de {lesson.pasos.length}
         </span>
       </div>
@@ -239,7 +239,7 @@ export function LessonScreen() {
         <div className="tarjeta-cuerpo overflow-y-auto">
           {/* En las explicaciones ya está Bit grande junto al texto */}
           {step.tipo !== 'explicacion' && <MiniBit size="size-20" className="absolute right-6 top-3 z-10" />}
-          <div key={index} className="mx-auto max-w-2xl animate-entrar px-6 py-8">
+          <div key={index} className={`mx-auto animate-entrar px-6 py-8 ${step.tipo === 'explicacion' && step.imagen ? 'max-w-5xl' : 'max-w-2xl'}`}>
             {step.tipo === 'explicacion' && <ExplanationStep step={step} done={done} onComplete={markDone} />}
             {step.tipo === 'pruebalo' && <PruebaloStep step={step} done={done} onComplete={markDone} />}
             {step.tipo === 'quiz' && <QuizStep step={step} done={done} onComplete={markDone} />}

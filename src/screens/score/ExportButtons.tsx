@@ -57,7 +57,7 @@ export function ExportButtons({ xml, title, composer = '', className = '', onExp
           {printing ? 'Preparando…' : '⇩ PDF'}
         </Button>
       </div>
-      <p className="mt-1.5 text-xs text-texto-2">MusicXML se abre en MuseScore; MIDI, en casi cualquier programa de música. Para el PDF elige "Guardar como PDF" al imprimir.</p>
+      <p className="mt-1.5 text-sm text-texto-2">MusicXML se abre en MuseScore; MIDI, en casi cualquier programa de música. Para el PDF elige "Guardar como PDF" al imprimir.</p>
       {message && <p className="mt-1 text-sm text-error">{message}</p>}
     </div>
   );

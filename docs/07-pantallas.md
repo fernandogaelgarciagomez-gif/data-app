@@ -49,7 +49,9 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 | Herramientas | `/herramientas` | Pestañas internas (`?vista=`): Acordes (detector y diccionario con las teclas iluminadas), Oído (intervalos, acordes y melodías para repetir), Lectura (Encuentra la nota en 60 s, con las notas que más costaron), Componer (grabar con metrónomo, escuchar, guardar y exportar) y MP3 a piano |
 | Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, sonido del clic del metrónomo, exigencia y conteo previo del modo tiempo, latencia guardada con enlace a calibrar, sonidos de interfaz, Bit (voz de Bit y Bit mientras tocas), Pantalla (tamaño de texto, partitura en papel, movimiento), perfiles (crear, editar, usar, borrar), tocar sin teclado y Sin internet (estado de la app y del piano guardados) |
 
-Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), Acerca de, y Resultados como pantalla aparte (por ahora aparecen encima de la partitura; al terminar una lección hay una pantalla de fin con Bit). Si una lección o partitura no existe o tiene candado, sale un aviso en tarjeta con un botón para volver. El selector de perfil sale al abrir la app si hay más de un perfil. La calibración de latencia está en Mi teclado → Latencia.
+Fuera de las pestañas está `/imagenes`, la galería de las 69 imágenes de las lecciones para revisarlas.
+
+Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), Acerca de, y Resultados como pantalla aparte (por ahora aparecen encima de la partitura; al terminar una lección hay una pantalla de fin con Bit). Si una lección o partitura no existe, o si la lección tiene candado, sale un aviso en tarjeta con un botón para volver. El selector de perfil sale al abrir la app si hay más de un perfil. La calibración de latencia está en Mi teclado → Latencia.
 
 ## Pantalla de práctica (de arriba abajo)
 1. Barra: ← volver, título, BPM, modo, ▶/⏸, reiniciar.

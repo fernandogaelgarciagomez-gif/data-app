@@ -143,12 +143,12 @@ export function EditorScreen() {
         key={`${hand}-${index}`}
         type="button"
         onClick={() => setSelection({ hand, index })}
-        className={`rounded border px-2 py-1 text-left font-datos text-xs transition ${
+        className={`rounded border px-2 py-1 text-left font-datos text-sm transition ${
           active ? 'border-acento bg-acento/15 text-acento' : 'border-linea hover:border-primario'
         }`}
       >
         {event.midis.map((midi) => noteName(midi, naming)).join('+')}
-        <span className="block text-[0.625rem] text-texto-2">{figure}</span>
+        <span className="block text-sm text-texto-2">{figure}</span>
       </button>
     );
   };
@@ -156,7 +156,7 @@ export function EditorScreen() {
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <header className="flex flex-wrap items-center gap-3">
-        <Link to={`/partituras/mias/${id}`} className="font-datos text-xs uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
+        <Link to={`/partituras/mias/${id}`} className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
           ← Partitura
         </Link>
         <input
@@ -181,7 +181,7 @@ export function EditorScreen() {
         </Button>
       </header>
       {!composition && (
-        <p className="text-xs text-texto-2">
+        <p className="text-sm text-texto-2">
           Al guardar, la partitura se vuelve a escribir solo con notas y ritmos: se pierden ligaduras de expresión, matices y letra.
         </p>
       )}
@@ -218,7 +218,7 @@ export function EditorScreen() {
                     setSelection(null);
                   }}
                   title={low ? 'El lector no está seguro de este compás' : undefined}
-                  className={`size-7 rounded font-datos text-xs ${
+                  className={`size-7 rounded font-datos text-sm ${
                     number === measure ? 'bg-primario text-fondo' : low ? 'border border-tarde text-tarde' : 'border border-linea hover:border-primario'
                   }`}
                 >
@@ -238,7 +238,7 @@ export function EditorScreen() {
                   const added = insertInMeasure(model, hand, measure, hand === 'right' ? 60 : 48);
                   change(added.model, added.selection);
                 }}
-                className="rounded border border-dashed border-linea px-2 py-1 text-xs text-texto-2 hover:border-primario hover:text-primario"
+                className="rounded border border-dashed border-linea px-2 py-1 text-sm text-texto-2 hover:border-primario hover:text-primario"
               >
                 + nota
               </button>

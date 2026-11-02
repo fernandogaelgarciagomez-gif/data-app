@@ -135,7 +135,7 @@ export function ReadingTool() {
             <p className="font-datos text-4xl text-acento">{left}s</p>
             <p className="etiqueta mt-2">Aciertos</p>
             <p className="font-datos text-3xl">{score}</p>
-            <p className="text-xs text-texto-2">Récord en esta computadora: {Math.max(best, phase === 'over' ? score : 0)}</p>
+            <p className="text-sm text-texto-2">Récord en esta computadora: {Math.max(best, phase === 'over' ? score : 0)}</p>
           </div>
         </div>
 

@@ -19,12 +19,12 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Revisar con el maestro la versión simplificada del Minueto en Sol y su digitación (Unidad 6).
 - [ ] Verificar las melodías de La cucaracha, Can-can y Aura Lee con el maestro y escribirlas (Unidades 7 y 8).
 - [ ] Verificar La bamba, la Barcarola de Offenbach, Sobre las olas y el Minueto K. 2 (Unidades 9 y 10).
-- [ ] Hacer las 69 imágenes SVG (lista en `revision/guion-lecciones.md`).
+- [x] Hacer las 69 imágenes (2026-11-01): dibujadas en `src/lessons/images/`, se revisan juntas en `/imagenes`. Falta que el maestro las revise junto con las unidades.
 - [ ] Hacer los 4 videos de manos: postura, mano curva, posición de Do y legato.
 - [ ] Revisión del maestro de música.
 
 ### Documento del proyecto final
-- [x] Actualizar `Proyecto_final_Data.docx` con el avance real (2026-10-31): avance al 31 de octubre, resultados, conclusiones, estado de los objetivos, bibliotecas, metodología y canciones del Anexo A. Faltan los datos del equipo, los logotipos y actualizar la tabla de contenido al abrirlo en Word.
+- [x] Actualizar `Proyecto_final_Data.docx` con el avance real (2026-10-31): avance al 31 de octubre, resultados, conclusiones, estado de los objetivos, bibliotecas, metodología y canciones del Anexo A. Segunda actualización (2026-11-01): avance al 1 de noviembre (semanas 7 y 8), 277 pruebas, 45 lecciones, 72 partituras, 11 cápsulas, 69 imágenes, bibliotecas, riesgos, resultados y conclusiones; deja claro que con el teclado solo se probaron las semanas 1 a 6. Faltan los datos del equipo, los logotipos y actualizar la tabla de contenido al abrirlo en Word (clic derecho → Actualizar campos).
 
 ## Semana 1
 - [x] Como alumno, conecto mi teclado y la app lo reconoce → indicador verde en < 2 s. *Probado con el PSR-E383 el 2026-10-31: lo reconoce. Falta medir el tiempo exacto.*
@@ -92,6 +92,6 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Bit 3D (2026-10-31): hecho con three.js en el código, con las 10 mejoras, animaciones y respaldo 2D.
 - [x] Bit en toda la app (2026-10-31): explica junto al texto con la voz, celebra o da ánimo en los resultados, estrena la mejora al completar una unidad, mini Bit que reacciona mientras tocas (lecciones y partituras) y baila en Tocar libre; interruptor en Ajustes → Bit. *Falta probarlo con el PSR-E383.*
 - [ ] Videos de manos.
-- [ ] Pulido visual sci-fi. *Primera pasada hecha (2026-11-01): tarjeta Ajustes → Pantalla con tamaño de texto (100–150 %), partitura en papel y movimiento tranquilo; números de compás solo al inicio de cada renglón (se encimaban con la digitación); el cursor de la partitura ya no mueve la página; foco en cian; pestañas de arriba que se desvanecen en la orilla cuando no caben; tarjetas de lecciones y partituras del mismo alto; avisos de "no encontramos" y candado en tarjeta; versión única (v0.8, de `package.json`). Segunda pasada (2026-11-01): sonidos de interfaz (clic suave en botones, pestañas y enlaces, y uno de confirmar en el botón principal; callados en los botones que tocan música; Ajustes → Sonido) y todo el texto en `rem`, así que también las pestañas crecen con el tamaño de texto. Revisadas por dentro una lección, los resultados y las cinco herramientas, sin nada roto. Falta: revisarlo con el PSR-E383 y en la laptop de la demo.*
+- [ ] Pulido visual sci-fi. *Primera pasada hecha (2026-11-01): tarjeta Ajustes → Pantalla con tamaño de texto (100–150 %), partitura en papel y movimiento tranquilo; números de compás solo al inicio de cada renglón (se encimaban con la digitación); el cursor de la partitura ya no mueve la página; foco en cian; pestañas de arriba que se desvanecen en la orilla cuando no caben; tarjetas de lecciones y partituras del mismo alto; avisos de "no encontramos" y candado en tarjeta; versión única (v0.8, de `package.json`). Segunda pasada (2026-11-01): sonidos de interfaz (clic suave en botones, pestañas y enlaces, y uno de confirmar en el botón principal; callados en los botones que tocan música; Ajustes → Sonido) y todo el texto en `rem`, así que también las pestañas crecen con el tamaño de texto. Revisadas por dentro una lección, los resultados y las cinco herramientas, sin nada roto. Tercera pasada (2026-11-02): letra mínima de 14 px y `--omitida` más claro, para cumplir lo que pide `15-diseno-visual.md`. Falta: revisarlo con el PSR-E383 y en la laptop de la demo.*
 - [ ] Pruebas con 3–5 principiantes; corregir.
-- [ ] Video, póster y guion de demo.
+- [ ] Video, póster y guion de demo. *Guion de la demo (con lista de preparación y planes B) y contenido del póster escritos en `11-concurso.md` (2026-11-01). Faltan el video, el diseño del póster y ensayar.*

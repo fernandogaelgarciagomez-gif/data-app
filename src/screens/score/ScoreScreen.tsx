@@ -63,7 +63,7 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
       overlay={explaining ? <ExplanationPanel entry={entry} onClose={() => setExplaining(false)} /> : undefined}
       header={
         <header className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <Link to="/partituras" className="font-datos text-xs uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
+          <Link to="/partituras" className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
             ← Partituras
           </Link>
           <h1 className="texto-neon font-titulo text-2xl font-bold">{entry.titulo}</h1>

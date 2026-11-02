@@ -14,7 +14,7 @@
   --color-ok: #3dffa2;
   --color-tarde: #ffc23d;
   --color-error: #ff4d6d;
-  --color-omitida: #5e5675;
+  --color-omitida: #8579a3;
   --color-tecla-blanca: #e4def5;
   --color-tecla-negra: #1c1430;
 
@@ -310,8 +310,8 @@
 
   .etiqueta {
     font-family: var(--font-datos);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
+    font-size: 0.875rem;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-texto-2);
   }

@@ -30,7 +30,7 @@ function SectionTab({ to, label, end }: { to: string; label: string; end?: boole
       to={to}
       end={end}
       className={({ isActive }) =>
-        `relative shrink-0 rounded-t-md px-2 py-2.5 font-datos text-[0.6875rem] uppercase tracking-[0.08em] transition-colors ${
+        `relative shrink-0 rounded-t-md px-2 py-2.5 font-datos text-sm uppercase tracking-[0.02em] transition-colors ${
           isActive
             ? 'bg-gradient-to-b from-primario/20 to-transparent text-texto'
             : 'text-texto-2 hover:bg-superficie-2/50 hover:text-texto'
@@ -135,7 +135,7 @@ export function AppShell() {
       <SciFiBackground />
 
       <header className="sticky top-0 z-30 border-b border-linea/70 bg-fondo/60 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 pt-3">
+        <div className="mx-auto flex max-w-[84rem] items-center gap-4 px-4 pt-3">
           <Link to="/" className="group flex items-center gap-2 pb-3" aria-label="Data, inicio">
             <span className="relative flex size-7 items-center justify-center">
               <span className="absolute inset-0 rotate-45 rounded-[4px] border border-primario/70 transition-transform duration-500 group-hover:rotate-[225deg]" />
@@ -178,7 +178,7 @@ export function AppShell() {
       <ProfilePicker />
 
       {!fitScreen && (
-        <footer className="mx-auto w-full max-w-6xl px-4 pb-6 font-datos text-[0.6875rem] uppercase tracking-[0.2em] text-texto-2/60">
+        <footer className="mx-auto w-full max-w-6xl px-4 pb-6 font-datos text-sm uppercase tracking-[0.1em] text-texto-2/60">
           Data · prototipo v{APP_VERSION} · gratis y en español · sonido de piano: Salamander Grand Piano (CC-BY 3.0)
         </footer>
       )}

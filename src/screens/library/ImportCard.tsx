@@ -90,7 +90,7 @@ export function ImportCard() {
         />
         {message && <p className="text-sm text-tarde">{message}</p>}
       </div>
-      <p className="mt-2 text-xs text-texto-2">Las partituras que importas se guardan solo en tu computadora. Úsalas para tu práctica personal.</p>
+      <p className="mt-2 text-sm text-texto-2">Las partituras que importas se guardan solo en tu computadora. Úsalas para tu práctica personal.</p>
 
       {imported.length > 0 && (
         <ScoreList scores={imported} confirmDelete={confirmDelete} onAskDelete={setConfirmDelete} onDelete={remove} />
@@ -128,7 +128,7 @@ function ScoreList({ scores, confirmDelete, onAskDelete, onDelete }: ScoreListPr
           <Link to={`/partituras/mias/${score.id}`} className="font-titulo hover:text-primario">
             {score.titulo}
           </Link>
-          <span className="font-datos text-xs text-texto-2">
+          <span className="font-datos text-sm text-texto-2">
             {ORIGIN[score.origen]} · {new Date(score.fecha).toLocaleDateString('es-MX')}
             {score.editada ? ' · corregida' : ''}
           </span>

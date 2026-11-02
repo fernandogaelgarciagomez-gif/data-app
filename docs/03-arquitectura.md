@@ -45,7 +45,7 @@ Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `pa
 | Offline | vite-plugin-pwa 2.0 (Workbox) | Instalable y sin internet | MIT |
 | Markdown | Código propio (`src/ui/Markdown.tsx`) | Títulos, párrafos, negritas y cursivas de lecciones y cápsulas | — |
 | Pruebas | Vitest; Playwright *(planeado)* | Unitarias y de interfaz | MIT / Apache-2.0 |
-| Servidor | Python 3.11 + FastAPI | API de OMR y separación | MIT |
+| Servidor | Python 3.11 en desarrollo (3.10 en la imagen de Docker, con Ubuntu 22.04) + FastAPI | API de OMR y separación | MIT |
 | OMR | Audiveris (Java) | PDF → MusicXML | AGPL-3.0 |
 | OMR respaldo | oemer *(planeado)* | Fotos/escaneos | MIT |
 | Separación | Demucs *(planeado; no entró en la semana 7)* | Voz, bajo, batería, resto | MIT |
@@ -71,7 +71,7 @@ El progreso se guarda en IndexedDB, así que funciona sin internet. La sincroniz
 
 ## Sin internet (PWA, 2026-10-31)
 - `vite-plugin-pwa` genera el service worker al compilar (`pnpm build`); en `pnpm dev` no hay service worker. Configuración en `vite.config.ts`, registro en `src/pwa/register.ts`.
-- Al abrir la app con internet se guarda todo: el código, las fuentes, las 45 lecciones, las 72 partituras, las cápsulas y el modelo de MP3 a piano (200 archivos, 6.4 MB al 2026-11-01).
+- Al abrir la app con internet se guarda todo: el código, las fuentes, las 45 lecciones, las 72 partituras, las cápsulas y el modelo de MP3 a piano (203 archivos, unos 6.5 MB al 2026-11-02).
 - Las 30 muestras del piano Salamander vienen del sitio de Tone.js: se guardan en el caché `piano-salamander` la primera vez que suenan, o todas de una vez con **Ajustes → Sin internet → Guardar el sonido de piano**. Esa tarjeta dice si la app y el piano ya están listos (`src/pwa/offline.ts`).
 - Una versión nueva se descarga sola, pero se aplica hasta que el alumno pulsa **Actualizar** en el aviso de abajo a la izquierda, para no recargar la página a media lección.
 - Es instalable como programa (manifiesto con nombre, colores e íconos en `public/iconos/`).
@@ -110,7 +110,7 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
                  3D (bit3d/), avisos                                          ← semanas 1–2 y 8
   /screens       una carpeta por pantalla (home, connection, free-play,
                  library, score, editor, lesson, lessons, progress, tools,
-                 metronome, settings, not-found)                              ← semanas 1–7
+                 metronome, settings, not-found, images)                      ← semanas 1–8
   /audio         Tone.js: piano Salamander, salida de sonido (teclado/laptop),
                  reloj y clic del metrónomo (clock.ts), voz de Bit
                  (narration.ts) y sonidos de interfaz (ui.ts)                 ← semanas 2, 4, 5 y 8
@@ -118,7 +118,8 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
                  biblioteca                                                   ← semana 2
   /practice      motor de calificación, modo espera, reglas del metrónomo,
                  sesión del modo tiempo (tramo, manos, mapa de compases)      ← semanas 3–4
-  /lessons       formato y carga del contenido, comparar notas de los pasos   ← semana 5
+  /lessons       formato y carga del contenido, comparar notas de los pasos;
+                 images/: las 69 imágenes de las lecciones                    ← semanas 5 y 8
   /import        MusicXML, .mxl, MIDI, modelo editable, explicación automática,
                  editor, cliente del servidor OMR                              ← semana 6
   /mp3           Basic Pitch (transcribe.ts) y arreglista: tempo, tonalidad,
@@ -129,13 +130,13 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /pwa           registro del service worker y estado sin internet            ← semana 8
   /progress      IndexedDB (Dexie), perfiles, intentos, logros, racha, minutos ← semana 5
   version.ts     versión de la app, sale de package.json                      ← semana 8
-/public/contenido   lecciones JSON, MusicXML, cápsulas .md, imágenes
+/public/contenido   lecciones JSON, MusicXML y cápsulas .md (las imágenes se dibujan en src/lessons/images/)
 /scripts/contenido  generar partituras y revisar lecciones (pnpm contenido:*)
 /revision           guion legible de las lecciones para probarlas y para el maestro
 /docs               esta documentación
 /servidor           servidor de partituras: FastAPI + Audiveris (Python, Docker)   ← semana 6
 ```
-El servidor (FastAPI y Audiveris; Demucs llega en la semana 7) vive en la carpeta `servidor/` de este mismo repositorio, con su Dockerfile y sus pruebas (`servidor/README.md`). El plan original lo ponía en otro repositorio, `data-servidor`.
+El servidor (FastAPI y Audiveris; Demucs sigue planeado, no entró en la semana 7) vive en la carpeta `servidor/` de este mismo repositorio, con su Dockerfile y sus pruebas (`servidor/README.md`). El plan original lo ponía en otro repositorio, `data-servidor`.
 
 ## Navegadores
 | Navegador | Soporte |
