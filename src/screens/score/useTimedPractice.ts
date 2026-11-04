@@ -237,6 +237,12 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
     [plan],
   );
 
+  /** Dónde va la música ahora, en negras de la partitura (negativo durante el conteo); null si no está corriendo. */
+  const beatNow = useCallback(() => {
+    const current = run.current;
+    return current ? current.plan.offsetBeats + ((performance.now() - current.startPerf) * current.bpm) / 60000 : null;
+  }, []);
+
   const running = phase === 'count-in' || phase === 'playing';
-  return { phase, running, click, live, result, lastPass, start, stop, dismiss, expectedAt };
+  return { phase, running, click, live, result, lastPass, start, stop, dismiss, expectedAt, beatNow };
 }

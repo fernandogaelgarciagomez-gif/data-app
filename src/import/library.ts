@@ -1,6 +1,6 @@
 // Partituras importadas por el alumno (docs/modulos/06-importar.md). Viven en IndexedDB, por perfil.
 import { db, type ImportedScore } from '../progress/db';
-import { useProgressStore } from '../progress/progress';
+import { activeProfile } from '../progress/progress';
 import { parseScore } from '../score/timeline';
 import { scoreInfo } from './explain';
 import { midiToModel } from './midi';
@@ -9,12 +9,6 @@ import { unzipMxl } from './mxl';
 
 export const MAX_FILE_MB = 20;
 export const ACCEPTED = '.musicxml,.xml,.mxl,.mid,.midi';
-
-function profileId(): number {
-  const id = useProgressStore.getState().profileId;
-  if (id === null) throw new Error('No hay un perfil activo.');
-  return id;
-}
 
 const baseName = (name: string) => name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Partitura';
 
@@ -44,7 +38,7 @@ export async function saveImported(xml: string, origen: ImportedScore['origen'],
   if (parsed.notes.length === 0) throw new Error('La partitura no tiene notas que tocar.');
   const info = scoreInfo(clean);
   return db.biblioteca.add({
-    perfilId: profileId(),
+    perfilId: await activeProfile(),
     titulo: info.title || fallbackTitle,
     autor: info.composer,
     origen,
@@ -54,13 +48,14 @@ export async function saveImported(xml: string, origen: ImportedScore['origen'],
   });
 }
 
-export function listImported(): Promise<ImportedScore[]> {
-  return db.biblioteca.where('perfilId').equals(profileId()).reverse().sortBy('fecha');
+export async function listImported(): Promise<ImportedScore[]> {
+  return db.biblioteca.where('perfilId').equals(await activeProfile()).reverse().sortBy('fecha');
 }
 
 export async function getImported(id: number): Promise<ImportedScore | undefined> {
+  const perfilId = await activeProfile();
   const score = await db.biblioteca.get(id);
-  return score && score.perfilId === profileId() ? score : undefined;
+  return score && score.perfilId === perfilId ? score : undefined;
 }
 
 export async function updateImported(id: number, changes: Partial<Pick<ImportedScore, 'titulo' | 'autor' | 'musicxml' | 'tempo' | 'editada'>>): Promise<void> {

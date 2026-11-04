@@ -1,11 +1,8 @@
 import type { Page } from '@playwright/test';
-import { expect, notesOf, test, type ScoreNote } from './support';
+import { BEAT_MS, expect, notesOf, onBeat, playAt, test, waitForStart } from './support';
 
 const SCORE = 'public/contenido/partituras/oda-alegria-facil.musicxml';
-const BPM = 72;
-const BEAT_MS = 60000 / BPM;
-const COUNT_IN_BEATS = 4;
-const DRUM_NOTE_ON = 0x99;
+const play = playAt;
 
 const results = (page: Page) => page.getByRole('region', { name: /Lo lograste|Casi/ });
 const stat = (page: Page, label: string) => results(page).locator('dt', { hasText: label }).locator('+ dd');
@@ -16,40 +13,6 @@ async function openInTimedMode(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
   await expect(page.getByRole('button', { name: '▶ Empezar' })).toBeEnabled();
 }
-
-/** Espera el conteo y devuelve cuándo cae el tiempo 0, a partir de los clics que el metrónomo le manda al teclado. */
-async function waitForStart(page: Page, clicksBefore = 0): Promise<number> {
-  await expect(page.getByText(/Prepárate/)).toBeVisible();
-  const handle = await page.waitForFunction(
-    ([status, before]) => {
-      const clicks = window.fakeMidi.sent.filter(({ bytes }) => bytes[0] === status).slice(before);
-      return clicks.length >= 2 ? clicks.map(({ at }) => at!) : null;
-    },
-    [DRUM_NOTE_ON, clicksBefore],
-  );
-  const [first, second] = (await handle.jsonValue())!;
-  expect(second - first).toBeCloseTo(BEAT_MS, 0);
-  return first + COUNT_IN_BEATS * BEAT_MS;
-}
-
-type Hit = { midi: number; at: number };
-
-/** Toca a la hora exacta: el mensaje lleva la hora del teclado, así que no importa lo lenta que vaya la pantalla. */
-async function play(page: Page, hits: Hit[]): Promise<void> {
-  await page.evaluate((list) => {
-    for (const { midi, at } of list) {
-      window.setTimeout(
-        () => {
-          window.fakeMidi.send([0x90, midi, 80], at);
-          window.fakeMidi.send([0x90, midi, 0], at + 100);
-        },
-        Math.max(0, at - performance.now()),
-      );
-    }
-  }, hits);
-}
-
-const onBeat = (note: ScoreNote, start: number, offsetMs = 0): Hit => ({ midi: note.midi, at: start + note.startBeats * BEAT_MS + offsetMs });
 
 test('tocar con metrónomo: califica cada nota y muestra el resultado por compás', async ({ page }) => {
   const notes = notesOf(SCORE);

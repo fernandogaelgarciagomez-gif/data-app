@@ -59,7 +59,7 @@ Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), Acerc
 3. Teclado virtual de 61 teclas.
 4. Herramientas: metrónomo, loop A–B, velocidad, manos, ayudas, volumen.
 
-**En el prototipo** (desde el 29 de octubre de 2026, pedido de Fer) la pantalla de una partitura abierta ocupa justo el alto de la ventana, sin pie de página: título en una línea, barra de controles delgada, la partitura toma el espacio libre y se desplaza por dentro siguiendo al cursor, y el teclado virtual se ajusta al alto de la pantalla (`LiveKeyboard compact`). El resultado aparece encima de la partitura. Probado a 1366×768, 1280×600, 900×640 y 1920×1080.
+**En el prototipo** (desde el 29 de octubre de 2026, pedido de Fer) la pantalla de una partitura abierta ocupa justo el alto de la ventana, sin pie de página: título en una línea, barra de controles delgada, la partitura toma el espacio libre y se desplaza por dentro siguiendo al cursor, y el teclado virtual se ajusta al alto de la pantalla (`LiveKeyboard compact`). El resultado aparece encima de la partitura. Probado a 1366×768, 1280×600, 900×640 y 1920×1080. La vista Cascada (2026-11-02, `modulos/03-practica.md`) ocupa el mismo lugar que la partitura y quita los haces de luz, para que las notas lleguen directo a las teclas; se comprobó a 1280×600, 900×640, 1366×768 y 1920×1080.
 
 Atajos planeados: Espacio = reproducir/pausar, R = reiniciar, ←/→ = compás anterior/siguiente, L = loop, M = metrónomo. **En el prototipo:** en modo tiempo, Espacio empieza o detiene y R vuelve a empezar; en espera y solo ver, ← y → mueven el cursor. L y M todavía no existen. En la pestaña Metrónomo: Espacio, ↑ y ↓.
 

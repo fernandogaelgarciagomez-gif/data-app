@@ -9,6 +9,8 @@ export default defineConfig({
   outputDir: '.playwright/resultados',
   // Sin tarjeta gráfica, Bit 3D hace lenta cada pantalla; una lección completa pasa de los 30 s por omisión
   timeout: 120_000,
+  // Con dos navegadores a la vez sin tarjeta gráfica, abrir una pantalla puede pasar de los 5 s por omisión
+  expect: { timeout: 15_000 },
   workers: 2,
   reporter: [['list']],
   use: {
@@ -19,6 +21,11 @@ export default defineConfig({
     serviceWorkers: 'block',
     trace: 'retain-on-failure',
   },
+  projects: [
+    { name: 'app', testIgnore: '**/*-content.spec.ts' },
+    // Recorre todo el contenido y tarda: aparte, con pnpm e2e:contenido
+    { name: 'contenido', testMatch: '**/*-content.spec.ts' },
+  ],
   webServer: {
     command: `pnpm exec vite build --outDir .playwright/dist --emptyOutDir && pnpm exec vite preview --outDir .playwright/dist --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,

@@ -50,6 +50,8 @@ type SettingsState = {
   textScale: TextScale;
   /** Partitura con fondo claro, para quien lea mejor así. */
   paperScore: boolean;
+  /** Cómo se ve lo que se practica: la partitura o las notas cayendo. */
+  practiceView: PracticeView;
   /** Clics cortos al usar botones, pestañas y enlaces (src/audio/ui.ts). */
   uiSounds: boolean;
   /** 'calm' deja quieto el fondo, sin barridos ni bordes que giran, aunque el sistema no pida reducir movimiento. */
@@ -67,12 +69,14 @@ type SettingsState = {
   setMiniBit: (on: boolean) => void;
   setTextScale: (scale: TextScale) => void;
   setPaperScore: (on: boolean) => void;
+  setPracticeView: (view: PracticeView) => void;
   setMotion: (motion: Motion) => void;
   setUiSounds: (on: boolean) => void;
 };
 
 export type TextScale = 100 | 115 | 130 | 150;
 export type Motion = 'full' | 'calm';
+export type PracticeView = 'score' | 'cascade';
 
 export const useSettingsStore = create<SettingsState>()(
   persist(
@@ -103,6 +107,7 @@ export const useSettingsStore = create<SettingsState>()(
       miniBit: true,
       textScale: 100,
       paperScore: false,
+      practiceView: 'score',
       motion: 'full',
       uiSounds: true,
       setNaming: (naming) => set({ naming }),
@@ -118,6 +123,7 @@ export const useSettingsStore = create<SettingsState>()(
       setMiniBit: (miniBit) => set({ miniBit }),
       setTextScale: (textScale) => set({ textScale }),
       setPaperScore: (paperScore) => set({ paperScore }),
+      setPracticeView: (practiceView) => set({ practiceView }),
       setMotion: (motion) => set({ motion }),
       setUiSounds: (uiSounds) => set({ uiSounds }),
     }),

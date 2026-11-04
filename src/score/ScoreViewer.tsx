@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
-import { osmdPitchToMidi } from './osmdNotes';
+import { continuesTie, osmdPitchToMidi } from './osmdNotes';
 
 // Tinta sobre la tarjeta oscura y sobre papel (Ajustes → Pantalla → Partitura)
 const INK = '#ece6ff';
@@ -20,7 +20,7 @@ function centerInScroller(element: HTMLElement) {
 }
 
 export type CursorState = {
-  /** Notas MIDI que tocan en la posición del cursor (sin silencios). */
+  /** Notas MIDI que hay que tocar en la posición del cursor (sin silencios ni las que siguen por una ligadura). */
   expected: number[];
   atStart: boolean;
   atEnd: boolean;
@@ -62,7 +62,7 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
     if (!cursor) return;
     const expected = cursor
       .NotesUnderCursor()
-      .filter((note) => !note.isRest() && note.Pitch)
+      .filter((note) => !note.isRest() && note.Pitch && !continuesTie(note))
       .map((note) => osmdPitchToMidi(note.Pitch.Octave, note.Pitch.FundamentalNote, note.Pitch.AccidentalHalfTones));
     onChange.current({
       expected: [...new Set(expected)].sort((a, b) => a - b),

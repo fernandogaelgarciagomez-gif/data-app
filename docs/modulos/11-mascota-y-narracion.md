@@ -57,7 +57,7 @@
 | Videos cortos de manos (postura, posiciones, paso del pulgar, acordes) | Blender, render WebM de 5–15 s | P1 |
 | Bit en 3D | three.js en el código, sin React Three Fiber (**hecho**, 2026-10-31) | P1 |
 | Teclado 3D (vista alternativa) | three.js | P2 |
-| Notas cayendo en 3D estilo cascada | three.js | P2 |
+| Notas cayendo en 3D estilo cascada | Hecha en 2D (2026-11-02, `03-practica.md`); en 3D sigue pendiente, con three.js | P2 |
 Los videos se renderizan una vez y se sirven como archivos.
 
 ### Lista de videos de manos

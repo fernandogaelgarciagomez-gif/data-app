@@ -1,6 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { CHORD_WINDOW_MS, addNote, isSharp, splitByClef, vexKey, type Chord } from './liveNotes';
-import { osmdPitchToMidi } from './osmdNotes';
+import { continuesTie, osmdPitchToMidi } from './osmdNotes';
+
+describe('continuesTie', () => {
+  it('una nota sin ligadura se toca', () => {
+    expect(continuesTie({})).toBe(false);
+  });
+
+  it('la primera nota de la ligadura se toca y la siguiente sigue sonando', () => {
+    const first: { NoteTie?: { StartNote: unknown } } = {};
+    const tie = { StartNote: first };
+    first.NoteTie = tie;
+    expect(continuesTie(first)).toBe(false);
+    expect(continuesTie({ NoteTie: tie })).toBe(true);
+  });
+});
 
 describe('addNote', () => {
   it('une en un acorde las notas que llegan casi juntas', () => {

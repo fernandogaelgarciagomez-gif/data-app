@@ -64,6 +64,24 @@ function requireProfile(): number {
   return id;
 }
 
+/** El perfil activo. Si la app apenas está abriendo, espera a que termine de cargarlo en vez de fallar. */
+export function activeProfile(timeoutMs = 15_000): Promise<number> {
+  const id = get().profileId;
+  if (id !== null) return Promise.resolve(id);
+  return new Promise((resolve, reject) => {
+    const timer = window.setTimeout(() => {
+      unsubscribe();
+      reject(new Error('No se pudo abrir tu perfil. Recarga la página e intenta de nuevo.'));
+    }, timeoutMs);
+    const unsubscribe = useProgressStore.subscribe((state) => {
+      if (state.profileId === null) return;
+      window.clearTimeout(timer);
+      unsubscribe();
+      resolve(state.profileId);
+    });
+  });
+}
+
 let starting: Promise<void> | null = null;
 
 /** Abre la base, crea el primer perfil si no hay ninguno y carga el activo. Se puede llamar varias veces. */
@@ -258,7 +276,7 @@ type Backup = {
 
 /** El progreso del perfil activo como JSON, para "Exportar mi progreso". */
 export async function exportProgress(): Promise<string> {
-  const perfilId = requireProfile();
+  const perfilId = await activeProfile();
   const profile = await db.perfiles.get(perfilId);
   const strip = <T extends { perfilId: number; id?: number }>({ perfilId: _p, id: _i, ...rest }: T) => rest;
   const backup: Backup = {
@@ -278,7 +296,7 @@ export async function exportProgress(): Promise<string> {
 export async function importProgress(json: string): Promise<void> {
   const backup = JSON.parse(json) as Backup;
   if (backup.app !== 'data' || backup.version !== 1) throw new Error('El archivo no es un respaldo de Data.');
-  const perfilId = requireProfile();
+  const perfilId = await activeProfile();
   await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones, db.biblioteca], async () => {
     await db.progreso.where('perfilId').equals(perfilId).delete();
     await db.intentos.where('perfilId').equals(perfilId).delete();

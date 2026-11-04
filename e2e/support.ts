@@ -101,6 +101,96 @@ export function notesOf(file: string): ScoreNote[] {
   });
 }
 
+// La Oda a la alegría, la partitura de las pruebas del modo tiempo
+export const BEAT_MS = 60000 / 72;
+const COUNT_IN_BEATS = 4;
+const DRUM_NOTE_ON = 0x99;
+
+/** Espera el conteo y devuelve cuándo cae el tiempo 0, a partir de los clics que el metrónomo le manda al teclado. */
+export async function waitForStart(page: Page, beatMs = BEAT_MS, countInBeats = COUNT_IN_BEATS): Promise<number> {
+  await expect(page.getByText(/Prepárate/)).toBeVisible();
+  const handle = await page.waitForFunction((status) => {
+    const clicks = window.fakeMidi.sent.filter(({ bytes }) => bytes[0] === status);
+    return clicks.length >= 2 ? clicks.map(({ at }) => at!) : null;
+  }, DRUM_NOTE_ON);
+  const [first, second] = (await handle.jsonValue())!;
+  expect(second - first).toBeCloseTo(beatMs, 0);
+  return first + countInBeats * beatMs;
+}
+
+/**
+ * Cuántas negras se separa la nota `blockIndex` de donde debería ir según el reloj. Las notas 0 y 2 deben estar a dos
+ * negras de distancia, y da la medida de la pantalla. `offsetBeats`: dónde empieza el tramo que se está tocando.
+ */
+export function cascadeDrift(page: Page, { startAt, beatMs, noteBeat, blockIndex, offsetBeats = 0 }: { startAt: number; beatMs: number; noteBeat: number; blockIndex: number; offsetBeats?: number }): Promise<number> {
+  return page.evaluate(
+    async ({ startAt: start, beatMs: ms, noteBeat: beat, blockIndex: index, offsetBeats: offset }) => {
+      await new Promise((resolve) => setTimeout(resolve, Math.max(0, start + ms - performance.now())));
+      return new Promise<number>((resolve) => {
+        requestAnimationFrame(() =>
+          requestAnimationFrame((now) => {
+            const host = document.querySelector('[data-cascada]')!.getBoundingClientRect();
+            const list = document.querySelectorAll('[data-cascada] [data-midi]');
+            const pixelsPerBeat = (list[0].getBoundingClientRect().top - list[2].getBoundingClientRect().top) / 2;
+            const shownBeatsAway = (host.bottom - list[index].getBoundingClientRect().bottom) / pixelsPerBeat;
+            resolve(Math.abs(shownBeatsAway - (beat - (offset + (now - start) / ms))));
+          }),
+        );
+      });
+    },
+    { startAt, beatMs, noteBeat, blockIndex, offsetBeats },
+  );
+}
+
+/** Toca toda la partitura en modo espera siguiendo solo lo que marca la cascada. `stuck` dice dónde se atoró. */
+export function walkWithCascade(page: Page): Promise<{ steps: number; stuck: string | null }> {
+  return page.evaluate(async () => {
+    const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+    const hasResults = () => [...document.querySelectorAll('h2')].some((title) => /Lo lograste|Casi/.test(title.textContent ?? ''));
+    const hint = () => document.querySelector('p[aria-live="polite"]')?.textContent ?? '';
+    const currentMidis = () => [...new Set([...document.querySelectorAll<HTMLElement>('[data-cascada] [data-state="current"]')].map((block) => Number(block.dataset.midi)))];
+    const correct = () => [...document.querySelectorAll('dt')].find((term) => term.textContent === 'Correctas')?.nextElementSibling?.textContent ?? '';
+
+    let steps = 0;
+    while (!hasResults() && steps < 1000) {
+      let midis = currentMidis();
+      for (let wait = 0; wait < 100 && midis.length === 0 && !hasResults(); wait++) {
+        await sleep(30);
+        midis = currentMidis();
+      }
+      if (hasResults()) break;
+      if (midis.length === 0) return { steps, stuck: `sin nota marcada; el aviso dice "${hint()}"` };
+
+      const before = correct();
+      for (const midi of midis) window.fakeMidi.send([0x90, midi, 80]);
+      for (const midi of midis) window.fakeMidi.send([0x90, midi, 0]);
+      for (let wait = 0; wait < 200 && correct() === before && !hasResults(); wait++) await sleep(15);
+      if (correct() === before && !hasResults()) return { steps, stuck: `tocó ${midis.join('+')} y no avanzó; el aviso dice "${hint()}"` };
+      steps++;
+    }
+    return { steps, stuck: null };
+  });
+}
+
+export type Hit = { midi: number; at: number };
+
+/** Toca a la hora exacta: el mensaje lleva la hora del teclado, así que no importa lo lenta que vaya la pantalla. */
+export async function playAt(page: Page, hits: Hit[]): Promise<void> {
+  await page.evaluate((list) => {
+    for (const { midi, at } of list) {
+      window.setTimeout(
+        () => {
+          window.fakeMidi.send([0x90, midi, 80], at);
+          window.fakeMidi.send([0x90, midi, 0], at + 100);
+        },
+        Math.max(0, at - performance.now()),
+      );
+    }
+  }, hits);
+}
+
+export const onBeat = (note: ScoreNote, start: number, offsetMs = 0): Hit => ({ midi: note.midi, at: start + note.startBeats * BEAT_MS + offsetMs });
+
 const next = (page: Page) => page.getByRole('button', { name: 'Siguiente ▶' });
 const done = (page: Page) => page.getByText('✓ ¡Eso es!');
 

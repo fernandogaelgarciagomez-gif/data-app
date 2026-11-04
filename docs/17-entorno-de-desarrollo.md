@@ -36,6 +36,7 @@ pnpm preview               # sirve dist/ en localhost:4173: así se prueba la ap
 pnpm contenido:revisar     # revisa las lecciones y regenera revision/guion-lecciones.md
 pnpm contenido:partituras  # regenera las partituras MusicXML de los ejercicios
 pnpm e2e                   # Playwright; la primera vez: pnpm exec playwright install chromium
+pnpm e2e:contenido         # toca las 72 partituras completas con la cascada (unos 8 minutos)
 docker compose up          # respaldo local: app en localhost:8080 y servidor en localhost:8000 (desde la raíz)
 .venv\Scripts\python -m pytest -q   # pruebas del servidor (desde servidor/)
 ```

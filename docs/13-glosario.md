@@ -29,6 +29,7 @@
 | En línea / en espacio | Nota cruzada por una línea del pentagrama / nota entre dos líneas |
 | Línea adicional | Rayita corta para una nota que no cabe en el pentagrama, como el Do central |
 | Metrónomo | Aparato o función que marca el pulso con un clic |
+| Cascada | Vista de la práctica en la que las notas caen sobre el teclado: la columna dice qué tecla y el largo cuánto dura |
 | Tiempo | Cada golpe del pulso |
 | Redonda, blanca, negra | Figuras que duran 4, 2 y 1 tiempos |
 | Línea divisoria | Raya vertical que separa los compases |

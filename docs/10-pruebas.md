@@ -1,7 +1,7 @@
 # 10. Pruebas
 
-## Estado (1 de noviembre de 2026)
-`pnpm test` corre **277 pruebas unitarias** en 29 archivos y todas pasan:
+## Estado (4 de noviembre de 2026)
+`pnpm test` corre **304 pruebas unitarias** en 31 archivos y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -11,7 +11,7 @@
 | `src/music/notes.test.ts` | Nombres de notas, teclas negras, lectura de "C4" / "F#4" / "Bb3" |
 | `src/audio/routing.test.ts` | Por dónde suena cada nota (teclado, laptop o ambos) |
 | `src/audio/ui.test.ts` | Sonidos de interfaz: qué clic toca cada botón o enlace, el de confirmar del botón principal y los que se callan |
-| `src/score/liveNotes.test.ts` | Pentagrama en vivo: acordes, claves, formato de VexFlow, octavas de OSMD |
+| `src/score/liveNotes.test.ts` | Pentagrama en vivo: acordes, claves, formato de VexFlow, octavas de OSMD y notas que siguen por una ligadura |
 | `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 72 partituras del contenido**, y repeticiones desenrolladas |
 | `src/practice/grader.test.ts` | Motor de calificación: perfecta, ±50/150/300 ms, extras, omitidas, equivocadas, acordes, latencia, otros tempos |
 | `src/practice/latency.test.ts` | Calibración de latencia: emparejar toques con clics, mediana, toques sueltos, rechazos (pocos, dispersos, fuera de rango) |
@@ -19,6 +19,8 @@
 | `src/practice/session.test.ts` | Sesión del modo tiempo: tramo de compases, una mano (la otra la toca la app), mapa de compases, tramo más débil, subida automática, compases y fracción de compás del MusicXML |
 | `src/practice/pulse.test.ts` | Tu pulso: diferencia con el pulso o la subdivisión más cercana, a tiempo, adelantada, atrasada o fuera, ventanas a tempo rápido y resumen de la tendencia |
 | `src/practice/waitMode.test.ts` | Modo espera: aciertos, errores, acordes, resultado |
+| `src/practice/cascade.test.ts` | Cascada: cada nota en la columna de su tecla, notas fuera del teclado, id único en todo el contenido, qué nota toca, tamaño del nombre para que quepa, cuánto se ve, movimiento suave y resultado en vivo sin marcar omitida una nota que apenas viene |
+| `src/progress/activeProfile.test.ts` | Esperar el perfil activo mientras la app abre, y el mensaje si nunca carga |
 | `src/lessons/images/images.test.tsx` | Imágenes de las lecciones: existen las 69 que piden las lecciones y no sobra ninguna, cada una con su descripción, las de teclado y las demás se dibujan como SVG, y un nombre que no existe no dibuja nada |
 | `src/lessons/notes.test.ts` | Pasos Pruébalo (en orden, alguna, todas en 61 teclas, rango, acorde, fuerza, octava equivocada), juego de lectura, rondas de oído y que todas las notas de las 45 lecciones se puedan leer |
 | `src/progress/rules.test.ts` | Racha (días seguidos, riesgo, cambio de mes), últimos 7 días, tiempo de práctica, candados, estrellas de la lección, unidades completas, logros |
@@ -40,7 +42,7 @@ El servidor tiene sus propias pruebas con pytest (`servidor/tests/test_api.py`, 
 
 **Respaldo con Docker probado (2026-11-02):** con el contenedor de la app apagado, Brave abre las lecciones y dibuja la partitura desde el service worker; de un PDF elegido en la app llega al editor con las notas correctas (en el navegador integrado de Claude, donde el service worker no se registra); y Audiveris lee un PDF en un contenedor sin red. No se probó la laptop completa sin wifi ni el sonido de piano sin internet.
 
-Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 17 pruebas de interfaz con Playwright (abajo). Pendientes: cuantización del modo libre, integración con grabaciones reales y pruebas con personas.
+Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 60 pruebas de interfaz con Playwright (abajo). Pendientes: cuantización del modo libre, integración con grabaciones reales y pruebas con personas.
 
 ## Unitarias (Vitest)
 - Conversión MusicXML → notas esperadas (tiempos, manos, acordes).
@@ -56,7 +58,7 @@ Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacc
 - MP3: 5 canciones de prueba de dominio público o propias.
 
 ## Interfaz (Playwright)
-`pnpm e2e` (2026-11-02, unos 4 minutos) compila la versión de producción aparte, en `.playwright/`, y la prueba en Chromium a 1366×768. La primera vez hay que instalar el navegador con `pnpm exec playwright install chromium`. El teclado es un Web MIDI simulado con el nombre del PSR-E383, que apaga las notas con 0x90 y velocidad 0 (`e2e/support.ts`); las pruebas fallan si la página tiene un error no atrapado. El servidor de partituras también se simula.
+`pnpm e2e` (2026-11-02, unos 9 minutos) compila la versión de producción aparte, en `.playwright/`, y la prueba en Chromium a 1366×768. La primera vez hay que instalar el navegador con `pnpm exec playwright install chromium`. El teclado es un Web MIDI simulado con el nombre del PSR-E383, que apaga las notas con 0x90 y velocidad 0 (`e2e/support.ts`); las pruebas fallan si la página tiene un error no atrapado. El servidor de partituras también se simula.
 
 | Archivo | Qué prueba |
 |---|---|
@@ -64,11 +66,25 @@ Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacc
 | `e2e/lesson.spec.ts` | De Inicio a terminar la lección 1.1, con el avance guardado al recargar y los candados; una nota del acompañamiento no aprueba un paso; el respaldo lleva el progreso a otro navegador |
 | `e2e/import.spec.ts` | Importar un MusicXML y practicarlo en modo espera hasta el resultado; rechazar un archivo que no es partitura; leer un PDF (páginas, progreso, revisión, error de lectura y servidor apagado) |
 | `e2e/timed.spec.ts` | Modo tiempo con la Oda a la alegría: conteo, metrónomo por el canal 10 y resultado con una nota tarde, una equivocada, una omitida y una extra (conteos, precisión, estrellas y mapa de compases); una pasada sin tocar que no aprueba y se compara con el intento guardado; descontar la latencia calibrada; detenerse en el conteo. Las notas llevan su hora exacta, como en Web MIDI, así que el resultado no depende de lo lenta que vaya la pantalla |
+| `e2e/cascade.spec.ts` | Vista cascada: cada columna alineada con su tecla y la nota que toca sobre la línea; cabe a 1366×768, se recuerda al recargar y se puede volver a la partitura; nombres en Do-Re-Mi o A-B-C; en espera se detiene hasta tocar la nota correcta; 4 partituras completas (dos manos, acordes, repeticiones y silencios) tocando solo lo que marca, sin un error; en tiempo cae al ritmo del reloj y marca cada resultado |
+| `e2e/cascade-edge.spec.ts` | Casos difíciles de la cascada: cuatro tamaños de pantalla, cambiar el tamaño de la ventana, texto al 150 %, 88 teclas, nombres que no se recortan, que no tape los paneles, tocar con ratón y teclado de computadora, flechas en Solo ver, cambiar de vista sin perder lo avanzado, Otra vez, movimiento tranquilo, tramo a media velocidad, una sola mano, 3/4, Repetir, cerrar resultados, dentro de una lección (espera y ritmo), MIDI y PDF importados, notas fuera del teclado, recargar una partitura propia y notas ligadas en las dos vistas |
 | `e2e/offline.spec.ts` | Abrir lecciones y dibujar una partitura sin internet, desde el service worker |
 
-Se comprobó que detectan errores: al quitar a propósito el filtro de canal, la importación del respaldo, el descuento de latencia o al ensanchar la ventana de "a tiempo", sus pruebas fallan.
+`pnpm e2e:contenido` (`e2e/cascade-content.spec.ts`, unos 8 minutos) toca completas **las 72 partituras** siguiendo solo lo que marca la cascada, y exige llegar al final sin un error. Va aparte de `pnpm e2e` por lo que tarda; el 2026-11-03 pasaron las 72.
 
-Sin cubrir: herramientas, MP3 a piano y Componer. Tampoco sustituyen la prueba con el PSR-E383, porque el teclado es simulado.
+Se comprobó que detectan errores: se rompió el código a propósito de 16 maneras (filtro de canal, importar el respaldo, descuento de latencia, ventana de "a tiempo", esperar al perfil, y en la cascada alineación, omitidas adelantadas, ritmo, capas, ligaduras, tamaño de los nombres, nombres que no caben, atajos, otra mano, cambio de tamaño y marcas al cerrar) y al final todas fallan como deben. Dos roturas no se detectaron al principio (omitidas adelantadas y tamaño de los nombres) y obligaron a reforzar sus pruebas. Una rotura solo cuenta si la prueba pasa antes con el código real: dos resultados se tuvieron que repetir porque la prueba ya fallaba de por sí.
+
+Sin cubrir: herramientas, MP3 a piano y Componer. Las lecciones de la cascada usan una lección de prueba, no el contenido real.
+
+### Errores que encontraron estas pruebas (2026-11-02 y 03, ya corregidos)
+| Error | Desde cuándo | Qué pasaba |
+|---|---|---|
+| Notas ligadas en modo espera | Antes de la cascada | Pedía volver a tocar la nota que sigue por una ligadura, cuando la lección 4.2 dice "Tocas la nota una sola vez". Se atoraban 3 partituras con la cascada |
+| Perfil sin cargar | Antes de la cascada | Elegir un archivo o recargar una partitura propia mientras abría la app podía fallar con "No hay un perfil activo" o no encontrar la partitura |
+| Atajos tras un clic | Antes de la cascada | Las flechas y R no respondían justo después de hacer clic en un botón |
+| Capas de la cascada | Cascada | La leyenda y la línea se dibujaban encima de los paneles de explicación y resultados |
+| Nombres recortados u ocultos | Cascada | Con 88 teclas, "Re♯" no cabía en sus 13 px; con 61 teclas, "Sol♯" no se mostraba por reservar demasiado margen |
+| Columnas corridas | Cascada | Hasta 19 px respecto a su tecla, por medir durante la animación de entrada y el marco en vez de las teclas | Tampoco sustituyen la prueba con el PSR-E383, porque el teclado es simulado.
 
 ## Pruebas con personas
 - 3–5 principiantes (amigos, familia, compañeros) hacen la Unidad 1–2 sin ayuda.

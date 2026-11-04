@@ -49,7 +49,7 @@ Contraste (medido el 2026-11-02): texto principal sobre fondo, 17.4:1; sobre `--
 | Texto | Inter 400–500 | 16 px (mín. 14) |
 | Datos (BPM, %, compás, nota) | JetBrains Mono 500 | 14–20 px |
 
-Mínimo de 14 px en toda la interfaz (2026-11-02). Excepciones: los nombres dentro de las teclas del teclado virtual (7 a 11 px, según el ancho de la tecla), la carita del avatar de oso, y el texto dentro de las imágenes y las partituras, que crece y se encoge con el dibujo.
+Mínimo de 14 px en toda la interfaz (2026-11-02). Excepciones: los nombres dentro de las teclas del teclado virtual (7 a 11 px, según el ancho de la tecla) y de los bloques de la cascada (7 a 11 px; si ni así caben, no se muestran), la carita del avatar de oso, y el texto dentro de las imágenes y las partituras, que crece y se encoge con el dibujo.
 
 ## Logotipo
 "DATA" en mayúsculas con Space Grotesk espaciado amplio; la letra A central puede llevar una línea horizontal tipo tecla. Versión icono (2026-10-31): el mismo símbolo de la barra de arriba, un rombo morado (`primario`) con un punto rosa (`secundario`) que brilla, sobre el fondo oscuro; fuente en `public/icono.svg` y `public/iconos/maskable.svg`, y PNG de 192, 512 y 180 px para instalar la app. Reemplaza el de 3 teclas cian de la versión 1. **[PENDIENTE: diseño final del logotipo]**

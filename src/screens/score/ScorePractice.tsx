@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { midiBus } from '../../midi/bus';
 import { noteName } from '../../music/notes';
+import { liveVerdicts } from '../../practice/cascade';
+import { windowsFor } from '../../practice/grader';
 import { clicksPerBar, meterFrom } from '../../practice/metronome';
 import { handsIn, SPEEDS, type Hands } from '../../practice/session';
 import { createWaitState, finishWait, waitNoteOn, waitResult, type WaitState } from '../../practice/waitMode';
@@ -9,13 +11,14 @@ import { scoreSource, scoreUrl, type ScoreEntry } from '../../score/library';
 import { ScoreViewer, type CursorState, type ScoreViewerHandle } from '../../score/ScoreViewer';
 import { parseScore, type ParsedScore } from '../../score/timeline';
 import { useKeysStore } from '../../state/keysStore';
-import { useSettingsStore } from '../../state/settingsStore';
+import { useSettingsStore, type PracticeView } from '../../state/settingsStore';
 import { BeatLights } from '../../ui/BeatLights';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Toggle } from '../../ui/Toggle';
 import { bitReact } from '../../ui/bit3d/reactions';
 import { MiniBit } from '../../ui/MiniBit';
+import { Cascade } from './Cascade';
 import { ResultsPanel, type Stat } from './ResultsPanel';
 import { useTimedPractice, type PracticeOutcome } from './useTimedPractice';
 
@@ -25,6 +28,10 @@ const START: CursorState = { expected: [], atStart: true, atEnd: false, beat: 0 
 const WRONG_FLASH_MS = 450;
 
 const HANDS_TEXT: Record<Hands, string> = { both: 'Ambas', right: 'Derecha', left: 'Izquierda' };
+const VIEWS: { value: PracticeView; text: string }[] = [
+  { value: 'score', text: 'Partitura' },
+  { value: 'cascade', text: 'Cascada' },
+];
 
 function formatTime(ms: number): string {
   const seconds = Math.max(0, Math.round(ms / 1000));
@@ -130,6 +137,11 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
   const naming = useSettingsStore((state) => state.naming);
   const miniBit = useSettingsStore((state) => state.miniBit);
   const paper = useSettingsStore((state) => state.paperScore);
+  const view = useSettingsStore((state) => state.practiceView);
+  const setView = useSettingsStore((state) => state.setPracticeView);
+  const level = useSettingsStore((state) => state.level);
+  const keyboard = useRef<HTMLDivElement>(null);
+  const cascade = view === 'cascade';
 
   const flashWrong = (midi: number) => {
     setWrongKey(midi);
@@ -248,7 +260,11 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
   // Atajos: flechas para mover el cursor; en modo tiempo, Espacio empieza o detiene y R vuelve a empezar.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.target instanceof HTMLElement && ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(event.target.tagName)) return;
+      if (event.target instanceof HTMLElement) {
+        if (['INPUT', 'SELECT', 'TEXTAREA'].includes(event.target.tagName)) return;
+        // Sobre un botón, Espacio y Enter lo presionan; las flechas y R sí son atajos, aunque acabes de hacer clic en uno
+        if (event.target.tagName === 'BUTTON' && (event.code === 'Space' || event.key === 'Enter')) return;
+      }
       const { mode: currentMode, timed: practice } = latest.current;
       if (currentMode === 'tiempo') {
         if (event.code === 'Space') {
@@ -298,6 +314,10 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
   }
 
   const live = timed.live?.counts;
+  const verdicts =
+    cascade && timedMode && timed.live && (timed.running || timedResult)
+      ? liveVerdicts(timed.live.notes, performance.now(), windowsFor(level, (tempo * speed) / 100).late)
+      : undefined;
 
   // Bit reacciona en el modo tiempo: verde al tocar a tiempo, ámbar al equivocarte o tocar de más
   const lastCounts = useRef(live);
@@ -393,6 +413,10 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
                 />
               </div>
             )}
+
+            <div className="pb-2">
+              <Picker label="Vista" value={view} options={VIEWS} onChange={setView} />
+            </div>
 
             {timedMode ? (
               <>
@@ -497,9 +521,14 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
 
       <section className="tarjeta min-h-32 flex-1">
         <div className="tarjeta-cuerpo">
-          <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''}`}>
+          {/* En la cascada la partitura sigue montada: su cursor es el que lleva la práctica */}
+          <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''} ${cascade ? 'invisible' : ''}`} aria-hidden={cascade || undefined}>
             <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} />
           </div>
+
+          {cascade && score && (
+            <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={timedMode ? hands : 'both'} verdicts={verdicts} />
+          )}
 
           {(results ?? overlay) && (
             <div className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto bg-fondo/70 p-4 backdrop-blur-sm">
@@ -509,7 +538,9 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
         </div>
       </section>
 
-      <LiveKeyboard compact expected={highlighted} wrong={wrongKey !== null ? [wrongKey] : []} />
+      <div ref={keyboard}>
+        <LiveKeyboard compact beams={!cascade} expected={highlighted} wrong={wrongKey !== null ? [wrongKey] : []} />
+      </div>
     </div>
   );
 }
