@@ -69,7 +69,21 @@
 - **Vista cascada (2026-11-02, pedido de Fer):** selector Vista (Partitura o Cascada) en la barra de la práctica; se recuerda en los ajustes y funciona con cualquier partitura: las del contenido, las importadas de MusicXML, MIDI o PDF y las de MP3 a piano, también dentro de las lecciones. Cada nota cae en la columna de su tecla, con su nombre en Do-Re-Mi o A-B-C según Ajustes, y su largo muestra cuánto dura. Mano derecha en morado e izquierda en rosa; las notas en teclas negras, más oscuras. En Espera la cascada se detiene con la nota sobre la línea hasta que la tocas; en Tiempo cae con el reloj del metrónomo, y cada nota toma el color y la marca de su resultado (✓ a tiempo, ~ tarde, ✗ equivocada, ○ omitida). Si practicas una mano, la otra se ve apagada. Las notas fuera del teclado elegido no se dibujan y se avisa cuántas son. La partitura sigue montada pero oculta, porque su cursor es el que lleva la práctica; se mueve una sola capa, sin redibujar cada nota. Si un nombre no cabe en su bloque se achica y, si ni así, no se muestra (teclas negras con 88 teclas y notas muy cortas). Código: `src/practice/cascade.ts` y `src/screens/score/Cascade.tsx`. Falta probarla con el PSR-E383.
 - **Notas ligadas (corregido el 2026-11-02):** en modo espera ya no se pide volver a tocar la nota que sigue por una ligadura de valor; antes la app contradecía la lección 4.2, que dice "Tocas la nota una sola vez". El modo tiempo ya las calificaba bien.
 - **Atajos:** las flechas y R funcionan aunque acabes de hacer clic en un botón; sobre un botón, Espacio y Enter lo presionan.
+- **Lección automática (2026-11-05, idea de Fer):** botón 🎓 Lección automática en cualquier partitura, incluidas las importadas (`/partituras/:id/leccion` y `/partituras/mias/:id/leccion`). Ver abajo.
+- **Tramos con repeticiones (2026-11-05):** Desde/Hasta toma la vez en que el tramo suena seguido. Antes, en una pieza con la repetición de los compases 1–8, practicar 1–4 tomaba desde el primer 1 hasta el último 4, o sea 1–8 y otra vez 1–4.
 - **Pendiente:** modo escuchar, calificación de duración y dinámica y colorear las notas en la partitura.
+
+## Lección automática
+Convierte cualquier partitura en una lección por pasos, con el método de siempre: por tramos, cada mano, lento y luego a tiempo. Todos los pasos son en modo tiempo, con el metrónomo y las herramientas que ya existían (tramo, manos, velocidad).
+
+1. **Tramos:** de 2 a 4 compases; si en un tramo de 2 o más compases ya hay más de 16 momentos con notas, se corta antes. Un compás suelto al final o un tramo sin notas se juntan con su vecino. Con repeticiones, cada compás cuenta una vez.
+2. **Cada tramo, a dos manos:** mano derecha al 60 %, mano izquierda al 60 % (la otra la toca la app) y las dos juntas al 70 %. Si en ese tramo solo toca una mano: al 60 % y luego al 85 %.
+3. **Unir:** con 3 tramos o más, cada dos tramos se tocan seguidos al 80 %.
+4. **Toda la pieza:** al 80 % (si hay más de un tramo) y al final a tiempo, al 100 %.
+5. **Para pasar:** 75 % en los pasos al 60 % y 80 % en los demás. Cada paso se puede saltar, y la barra de pasos lleva a cualquiera.
+6. **Avance:** se guarda en este navegador, por perfil y partitura. Si la partitura cambia (por ejemplo, al corregirla), los pasos cambian y el avance empieza de cero. Al abrir, ofrece "Continuar en el paso N" o "Empezar de nuevo". Al terminar: estrellas (las del peor paso superado, como en las lecciones) y Bit.
+
+Código: `src/practice/autoLesson.ts` (tramos y pasos; 18 pruebas con las 72 partituras, que revisan que los tramos cubran todos los compases y que cada paso tenga notas) y `src/screens/score/AutoLessonScreen.tsx`. Pruebas de interfaz en `e2e/auto-lesson.spec.ts`. Falta probarla con el PSR-E383. Pendiente: pasos en modo espera para la primera vez que se ve un tramo (el modo espera todavía no sabe practicar solo un tramo ni una mano).
 
 ## Criterios de aceptación
 - [ ] Tocando con un MIDI grabado perfecto, la precisión es 100 %.

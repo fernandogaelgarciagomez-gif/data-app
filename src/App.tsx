@@ -19,6 +19,7 @@ import { startProgress } from './progress/start';
 // VexFlow y OpenSheetMusicDisplay pesan: se descargan solo al abrir esas pantallas.
 const FreePlayScreen = lazy(() => import('./screens/free-play/FreePlayScreen').then((m) => ({ default: m.FreePlayScreen })));
 const ScoreScreen = lazy(() => import('./screens/score/ScoreScreen').then((m) => ({ default: m.ScoreScreen })));
+const AutoLessonScreen = lazy(() => import('./screens/score/AutoLessonScreen').then((m) => ({ default: m.AutoLessonScreen })));
 const EditorScreen = lazy(() => import('./screens/editor/EditorScreen').then((m) => ({ default: m.EditorScreen })));
 const ImagesScreen = lazy(() => import('./screens/images/ImagesScreen').then((m) => ({ default: m.ImagesScreen })));
 const LessonScreen = lazy(() => import('./screens/lesson/LessonScreen').then((m) => ({ default: m.LessonScreen })));
@@ -44,8 +45,10 @@ export function App() {
           <Route path="partituras" element={<LibraryScreen />} />
           <Route path="partituras/mias/:id" element={<Suspense fallback={loading}><ScoreScreen imported /></Suspense>} />
           <Route path="partituras/mias/:id/editar" element={<Suspense fallback={loading}><EditorScreen /></Suspense>} />
+          <Route path="partituras/mias/:id/leccion" element={<Suspense fallback={loading}><AutoLessonScreen imported /></Suspense>} />
           <Route path="partituras/importar-pdf" element={<PdfImportScreen />} />
           <Route path="partituras/:id" element={<Suspense fallback={loading}><ScoreScreen /></Suspense>} />
+          <Route path="partituras/:id/leccion" element={<Suspense fallback={loading}><AutoLessonScreen /></Suspense>} />
           <Route path="herramientas" element={<ToolsScreen />} />
           <Route path="metronomo" element={<MetronomeScreen />} />
           <Route path="ajustes" element={<SettingsScreen />} />

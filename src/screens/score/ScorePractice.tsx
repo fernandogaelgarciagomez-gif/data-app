@@ -104,6 +104,9 @@ type ScorePracticeProps = {
   tempo?: number;
   lockedMode?: 'espera' | 'tiempo';
   hands?: Hands;
+  /** Para la lección automática: el tramo de compases y la velocidad (en % del tempo) del modo tiempo. */
+  span?: { from: number; to: number };
+  speed?: number;
   minimo?: number;
   leccionId?: string;
   /** Cuenta como canción para los logros (por defecto, si la partitura es de tipo canción). */
@@ -115,7 +118,20 @@ type ScorePracticeProps = {
 };
 
 /** Partitura con cursor, teclado y práctica en modo espera, tiempo o "solo ver". Se usa en Partituras y en las lecciones. */
-export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode, hands: lessonHands, minimo = 80, leccionId, cancion, onResult, overlay }: ScorePracticeProps) {
+export function ScorePractice({
+  entry,
+  header,
+  tempo: tempoOverride,
+  lockedMode,
+  hands: lessonHands,
+  span,
+  speed: lessonSpeed,
+  minimo = 80,
+  leccionId,
+  cancion,
+  onResult,
+  overlay,
+}: ScorePracticeProps) {
   const lessonMode = onResult !== undefined;
   const isSong = cancion ?? entry.tipo === 'cancion';
   const tempo = tempoOverride ?? entry.tempo;
@@ -125,7 +141,7 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
   const [wait, setWait] = useState<WaitState>(createWaitState);
   const [wrongKey, setWrongKey] = useState<number | null>(null);
   // Herramientas del modo tiempo
-  const [speed, setSpeed] = useState(100);
+  const [speed, setSpeed] = useState(lessonSpeed ?? 100);
   const [hands, setHands] = useState<Hands>(lessonHands ?? 'both');
   const [from, setFrom] = useState(1);
   const [to, setTo] = useState(1);
@@ -182,14 +198,14 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
         if (cancelled) return;
         const parsed = parseScore(xml);
         setScore(parsed);
-        setFrom(parsed.measures[0]?.number ?? 1);
-        setTo(parsed.measures[parsed.measures.length - 1]?.number ?? 1);
+        setFrom(span?.from ?? parsed.measures[0]?.number ?? 1);
+        setTo(span?.to ?? parsed.measures[parsed.measures.length - 1]?.number ?? 1);
       })
       .catch(() => setScore(null));
     return () => {
       cancelled = true;
     };
-  }, [entry]);
+  }, [entry]); // el tramo se fija al montar: la lección automática cambia la `key` en cada paso
 
   const restart = () => {
     timed.stop();
@@ -393,7 +409,8 @@ export function ScorePractice({ entry, header, tempo: tempoOverride, lockedMode,
               <div>
                 <p className="etiqueta mb-1.5">Modo</p>
                 <p className="font-datos text-sm text-acento">
-                  {lockedMode === 'espera' ? 'Espera' : 'Tiempo'} · {tempo} BPM
+                  {lockedMode === 'espera' ? 'Espera' : 'Tiempo'} · {Math.round((tempo * speed) / 100)} BPM
+                  {span && ` · compases ${span.from === span.to ? span.from : `${span.from}–${span.to}`}`}
                 </p>
               </div>
             ) : (

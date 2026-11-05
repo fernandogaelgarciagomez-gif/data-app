@@ -32,10 +32,30 @@ export function handsIn(notes: ExpectedNote[]): Set<Hand> {
   return new Set(notes.map((note) => note.hand));
 }
 
+/**
+ * Compases que suenan en el tramo `low`–`high`, en el orden de la partitura con las repeticiones desenrolladas.
+ * Con repeticiones un compás suena varias veces: se toma la primera vez que el tramo suena seguido de principio
+ * a fin, sin pasar por compases de fuera. Si nunca suena seguido, va desde la primera vez de `low` hasta la última de `high`.
+ */
+function spanMeasures(measures: Measure[], low: number, high: number): Measure[] {
+  const inside = (measure: Measure) => measure.number >= low && measure.number <= high;
+  for (let start = 0; start < measures.length; start++) {
+    if (measures[start].number !== low) continue;
+    let end = start;
+    while (end + 1 < measures.length && inside(measures[end + 1])) end++;
+    const block = measures.slice(start, end + 1);
+    const last = block.map((measure) => measure.number).lastIndexOf(high);
+    if (last >= 0) return block.slice(0, last + 1);
+  }
+  const first = measures.findIndex(inside);
+  const last = measures.length - 1 - [...measures].reverse().findIndex(inside);
+  return first >= 0 ? measures.slice(first, last + 1).filter(inside) : [];
+}
+
 /** Arma una pasada: los compases `from`–`to` (incluidos) y la mano elegida. */
 export function planRun(notes: ExpectedNote[], measures: Measure[], options: { from: number; to: number; hands: Hands }): RunPlan {
   const { from, to, hands } = options;
-  const range = measures.filter((measure) => measure.number >= Math.min(from, to) && measure.number <= Math.max(from, to));
+  const range = spanMeasures(measures, Math.min(from, to), Math.max(from, to));
   const chosen = range.length > 0 ? range : measures;
   const first = chosen[0];
   const last = chosen[chosen.length - 1];

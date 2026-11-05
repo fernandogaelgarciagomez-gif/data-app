@@ -1,7 +1,7 @@
 # 10. Pruebas
 
-## Estado (4 de noviembre de 2026)
-`pnpm test` corre **304 pruebas unitarias** en 31 archivos y todas pasan:
+## Estado (5 de noviembre de 2026)
+`pnpm test` corre **322 pruebas unitarias** en 32 archivos y todas pasan:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -19,6 +19,7 @@
 | `src/practice/session.test.ts` | Sesión del modo tiempo: tramo de compases, una mano (la otra la toca la app), mapa de compases, tramo más débil, subida automática, compases y fracción de compás del MusicXML |
 | `src/practice/pulse.test.ts` | Tu pulso: diferencia con el pulso o la subdivisión más cercana, a tiempo, adelantada, atrasada o fuera, ventanas a tempo rápido y resumen de la tendencia |
 | `src/practice/waitMode.test.ts` | Modo espera: aciertos, errores, acordes, resultado |
+| `src/practice/autoLesson.test.ts` | Lección automática: tramos de 2 a 4 compases (más cortos con muchas notas, sin compases sueltos ni tramos vacíos, repeticiones), pasos por mano, juntas, unir y toda la pieza; en las 72 partituras, que los tramos cubran todos los compases y que cada paso tenga notas y una velocidad del selector; tramos que cruzan una barra de repetición |
 | `src/practice/cascade.test.ts` | Cascada: cada nota en la columna de su tecla, notas fuera del teclado, id único en todo el contenido, qué nota toca, tamaño del nombre para que quepa, cuánto se ve, movimiento suave y resultado en vivo sin marcar omitida una nota que apenas viene |
 | `src/progress/activeProfile.test.ts` | Esperar el perfil activo mientras la app abre, y el mensaje si nunca carga |
 | `src/lessons/images/images.test.tsx` | Imágenes de las lecciones: existen las 69 que piden las lecciones y no sobra ninguna, cada una con su descripción, las de teclado y las demás se dibujan como SVG, y un nombre que no existe no dibuja nada |
@@ -42,7 +43,7 @@ El servidor tiene sus propias pruebas con pytest (`servidor/tests/test_api.py`, 
 
 **Respaldo con Docker probado (2026-11-02):** con el contenedor de la app apagado, Brave abre las lecciones y dibuja la partitura desde el service worker; de un PDF elegido en la app llega al editor con las notas correctas (en el navegador integrado de Claude, donde el service worker no se registra); y Audiveris lee un PDF en un contenedor sin red. No se probó la laptop completa sin wifi ni el sonido de piano sin internet.
 
-Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 60 pruebas de interfaz con Playwright (abajo). Pendientes: cuantización del modo libre, integración con grabaciones reales y pruebas con personas.
+Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 64 pruebas de interfaz con Playwright (abajo). Pendientes: cuantización del modo libre, integración con grabaciones reales y pruebas con personas.
 
 ## Unitarias (Vitest)
 - Conversión MusicXML → notas esperadas (tiempos, manos, acordes).
@@ -68,13 +69,14 @@ Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacc
 | `e2e/timed.spec.ts` | Modo tiempo con la Oda a la alegría: conteo, metrónomo por el canal 10 y resultado con una nota tarde, una equivocada, una omitida y una extra (conteos, precisión, estrellas y mapa de compases); una pasada sin tocar que no aprueba y se compara con el intento guardado; descontar la latencia calibrada; detenerse en el conteo. Las notas llevan su hora exacta, como en Web MIDI, así que el resultado no depende de lo lenta que vaya la pantalla |
 | `e2e/cascade.spec.ts` | Vista cascada: cada columna alineada con su tecla y la nota que toca sobre la línea; cabe a 1366×768, se recuerda al recargar y se puede volver a la partitura; nombres en Do-Re-Mi o A-B-C; en espera se detiene hasta tocar la nota correcta; 4 partituras completas (dos manos, acordes, repeticiones y silencios) tocando solo lo que marca, sin un error; en tiempo cae al ritmo del reloj y marca cada resultado |
 | `e2e/cascade-edge.spec.ts` | Casos difíciles de la cascada: cuatro tamaños de pantalla, cambiar el tamaño de la ventana, texto al 150 %, 88 teclas, nombres que no se recortan, que no tape los paneles, tocar con ratón y teclado de computadora, flechas en Solo ver, cambiar de vista sin perder lo avanzado, Otra vez, movimiento tranquilo, tramo a media velocidad, una sola mano, 3/4, Repetir, cerrar resultados, dentro de una lección (espera y ritmo), MIDI y PDF importados, notas fuera del teclado, recargar una partitura propia y notas ligadas en las dos vistas |
+| `e2e/auto-lesson.spec.ts` | Lección automática: aprobar un tramo despacio, avanzar, seguir donde te quedaste al recargar y empezar de nuevo; el segundo tramo empieza en su compás y solo cuentan sus notas; a dos manos, cada mano por separado; una partitura que no existe |
 | `e2e/offline.spec.ts` | Abrir lecciones y dibujar una partitura sin internet, desde el service worker |
 
 `pnpm e2e:contenido` (`e2e/cascade-content.spec.ts`, unos 8 minutos) toca completas **las 72 partituras** siguiendo solo lo que marca la cascada, y exige llegar al final sin un error. Va aparte de `pnpm e2e` por lo que tarda; el 2026-11-03 pasaron las 72.
 
 Se comprobó que detectan errores: se rompió el código a propósito de 16 maneras (filtro de canal, importar el respaldo, descuento de latencia, ventana de "a tiempo", esperar al perfil, y en la cascada alineación, omitidas adelantadas, ritmo, capas, ligaduras, tamaño de los nombres, nombres que no caben, atajos, otra mano, cambio de tamaño y marcas al cerrar) y al final todas fallan como deben. Dos roturas no se detectaron al principio (omitidas adelantadas y tamaño de los nombres) y obligaron a reforzar sus pruebas. Una rotura solo cuenta si la prueba pasa antes con el código real: dos resultados se tuvieron que repetir porque la prueba ya fallaba de por sí.
 
-Sin cubrir: herramientas, MP3 a piano y Componer. Las lecciones de la cascada usan una lección de prueba, no el contenido real.
+Sin cubrir: herramientas, MP3 a piano y Componer. En la lección automática no se prueba la pantalla final ni que la app toque de verdad la otra mano. Las lecciones de la cascada usan una lección de prueba, no el contenido real.
 
 ### Errores que encontraron estas pruebas (2026-11-02 y 03, ya corregidos)
 | Error | Desde cuándo | Qué pasaba |

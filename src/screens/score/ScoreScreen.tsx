@@ -1,53 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { getImported } from '../../import/library';
-import { grantAchievement, useProgressStore } from '../../progress/progress';
-import { unitLabel } from '../../lessons/content';
-import { loadLibrary, type ScoreEntry } from '../../score/library';
+import { grantAchievement } from '../../progress/progress';
 import { Button } from '../../ui/Button';
 import { Notice } from '../../ui/Notice';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExportButtons } from './ExportButtons';
 import { ScorePractice } from './ScorePractice';
-
-const ORIGIN_TEXT = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF', mp3: 'MP3 a piano', composicion: '' } as const;
+import { useScoreEntry } from './useScoreEntry';
 
 /** Partitura incluida (`/partituras/:id`) o importada por el alumno (`/partituras/mias/:id`). */
 export function ScoreScreen({ imported = false }: { imported?: boolean }) {
   const { id = '' } = useParams();
-  const profileId = useProgressStore((state) => state.profileId);
-  const [entry, setEntry] = useState<ScoreEntry | null | undefined>(undefined);
-  const [subtitle, setSubtitle] = useState('');
+  const { entry, subtitle, composition } = useScoreEntry(id, imported);
   const [explaining, setExplaining] = useState(false);
-  const [composition, setComposition] = useState(false);
+  const base = imported ? `/partituras/mias/${id}` : `/partituras/${id}`;
 
-  useEffect(() => {
-    setEntry(undefined);
-    setExplaining(false);
-    setComposition(false);
-    if (imported) {
-      if (profileId === null) return;
-      getImported(Number(id)).then(
-        (score) => {
-          if (!score) return setEntry(null);
-          setComposition(score.origen === 'composicion');
-          setEntry({ id: `mia-${score.id}`, archivo: '', titulo: score.titulo, compositor: score.autor, unidad: 0, tipo: 'ejercicio', tempo: score.tempo, xml: score.musicxml });
-          const origin = score.origen === 'composicion' ? 'Tu composición' : `Importada de ${ORIGIN_TEXT[score.origen]}`;
-          setSubtitle(`${origin}${score.autor ? ` · ${score.autor}` : ''}${score.editada ? ' · corregida' : ''} · ${score.tempo} BPM`);
-        },
-        () => setEntry(null),
-      );
-      return;
-    }
-    loadLibrary().then(
-      (entries) => {
-        const found = entries.find((item) => item.id === id) ?? null;
-        setEntry(found);
-        if (found) setSubtitle(`${found.compositor === 'Data' ? 'Ejercicio original de Data' : found.compositor} · ${unitLabel(found.unidad)} · ${found.tempo} BPM`);
-      },
-      () => setEntry(null),
-    );
-  }, [id, imported, profileId]);
+  useEffect(() => setExplaining(false), [id, imported]);
 
   if (entry === undefined) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (entry === null) {
@@ -69,6 +37,13 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
           <h1 className="texto-neon font-titulo text-2xl font-bold">{entry.titulo}</h1>
           <p className="text-sm text-texto-2">{subtitle}</p>
           <div className="ml-auto flex gap-2">
+            <Link
+              to={`${base}/leccion`}
+              title="Por tramos, cada mano, despacio y luego a tiempo"
+              className="inline-flex items-center rounded-md border border-linea bg-superficie/60 px-3 py-1.5 text-sm hover:border-primario hover:text-primario"
+            >
+              🎓 Lección automática
+            </Link>
             <Button variant="secondary" className="px-3! py-1.5!" onClick={() => setExplaining(!explaining)} aria-pressed={explaining}>
               ℹ Explicación
             </Button>
@@ -91,7 +66,7 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
             )}
             {imported && (
               <Link
-                to={`/partituras/mias/${id}/editar`}
+                to={`${base}/editar`}
                 className="inline-flex items-center rounded-md border border-linea bg-superficie/60 px-3 py-1.5 text-sm hover:border-primario hover:text-primario"
               >
                 ✎ Corregir
