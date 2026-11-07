@@ -51,7 +51,7 @@
 | Alteración accidental | Sostenido, bemol o becuadro escrito junto a una nota; dura hasta la línea divisoria |
 | Becuadro | Signo que cancela un sostenido o un bemol (♮) |
 | Escala mayor | Ocho notas con el patrón tono, tono, semitono, tono, tono, tono, semitono |
-| Clave de Sol / Fa | Símbolos que indican qué nota es cada línea |
+| Clave de Sol | Clave para las notas agudas; su espiral marca la segunda línea como Sol |
 | Compás | Grupo de tiempos entre dos barras |
 | Armadura | Alteraciones fijas al inicio del pentagrama |
 | Legato / Staccato | Ligado / cortado |

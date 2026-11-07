@@ -32,6 +32,7 @@ Prioridades: **P0** imprescindible para la demo · **P1** muy deseable · **P2**
 | 26 | Narración con voz sintética masculina | P1 | Baja | modulos/11-mascota-y-narracion.md |
 | 27 | Animaciones 3D (manos y teclado) | P2 | Alta | modulos/11-mascota-y-narracion.md |
 | 28 | Lecciones de acordes para acompañar canciones | P1 | Media (contenido) | 04-contenidos.md |
+| 29 | Video a partitura (videos de notas que caen, experimental) | P2 | Alta | modulos/13-video-a-partitura.md |
 | 21 | Modo maestro | F2 | Alta | modulos/10-fase-2.md |
 | 22 | Guitarra por micrófono | F2 | Alta | modulos/10-fase-2.md |
 | 23 | Improvisación sobre pista | F2 | Media | modulos/10-fase-2.md |

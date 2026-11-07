@@ -31,8 +31,8 @@ Nomenclatura: Do Re Mi Fa Sol La Si por defecto; opción para cifrado americano 
 - Etiquetas de nota opcionales en cada tecla.
 - Se adapta al ancho de la pantalla; centra la zona que usa la canción.
 
-## Estado (1 de noviembre de 2026)
-- **Partitura en vivo:** hecha en `src/score/LiveStaff.tsx` (pestaña Tocar libre). Gran pentagrama, últimas 16 posiciones, acordes si las notas llegan con menos de 50 ms de diferencia, sostenidos y la última nota en magenta. Por ahora sin metrónomo: solo cabezas de nota.
+## Estado (5 de noviembre de 2026)
+- **Partitura en vivo:** hecha en `src/score/LiveStaff.tsx` (pestaña Tocar libre). Gran pentagrama, últimas 16 posiciones, acordes si las notas llegan con menos de 50 ms de diferencia, sostenidos y la última nota en magenta. Sin metrónomo, solo cabezas de nota. **Con ritmo (2026-11-05):** el botón ♩ Escribir con ritmo enciende el metrónomo (50 a 120 BPM) y cada nota se escribe con su figura: cuánto pasó hasta la nota siguiente, redondeado a corcheas, de corchea a redonda, con puntillo cuando toca (2.5 tiempos se escriben como blanca). La última nota se ve como negra hasta que tocas otra. Código: `rhythmFor` y `figureFor` en `src/score/liveNotes.ts` (6 pruebas).
 - **Partitura completa:** hecha en `src/score/ScoreViewer.tsx` con OSMD: cursor que sigue la partitura, digitación, notas en color claro sobre fondo oscuro. Desde el 2026-11-01: número de compás solo al inicio de cada renglón (en cada compás se encimaba con la digitación), opción **Papel** (fondo claro y tinta oscura, en Ajustes → Pantalla) y el cursor se mantiene a la vista desplazando solo el cuadro de la partitura, no la página. Falta: colorear cada nota según la calificación, zoom y modo "una línea".
 - **Teclado virtual:** hecho. Estados actuales: presionada (degradado morado), siguiente (contorno cian) y error (rojo). Falta: correcta (verde) y número de dedo en la tecla.
 - **Ayudas visuales** (nombre sobre la nota, colores por nota, conteo): pendientes.

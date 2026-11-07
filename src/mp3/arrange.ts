@@ -1,10 +1,10 @@
 // MP3 a piano (docs/modulos/07-mp3-a-piano.md): de las notas que escucha Basic Pitch a un arreglo para piano
 // en tres niveles. Sin pantalla ni audio, para poder probarlo con notas inventadas.
 import type { ScoreEvent, ScoreModel } from '../import/model';
-import { notesToHands } from '../import/midi';
+import { HAND_SPLIT, notesToHands } from '../import/midi';
 
-/** Una nota escuchada en el audio, en segundos. */
-export type HeardNote = { start: number; duration: number; midi: number; amplitude: number };
+/** Una nota escuchada en el audio (o leída de un video), en segundos. `hand`: si se sabe con qué mano va. */
+export type HeardNote = { start: number; duration: number; midi: number; amplitude: number; hand?: 'right' | 'left' };
 
 export type SongKind = 'voz' | 'instrumental' | 'piano';
 export type ArrangeLevel = 'facil' | 'medio' | 'completo';
@@ -76,6 +76,82 @@ export function estimateTempo(notes: HeardNote[]): { bpm: number; offset: number
   while (offset + period <= first) offset += period;
   while (offset > first + period / 2) offset -= period;
   return { bpm: best.bpm, offset };
+}
+
+/**
+ * Para notas exactas (los bloques de un video): el tempo con decimales, hasta 1.5 BPM alrededor de `bpm`, que deja
+ * los inicios justo en la rejilla de corcheas, y el primer tiempo. Con 133 en lugar de 132 BPM, en 100 segundos la
+ * rejilla se corre medio tiempo y las negras salen con puntillo. Si las notas no siguen un pulso, devuelve `null`.
+ */
+export function refineTempo(notes: HeardNote[], bpm: number): { bpm: number; offset: number } | null {
+  if (notes.length < 8) return null;
+  const starts = notes.map((note) => note.start);
+  const fit = (value: number, division: number, offset = 0) => {
+    const period = 60 / value / division;
+    let re = 0;
+    let im = 0;
+    starts.forEach((t, i) => {
+      const angle = (2 * Math.PI * (t - offset)) / period;
+      const weight = division === 1 ? notes[i].duration : 1;
+      re += Math.cos(angle) * weight;
+      im += Math.sin(angle) * weight;
+    });
+    return { re, im, strength: Math.hypot(re, im) / starts.length };
+  };
+  let best = bpm;
+  let bestStrength = -1;
+  for (let step = -150; step <= 150; step++) {
+    const value = bpm + step / 100;
+    const { strength } = fit(value, 2);
+    if (strength > bestStrength) {
+      bestStrength = strength;
+      best = value;
+    }
+  }
+  if (bestStrength < 0.3) return null;
+  const period = 60 / best;
+  const eighth = period / 2;
+  const { re, im } = fit(best, 2);
+  let offset = ((((Math.atan2(im, re) / (2 * Math.PI)) * eighth) % eighth) + eighth) % eighth;
+  // ¿El tiempo es esa corchea o la siguiente? La que deja más notas largas en el tiempo
+  if (fit(best, 1, offset + eighth).re > fit(best, 1, offset).re) offset += eighth;
+  const first = Math.min(...starts);
+  while (offset > first + 1e-9) offset -= period;
+  while (offset + period <= first + 1e-9) offset += period;
+  return { bpm: best, offset };
+}
+
+/**
+ * Para notas exactas: entre la mitad, el tempo estimado y el doble, el que escribe como corchea la nota corta
+ * típica (el cuarto más corto de las distancias entre notas seguidas). Así una pieza a 132 no sale a 66 con todo en
+ * semicorcheas. Con menos de 8 notas, el estimado.
+ */
+export function readableTempo(notes: HeardNote[], bpm: number): number {
+  const starts = [...new Set(notes.map((note) => Math.round(note.start * 100) / 100))].sort((a, b) => a - b);
+  const gaps = starts
+    .slice(1)
+    .map((start, i) => start - starts[i])
+    .filter((gap) => gap > 0.06)
+    .sort((a, b) => a - b);
+  if (gaps.length < 8) return bpm;
+  const short = gaps[Math.floor(gaps.length / 4)];
+  const target = 60 / (2 * short);
+  const options = [bpm / 2, bpm, bpm * 2].filter((value) => value >= 40 && value <= 220);
+  return options.reduce((best, value) => (Math.abs(Math.log2(value / target)) < Math.abs(Math.log2(best / target)) ? value : best), bpm);
+}
+
+/**
+ * En qué tiempo empieza el compás (0 = en el primero que suena): donde caen más notas largas y graves, que suelen
+ * marcar el primer tiempo. Solo para notas exactas; lo de antes del primer compás queda como anacrusa con silencios.
+ */
+export function downbeatShift(notes: BeatNote[], beats: number): number {
+  const weight = new Array<number>(beats).fill(0);
+  for (const note of notes) {
+    if (Math.abs(note.start - Math.round(note.start)) > 1e-9) continue;
+    weight[Math.round(note.start) % beats] += note.duration * (note.midi < 60 ? 2 : 1);
+  }
+  const strongest = weight.indexOf(Math.max(...weight));
+  return (beats - strongest) % beats;
 }
 
 /** 3/4 o 4/4: qué agrupación de tiempos repite mejor los acentos (los graves y fuertes pesan más). */
@@ -205,7 +281,7 @@ export function bestChord(chroma: number[], bass: number | null, key: Key, previ
 
 // ---------- Arreglo ----------
 
-export type BeatNote = { midi: number; start: number; duration: number; weight: number };
+export type BeatNote = { midi: number; start: number; duration: number; weight: number; hand?: 'right' | 'left' };
 
 /** Del tiempo en segundos al tiempo en negras, cuantizado a la rejilla. */
 export function toBeats(notes: HeardNote[], tempo: { bpm: number; offset: number }, grid: number): BeatNote[] {
@@ -213,10 +289,76 @@ export function toBeats(notes: HeardNote[], tempo: { bpm: number; offset: number
   return notes
     .map((note) => {
       const start = Math.max(0, Math.round(((note.start - tempo.offset) * factor) / grid) * grid);
-      const duration = Math.max(grid, Math.round((note.duration * factor) / grid) * grid);
-      return { midi: note.midi, start, duration, weight: note.amplitude * note.duration };
+      // El final se cuantiza aparte para que la nota termine en la rejilla aunque empiece un poco corrida
+      const end = Math.round(((note.start + note.duration - tempo.offset) * factor) / grid) * grid;
+      const duration = Math.max(grid, end - start);
+      return { midi: note.midi, start, duration, weight: note.amplitude * note.duration, ...(note.hand ? { hand: note.hand } : {}) };
     })
     .sort((a, b) => a.start - b.start || b.midi - a.midi);
+}
+
+/**
+ * Para notas exactas: como `toBeats`, pero cada dos tiempos se elige la rejilla que les queda, la de siempre o la de
+ * tresillos (tercios de tiempo). Solo se usan tresillos si la rejilla de siempre claramente no encaja y la de
+ * tresillos sí: un temblor pequeño no se vuelve tresillo.
+ */
+export function toBeatsExact(notes: HeardNote[], tempo: { bpm: number; offset: number }, grid: number): BeatNote[] {
+  const factor = tempo.bpm / 60;
+  const raw = notes.map((note) => ({ note, start: (note.start - tempo.offset) * factor, end: (note.start + note.duration - tempo.offset) * factor }));
+  // Se decide tiempo por tiempo (un tresillo de negras ocupa dos tiempos y puede empezar en cualquiera)
+  // (una nota que cae apenas antes del tiempo, por el temblor, cuenta en ese tiempo)
+  const spanOf = (beat: number) => Math.floor(beat + 0.1);
+  const onsets = new Map<number, number[]>();
+  for (const item of raw) (onsets.get(spanOf(item.start)) ?? onsets.set(spanOf(item.start), []).get(spanOf(item.start))!).push(item.start);
+  const misses = (beats: number[], step: number) => beats.map((beat) => Math.abs(beat - Math.round(beat / step) * step));
+  const rms = (values: number[]) => Math.sqrt(values.reduce((sum, value) => sum + value * value, 0) / values.length);
+  const ternary = new Set<number>();
+  // Un tresillo queda a lo más a 1/12 de tiempo de la rejilla de semicorcheas: se compara qué rejilla les queda mejor.
+  // Con dos o más notas en el tiempo, se decide ahí mismo
+  // (solo cuentan las notas donde las dos rejillas no coinciden: en el tiempo mismo les quedan bien las dos)
+  const telling = (beats: number[]) => beats.filter((beat) => Math.abs(Math.round(beat / grid) * grid - Math.round(beat * 3) / 3) > 1e-6);
+  for (const [span, all] of onsets) {
+    const beats = telling(all);
+    if (all.length < 2 || beats.length === 0) continue;
+    const binary = misses(beats, grid);
+    if (Math.max(...binary) > 0.04 && rms(misses(beats, 1 / 3)) < 0.6 * rms(binary)) ternary.add(span);
+  }
+  // Con una sola nota, solo si el tiempo de al lado es de tresillo y a la nota también le queda mejor el tercio
+  for (const [span, beats] of onsets) {
+    if (beats.length !== 1 || !(ternary.has(span - 1) || ternary.has(span + 1))) continue;
+    const [binary] = misses(beats, grid);
+    const [third] = misses(beats, 1 / 3);
+    if (binary > 0.04 && third < binary * 0.6) ternary.add(span);
+  }
+  const snap = (beat: number) => {
+    const step = ternary.has(spanOf(beat)) ? 1 / 3 : grid;
+    return Math.round(beat / step) * step;
+  };
+  return raw
+    .map(({ note, start: rawStart, end: rawEnd }) => {
+      const start = Math.max(0, snap(rawStart));
+      const shortest = ternary.has(spanOf(rawStart)) ? 1 / 3 : grid;
+      return { midi: note.midi, start, duration: Math.max(shortest, snap(rawEnd) - start), weight: note.amplitude * note.duration, ...(note.hand ? { hand: note.hand } : {}) };
+    })
+    .sort((a, b) => a.start - b.start || b.midi - a.midi);
+}
+
+/**
+ * Una nota que termina un poco antes de que empiece la siguiente de su mano se alarga hasta ella: los videos y los
+ * audios casi siempre sueltan la tecla un instante antes, y sin esto una redonda sale como 3¾ tiempos. Un silencio
+ * de verdad (más largo que la rejilla y que la décima parte de la nota) se respeta.
+ */
+export function closeSmallGaps<T extends { start: number; duration: number }>(notes: T[], handOf: (note: T) => string, grid: number): T[] {
+  const byHand = new Map<string, number[]>();
+  for (const note of notes) (byHand.get(handOf(note)) ?? byHand.set(handOf(note), []).get(handOf(note))!).push(note.start);
+  for (const starts of byHand.values()) starts.sort((a, b) => a - b);
+  return notes.map((note) => {
+    const starts = byHand.get(handOf(note))!;
+    // La última de la mano: hasta el tiempo entero más cercano, si le falta poco
+    const next = starts.find((start) => start > note.start + 1e-9) ?? Math.round(note.start + note.duration);
+    const gap = next - (note.start + note.duration);
+    return gap > 1e-9 && gap <= Math.max(grid, note.duration * 0.1) + 1e-9 ? { ...note, duration: next - note.start } : note;
+  });
 }
 
 /** Melodía de una sola voz: en cada momento, la nota más aguda que suena (desde Sol3). */
@@ -301,17 +443,30 @@ export type Arrangement = {
 const CHORD_LETTERS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 const chordLabel = (chord: Chord) => `${CHORD_LETTERS[chord.root]}${chord.minor ? 'm' : ''}`;
 
-export type ArrangeOptions = { title: string; kind: SongKind; level: ArrangeLevel; simplify: boolean; bpm?: number };
+/**
+ * `exact`: las notas vienen de algo preciso (los bloques de un video), no de escuchar un audio: no se quitan las
+ * cortas ni se unen dos iguales seguidas, porque una nota repetida de verdad deja un hueco muy chico.
+ */
+export type ArrangeOptions = { title: string; kind: SongKind; level: ArrangeLevel; simplify: boolean; bpm?: number; exact?: boolean };
 
 /** De las notas escuchadas a una partitura para piano. */
 export function arrange(heard: HeardNote[], options: ArrangeOptions): Arrangement {
-  const cleaned = cleanNotes(heard);
+  const cleaned = options.exact ? [...heard].filter((note) => note.duration > 0).sort((a, b) => a.start - b.start) : cleanNotes(heard);
   if (cleaned.length === 0) throw new Error('No se escucharon notas claras en el audio.');
   const detected = estimateTempo(cleaned);
-  const tempo = { bpm: options.bpm ?? detected.bpm, offset: detected.offset };
+  // Notas exactas sin tempo elegido por el alumno: el que se lee mejor (corcheas, no semicorcheas)
+  const rough = { bpm: options.bpm ?? (options.exact ? readableTempo(cleaned, detected.bpm) : detected.bpm), offset: detected.offset };
+  // Notas exactas: tempo con decimales y fase justa (lo que se escribe en la partitura sigue redondeado)
+  const tempo = (options.exact && refineTempo(cleaned, rough.bpm)) || rough;
   const grid = options.level === 'completo' ? 0.25 : 0.5;
-  const beatNotes = toBeats(cleaned, tempo, grid);
+  let beatNotes = options.exact ? toBeatsExact(cleaned, tempo, grid) : toBeats(cleaned, tempo, grid);
   const beats = estimateMeter(beatNotes.filter((note) => Number.isInteger(note.start)).map((note) => ({ beat: note.start, weight: note.weight * (note.midi < 55 ? 2 : 1) })));
+  if (options.exact) {
+    // El compás donde caen las notas largas del bajo, sin compases vacíos al principio
+    const moved = beatNotes.map((note) => ({ ...note, start: note.start + downbeatShift(beatNotes, beats) }));
+    const empty = Math.floor(Math.min(...moved.map((note) => note.start)) / beats + 1e-9) * beats;
+    beatNotes = moved.map((note) => ({ ...note, start: note.start - empty }));
+  }
 
   const key = estimateKey(cleaned);
   const shift = options.simplify ? simplifyShift(key) : 0;
@@ -319,15 +474,17 @@ export function arrange(heard: HeardNote[], options: ArrangeOptions): Arrangemen
   const shifted = beatNotes.map((note) => ({ ...note, midi: note.midi + shift }));
   const end = Math.max(...shifted.map((note) => note.start + note.duration));
   const bars = Math.max(1, Math.ceil(end / beats));
-  const base = { title: options.title, composer: 'Arreglo de Data a partir de un audio', tempo: tempo.bpm, beats, beatType: 4, fifths: keyFifths(finalKey) };
+  const base = { title: options.title, composer: 'Arreglo de Data a partir de un audio', tempo: Math.round(tempo.bpm), beats, beatType: 4, fifths: keyFifths(finalKey) };
 
-  // Piano solo: se respetan todas las notas, repartidas en dos manos por altura
+  // Piano solo: se respetan todas las notas, cada una en su mano (la que trae, o por altura)
   if (options.kind === 'piano') {
+    const handOf = (note: BeatNote) => note.hand ?? (note.midi >= HAND_SPLIT ? 'right' : 'left');
     const { right, left } = notesToHands(
-      shifted.map((note) => ({ midi: note.midi, startBeats: note.start, durationBeats: note.duration })),
-      grid,
+      closeSmallGaps(shifted, handOf, grid).map((note) => ({ midi: note.midi, startBeats: note.start, durationBeats: note.duration, hand: handOf(note) })),
+      // Las notas exactas ya vienen en su rejilla (con tresillos si los hay): no se vuelven a redondear a semicorcheas
+      options.exact ? 1 / 12 : grid,
     );
-    return { model: { ...base, right, left }, bpm: tempo.bpm, beats, key: finalKey, shift, bars, notes: shifted.length, chords: [] };
+    return { model: { ...base, right, left }, bpm: Math.round(tempo.bpm), beats, key: finalKey, shift, bars, notes: shifted.length, chords: [] };
   }
 
   const melody = placeMelody(extractMelody(shifted));
@@ -352,7 +509,7 @@ export function arrange(heard: HeardNote[], options: ArrangeOptions): Arrangemen
   const left = leftHand(chords, options.level);
   return {
     model: { ...base, right, left },
-    bpm: tempo.bpm,
+    bpm: Math.round(tempo.bpm),
     beats,
     key: finalKey,
     shift,

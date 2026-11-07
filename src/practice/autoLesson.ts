@@ -1,5 +1,6 @@
 // Lección automática para cualquier partitura (docs/modulos/03-practica.md, "Lección automática"):
-// la pieza se parte en tramos; cada tramo se practica con cada mano despacio y luego juntas,
+// la pieza se parte en tramos; cada tramo se practica con cada mano, primero nota por nota (modo espera) y luego
+// despacio con el metrónomo, y después con las dos manos juntas;
 // los tramos se van uniendo de dos en dos y al final se toca toda la pieza, primero lento y luego a tiempo.
 import type { ParsedScore } from '../score/timeline';
 import { handsIn, planRun, type Hands } from './session';
@@ -7,6 +8,8 @@ import { handsIn, planRun, type Hands } from './session';
 export type AutoSection = { from: number; to: number };
 
 export type AutoStepKind = 'mano' | 'tramo' | 'unir' | 'completa';
+
+export type AutoStepMode = 'espera' | 'tiempo';
 
 export type AutoStep = {
   kind: AutoStepKind;
@@ -18,7 +21,9 @@ export type AutoStep = {
   from: number;
   to: number;
   hands: Hands;
-  /** Velocidad en % del tempo de la partitura (uno de los valores de SPEEDS). */
+  /** Espera: la partitura espera cada nota. Tiempo: con el metrónomo, a la velocidad del paso. */
+  mode: AutoStepMode;
+  /** Velocidad en % del tempo de la partitura (uno de los valores de SPEEDS; 100 en los pasos de espera). */
   speed: number;
   /** Precisión mínima (%) para pasar al siguiente paso. */
   minimo: number;
@@ -109,17 +114,32 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
 
     if (hands.size === 2) {
       for (const hand of ['right', 'left'] as const) {
-        steps.push({
-          kind: 'mano',
-          label,
-          title: `Mano ${HAND_NAME[hand]}, despacio`,
-          detail: `Toca ${where} solo con la mano ${HAND_NAME[hand]}, al ${SLOW_SPEED} %. La mano ${HAND_NAME[OTHER[hand]]} la toca la app.`,
-          from,
-          to,
-          hands: hand,
-          speed: SLOW_SPEED,
-          minimo: SLOW_MINIMUM,
-        });
+        steps.push(
+          {
+            kind: 'mano',
+            label,
+            title: `Mano ${HAND_NAME[hand]}, nota por nota`,
+            detail: `Toca ${where} solo con la mano ${HAND_NAME[hand]}. La partitura te espera en cada nota: no hay prisa.`,
+            from,
+            to,
+            hands: hand,
+            mode: 'espera',
+            speed: 100,
+            minimo: MINIMUM,
+          },
+          {
+            kind: 'mano',
+            label,
+            title: `Mano ${HAND_NAME[hand]}, despacio`,
+            detail: `Toca ${where} solo con la mano ${HAND_NAME[hand]}, al ${SLOW_SPEED} %. La mano ${HAND_NAME[OTHER[hand]]} la toca la app.`,
+            from,
+            to,
+            hands: hand,
+            mode: 'tiempo',
+            speed: SLOW_SPEED,
+            minimo: SLOW_MINIMUM,
+          },
+        );
       }
       steps.push({
         kind: 'tramo',
@@ -129,6 +149,7 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
         from,
         to,
         hands: 'both',
+        mode: 'tiempo',
         speed: TOGETHER_SPEED,
         minimo: MINIMUM,
       });
@@ -137,11 +158,24 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
         {
           kind: 'tramo',
           label,
-          title: 'Despacio',
-          detail: `Toca ${where} al ${SLOW_SPEED} %. Fíjate bien en cada nota.`,
+          title: 'Nota por nota',
+          detail: `Toca ${where}. La partitura te espera en cada nota: no hay prisa.`,
           from,
           to,
           hands: 'both',
+          mode: 'espera',
+          speed: 100,
+          minimo: MINIMUM,
+        },
+        {
+          kind: 'tramo',
+          label,
+          title: 'Despacio',
+          detail: `Ahora con el metrónomo: toca ${where} al ${SLOW_SPEED} %.`,
+          from,
+          to,
+          hands: 'both',
+          mode: 'tiempo',
           speed: SLOW_SPEED,
           minimo: SLOW_MINIMUM,
         },
@@ -153,6 +187,7 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
           from,
           to,
           hands: 'both',
+          mode: 'tiempo',
           speed: ONE_HAND_SECOND_SPEED,
           minimo: MINIMUM,
         },
@@ -170,6 +205,7 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
         from: start,
         to,
         hands: 'both',
+        mode: 'tiempo',
         speed: JOIN_SPEED,
         minimo: MINIMUM,
       });
@@ -188,6 +224,7 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
       from: first,
       to: last,
       hands: 'both',
+      mode: 'tiempo',
       speed: JOIN_SPEED,
       minimo: MINIMUM,
     });
@@ -200,6 +237,7 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
     from: first,
     to: last,
     hands: 'both',
+    mode: 'tiempo',
     speed: 100,
     minimo: MINIMUM,
   });
@@ -208,5 +246,5 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
 
 /** Huella de los pasos: si la partitura cambia (por ejemplo, al corregirla), el avance guardado ya no sirve. */
 export function lessonSignature(lesson: AutoLesson): string {
-  return lesson.steps.map((step) => `${step.from}-${step.to}-${step.hands}-${step.speed}`).join('|');
+  return lesson.steps.map((step) => `${step.from}-${step.to}-${step.hands}-${step.mode}-${step.speed}`).join('|');
 }

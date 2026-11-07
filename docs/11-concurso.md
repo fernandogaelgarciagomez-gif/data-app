@@ -21,13 +21,13 @@ Unos 6 minutos, pensado para el prototipo como está hoy. Se ajusta cuando se se
 | 5 | 0:30 | "Yo empecé desde cero con esta app." | Progreso: racha, minutos, logros y las mejoras de Bit |
 | 6 | 1:00 | "También acepta tus propias partituras y canciones." | Partituras → importar un MusicXML preparado y abrir ℹ Explicación. Si el servidor de PDF está desplegado, importar un PDF; si no, decirlo y seguir |
 | 7 | 1:00 | "Y si tienes una canción en MP3, te propone un arreglo para piano." | Herramientas → MP3 a piano con un audio preparado (propio o de dominio público); abrir el arreglo como partitura |
-| 8 | 0:30 | "Es gratis, en español, funciona sin internet y es código abierto." | Ajustes → Sin internet en verde |
+| 8 | 0:30 | "Es gratis, en español, funciona sin internet y será de código abierto." | Ajustes → Sin internet en verde |
 
 ### Antes de la demo
 - [ ] Abrir la app con internet al menos una vez y revisar **Ajustes → Sin internet**: la app y el sonido de piano guardados.
 - [ ] Si se va a usar el respaldo: abrir Docker con `docker/abrir-docker.ps1`, correr `docker compose up -d` y probar con el wifi apagado. Las imágenes ya están construidas en esta laptop (2026-11-02); en otra computadora hay que construirlas antes, con internet. Sin esto, el plan B de "No hay internet" no sirve para leer PDF.
-- [ ] Para la demo de PDF, llevar uno limpio y sin digitación: Audiveris toma el dedo 3 como tresillo (`10-pruebas.md`).
-- [ ] Elegir licencia y publicar el repositorio antes de decir "es código abierto" (`12-preguntas-abiertas.md`). Si todavía no está, decir "será de código abierto" en el paso 8 y en el póster.
+- [ ] Para la demo de PDF, llevar uno limpio y, mientras no se vuelva a medir la corrección del tresillo con Audiveris real, sin digitación: Audiveris toma el dedo 3 como tresillo (`10-pruebas.md`).
+- [ ] Si para el día de la demo ya hay licencia y el repositorio es público (`12-preguntas-abiertas.md`), cambiar "será de código abierto" por "es código abierto" en el paso 8 y en el póster.
 - [ ] Perfil de demo con las Unidades 1 y 2 completas (crearlo antes y guardarlo con Progreso → Respaldo), para que la ruta muestre estrellas y Bit tenga sus mejoras.
 - [ ] Calibrar la latencia en Mi teclado → Latencia con el teclado y la laptop del día.
 - [ ] Teclado sin transposición, volumen medio, ACMP apagado y sonido por el teclado (Ajustes → Sonido).
@@ -53,7 +53,7 @@ Contenido para un póster vertical de 60 × 90 cm con el estilo de la app (fondo
 5. **Lo que ya hace:** 45 lecciones desde cero con Bit, 72 partituras, metrónomo, herramientas (acordes, oído, lectura, componer), importar MusicXML y MIDI, MP3 a piano, uso sin internet.
 6. **Resultados:** la tabla de la prueba de conexión (Tabla 7 del proyecto final) y, cuando existan, las de las pruebas con principiantes: tiempo para terminar la Unidad 1 y precisión.
 7. **Bit:** imagen grande de Bit 3D con sus mejoras por unidad.
-8. **Impacto:** gratis, en español, sin internet, código abierto; con un teclado y una computadora basta.
+8. **Impacto:** gratis, en español, sin internet y será de código abierto; con un teclado y una computadora basta.
 9. **Pie:** código QR a la app publicada (<https://data-app-mocha.vercel.app>, o el dominio final si se elige otro) y créditos (Salamander Grand Piano, OSMD, VexFlow, Tone.js).
 
 Las capturas se toman de la app con el perfil de demo, a 1920×1080.

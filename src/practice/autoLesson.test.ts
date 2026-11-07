@@ -80,31 +80,38 @@ describe('tramos', () => {
 });
 
 describe('pasos', () => {
-  it('con dos manos: cada mano despacio, luego juntas; al final toda la pieza lenta y a tiempo', () => {
+  it('con dos manos: cada mano nota por nota y despacio, luego juntas; al final toda la pieza lenta y a tiempo', () => {
     const steps = buildAutoLesson(fake(8, 2, ['right', 'left'])).steps;
-    expect(steps.map((step) => [step.kind, step.from, step.to, step.hands, step.speed])).toEqual([
-      ['mano', 1, 4, 'right', 60],
-      ['mano', 1, 4, 'left', 60],
-      ['tramo', 1, 4, 'both', 70],
-      ['mano', 5, 8, 'right', 60],
-      ['mano', 5, 8, 'left', 60],
-      ['tramo', 5, 8, 'both', 70],
-      ['completa', 1, 8, 'both', 80],
-      ['completa', 1, 8, 'both', 100],
+    expect(steps.map((step) => [step.kind, step.from, step.to, step.hands, step.mode, step.speed])).toEqual([
+      ['mano', 1, 4, 'right', 'espera', 100],
+      ['mano', 1, 4, 'right', 'tiempo', 60],
+      ['mano', 1, 4, 'left', 'espera', 100],
+      ['mano', 1, 4, 'left', 'tiempo', 60],
+      ['tramo', 1, 4, 'both', 'tiempo', 70],
+      ['mano', 5, 8, 'right', 'espera', 100],
+      ['mano', 5, 8, 'right', 'tiempo', 60],
+      ['mano', 5, 8, 'left', 'espera', 100],
+      ['mano', 5, 8, 'left', 'tiempo', 60],
+      ['tramo', 5, 8, 'both', 'tiempo', 70],
+      ['completa', 1, 8, 'both', 'tiempo', 80],
+      ['completa', 1, 8, 'both', 'tiempo', 100],
     ]);
-    expect(steps[0]).toMatchObject({ label: 'Tramo 1 de 2', title: 'Mano derecha, despacio' });
-    expect(steps[0].detail).toContain('La mano izquierda la toca la app');
+    expect(steps[0]).toMatchObject({ label: 'Tramo 1 de 2', title: 'Mano derecha, nota por nota' });
+    expect(steps[1]).toMatchObject({ title: 'Mano derecha, despacio' });
+    expect(steps[1].detail).toContain('La mano izquierda la toca la app');
   });
 
-  it('con una mano: cada tramo despacio y un poco más rápido', () => {
+  it('con una mano: cada tramo nota por nota, despacio y un poco más rápido', () => {
     const steps = buildAutoLesson(read('oda-alegria-facil.musicxml')).steps;
-    expect(steps.map((step) => [step.kind, step.from, step.to, step.speed])).toEqual([
-      ['tramo', 1, 4, 60],
-      ['tramo', 1, 4, 85],
-      ['tramo', 5, 8, 60],
-      ['tramo', 5, 8, 85],
-      ['completa', 1, 8, 80],
-      ['completa', 1, 8, 100],
+    expect(steps.map((step) => [step.kind, step.from, step.to, step.mode, step.speed])).toEqual([
+      ['tramo', 1, 4, 'espera', 100],
+      ['tramo', 1, 4, 'tiempo', 60],
+      ['tramo', 1, 4, 'tiempo', 85],
+      ['tramo', 5, 8, 'espera', 100],
+      ['tramo', 5, 8, 'tiempo', 60],
+      ['tramo', 5, 8, 'tiempo', 85],
+      ['completa', 1, 8, 'tiempo', 80],
+      ['completa', 1, 8, 'tiempo', 100],
     ]);
     expect(steps.every((step) => step.hands === 'both')).toBe(true);
   });
@@ -117,20 +124,20 @@ describe('pasos', () => {
       [9, 16, 'Tramos 3 y 4 seguidos'],
     ]);
     // Cada unión va justo después de su segundo tramo
-    expect(steps.indexOf(joins[0])).toBe(4);
+    expect(steps.indexOf(joins[0])).toBe(6);
   });
 
   it('un solo tramo no repite la pieza completa lenta', () => {
     const steps = buildAutoLesson(fake(4, 2, ['right', 'left'])).steps;
-    expect(steps.map((step) => step.kind)).toEqual(['mano', 'mano', 'tramo', 'completa']);
-    expect(steps[3].speed).toBe(100);
+    expect(steps.map((step) => step.kind)).toEqual(['mano', 'mano', 'mano', 'mano', 'tramo', 'completa']);
+    expect(steps[5].speed).toBe(100);
   });
 
   it('si en un tramo solo toca una mano, no pide practicar la otra', () => {
     const score = fake(8, 2, ['right', 'left']);
     score.notes = score.notes.filter((note) => note.hand === 'right' || note.measure > 4);
     const first = buildAutoLesson(score).steps.filter((step) => step.from === 1 && step.to === 4);
-    expect(first.map((step) => step.hands)).toEqual(['both', 'both']);
+    expect(first.map((step) => step.hands)).toEqual(['both', 'both', 'both']);
   });
 
   it('las velocidades existen en el selector y cada paso tiene notas que tocar', { timeout: CONTENT_TIMEOUT }, () => {

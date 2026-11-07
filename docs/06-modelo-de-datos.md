@@ -81,7 +81,7 @@ Base `data` (`src/progress/db.ts`), versión 2: la versión 1 creó las primeras
 | intentos | ++id (índices perfilId, [perfilId+partituraId]) | partituraId, leccionId?, fecha, bpm, modo, manos, completa, cancion, precision, estrellas, conteos{ok,tarde,error,omitida,extra}?, compases[]? |
 | logros | [perfilId+logroId] | fecha |
 | sesiones | [perfilId+fecha] | minutos (fecha local AAAA-MM-DD) |
-| biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf, mp3, composicion), musicxml, tempo, fecha, editada? |
+| biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf, mp3, video, composicion), musicxml, tempo, fecha, editada? |
 
 No se guarda el archivo original (PDF, MIDI o MP3): solo el MusicXML. La tabla `grabaciones` que se había planeado no hizo falta: lo que se graba en Componer se guarda en `biblioteca` con origen `composicion` (2026-10-31). El respaldo JSON del perfil incluye la biblioteca.
 
@@ -90,10 +90,11 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 
 | Clave | Contenido |
 |---|---|
-| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output, sound, pattern, trainer, silent, timerMin, pulseCheck, pulseGrid}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`), mini Bit (`miniBit`), tamaño de texto (`textScale`: 100, 115, 130 o 150), partitura en papel (`paperScore`), movimiento (`motion`: `full` o `calm`) y sonidos de interfaz (`uiSounds`). Un campo que falta en lo guardado toma su valor por defecto |
+| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output, sound, pattern, trainer, silent, timerMin, pulseCheck, pulseGrid}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`), mini Bit (`miniBit`), tamaño de texto (`textScale`: 100, 115, 130 o 150), partitura en papel (`paperScore`), vista de la práctica (`practiceView`: `score` o `cascade`), movimiento (`motion`: `full` o `calm`) y sonidos de interfaz (`uiSounds`). Un campo que falta en lo guardado toma su valor por defecto |
 | `data.perfil` | id del perfil activo |
 | `data.midi.entrada` | último teclado MIDI elegido |
 | `data.lectura.mejor.{clave}.{nivel}` | récord de Encuentra la nota en Herramientas → Lectura |
+| `data:leccion-auto:{perfil}:{partitura}` | avance de la lección automática: paso actual y resultados; se descarta solo si la partitura cambia |
 
 `data.practica` (el mejor intento antes de IndexedDB) ya no se usa.
 

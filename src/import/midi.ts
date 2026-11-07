@@ -6,7 +6,8 @@ import { quantize, type ScoreEvent, type ScoreModel } from './model';
 /** Do central: de aquí hacia arriba va la mano derecha. */
 export const HAND_SPLIT = 60;
 
-export type RawNote = { midi: number; startBeats: number; durationBeats: number };
+/** `hand`: si ya se sabe con qué mano va (por ejemplo, por el color de un video); si no, por altura. */
+export type RawNote = { midi: number; startBeats: number; durationBeats: number; hand?: 'right' | 'left' };
 
 /** Notas sueltas → eventos por mano, cuantizados y agrupados en acordes. */
 export function notesToHands(notes: RawNote[], grid = 0.25): { right: ScoreEvent[]; left: ScoreEvent[] } {
@@ -14,7 +15,7 @@ export function notesToHands(notes: RawNote[], grid = 0.25): { right: ScoreEvent
   for (const note of notes) {
     const start = quantize(note.startBeats, grid);
     const duration = Math.max(grid, quantize(note.durationBeats, grid));
-    const hand = note.midi >= HAND_SPLIT ? hands.right : hands.left;
+    const hand = (note.hand ?? (note.midi >= HAND_SPLIT ? 'right' : 'left')) === 'right' ? hands.right : hands.left;
     const current = hand.get(start);
     if (current) {
       if (!current.midis.includes(note.midi)) current.midis.push(note.midi);

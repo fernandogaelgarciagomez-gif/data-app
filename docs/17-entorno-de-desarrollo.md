@@ -16,7 +16,7 @@ Creado el 2026-11-02: <https://github.com/fernandogaelgarciagomez-gif/data-app>.
 ## Herramientas
 Node 24 LTS, pnpm, Git, Docker Desktop, VS Code (ESLint, Prettier, Tailwind IntelliSense), MuseScore 4 (para escribir y revisar MusicXML), Blender 4, Python 3.11, Piper TTS.
 
-Estado en la laptop (revisado el 2026-10-28):
+Estado en la laptop (revisado el 2026-10-28 y el 2026-10-29):
 
 | Herramienta | Estado |
 |---|---|

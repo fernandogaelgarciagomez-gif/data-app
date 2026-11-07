@@ -20,6 +20,10 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from .omr import OmrError, engine_from_env, measure_confidence
+from .tuplets import fix_false_tuplets
+
+# Un compás corregido se marca en la revisión (la app resalta los de menos de 0.7)
+FIXED_CONFIDENCE = 0.6
 
 MAX_MB = 20
 MAX_PAGES = 10
@@ -84,8 +88,10 @@ def worker() -> None:
         task.state, task.started = "procesando", time.time()
         try:
             xml = engine.read(task.folder / "partitura.pdf", task.pages, task.folder)
+            # El dedo 3 leído como tresillo descuadra el compás: se corrige y el compás queda marcado para revisarlo
+            xml, fixed = fix_false_tuplets(xml)
             task.musicxml = xml
-            task.confidence = measure_confidence(xml)
+            task.confidence = [min(value, FIXED_CONFIDENCE) if index in fixed else value for index, value in enumerate(measure_confidence(xml))]
             task.state = "listo"
         except OmrError as error:
             task.state, task.message = "error", str(error)

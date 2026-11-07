@@ -52,9 +52,14 @@ function spanMeasures(measures: Measure[], low: number, high: number): Measure[]
   return first >= 0 ? measures.slice(first, last + 1).filter(inside) : [];
 }
 
-/** Arma una pasada: los compases `from`–`to` (incluidos) y la mano elegida. */
+/**
+ * Arma una pasada: los compases `from`–`to` (incluidos) y la mano elegida.
+ * En una partitura de una sola mano la elección no aplica: un pentagrama solo se lee como mano derecha aunque
+ * esté en clave de Fa, y pedir la izquierda dejaba la pasada sin notas que calificar (y la app tocaba todo).
+ */
 export function planRun(notes: ExpectedNote[], measures: Measure[], options: { from: number; to: number; hands: Hands }): RunPlan {
-  const { from, to, hands } = options;
+  const { from, to } = options;
+  const hands = handsIn(notes).size > 1 ? options.hands : 'both';
   const range = spanMeasures(measures, Math.min(from, to), Math.max(from, to));
   const chosen = range.length > 0 ? range : measures;
   const first = chosen[0];

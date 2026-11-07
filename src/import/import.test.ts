@@ -22,6 +22,35 @@ describe('modelo y MusicXML', () => {
     expect(spell(70, -1)).toEqual({ step: 'B', alter: -1, octave: 4 });
   });
 
+  it('sin armadura, un pasaje con Si♭, Mi♭ y La♭ va con bemoles y un Sol♯ suelto sigue con sostenido', () => {
+    const model: ScoreModel = {
+      ...base,
+      right: [
+        // Compases 1–2: La menor con Sol♯
+        ...[69, 71, 72, 68, 69, 64, 69, 71].map((midi, i) => ({ start: i, duration: 1, midis: [midi] })),
+        // Compases 5–6: La♭ mayor
+        ...[68, 70, 72, 73, 75, 72, 70, 68].map((midi, i) => ({ start: 16 + i, duration: 1, midis: [midi] })),
+      ],
+      left: [],
+    };
+    const xml = toMusicXml(model);
+    const measure = (n: number) => xml.split(`<measure number="${n}">`)[1].split('</measure>')[0];
+    expect(measure(1)).toContain('<step>G</step><alter>1</alter>');
+    expect(measure(5)).toContain('<step>A</step><alter>-1</alter>');
+    expect(measure(5)).toContain('<step>B</step><alter>-1</alter>');
+    expect(measure(6)).toContain('<step>E</step><alter>-1</alter>');
+    // Y al leerla de vuelta suenan las mismas teclas
+    expect(parseScore(xml).notes.map((note) => note.midi)).toEqual(model.right.flatMap((event) => event.midis));
+  });
+
+  it('escribe tresillos con su marca y la app los vuelve a leer en su lugar', () => {
+    const at = [0, 2 / 3, 4 / 3, 2, 2.5, 3];
+    const model: ScoreModel = { ...base, right: at.map((start, i) => ({ start, duration: i < 3 ? 2 / 3 : 0.5, midis: [72 + i] })), left: [] };
+    const xml = toMusicXml(model);
+    expect(xml.match(/<time-modification>/g)?.length).toBe(4); // la del medio se parte en dos corcheas de tresillo ligadas
+    expect(parseScore(xml).notes.map((note) => Math.round(note.startBeats * 12) / 12)).toEqual(at.map((start) => Math.round(start * 12) / 12));
+  });
+
   it('une notas con el mismo inicio y recorta las encimadas', () => {
     expect(
       normalizeEvents([

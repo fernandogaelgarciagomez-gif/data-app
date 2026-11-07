@@ -4,7 +4,7 @@ import { unitLabel } from '../../lessons/content';
 import { useProgressStore } from '../../progress/progress';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 
-const ORIGIN_TEXT = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF', mp3: 'MP3 a piano', composicion: '' } as const;
+const ORIGIN_TEXT = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF', mp3: 'MP3 a piano', video: 'un video', composicion: '' } as const;
 
 export type LoadedScore = {
   /** undefined mientras carga; null si no existe. */

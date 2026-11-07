@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { Accidental, Formatter, GhostNote, Renderer, Stave, StaveConnector, StaveNote, Voice, VoiceMode } from 'vexflow/bravura';
-import { isSharp, splitByClef, vexKey, type Chord } from './liveNotes';
+import { Accidental, Dot, Formatter, GhostNote, Renderer, Stave, StaveConnector, StaveNote, Voice, VoiceMode } from 'vexflow/bravura';
+import { figureFor, isSharp, splitByClef, vexKey, type Chord } from './liveNotes';
 
 const INK = '#ece6ff';
 const LAST = '#ff4fd8';
 const HEIGHT = 250;
 
-function notesFor(chords: Chord[], clef: 'treble' | 'bass', lastId: number | undefined) {
-  return chords.map((chord) => {
+function notesFor(chords: Chord[], clef: 'treble' | 'bass', lastId: number | undefined, rhythm: number[] | undefined) {
+  return chords.map((chord, index) => {
     const midis = splitByClef(chord.midis)[clef];
-    if (midis.length === 0) return new GhostNote({ duration: 'w' });
     // Sin metrónomo no hay ritmo: se dibujan solo cabezas de nota (redondas, sin plica).
-    const note = new StaveNote({ keys: midis.map(vexKey), duration: 'w', clef });
+    const figure = rhythm ? figureFor(rhythm[index] ?? 1) : null;
+    const duration = figure?.duration ?? 'w';
+    const dots = figure?.dots ?? 0;
+    if (midis.length === 0) return new GhostNote({ duration, dots });
+    const note = new StaveNote({ keys: midis.map(vexKey), duration, dots, clef, autoStem: true });
+    if (dots > 0) Dot.buildAndAttach([note], { all: true });
     midis.forEach((midi, i) => {
       if (isSharp(midi)) note.addModifier(new Accidental('#'), i);
     });
@@ -22,8 +26,11 @@ function notesFor(chords: Chord[], clef: 'treble' | 'bass', lastId: number | und
   });
 }
 
-/** Gran pentagrama (Sol arriba, Fa abajo) que muestra las últimas notas tocadas. */
-export function LiveStaff({ chords }: { chords: Chord[] }) {
+/**
+ * Gran pentagrama (Sol arriba, Fa abajo) que muestra las últimas notas tocadas.
+ * `rhythm`: duración de cada acorde en negras (modo libre con metrónomo); sin él, solo cabezas de nota.
+ */
+export function LiveStaff({ chords, rhythm }: { chords: Chord[]; rhythm?: number[] }) {
   const container = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [fontReady, setFontReady] = useState(false);
@@ -64,13 +71,13 @@ export function LiveStaff({ chords }: { chords: Chord[] }) {
 
     if (chords.length === 0) return;
     const lastId = chords[chords.length - 1].id;
-    const trebleVoice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(VoiceMode.SOFT).addTickables(notesFor(chords, 'treble', lastId));
-    const bassVoice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(VoiceMode.SOFT).addTickables(notesFor(chords, 'bass', lastId));
+    const trebleVoice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(VoiceMode.SOFT).addTickables(notesFor(chords, 'treble', lastId, rhythm));
+    const bassVoice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(VoiceMode.SOFT).addTickables(notesFor(chords, 'bass', lastId, rhythm));
     const available = staveWidth - (treble.getNoteStartX() - x) - 24;
     new Formatter().joinVoices([trebleVoice]).joinVoices([bassVoice]).format([trebleVoice, bassVoice], available);
     trebleVoice.draw(ctx, treble);
     bassVoice.draw(ctx, bass);
-  }, [chords, width, fontReady]);
+  }, [chords, rhythm, width, fontReady]);
 
   return <div ref={container} className="w-full" style={{ height: HEIGHT }} aria-hidden="true" />;
 }

@@ -39,6 +39,22 @@ describe('planRun', () => {
   });
 });
 
+describe('planRun en una partitura de una sola mano', () => {
+  // Un solo pentagrama en clave de Fa: la app lo lee como mano derecha, y las lecciones piden "izq"
+  const izquierda = parseScore(read('u03-l02-izquierda-1.musicxml'));
+
+  it('pedir la mano izquierda califica todas las notas y la app no toca ninguna', () => {
+    const plan = planRun(izquierda.notes, izquierda.measures, { from: 1, to: 99, hands: 'left' });
+    expect(plan.expected).toHaveLength(izquierda.notes.length);
+    expect(plan.accompaniment).toHaveLength(0);
+  });
+
+  it('una pasada sin tocar nada ya no aprueba', () => {
+    const plan = planRun(izquierda.notes, izquierda.measures, { from: 1, to: 99, hands: 'left' });
+    expect(gradePerformance(plan.expected, [], { bpm: 60, startMs: 0 }).precision).toBe(0);
+  });
+});
+
 describe('resultados', () => {
   const plan = planRun(oda.notes, oda.measures, { from: 1, to: 8, hands: 'both' });
   const START = 1000;

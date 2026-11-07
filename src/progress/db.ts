@@ -44,7 +44,7 @@ export type ImportedScore = {
   perfilId: number;
   titulo: string;
   autor: string;
-  origen: 'musicxml' | 'midi' | 'pdf' | 'mp3' | 'composicion';
+  origen: 'musicxml' | 'midi' | 'pdf' | 'mp3' | 'video' | 'composicion';
   musicxml: string;
   tempo: number;
   fecha: number;

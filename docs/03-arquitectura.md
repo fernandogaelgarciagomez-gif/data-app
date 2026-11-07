@@ -19,7 +19,7 @@ Casi todo corre en el navegador. Solo leer PDFs (OMR) y separar la voz de un MP3
      └──────────────┬───────────────────────────────────┘
                     │ HTTP (solo PDF y MP3)
             Servidor FastAPI (Docker)
-              ├─ Audiveris / oemer  (PDF → MusicXML)
+              ├─ Audiveris (oemer planeado)  (PDF → MusicXML)
               └─ Demucs             (MP3 → pistas)
 ```
 
@@ -44,7 +44,7 @@ Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `pa
 | Base local | Dexie (IndexedDB) | Progreso, biblioteca | Apache-2.0 |
 | Offline | vite-plugin-pwa 2.0 (Workbox) | Instalable y sin internet | MIT |
 | Markdown | Código propio (`src/ui/Markdown.tsx`) | Títulos, párrafos, negritas y cursivas de lecciones y cápsulas | — |
-| Pruebas | Vitest; Playwright *(planeado)* | Unitarias y de interfaz | MIT / Apache-2.0 |
+| Pruebas | Vitest y Playwright | Unitarias y de interfaz (`10-pruebas.md`) | MIT / Apache-2.0 |
 | Servidor | Python 3.11 en desarrollo (3.10 en la imagen de Docker, con Ubuntu 22.04) + FastAPI | API de OMR y separación | MIT |
 | OMR | Audiveris (Java) | PDF → MusicXML | AGPL-3.0 |
 | OMR respaldo | oemer *(planeado)* | Fotos/escaneos | MIT |
@@ -127,6 +127,7 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /tools         reglas del oído y de la lectura (las pantallas van en
                  screens/tools); los acordes viven en music/chords.ts         ← semana 7
   /compose       componer: de lo grabado a partitura; exportar a MIDI y PDF    ← semana 7
+  /video         video a partitura: cuadros del video, teclado y notas que caen ← semana 8
   /pwa           registro del service worker y estado sin internet            ← semana 8
   /progress      IndexedDB (Dexie), perfiles, intentos, logros, racha, minutos ← semana 5
   version.ts     versión de la app, sale de package.json                      ← semana 8

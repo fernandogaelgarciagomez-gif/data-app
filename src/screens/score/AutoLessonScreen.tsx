@@ -155,7 +155,9 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
               </p>
               <ol className="space-y-2 text-texto-2">
                 <li>
-                  1. {twoHands ? 'Cada tramo lo tocas primero con una mano y luego con la otra, despacio. La otra mano la toca la app.' : 'Cada tramo lo tocas primero despacio y luego un poco más rápido.'}
+                  1. {twoHands
+                    ? 'Cada tramo lo tocas con una mano y luego con la otra: primero nota por nota y después despacio con el metrónomo, mientras la app toca la otra mano.'
+                    : 'Cada tramo lo tocas primero nota por nota, sin prisa, y después con el metrónomo, cada vez más rápido.'}
                 </li>
                 <li>2. {twoHands ? 'Después juntas las dos manos.' : 'Después unes los tramos.'}</li>
                 <li>3. Al final tocas toda la pieza, primero sin prisa y luego a tiempo.</li>
@@ -214,7 +216,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
       <ScorePractice
         key={`auto-${index}`}
         entry={entry}
-        lockedMode="tiempo"
+        lockedMode={step.mode}
         hands={step.hands}
         span={{ from: step.from, to: step.to }}
         speed={step.speed}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHORD_WINDOW_MS, addNote, isSharp, splitByClef, vexKey, type Chord } from './liveNotes';
+import { CHORD_WINDOW_MS, addNote, figureFor, isSharp, rhythmFor, splitByClef, vexKey, type Chord } from './liveNotes';
 import { continuesTie, osmdPitchToMidi } from './osmdNotes';
 
 describe('continuesTie', () => {
@@ -61,5 +61,44 @@ describe('osmdPitchToMidi', () => {
     expect(osmdPitchToMidi(1, 0, 0)).toBe(60); // Do4 en MusicXML = octava 1 en OSMD
     expect(osmdPitchToMidi(1, 7, 0)).toBe(67); // Sol4
     expect(osmdPitchToMidi(0, 5, 1)).toBe(54); // Fa♯3
+  });
+});
+
+describe('ritmo del modo libre (cuantización)', () => {
+  // A 60 BPM una negra dura 1000 ms; el metrónomo empezó en t = 10000
+  const START = 10_000;
+  const at = (times: number[]): Chord[] => times.map((t, i) => ({ id: i, t, midis: [60] }));
+
+  it('mide cada nota hasta la siguiente, en negras', () => {
+    expect(rhythmFor(at([10_000, 11_000, 13_000, 13_500]), START, 60)).toEqual([1, 2, 0.5, 1]);
+  });
+
+  it('redondea a la corchea más cercana lo que se tocó un poco antes o después', () => {
+    // 1.12 negras después del clic → 1; 2.3 → 2.5
+    expect(rhythmFor(at([10_080, 11_200, 12_300, 13_000]), START, 60)).toEqual([1, 1.5, 0.5, 1]);
+  });
+
+  it('dos notas en el mismo punto de la rejilla duran una corchea, y nada pasa de una redonda', () => {
+    expect(rhythmFor(at([10_000, 10_150, 20_000]), START, 60)).toEqual([0.5, 4, 1]);
+  });
+
+  it('el último acorde se dibuja como negra hasta que llegue otro', () => {
+    expect(rhythmFor(at([12_000]), START, 60)).toEqual([1]);
+    expect(rhythmFor([], START, 60)).toEqual([]);
+  });
+
+  it('respeta el tempo', () => {
+    // A 120 BPM, 1000 ms son dos negras
+    expect(rhythmFor(at([10_000, 11_000, 11_250]), START, 120)).toEqual([2, 0.5, 1]);
+  });
+
+  it('elige la figura más larga que no se pasa', () => {
+    expect(figureFor(4)).toEqual({ beats: 4, duration: 'w', dots: 0 });
+    expect(figureFor(3)).toMatchObject({ duration: 'h', dots: 1 });
+    expect(figureFor(2.5)).toMatchObject({ duration: 'h', dots: 0 });
+    expect(figureFor(1.5)).toMatchObject({ duration: 'q', dots: 1 });
+    expect(figureFor(1)).toMatchObject({ duration: 'q', dots: 0 });
+    expect(figureFor(0.5)).toMatchObject({ duration: '8' });
+    expect(figureFor(0.25)).toMatchObject({ duration: '8' });
   });
 });

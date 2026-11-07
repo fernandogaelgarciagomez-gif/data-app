@@ -3,12 +3,14 @@ import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { toMusicXml } from '../../import/model';
 import { saveImported } from '../../import/library';
+import { finalTitle, suggestedTitle } from '../../import/title';
 import { arrange, type ArrangeLevel, type HeardNote, type SongKind } from '../../mp3/arrange';
 import { AUDIO_ACCEPT, MAX_AUDIO_MB, MAX_AUDIO_MINUTES, transcribe, type TranscribeStage } from '../../mp3/transcribe';
 import { rootName } from '../../music/chords';
 import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
+import { TitleField } from '../../ui/TitleField';
 import { Toggle } from '../../ui/Toggle';
 
 const STAGE_TEXT: Record<TranscribeStage, string> = {
@@ -24,7 +26,6 @@ const LEVEL_TEXT: Record<ArrangeLevel, string> = {
   completo: 'Melodía con la derecha y bajo Alberti (acorde en corcheas) con la izquierda.',
 };
 
-const baseName = (name: string) => name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() || 'Mi canción';
 
 export function Mp3Tool() {
   const navigate = useNavigate();
@@ -39,6 +40,7 @@ export function Mp3Tool() {
   const [progress, setProgress] = useState<{ stage: TranscribeStage; fraction: number } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [title, setTitle] = useState('');
 
   const busy = progress !== null && progress.stage !== 'listo';
 
@@ -59,7 +61,9 @@ export function Mp3Tool() {
     setBpm(null);
     try {
       const output = await transcribe(file, (stage, fraction) => setProgress({ stage, fraction }));
-      setHeard({ ...output, name: baseName(file.name) });
+      const name = suggestedTitle(file.name, 'Mi canción');
+      setHeard({ ...output, name });
+      setTitle(name === 'Mi canción' ? '' : name);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'No se pudo escuchar el audio.');
       setProgress(null);
@@ -67,10 +71,11 @@ export function Mp3Tool() {
   };
 
   const save = async () => {
-    if (!result?.value) return;
+    if (!result?.value || !heard) return;
     setSaving(true);
     try {
-      const id = await saveImported(toMusicXml(result.value.model), 'mp3', result.value.model.title);
+      const name = finalTitle(title, heard.name);
+      const id = await saveImported(toMusicXml({ ...result.value.model, title: name }), 'mp3', name);
       navigate(`/partituras/mias/${id}`);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'No se pudo guardar la partitura.');
@@ -208,7 +213,8 @@ export function Mp3Tool() {
           {arrangement.chords.length > 0 && (
             <p className="mt-3 break-words font-datos text-sm text-acento">Acordes: {arrangement.chords.slice(0, 24).join(' · ')}{arrangement.chords.length > 24 ? ' …' : ''}</p>
           )}
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap items-end gap-3">
+            <TitleField value={title} placeholder={heard.name} onChange={setTitle} />
             <Button onClick={save} disabled={saving}>
               {saving ? 'Guardando…' : 'Guardar en Tus partituras y practicar →'}
             </Button>

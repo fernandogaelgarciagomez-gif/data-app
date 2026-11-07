@@ -112,7 +112,8 @@ export function ReadingTool() {
         </div>
 
         <div className="grid items-center gap-6 md:grid-cols-[minmax(0,1fr)_220px]">
-          <div>
+          {/* data-nota: la nota del pentagrama, para las pruebas de interfaz (el dibujo no se puede leer) */}
+          <div data-nota={phase === 'playing' ? target : undefined}>
             {phase === 'ready' ? (
               <p className="text-texto-2">
                 Tienes {READING_SECONDS} segundos. Toca en tu teclado la nota del pentagrama, en su octava exacta. Cada acierto trae otra nota.

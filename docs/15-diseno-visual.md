@@ -21,7 +21,7 @@
 | `--secundario` | #FF4FD8 | Acento secundario (magenta): degradados, Do central, detalles |
 | `--acento` | #42E8FF | Toque cian: visor y antena de Bit, órbitas |
 | `--ok` | #3DFFA2 | A tiempo ✓ |
-| `--tarde` | #FFC23D | Fuera de tiempo ◷ |
+| `--tarde` | #FFC23D | Fuera de tiempo ◷ (en la cascada, ~) |
 | `--error` | #FF4D6D | Error ✗ |
 | `--omitida` | #8579A3 | Omitida ○ |
 Contraste (medido el 2026-11-02): texto principal sobre fondo, 17.4:1; sobre `--superficie`, `--ok` 14.7:1, `--tarde` 11.9:1 y `--error` 6.0:1 y `--omitida` 4.8:1. Todos quedan en 4.5:1 o más, también sobre `--superficie-2` y `--fondo`.

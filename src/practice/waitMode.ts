@@ -1,6 +1,7 @@
 // Modo espera (docs/modulos/03-practica.md): la partitura solo avanza cuando tocas la nota correcta.
 // No hay tiempo que cumplir; se cuentan los errores y el tiempo total.
 import { starsFor } from './grader';
+import type { Hands, RunPlan } from './session';
 
 export type WaitState = {
   /** Posiciones de la partitura resueltas (una posición puede ser un acorde). */
@@ -60,4 +61,32 @@ export function waitResult(state: WaitState): WaitResult {
   const precision = attempts === 0 ? 0 : state.correct / attempts;
   const totalMs = state.startedAt !== null && state.finishedAt !== null ? state.finishedAt - state.startedAt : 0;
   return { correct: state.correct, errors: state.errors, totalMs, precision, stars: starsFor(precision), passed: precision >= 0.8 };
+}
+
+const EPSILON = 1e-6;
+
+export type WaitTarget = {
+  /** Notas que hay que tocar en la posición del cursor. */
+  expected: number[];
+  /** El cursor está antes del tramo elegido: hay que llevarlo al inicio del tramo. */
+  beforeSpan: boolean;
+  /** El cursor ya pasó el tramo elegido: la práctica terminó. */
+  pastSpan: boolean;
+};
+
+/**
+ * Qué pide el modo espera en una posición del cursor, con el tramo y la mano elegidos.
+ * Con las dos manos se usa lo que hay bajo el cursor de la partitura; con una mano, solo las notas de esa mano
+ * que empiezan en esa posición (las notas que siguen por una ligadura ya vienen unidas en la línea de tiempo).
+ * Una posición sin notas de la mano elegida queda vacía y se salta sola, como un silencio.
+ */
+export function waitTarget(cursorExpected: number[], beat: number, hands: Hands, plan: RunPlan | null): WaitTarget {
+  if (!plan) return { expected: cursorExpected, beforeSpan: false, pastSpan: false };
+  const end = plan.offsetBeats + plan.lengthBeats;
+  const beforeSpan = beat < plan.offsetBeats - EPSILON;
+  const pastSpan = plan.lengthBeats > 0 && beat > end - EPSILON;
+  if (beforeSpan || pastSpan) return { expected: [], beforeSpan, pastSpan };
+  if (hands === 'both') return { expected: cursorExpected, beforeSpan, pastSpan };
+  const here = plan.expected.filter((note) => Math.abs(note.startBeats + plan.offsetBeats - beat) < EPSILON).map((note) => note.midi);
+  return { expected: [...new Set(here)].sort((a, b) => a - b), beforeSpan, pastSpan };
 }

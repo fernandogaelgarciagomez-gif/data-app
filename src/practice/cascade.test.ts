@@ -34,7 +34,7 @@ describe('cascadeBlocks', () => {
       const ids = cascadeBlocks(notes, layoutKeys(21, 108)).blocks.map((block) => block.id);
       expect(new Set(ids).size, file).toBe(ids.length);
     }
-  });
+  }, 20_000); // recorre las 72 partituras: con todas las pruebas a la vez pasa de 5 s
 });
 
 describe('labelFontSize', () => {

@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { midiBus } from '../../midi/bus';
 import { noteName } from '../../music/notes';
 import { liveVerdicts } from '../../practice/cascade';
 import { windowsFor } from '../../practice/grader';
 import { clicksPerBar, meterFrom } from '../../practice/metronome';
-import { handsIn, SPEEDS, type Hands } from '../../practice/session';
-import { createWaitState, finishWait, waitNoteOn, waitResult, type WaitState } from '../../practice/waitMode';
+import { handsIn, planRun, SPEEDS, type Hands } from '../../practice/session';
+import { createWaitState, finishWait, waitNoteOn, waitResult, waitTarget, type WaitState } from '../../practice/waitMode';
 import { recordAttempt } from '../../progress/progress';
 import { scoreSource, scoreUrl, type ScoreEntry } from '../../score/library';
 import { ScoreViewer, type CursorState, type ScoreViewerHandle } from '../../score/ScoreViewer';
@@ -159,6 +159,9 @@ export function ScorePractice({
   const keyboard = useRef<HTMLDivElement>(null);
   const cascade = view === 'cascade';
 
+  // En una partitura de una sola mano, la mano elegida no aplica (ver planRun)
+  const activeHands: Hands = score && handsIn(score.notes).size > 1 ? hands : 'both';
+
   const flashWrong = (midi: number) => {
     setWrongKey(midi);
     window.setTimeout(() => setWrongKey((key) => (key === midi ? null : key)), WRONG_FLASH_MS);
@@ -173,7 +176,7 @@ export function ScorePractice({
       score,
       tempo,
       speed,
-      hands,
+      hands: activeHands,
       from,
       to,
       repeat,
@@ -186,9 +189,14 @@ export function ScorePractice({
     viewer,
   );
 
+  // Modo espera con tramo y mano: qué pide la posición del cursor y dónde empieza y termina el tramo
+  const waitPlan = useMemo(() => (score ? planRun(score.notes, score.measures, { from, to, hands }) : null), [score, from, to, hands]);
+  const target = waitTarget(cursor.expected, cursor.beat, activeHands, waitPlan);
+  const fullSpan = !waitPlan || !score || waitPlan.measures.length === score.measures.length;
+
   // Valores actuales para los listeners del bus
-  const latest = useRef({ cursor, mode, wait, timed });
-  latest.current = { cursor, mode, wait, timed };
+  const latest = useRef({ cursor, mode, wait, timed, target });
+  latest.current = { cursor, mode, wait, timed, target };
 
   // La línea de tiempo (notas, compases, compás) para el modo tiempo
   useEffect(() => {
@@ -230,12 +238,18 @@ export function ScorePractice({
     setPendingStart(true);
   };
 
-  // En modo espera los silencios se saltan solos, y al llegar al final se detiene el cronómetro.
+  // En modo espera los silencios (y las posiciones de la otra mano) se saltan solos, el cursor empieza en el tramo
+  // elegido y al llegar al final del tramo se detiene el cronómetro.
   useEffect(() => {
     if (mode !== 'espera') return;
-    if (cursor.atEnd) setWait((current) => (current.startedAt !== null ? finishWait(current, performance.now()) : current));
-    else if (cursor.expected.length === 0) viewer.current?.next();
-  }, [cursor, mode]);
+    const { target: here, wait: state } = latest.current;
+    if (here.beforeSpan) {
+      if (state.startedAt === null && waitPlan) viewer.current?.seek(waitPlan.offsetBeats);
+      return;
+    }
+    if (cursor.atEnd || here.pastSpan) setWait((current) => (current.startedAt !== null ? finishWait(current, performance.now()) : current));
+    else if (here.expected.length === 0) viewer.current?.next();
+  }, [cursor, mode, waitPlan]);
 
   // Al terminar en modo espera se guarda el intento y se avisa a la lección.
   const waitScore = mode === 'espera' && wait.finishedAt !== null ? waitResult(wait) : null;
@@ -247,8 +261,8 @@ export function ScorePractice({
       leccionId,
       bpm: tempo,
       modo: 'espera',
-      manos: 'both',
-      completa: true,
+      manos: activeHands,
+      completa: fullSpan && activeHands === 'both',
       cancion: isSong,
       precision: waitScore.precision,
       estrellas: waitScore.stars,
@@ -259,10 +273,10 @@ export function ScorePractice({
   useEffect(
     () =>
       midiBus.on('noteOn', (event) => {
-        const { cursor: current, mode: currentMode, wait: state } = latest.current;
-        if (currentMode !== 'espera' || current.atEnd) return;
+        const { cursor: current, mode: currentMode, wait: state, target: here } = latest.current;
+        if (currentMode !== 'espera' || current.atEnd || here.beforeSpan || here.pastSpan) return;
         const held = Object.keys(useKeysStore.getState().active).map(Number);
-        const step = waitNoteOn(state, current.expected, held, event.midi, event.t);
+        const step = waitNoteOn(state, here.expected, held, event.midi, event.t);
         latest.current.wait = step.state;
         setWait(step.state);
         if (step.wrong) flashWrong(event.midi);
@@ -305,7 +319,7 @@ export function ScorePractice({
   const measureOptions = [...new Set((score?.measures ?? []).map((measure) => measure.number))].map((number) => ({ value: number, text: String(number) }));
   const bothHands = score ? handsIn(score.notes).size > 1 : false;
 
-  const highlighted = cursor.atEnd ? [] : timedMode && timed.running ? timed.expectedAt(cursor.beat) : cursor.expected;
+  const highlighted = cursor.atEnd ? [] : timedMode && timed.running ? timed.expectedAt(cursor.beat) : timedMode ? cursor.expected : target.expected;
   const expectedNames = highlighted.map((midi) => noteName(midi, naming)).join(' + ');
 
   let hint: ReactNode = null;
@@ -409,7 +423,8 @@ export function ScorePractice({
               <div>
                 <p className="etiqueta mb-1.5">Modo</p>
                 <p className="font-datos text-sm text-acento">
-                  {lockedMode === 'espera' ? 'Espera' : 'Tiempo'} · {Math.round((tempo * speed) / 100)} BPM
+                  {/* En espera no hay tempo que seguir: la partitura espera cada nota */}
+                  {lockedMode === 'espera' ? 'Espera' : `Tiempo · ${Math.round((tempo * speed) / 100)} BPM`}
                   {span && ` · compases ${span.from === span.to ? span.from : `${span.from}–${span.to}`}`}
                 </p>
               </div>
@@ -504,6 +519,41 @@ export function ScorePractice({
             </p>
           </div>
 
+          {/* En espera también se elige la mano y el tramo; al cambiarlos se empieza de nuevo */}
+          {mode === 'espera' && !lessonMode && score && (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-linea/60 pt-3">
+              {bothHands && (
+                <Picker
+                  label="Manos"
+                  value={hands}
+                  options={(['both', 'right', 'left'] as Hands[]).map((value) => ({ value, text: HANDS_TEXT[value] }))}
+                  onChange={(value) => {
+                    setHands(value);
+                    restart();
+                  }}
+                />
+              )}
+              <Picker
+                label="Desde"
+                value={from}
+                options={measureOptions}
+                onChange={(value) => {
+                  setFrom(value);
+                  restart();
+                }}
+              />
+              <Picker
+                label="Hasta"
+                value={to}
+                options={measureOptions}
+                onChange={(value) => {
+                  setTo(value);
+                  restart();
+                }}
+              />
+            </div>
+          )}
+
           {timedMode && (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-linea/60 pt-3">
               {!lessonMode && (
@@ -544,7 +594,7 @@ export function ScorePractice({
           </div>
 
           {cascade && score && (
-            <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={timedMode ? hands : 'both'} verdicts={verdicts} />
+            <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={mode === 'ver' ? 'both' : activeHands} verdicts={verdicts} />
           )}
 
           {(results ?? overlay) && (

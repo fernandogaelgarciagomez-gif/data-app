@@ -13,7 +13,7 @@ Regla: la teoría y la música antigua son libres; los textos, ejercicios y edic
 | Música de Beyer Op. 101 | Sí (Beyer † 1863) | Transcribir desde edición antigua de dominio público (IMSLP) |
 | Revisión Pozzoli / Ricordi (el PDF que tenemos) | No | No escanear ni copiar digitaciones, notas o textos |
 | Bach, Mozart, Beethoven, Petzold… | Sí | Transcripciones propias o de IMSLP con licencia libre |
-| Canciones comerciales modernas | No | Solo vía MP3 → piano, uso personal, nunca incluidas |
+| Canciones comerciales modernas | No | Solo vía MP3 → piano o video a partitura, uso personal, nunca incluidas |
 | PDFs del usuario | Uso personal | Solo en su laptop |
 | Muestras Salamander | Sí, con atribución | En el pie de página (no sale en una lección ni en una partitura abierta, que ocupan toda la ventana); también irá en la pantalla "Acerca de" cuando exista |
 | Modelo de Basic Pitch (Spotify) | Sí, Apache-2.0 | Copia en `public/modelos/basic-pitch/` con su nota de origen |
@@ -24,7 +24,7 @@ Regla: la teoría y la música antigua son libres; los textos, ejercicios y edic
 - [ ] (Opcional) Escribir a la editorial de Michael Aaron.
 - [ ] Descargar edición antigua de Beyer Op. 101 de IMSLP y verificar licencia.
 - [ ] Pantalla de créditos y archivo `TERCEROS.md`.
-- [x] Aviso de uso personal en Importar (tarjeta Tus partituras) y en MP3 a piano (2026-10-31).
+- [x] Aviso de uso personal en Importar (tarjeta Tus partituras) y en MP3 a piano (2026-10-31), y en Video a partitura (2026-11-05). El video se lee en la computadora del alumno y no se sube a ningún lado.
 
 ## Nota sobre AGPL
 Audiveris es AGPL-3.0. El servidor lo usa sin modificarlo, como un programa aparte que se llama por línea de comandos, así que basta con indicar qué versión se usa y dónde está su código (el repositorio de Audiveris); el código de Data no tiene que abrirse por eso. Si algún día se modifica Audiveris y se ofrece por internet, hay que publicar esas modificaciones. La licencia de Data sigue pendiente (`12-preguntas-abiertas.md`).

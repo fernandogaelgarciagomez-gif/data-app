@@ -1,5 +1,9 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { createWaitState, finishWait, waitNoteOn, waitResult } from './waitMode';
+import { parseScore } from '../score/timeline';
+import { planRun } from './session';
+import { createWaitState, finishWait, waitNoteOn, waitResult, waitTarget } from './waitMode';
 
 describe('modo espera', () => {
   it('avanza con la nota correcta y empieza a contar el tiempo con la primera nota', () => {
@@ -42,5 +46,44 @@ describe('modo espera', () => {
   it('ignora notas después de terminar', () => {
     const state = finishWait(createWaitState(), 0);
     expect(waitNoteOn(state, [60], [61], 61, 10).state.errors).toBe(0);
+  });
+});
+
+describe('modo espera con tramo y mano (waitTarget)', () => {
+  const score = parseScore(readFileSync(join(__dirname, '../../public/contenido/partituras/u04-l04-dos-manos.musicxml'), 'utf8'));
+  const plan = (from: number, to: number, hands: 'both' | 'right' | 'left') => planRun(score.notes, score.measures, { from, to, hands });
+  const at = (beat: number, hand?: 'right' | 'left') =>
+    score.notes.filter((note) => Math.abs(note.startBeats - beat) < 1e-6 && (!hand || note.hand === hand)).map((note) => note.midi).sort((a, b) => a - b);
+
+  it('sin tramo ni mano, pide lo que hay bajo el cursor', () => {
+    expect(waitTarget([60, 64], 0, 'both', null)).toEqual({ expected: [60, 64], beforeSpan: false, pastSpan: false });
+    expect(waitTarget([60, 64], 0, 'both', plan(1, 4, 'both')).expected).toEqual([60, 64]);
+  });
+
+  it('con una mano, solo pide las notas de esa mano en esa posición', () => {
+    const beat = score.notes.find((note) => note.hand === 'left')!.startBeats;
+    const both = at(beat);
+    expect(waitTarget(both, beat, 'left', plan(1, 4, 'left')).expected).toEqual(at(beat, 'left'));
+    expect(waitTarget(both, beat, 'right', plan(1, 4, 'right')).expected).toEqual(at(beat, 'right'));
+  });
+
+  it('una posición sin notas de la mano elegida queda vacía (se salta sola)', () => {
+    // La derecha toca en 0 y 1; la izquierda solo en 0
+    const notes = [
+      { id: 'a', midi: 64, startBeats: 0, durationBeats: 1, hand: 'right' as const, measure: 1 },
+      { id: 'b', midi: 48, startBeats: 0, durationBeats: 2, hand: 'left' as const, measure: 1 },
+      { id: 'c', midi: 65, startBeats: 1, durationBeats: 1, hand: 'right' as const, measure: 1 },
+    ];
+    const left = planRun(notes, [{ number: 1, startBeats: 0, beats: 4 }], { from: 1, to: 1, hands: 'left' });
+    expect(waitTarget([48, 64], 0, 'left', left).expected).toEqual([48]);
+    expect(waitTarget([65], 1, 'left', left).expected).toEqual([]);
+  });
+
+  it('antes del tramo pide llevar el cursor al inicio, y después del tramo termina', () => {
+    const span = plan(2, 3, 'both');
+    expect(span.offsetBeats).toBeGreaterThan(0);
+    expect(waitTarget([60], 0, 'both', span)).toEqual({ expected: [], beforeSpan: true, pastSpan: false });
+    expect(waitTarget([60], span.offsetBeats, 'both', span)).toMatchObject({ expected: [60], beforeSpan: false, pastSpan: false });
+    expect(waitTarget([60], span.offsetBeats + span.lengthBeats, 'both', span)).toEqual({ expected: [], beforeSpan: false, pastSpan: true });
   });
 });

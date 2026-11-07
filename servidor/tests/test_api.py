@@ -68,3 +68,16 @@ def test_audiveris_recibe_el_pdf_separado_de_las_paginas(monkeypatch, tmp_path):
     pdf = tmp_path / "partitura.pdf"
     assert AudiverisEngine("audiveris").read(pdf, [1, 3], tmp_path) == FAKE_SCORE
     assert calls[0][-4:] == ["-sheets", "1 3", "--", str(pdf)]
+
+
+def test_el_resultado_trae_corregido_el_tresillo_falso_y_su_compas_marcado(monkeypatch):
+    from app import main
+    from tests.test_tuplets import note, score
+
+    xml = score(note("G", 24), note("C", 6) + note("D", 4, tuplet="start+stop") + note("E", 6) + note("F", 6))
+    monkeypatch.setattr(main.engine, "read", lambda pdf, pages, folder: xml)
+    task_id = client.post("/omr", files={"archivo": ("partitura.pdf", PDF, "application/pdf")}).json()["tareaId"]
+    assert wait_ready(task_id)["estado"] == "listo"
+    result = client.get(f"/resultado/{task_id}").json()
+    assert "time-modification" not in result["musicxml"]
+    assert result["confianza"] == [1.0, main.FIXED_CONFIDENCE]

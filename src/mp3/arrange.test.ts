@@ -112,4 +112,95 @@ describe('MP3 a piano', () => {
     expect(result.model.right.length).toBeGreaterThan(20);
     expect(result.model.left.some((event) => event.midis.some((midi) => midi < 60))).toBe(true);
   });
+
+  it('piano solo: una nota que se suelta un poco antes de la siguiente queda con su valor completo', () => {
+    // Redondas del bajo y negras arriba, todas un 4 % más cortas (como en un video): 3.84 tiempos no es 3¾
+    const beat = 0.5;
+    const notes: HeardNote[] = [
+      ...[48, 43].map((midi, i) => ({ start: i * 4 * beat, duration: 4 * beat * 0.96, midi, amplitude: 1 })),
+      ...[64, 65, 67, 64, 62, 60, 62, 64].map((midi, i) => ({ start: i * beat, duration: beat * 0.96, midi, amplitude: 1 })),
+    ];
+    const result = arrange(notes, { title: 'Valores', kind: 'piano', level: 'completo', simplify: false, bpm: 120, exact: true });
+    expect(result.model.left.map((event) => event.duration)).toEqual([4, 4]);
+    expect(result.model.right.map((event) => event.duration)).toEqual([1, 1, 1, 1, 1, 1, 1, 1]);
+  });
+
+  it('piano solo: un silencio de verdad no se rellena', () => {
+    const notes: HeardNote[] = [
+      { start: 0, duration: 0.5, midi: 64, amplitude: 1 },
+      { start: 1, duration: 0.5, midi: 65, amplitude: 1 },
+    ];
+    const result = arrange(notes, { title: 'Silencio', kind: 'piano', level: 'completo', simplify: false, bpm: 120, exact: true });
+    expect(result.model.right.map((event) => [event.start, event.duration])).toEqual([
+      [0, 1],
+      [2, 1],
+    ]);
+  });
+
+  it('notas exactas (de un video): dos iguales seguidas con un hueco muy chico siguen siendo dos', () => {
+    const notes: HeardNote[] = [
+      { start: 0, duration: 0.22, midi: 69, amplitude: 1 },
+      { start: 0.24, duration: 0.22, midi: 69, amplitude: 1 },
+      { start: 0.5, duration: 0.45, midi: 72, amplitude: 1 },
+    ];
+    const exact = arrange(notes, { title: 'Repetidas', kind: 'piano', level: 'completo', simplify: false, bpm: 120, exact: true });
+    expect(exact.model.right.flatMap((event) => event.midis)).toEqual([69, 69, 72]);
+    // Escuchadas en un audio sí se unen: Basic Pitch suele partir una nota larga en dos
+    const heard = arrange(notes.map((note, i) => (i === 1 ? { ...note, start: 0.225 } : note)), { title: 'Audio', kind: 'piano', level: 'completo', simplify: false, bpm: 120 });
+    expect(heard.model.right.flatMap((event) => event.midis)).toEqual([69, 72]);
+  });
+
+  it('notas exactas: el tempo con decimales deja cada nota en su lugar aunque la pieza dure minutos', () => {
+    // 132 BPM durante 100 s: con 133, la rejilla se correría medio tiempo y saldrían negras con puntillo
+    const beat = 60 / 132;
+    const notes: HeardNote[] = [];
+    for (let bar = 0; bar < 54; bar++) {
+      notes.push({ start: 1 + bar * 4 * beat, duration: 4 * beat * 0.95, midi: 48 + (bar % 5), amplitude: 1, hand: 'left' });
+      [0, 1, 1.5, 2, 3].forEach((at, i) => notes.push({ start: 1 + (bar * 4 + at) * beat, duration: (i === 1 || i === 2 ? 0.5 : 1) * beat * 0.95, midi: 72 + i, amplitude: 1, hand: 'right' }));
+    }
+    const result = arrange(notes, { title: 'Largo', kind: 'piano', level: 'completo', simplify: false, bpm: 133, exact: true });
+    expect(result.bpm).toBe(132);
+    expect(result.model.right.every((event) => (event.start * 2) % 1 === 0)).toBe(true);
+    expect(result.model.left.every((event) => event.start % 4 === 0 && event.duration === 4)).toBe(true);
+  });
+
+  it('notas exactas: el compás empieza donde caen las notas largas del bajo, con la melodía de antes como anacrusa', () => {
+    const beat = 0.5;
+    const notes: HeardNote[] = [{ start: 0.5, duration: 0.45, midi: 67, amplitude: 1 }];
+    for (let bar = 0; bar < 4; bar++) {
+      notes.push({ start: 1 + bar * 4 * beat, duration: 4 * beat * 0.95, midi: 43, amplitude: 1 });
+      for (let i = 0; i < 4; i++) notes.push({ start: 1 + (bar * 4 + i) * beat, duration: beat * 0.95, midi: 72 + i, amplitude: 1 });
+    }
+    const result = arrange(notes, { title: 'Anacrusa', kind: 'piano', level: 'completo', simplify: false, bpm: 120, exact: true });
+    expect(result.model.left.map((event) => event.start % 4)).toEqual([0, 0, 0, 0]);
+    expect(result.model.right[0].start % 4).toBe(3);
+  });
+
+  it('notas exactas: los tresillos se escriben como tresillos, y lo de alrededor sigue en corcheas', () => {
+    const beat = 0.5;
+    // Compás 1: negras; compás 2: tresillo de negras en los tiempos 1–2 y corcheas en 3–4 (con un temblor de 15 ms)
+    const at = [0, 1, 2, 3, 4, 4 + 2 / 3, 4 + 4 / 3, 6, 6.5, 7, 7.5];
+    const notes: HeardNote[] = at.map((b, i) => ({ start: 1 + b * beat + (i % 2 ? 0.015 : -0.01), duration: 0.2, midi: 72 + (i % 5), amplitude: 1, hand: 'right' }));
+    notes.push(...[0, 4].map((b) => ({ start: 1 + b * beat, duration: 4 * beat * 0.95, midi: 48, amplitude: 1, hand: 'left' as const })));
+    const result = arrange(notes, { title: 'Tresillos', kind: 'piano', level: 'completo', simplify: false, bpm: 120, exact: true });
+    const starts = result.model.right.map((event) => Math.round(event.start * 12) / 12);
+    at.forEach((b, i) => expect(starts[i], `nota ${i + 1}`).toBeCloseTo(b, 6));
+    // Y se escribe con su marca de tresillo, y al leerla de vuelta cada nota está en su lugar
+    const xml = toMusicXml(result.model);
+    expect(xml).toContain('<time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification>');
+    expect(xml).toContain('<tuplet type="start" bracket="yes"/>');
+    const back = parseScore(xml).notes.filter((note) => note.hand === 'right').map((note) => note.startBeats);
+    at.forEach((b, i) => expect(back[i], `nota ${i + 1} al leerla`).toBeCloseTo(b, 6));
+  });
+
+  it('piano solo: la mano que trae cada nota manda sobre la altura', () => {
+    const notes: HeardNote[] = [
+      { start: 0, duration: 1, midi: 62, amplitude: 1, hand: 'left' },
+      { start: 0, duration: 0.5, midi: 57, amplitude: 1, hand: 'right' },
+      { start: 0.5, duration: 0.5, midi: 72, amplitude: 1 },
+    ];
+    const result = arrange(notes, { title: 'Manos', kind: 'piano', level: 'completo', simplify: false, bpm: 120, exact: true });
+    expect(result.model.left.flatMap((event) => event.midis)).toEqual([62]);
+    expect(result.model.right.flatMap((event) => event.midis)).toEqual([57, 72]);
+  });
 });

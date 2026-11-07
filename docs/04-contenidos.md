@@ -164,6 +164,8 @@ Las progresiones de acordes no tienen dueño; se enseñan con ejemplos propios. 
 Cada una se transcribe y arregla de forma propia. Verificar autoría de cada una antes de incluirla (algunas versiones populares tienen arreglos protegidos). Se evita "Cielito lindo" hasta confirmar su situación.
 
 ## Piezas elegidas (todas de dominio público)
+En los borradores ya van la Oda a la alegría, Martinillo, Para Elisa (inicio), el Minueto en Sol y la progresión del Canon. Las demás siguen elegidas pero todavía no están: mientras se verifican sus melodías van piezas propias (ver cada unidad y `12-preguntas-abiertas.md`).
+
 | Unidad | Pieza | Compositor | Por qué |
 |---|---|---|---|
 | 2 | Oda a la alegría (fragmento) | Beethoven | 5 notas, mano derecha |

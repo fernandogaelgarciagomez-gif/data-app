@@ -8,9 +8,11 @@ Bienvenida ─► Cuenta ─► Elegir perfil ─► Conexión ─► Inicio
                             ├─ Ruta de lecciones ─► Lección ─► Práctica ─► Resultados
                             ├─ Biblioteca ─► Práctica
                             │      └─ Importar ─► Revisión/Corrección ─► Biblioteca
-                            ├─ Herramientas (metrónomo, acordes, oído, lectura, libre/composición)
+                            ├─ Tocar libre
+                            ├─ Metrónomo
+                            ├─ Herramientas (acordes, oído, lectura, composición, MP3 a piano, video a partitura)
                             ├─ Progreso
-                            └─ Configuración / Acerca de
+                            └─ Ajustes / Acerca de
 ```
 
 ## Pantallas
@@ -31,10 +33,10 @@ Bienvenida ─► Cuenta ─► Elegir perfil ─► Conexión ─► Inicio
 | Revisión | PDF vs. resultado, editor |
 | Herramientas | Tarjetas por herramienta |
 | Progreso | Gráficas, logros |
-| Configuración | Teclado, sonido, latencia, nomenclatura, tema, ayudas, exportar progreso |
+| Ajustes | Teclado, sonido, latencia, nomenclatura, tema, ayudas, exportar progreso |
 | Acerca de | Créditos, licencias, libros guía |
 
-## Lo que ya existe en el prototipo (1 de noviembre de 2026)
+## Lo que ya existe en el prototipo (5 de noviembre de 2026)
 Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña por sección, más el avatar del perfil activo y el indicador de conexión del teclado. Desde el 2026-10-31 son 9 pestañas (se sumó Metrónomo), con menos relleno y espaciado de letras para que quepan a 1366 px. Si no caben (ventana angosta o texto grande), se desvanecen en la orilla donde hay más y la pestaña activa se desplaza a la vista. La versión de la app (v0.8) se ve en Inicio y en el pie.
 
 | Pestaña | Ruta | Contenido |
@@ -46,7 +48,7 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 | Partituras | `/partituras`, `/partituras/:id`, `/partituras/:id/leccion`, `/partituras/mias/:id`, `/partituras/mias/:id/leccion`, `/partituras/mias/:id/editar` y `/partituras/importar-pdf` | Tarjeta "Tus partituras" para importar (arrastrar o elegir) con la lista de lo importado; biblioteca por unidad y visor con cursor. Botones 🎓 Lección automática (pasos por tramo, mano y velocidad, ver `modulos/03-practica.md`) y ℹ Explicación en cada partitura, y ✎ Corregir y ⇩ Exportar (MusicXML, MIDI y PDF) en las importadas (editor con la lista de notas por compás y mano). En Tus partituras también aparecen Mis composiciones. Leer un PDF: páginas, progreso y revisión junto al PDF. Modos espera, tiempo y "solo ver". En modo tiempo, segunda fila de herramientas: velocidad, manos, desde/hasta, repetir, subir sola, metrónomo. Resultados con estrellas y, en modo tiempo, mapa de compases y sugerencia. La partitura abierta cabe completa en la pantalla, sin scroll de página (ver abajo). Mini Bit al final de la barra de controles y Bit junto al resultado |
 | Progreso | `/progreso` | Racha, minutos por día de la semana, lecciones, estrellas, Bit, logros y respaldo (exportar e importar) |
 | Metrónomo | `/metronomo` | Pestaña propia (pedido de Fer): tempo con barra y botones, palabra italiana del tempo, tap, pulsos grandes que se tocan para cambiar entre acento, normal y silencio, compás, tiempo y tiempo transcurrido; 8 sonidos con vista previa, volumen y salida (teclado, laptop o ambos); compases 2/4, 3/4, 4/4, 5/4, 6/8 y 12/8 con subdivisión en corcheas, tresillos o semicorcheas; subida automática del tempo, compases mudos y temporizador; **Tu pulso** dice si cada nota tocada cayó a tiempo, con una regla de antes y después y un resumen. Atajos: Espacio, ↑ y ↓ |
-| Herramientas | `/herramientas` | Pestañas internas (`?vista=`): Acordes (detector y diccionario con las teclas iluminadas), Oído (intervalos, acordes y melodías para repetir), Lectura (Encuentra la nota en 60 s, con las notas que más costaron), Componer (grabar con metrónomo, escuchar, guardar y exportar) y MP3 a piano |
+| Herramientas | `/herramientas` | Pestañas internas (`?vista=`): Acordes (detector y diccionario con las teclas iluminadas), Oído (intervalos, acordes y melodías para repetir), Lectura (Encuentra la nota en 60 s, con las notas que más costaron), Componer (grabar con metrónomo, escuchar, guardar y exportar), MP3 a piano y Video a partitura (`modulos/13-video-a-partitura.md`) |
 | Ajustes | `/ajustes` | Nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, sonido del clic del metrónomo, exigencia y conteo previo del modo tiempo, latencia guardada con enlace a calibrar, sonidos de interfaz, Bit (voz de Bit y Bit mientras tocas), Pantalla (tamaño de texto, partitura en papel, movimiento), perfiles (crear, editar, usar, borrar), tocar sin teclado y Sin internet (estado de la app y del piano guardados) |
 
 Fuera de las pestañas está `/imagenes`, la galería de las 69 imágenes de las lecciones para revisarlas.

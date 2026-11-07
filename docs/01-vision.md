@@ -1,7 +1,7 @@
 # 1. Visión
 
 ## Resumen
-Una app web gratuita, en español, que enseña piano desde cero usando un teclado real conectado por USB. Detecta cada tecla, la dibuja en la partitura y califica si fue la nota correcta, a tiempo y con la fuerza indicada.
+Una app web gratuita, en español, que enseña piano desde cero usando un teclado real conectado por USB. Detecta cada tecla, la dibuja en la partitura y califica si fue la nota correcta y a tiempo. La fuerza se califica en los pasos Pruébalo de las lecciones (todavía no dentro de una partitura).
 
 ## Problema
 - Aprender piano solo es difícil: un libro no te dice si tocaste bien.
@@ -25,11 +25,11 @@ Una app web gratuita, en español, que enseña piano desde cero usando un teclad
 **Tono:** amigable, de "tú". Guía: Bit, oso androide original (ver `modulos/11-mascota-y-narracion.md`).
 
 ## Diferenciadores
-1. Corrección en tiempo real con el teclado (nota, tiempo, fuerza).
+1. Corrección en tiempo real con el teclado (nota y tiempo; la fuerza, en los pasos Pruébalo).
 2. Teoría y práctica unidas: cada concepto se toca en el momento.
 3. Acepta material propio: PDF, MusicXML, MIDI, MP3.
 4. Gratis, sin anuncios, en español, funciona sin internet.
-5. Código abierto.
+5. Código abierto, cuando se elija la licencia y se publique el repositorio (hoy es privado; ver `12-preguntas-abiertas.md`).
 
 ## Frase para el concurso
 "Data: un maestro de piano gratuito que escucha lo que tocas."

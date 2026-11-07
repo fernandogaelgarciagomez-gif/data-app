@@ -47,3 +47,58 @@ describe('acordes', () => {
     expect(intervalName(60, 76)).toBe('tercera mayor (más de una octava)');
   });
 });
+
+// Casos de la meta de docs/10-pruebas.md: tríadas en las 12 tonalidades, inversiones, séptimas, notas dobladas y abiertas
+const ROOTS: [string, number][] = [
+  ['C', 60], ['C#', 61], ['D', 62], ['Eb', 63], ['E', 64], ['F', 65], ['F#', 66], ['G', 67], ['Ab', 68], ['A', 69], ['Bb', 70], ['B', 71],
+];
+
+describe('acordes: casos de la tabla', () => {
+  it.each(ROOTS)('%s mayor en estado fundamental', (symbol, root) => {
+    expect(analyzeChord([root, root + 4, root + 7])).toMatchObject({ symbol, inversion: 0 });
+  });
+
+  it.each(ROOTS)('%s menor en estado fundamental', (symbol, root) => {
+    expect(analyzeChord([root, root + 3, root + 7])).toMatchObject({ symbol: `${symbol}m`, inversion: 0 });
+  });
+
+  it.each<[string, number[], string, number | null]>([
+    ['Do con Mi en el bajo', [52, 60, 64, 67], 'C', 1],
+    ['Do con Sol en el bajo', [43, 60, 64, 67], 'C', 2],
+    ['Do abierto en dos octavas', [48, 55, 64, 72], 'C', 0],
+    ['Do con notas dobladas', [36, 48, 60, 64, 67, 72], 'C', 0],
+    ['Do con novena agregada', [60, 62, 64, 67], 'C', 0],
+    ['Sol menor con Si bemol en el bajo', [58, 62, 67], 'Gm', 1],
+    ['Si disminuido con Re en el bajo', [62, 65, 71], 'Bdim', 1],
+    ['Fa sostenido disminuido', [66, 69, 72], 'F#dim', 0],
+    ['Do aumentado', [48, 52, 56], 'Caug', 0],
+    ['Mi aumentado (mismas teclas que Do aumentado, otro bajo)', [52, 56, 60], 'Eaug', 0],
+    ['La bemol menor', [68, 71, 75], 'Abm', 0],
+    ['Fa séptima', [53, 57, 60, 63], 'F7', 0],
+    ['Mi séptima', [52, 56, 59, 62], 'E7', 0],
+    ['Sol séptima en primera inversión', [59, 62, 65, 67], 'G7', 1],
+    ['Sol séptima en segunda inversión', [62, 65, 67, 71], 'G7', 2],
+    ['Sol séptima en tercera inversión', [65, 67, 71, 74], 'G7', 3],
+    ['Re menor séptima', [62, 65, 69, 72], 'Dm7', 0],
+    ['Do sostenido menor séptima', [61, 64, 68, 71], 'C#m7', 0],
+    ['Fa mayor séptima', [65, 69, 72, 76], 'Fmaj7', 0],
+    ['Mi bemol mayor séptima', [63, 67, 70, 74], 'Ebmaj7', 0],
+    ['La menor séptima con Do en el bajo', [60, 64, 67, 69], 'Am7', 1],
+  ])('%s', (_, midis, symbol, inversion) => {
+    expect(analyzeChord(midis)).toMatchObject({ symbol, inversion });
+  });
+
+  it('la tercera inversión tiene nombre', () => {
+    expect(analyzeChord([65, 67, 71, 74])?.inversionName).toBe('tercera inversión');
+  });
+
+  it('el nombre sigue la nomenclatura elegida', () => {
+    expect(analyzeChord([70, 74, 77])?.name).toBe('Si♭ mayor');
+    expect(analyzeChord([70, 74, 77], 'abc')?.name).toBe('B♭ mayor');
+    expect(analyzeChord([66, 69, 73])?.name).toBe('Fa♯ menor');
+  });
+
+  it('tres teclas seguidas no son un acorde', () => {
+    expect(analyzeChord([60, 61, 62])).toBeNull();
+  });
+});
