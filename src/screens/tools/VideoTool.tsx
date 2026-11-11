@@ -75,6 +75,7 @@ export function VideoTool() {
   const [choice, setChoice] = useState(0);
   const [octave, setOctave] = useState(0);
   const [bpm, setBpm] = useState<number | null>(null);
+  const [beats, setBeats] = useState<3 | 4 | null>(null);
   const [simplify, setSimplify] = useState(false);
   const [title, setTitle] = useState('');
   const [progress, setProgress] = useState<{ stage: VideoStage; fraction: number } | null>(null);
@@ -90,12 +91,12 @@ export function VideoTool() {
     if (!reading || !chosen) return null;
     const notes = chosen.notes.map((note) => ({ ...note, midi: note.midi + 12 * octave }));
     try {
-      const value = arrange(notes, { title: reading.name, kind: 'piano', level: 'completo', simplify, bpm: bpm ?? undefined, exact: chosen.byBlocks });
+      const value = arrange(notes, { title: reading.name, kind: 'piano', level: 'completo', simplify, bpm: bpm ?? undefined, beats: beats ?? undefined, exact: chosen.byBlocks, fromVideo: true });
       return { value: { ...value, model: { ...value.model, composer: '' } }, error: null };
     } catch {
       return { value: null, error: 'No se vieron notas en ese teclado. Si hay otro teclado, prueba con él.' };
     }
-  }, [reading, chosen, octave, simplify, bpm]);
+  }, [reading, chosen, octave, simplify, bpm, beats]);
 
   const read = async () => {
     if (!file) return;
@@ -104,6 +105,7 @@ export function VideoTool() {
     setChoice(0);
     setOctave(0);
     setBpm(null);
+    setBeats(null);
     try {
       const output = await readCascadeVideo(file, (stage, fraction) => setProgress({ stage, fraction }));
       const name = suggestedTitle(file.name, 'Mi video');
@@ -202,6 +204,11 @@ export function VideoTool() {
               : 'Las notas salen de las teclas que se encienden (no se vieron bloques de color cayendo).'}{' '}
             {chosen?.handsByColor ? 'Las manos salen del color de los bloques.' : 'Las manos se reparten por altura: del Do central hacia arriba, la derecha.'}
           </p>
+          {reading.changingBackground && (
+            <p className="mt-2 text-sm text-tarde">
+              El fondo de este video cambia. Se leyó por partes y puede tener más errores: revisa la partitura antes de practicarla.
+            </p>
+          )}
 
           <div className="mt-4 flex flex-wrap items-end gap-4">
             {reading.keyboards.length > 1 && (
@@ -241,6 +248,27 @@ export function VideoTool() {
                 />
                 BPM
               </label>
+            )}
+            {score && (
+              <div className="flex items-center gap-2">
+                <Button variant="secondary" onClick={() => setBpm(Math.round(score.bpm / 2))} disabled={score.bpm < 80} aria-label="Tempo a la mitad">
+                  ½
+                </Button>
+                <Button variant="secondary" onClick={() => setBpm(Math.round(score.bpm * 2))} disabled={score.bpm > 100} aria-label="Tempo al doble">
+                  ×2
+                </Button>
+              </div>
+            )}
+            {score && (
+              <Toggle
+                label="Compás"
+                value={beats ?? score.beats}
+                onChange={(value) => setBeats(value === 3 ? 3 : 4)}
+                options={[
+                  { value: 3, text: '3/4' },
+                  { value: 4, text: '4/4' },
+                ]}
+              />
             )}
           </div>
 

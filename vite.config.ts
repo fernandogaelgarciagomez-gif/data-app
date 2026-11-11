@@ -61,7 +61,8 @@ export default defineConfig({
   ],
   server: { port: 5173 },
   test: {
-    environment: 'jsdom',
+    // Casi todas las pruebas son de lógica pura: las que necesitan navegador lo piden con @vitest-environment jsdom
+    environment: 'node',
     include: ['src/**/*.test.{ts,tsx}'],
   },
 });

@@ -140,6 +140,173 @@ export function readableTempo(notes: HeardNote[], bpm: number): number {
   return options.reduce((best, value) => (Math.abs(Math.log2(value / target)) < Math.abs(Math.log2(best / target)) ? value : best), bpm);
 }
 
+export type Pulse = { bpm: number; beats: 3 | 4 };
+
+/** Qué tan juntos deben caer los inicios en la rejilla, y qué parte de ellos, para aceptarla. */
+const GRID_STRENGTH = 0.8;
+const GRID_SHARE = 0.9;
+/** Ventana en que se busca la rejilla, en segundos; en un video largo revisarlo todo tardaría demasiado. */
+const GRID_WINDOW = 45;
+const MIN_GRID = 0.08;
+const MAX_GRID = 4;
+/** Lo que pierde un tempo en el que la mayoría de las notas duraría dos tiempos o más. */
+const SPARSE_PENALTY = 0.5;
+
+/**
+ * Tempo y compás de notas precisas (las de un video), sin suponer cuál es la nota corta típica. La rejilla es el periodo
+ * más grande en que casi todos los inicios caen; el tiempo es la división de la rejilla más cercana a un tempo común
+ * (agrupar de a 3 solo si las notas lo muestran). El compás, por cada cuánto cambia la armonía, caen las notas largas y
+ * se repite su ritmo. `null` si los inicios no siguen una rejilla (por ejemplo, si son poco precisos).
+ */
+export function inferPulse(input: HeardNote[]): Pulse | null {
+  const notes = [...input].sort((a, b) => a.start - b.start);
+  if (notes.length < 8) return null;
+  const allStarts: number[] = [];
+  for (const note of notes) if (!allStarts.length || note.start - allStarts[allStarts.length - 1] > 0.03) allStarts.push(note.start);
+  if (allStarts.length < 4) return null;
+  const first = allStarts[0];
+
+  const phasor = (starts: number[], period: number) => {
+    let re = 0;
+    let im = 0;
+    for (const t of starts) {
+      const angle = (2 * Math.PI * (t - first)) / period;
+      re += Math.cos(angle);
+      im += Math.sin(angle);
+    }
+    return { strength: Math.hypot(re, im) / starts.length, phase: Math.atan2(im, re) };
+  };
+  const shareOnGrid = (starts: number[], period: number) => {
+    const { phase } = phasor(starts, period);
+    const tolerance = Math.max(0.03, 0.12 * period);
+    const inside = starts.filter((t) => {
+      const x = (t - first) / period - phase / (2 * Math.PI);
+      return Math.abs(x - Math.round(x)) * period <= tolerance;
+    });
+    return inside.length / starts.length;
+  };
+  const sharpen = (starts: number[], center: number, span: number) => {
+    let best = center;
+    let bestStrength = -1;
+    for (let i = -20; i <= 20; i++) {
+      const candidate = center + (span * i) / 20;
+      const { strength } = phasor(starts, candidate);
+      if (strength > bestStrength) {
+        bestStrength = strength;
+        best = candidate;
+      }
+    }
+    return best;
+  };
+
+  const windowed = allStarts.filter((t) => t <= first + GRID_WINDOW);
+  const seconds = Math.max(1e-3, windowed[windowed.length - 1] - first);
+  let grid = 0;
+  for (let period = Math.min(MAX_GRID, seconds); period >= MIN_GRID; period -= Math.max(5e-5, (0.015 * period * period) / seconds)) {
+    if (phasor(windowed, period).strength >= GRID_STRENGTH && shareOnGrid(windowed, period) >= GRID_SHARE) {
+      grid = sharpen(windowed, period, 0.06 * period);
+      break;
+    }
+  }
+  if (!grid) return null;
+  // Con todas las notas, para que en un video largo no se corra
+  const total = allStarts[allStarts.length - 1] - first;
+  if (total > seconds) {
+    let span = 0.003 * grid;
+    for (let round = 0; round < 3 && span * total > 1e-3; round++) {
+      grid = sharpen(allStarts, grid, span);
+      span /= 8;
+    }
+  }
+
+  // Lo que suena en cada casilla de la rejilla
+  const origin = first + (phasor(allStarts, grid).phase / (2 * Math.PI)) * grid;
+  const count = Math.ceil((notes[notes.length - 1].start - origin) / grid) + 2;
+  const energy = new Float64Array(count);
+  const chroma = Array.from({ length: count }, () => new Float64Array(12));
+  const slotOf = (note: HeardNote) => Math.max(0, Math.round((note.start - origin) / grid));
+  for (const note of notes) {
+    const weight = Math.sqrt(Math.min(note.duration / grid, 8)) * (note.midi < 55 ? 1.5 : 1);
+    energy[slotOf(note)] += weight;
+    chroma[slotOf(note)][note.midi % 12] += weight;
+  }
+  const concentrate = (values: Float64Array, period: number) => {
+    const bins = new Float64Array(period);
+    values.forEach((value, i) => (bins[i % period] += value));
+    let peak = 0;
+    let phase = 0;
+    let sum = 0;
+    bins.forEach((value, i) => {
+      sum += value;
+      if (value > peak) {
+        peak = value;
+        phase = i;
+      }
+    });
+    return { share: peak / (sum || 1) - 1 / period, phase };
+  };
+
+  // El tiempo: la división más cercana a 100 BPM entre las que tienen sentido
+  const triple = concentrate(energy, 3).share > 1.3 * concentrate(energy, 2).share;
+  // Partir la rejilla (si todas las notas son largas, el tiempo es más corto que ella) solo en mitades: nada en las notas
+  // dice que vaya en tercios, y con ellos una pieza a 78 con puras blancas salía a 117
+  const options = [1 / 4, 1 / 2, 1, 2, 3, 4, 6, 8]
+    .filter((factor) => triple || (factor !== 3 && factor !== 6))
+    .map((factor) => ({ factor, bpm: 60 / (grid * factor) }))
+    .filter(({ bpm }) => bpm >= 40 && bpm <= 200);
+  if (options.length === 0) return null;
+  // Lo normal es que entre una nota y la siguiente pase un tiempo o menos: si casi siempre pasan dos o más, ese tiempo es
+  // demasiado corto (una pieza fácil a 66 con puras negras no va a 132 con puras blancas)
+  const gaps = allStarts.slice(1).map((start, i) => start - allStarts[i]).sort((a, b) => a - b);
+  const usualGap = gaps[Math.floor(gaps.length / 2)];
+  const merit = ({ factor, bpm }: { factor: number; bpm: number }) =>
+    -0.5 * (Math.log2(bpm / 100) / 0.5) ** 2 + (factor >= 2 ? concentrate(energy, factor).share : 0) - (usualGap >= 1.5 * (60 / bpm) ? SPARSE_PENALTY : 0);
+  const chosen = options.reduce((best, option) => (merit(option) > merit(best) ? option : best));
+  if (chosen.factor < 1) return { bpm: chosen.bpm, beats: 4 };
+
+  // El compás, tiempo por tiempo
+  const beatPhase = concentrate(energy, chosen.factor).phase;
+  const length = Math.floor((count - beatPhase) / chosen.factor);
+  if (length < 8) return { bpm: chosen.bpm, beats: 4 };
+  const harmony = Array.from({ length }, () => new Float64Array(12));
+  for (let slot = beatPhase; slot < count; slot++) {
+    const beat = Math.floor((slot - beatPhase) / chosen.factor);
+    if (beat < length) chroma[slot].forEach((value, pc) => (harmony[beat][pc] += value));
+  }
+  const changes = new Float64Array(length);
+  for (let beat = 1; beat < length; beat++) {
+    let dot = 0;
+    let a = 0;
+    let b = 0;
+    for (let pc = 0; pc < 12; pc++) {
+      dot += harmony[beat][pc] * harmony[beat - 1][pc];
+      a += harmony[beat][pc] ** 2;
+      b += harmony[beat - 1][pc] ** 2;
+    }
+    changes[beat] = a && b ? 1 - dot / Math.sqrt(a * b) : 0;
+  }
+  const held = new Float64Array(length);
+  for (const note of notes) {
+    const beat = Math.round((slotOf(note) - beatPhase) / chosen.factor);
+    if (beat >= 0 && beat < length) held[beat] += note.duration;
+  }
+  const repeats = (lag: number) => {
+    let dot = 0;
+    let a = 0;
+    let b = 0;
+    for (let beat = 0; beat + lag < length; beat++) {
+      dot += held[beat] * held[beat + lag];
+      a += held[beat] ** 2;
+      b += held[beat + lag] ** 2;
+    }
+    return a && b ? dot / Math.sqrt(a * b) : 0;
+  };
+  const accents = (beats: number) => concentrate(changes, beats).share + concentrate(held, beats).share;
+  const three = accents(3) + 0.5 * Math.max(0, repeats(6) - repeats(8));
+  const four = accents(4) + 0.5 * Math.max(0, repeats(8) - repeats(6));
+  return { bpm: chosen.bpm, beats: three > four * 1.3 && three - four > 0.05 ? 3 : 4 };
+}
+
 /**
  * En qué tiempo empieza el compás (0 = en el primero que suena): donde caen más notas largas y graves, que suelen
  * marcar el primer tiempo. Solo para notas exactas; lo de antes del primer compás queda como anacrusa con silencios.
@@ -447,20 +614,34 @@ const chordLabel = (chord: Chord) => `${CHORD_LETTERS[chord.root]}${chord.minor 
  * `exact`: las notas vienen de algo preciso (los bloques de un video), no de escuchar un audio: no se quitan las
  * cortas ni se unen dos iguales seguidas, porque una nota repetida de verdad deja un hueco muy chico.
  */
-export type ArrangeOptions = { title: string; kind: SongKind; level: ArrangeLevel; simplify: boolean; bpm?: number; exact?: boolean };
+export type ArrangeOptions = {
+  title: string;
+  kind: SongKind;
+  level: ArrangeLevel;
+  simplify: boolean;
+  bpm?: number;
+  exact?: boolean;
+  /** Las notas vienen de un video: el tempo y el compás salen de su rejilla (`inferPulse`), si la siguen. */
+  fromVideo?: boolean;
+  /** Compás elegido por el alumno; sin esto, el que se detecte. */
+  beats?: 3 | 4;
+};
 
 /** De las notas escuchadas a una partitura para piano. */
 export function arrange(heard: HeardNote[], options: ArrangeOptions): Arrangement {
   const cleaned = options.exact ? [...heard].filter((note) => note.duration > 0).sort((a, b) => a.start - b.start) : cleanNotes(heard);
   if (cleaned.length === 0) throw new Error('No se escucharon notas claras en el audio.');
   const detected = estimateTempo(cleaned);
-  // Notas exactas sin tempo elegido por el alumno: el que se lee mejor (corcheas, no semicorcheas)
-  const rough = { bpm: options.bpm ?? (options.exact ? readableTempo(cleaned, detected.bpm) : detected.bpm), offset: detected.offset };
+  const pulse = options.exact || options.fromVideo ? inferPulse(cleaned) : null;
+  // Sin tempo elegido por el alumno: el de la rejilla de las notas; si no la siguen, el que se lee mejor (corcheas, no semicorcheas)
+  const rough = { bpm: options.bpm ?? pulse?.bpm ?? (options.exact ? readableTempo(cleaned, detected.bpm) : detected.bpm), offset: detected.offset };
   // Notas exactas: tempo con decimales y fase justa (lo que se escribe en la partitura sigue redondeado)
   const tempo = (options.exact && refineTempo(cleaned, rough.bpm)) || rough;
   const grid = options.level === 'completo' ? 0.25 : 0.5;
   let beatNotes = options.exact ? toBeatsExact(cleaned, tempo, grid) : toBeats(cleaned, tempo, grid);
-  const beats = estimateMeter(beatNotes.filter((note) => Number.isInteger(note.start)).map((note) => ({ beat: note.start, weight: note.weight * (note.midi < 55 ? 2 : 1) })));
+  const beats =
+    options.beats ??
+    (!options.bpm && pulse ? pulse.beats : estimateMeter(beatNotes.filter((note) => Number.isInteger(note.start)).map((note) => ({ beat: note.start, weight: note.weight * (note.midi < 55 ? 2 : 1) }))));
   if (options.exact) {
     // El compás donde caen las notas largas del bajo, sin compases vacíos al principio
     const moved = beatNotes.map((note) => ({ ...note, start: note.start + downbeatShift(beatNotes, beats) }));

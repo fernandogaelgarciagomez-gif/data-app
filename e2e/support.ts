@@ -16,6 +16,8 @@ declare global {
       /** Entrega un mensaje; `timeStamp` es la hora del teclado, que Web MIDI manda aparte de cuándo llega. */
       send: (bytes: number[], timeStamp?: number) => void;
       plugIn: () => void;
+      /** Como jalar el cable: el puerto sigue en la lista, pero desconectado. */
+      unplug: () => void;
       /** Lo que la app le mandó al teclado, con la hora para la que lo agendó. */
       sent: { bytes: number[]; at?: number }[];
     };
@@ -25,8 +27,8 @@ declare global {
 /** Web MIDI simulado: un puerto con el nombre del PSR-E383, que entrega los mensajes como lo hace el navegador. */
 function installFakeMidi({ connected, name }: { connected: boolean; name: string }) {
   const sent: { bytes: number[]; at?: number }[] = [];
-  const input = { id: 'entrada-1', name, state: 'connected', onmidimessage: null as ((event: unknown) => void) | null };
-  const output = { id: 'salida-1', name, state: 'connected', send: (bytes: number[], at?: number) => void sent.push({ bytes: [...bytes], at }) };
+  const input = { id: 'entrada-1', name, state: 'connected' as MIDIPortDeviceState, onmidimessage: null as ((event: unknown) => void) | null };
+  const output = { id: 'salida-1', name, state: 'connected' as MIDIPortDeviceState, send: (bytes: number[], at?: number) => void sent.push({ bytes: [...bytes], at }) };
   const access = {
     inputs: new Map(connected ? [[input.id, input]] : []),
     outputs: new Map(connected ? [[output.id, output]] : []),
@@ -40,8 +42,13 @@ function installFakeMidi({ connected, name }: { connected: boolean; name: string
     sent,
     send: (bytes, timeStamp = performance.now()) => input.onmidimessage?.({ data: new Uint8Array(bytes), timeStamp }),
     plugIn: () => {
+      input.state = output.state = 'connected';
       access.inputs.set(input.id, input);
       access.outputs.set(output.id, output);
+      access.onstatechange?.();
+    },
+    unplug: () => {
+      input.state = output.state = 'disconnected';
       access.onstatechange?.();
     },
   };

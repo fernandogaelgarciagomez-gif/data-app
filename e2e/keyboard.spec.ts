@@ -28,6 +28,33 @@ test.describe('con el teclado conectado', () => {
   });
 });
 
+test.describe('si el teclado se desconecta a media sesión', () => {
+  test('avisa, y el aviso se quita solo cuando vuelve', async ({ page }) => {
+    await page.goto('/libre');
+    await expect(page.getByRole('link', { name: /Teclado: Conectado/ })).toBeVisible();
+    await page.evaluate(() => window.fakeMidi.unplug());
+    await expect(page.getByRole('alert')).toContainText('Se desconectó tu teclado');
+    await expect(page.getByRole('link', { name: /Teclado: Sin teclado/ })).toBeVisible();
+
+    await page.evaluate(() => window.fakeMidi.plugIn());
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Teclado: Conectado/ })).toBeVisible();
+  });
+
+  test('en modo tiempo detiene la pasada sin calificarla', async ({ page }) => {
+    await page.goto('/partituras/oda-alegria-facil');
+    await expect(page.locator('.vf-stavenote')).toHaveCount(30);
+    await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+    await page.getByRole('button', { name: '▶ Empezar' }).click();
+    await expect(page.getByRole('button', { name: '⏹ Detener' })).toBeVisible();
+
+    await page.evaluate(() => window.fakeMidi.unplug());
+    await expect(page.getByRole('alert')).toContainText('Se desconectó tu teclado');
+    await expect(page.getByRole('button', { name: '▶ Empezar' })).toBeVisible();
+    await expect(page.getByRole('region', { name: /Lo lograste|Casi/ })).toHaveCount(0);
+  });
+});
+
 test.describe('con el teclado desconectado', () => {
   test.use({ midi: 'unplugged' });
 

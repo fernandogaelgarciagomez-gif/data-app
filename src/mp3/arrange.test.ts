@@ -1,7 +1,8 @@
+// @vitest-environment jsdom
 import { describe, expect, it } from 'vitest';
 import { parseScore } from '../score/timeline';
 import { toMusicXml } from '../import/model';
-import { arrange, cleanNotes, estimateKey, estimateTempo, extractMelody, keyFifths, simplifyShift, type HeardNote } from './arrange';
+import { arrange, cleanNotes, estimateKey, estimateTempo, extractMelody, keyFifths, simplifyShift, inferPulse, type HeardNote } from './arrange';
 
 /** Una canción inventada: melodía en negras a `bpm` sobre acordes de blanca redonda por compás (4/4). */
 function song(bpm: number, melody: number[], chords: number[][], start = 0.5): HeardNote[] {
@@ -202,5 +203,68 @@ describe('MP3 a piano', () => {
     const result = arrange(notes, { title: 'Manos', kind: 'piano', level: 'completo', simplify: false, bpm: 120, exact: true });
     expect(result.model.left.flatMap((event) => event.midis)).toEqual([62]);
     expect(result.model.right.flatMap((event) => event.midis)).toEqual([57, 72]);
+  });
+});
+
+describe('tempo y compás de notas de un video', () => {
+  const beat = (bpm: number) => 60 / bpm;
+  const note = (midi: number, start: number, duration: number): HeardNote => ({ midi, start: 0.7 + start, duration, amplitude: 1 });
+
+  /** Compases de 4 tiempos con el bajo al principio y acordes o melodía en `rhythm` (en tiempos). */
+  function piece(bpm: number, bars: number, beats: number, rhythm: number[]): HeardNote[] {
+    const b = beat(bpm);
+    const notes: HeardNote[] = [];
+    const roots = [48, 53, 55, 45];
+    for (let bar = 0; bar < bars; bar++) {
+      const root = roots[bar % roots.length];
+      notes.push(note(root, bar * beats * b, beats * b * 0.95));
+      rhythm.forEach((at, i) => notes.push(note(root + 12 + [4, 7, 12, 7][i % 4], (bar * beats + at) * b, 0.4 * b)));
+    }
+    return notes;
+  }
+
+  it('una pieza de solo negras no sale a la mitad', () => {
+    expect(inferPulse(piece(90, 16, 4, [0, 1, 2, 3]))?.bpm).toBeCloseTo(90, 0);
+  });
+
+  it('una pieza con muchas semicorcheas no sale al doble', () => {
+    const rhythm = Array.from({ length: 16 }, (_, i) => i / 4);
+    expect(inferPulse(piece(110, 10, 4, rhythm))?.bpm).toBeCloseTo(110, 0);
+  });
+
+  it('acordes de redonda, sin nada en medio, salen en 4/4 a un tempo común', () => {
+    const b = beat(78);
+    const notes = Array.from({ length: 12 }, (_, bar) => [48, 52, 55].map((midi) => note(midi + (bar % 3), bar * 4 * b, 3.9 * b))).flat();
+    const pulse = inferPulse(notes);
+    expect(pulse?.bpm).toBeCloseTo(78, 0);
+    expect(pulse?.beats).toBe(4);
+  });
+
+  it('un vals sale en 3/4 y una pieza de cuatro tiempos en 4/4', () => {
+    expect(inferPulse(piece(100, 20, 3, [1, 2]))?.beats).toBe(3);
+    expect(inferPulse(piece(100, 16, 4, [1, 2, 3]))?.beats).toBe(4);
+  });
+
+  it('en un video largo el tempo no se corre', () => {
+    const rhythm = Array.from({ length: 8 }, (_, i) => i / 2);
+    const pulse = inferPulse(piece(132.4, 110, 4, rhythm));
+    expect(pulse?.bpm).toBeCloseTo(132.4, 0);
+  });
+
+  it('si los inicios no siguen una rejilla, no inventa un tempo', () => {
+    let s = 7;
+    const random = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+    let t = 0;
+    const notes = Array.from({ length: 60 }, () => note(60 + Math.floor(random() * 12), (t += 0.13 + random() * 0.61), 0.2));
+    expect(inferPulse(notes)).toBeNull();
+  });
+
+  it('el arreglo usa el tempo y el compás de la rejilla, y el compás elegido por el alumno manda', () => {
+    const notes = piece(100, 20, 3, [1, 2]);
+    const options = { title: 'Vals', kind: 'piano', level: 'completo', simplify: false, exact: true, fromVideo: true } as const;
+    const detected = arrange(notes, options);
+    expect(detected.bpm).toBe(100);
+    expect(detected.beats).toBe(3);
+    expect(arrange(notes, { ...options, beats: 4 }).beats).toBe(4);
   });
 });

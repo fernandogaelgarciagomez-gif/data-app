@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { arrange, type HeardNote } from '../mp3/arrange';
 import {
   blackKeysInRow,
+  changedShare,
+  dropStatic,
+  keyboardVisible,
   blocksOverKeys,
   detectNotes,
   fallRows,
@@ -19,6 +22,7 @@ import {
   type Frame,
   type Keyboard,
 } from './cascade';
+import { readFrames, type FrameSource } from './read';
 
 // ---------- Videos dibujados ----------
 
@@ -46,8 +50,13 @@ type Scene = {
 };
 
 type RGB = [number, number, number];
-/** Un bloque que cae, en filas del cuadro: con borde oscuro arriba y abajo y, si se pide, su letra en una cajita clara. */
-type Falling = { midi: number; top: number; bottom: number; color: RGB; label?: boolean };
+/**
+ * Un bloque que cae, en filas del cuadro: con borde oscuro arriba y abajo y, si se pide, su letra en una cajita clara.
+ * `cross`: filas (contadas desde abajo) que una raya oscura cruza por el centro, con el color del bloque a los lados,
+ * como el contorno de una «E». `box`: alto de una cajita gris abajo del bloque, con la letra blanca (sin color).
+ * `halo`: filas de luz tenue del color del bloque arriba y abajo de él, que se desvanece.
+ */
+type Falling = { midi: number; top: number; bottom: number; color: RGB; label?: boolean; cross?: number[]; box?: number; halo?: number };
 /**
  * `glow`: teclas con un destello blanco justo encima, de tres blancas de ancho (como en muchos videos de TikTok).
  * `falling`: bloques que caen en la zona de arriba. `rects`: cosas encima del video que no caen (un logo).
@@ -60,6 +69,10 @@ type Paint = {
   color?: RGB;
   falling?: Falling[];
   rects?: { x0: number; y0: number; x1: number; y1: number; color: RGB }[];
+  /** Color del fondo, si no es el oscuro de siempre. */
+  back?: RGB;
+  /** Cuánta luz conserva cada una de las primeras filas del cuadro: videos donde los bloques aparecen desvaneciéndose. */
+  fadeTop?: number[];
 };
 
 function keyGeometry(scene: Scene) {
@@ -98,7 +111,7 @@ function draw(scene: Scene, paint: Paint = {}): Frame {
     data[i + 3] = 255;
   };
   const color = paint.color ?? [120, 220, 40];
-  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) set(x, y, paint.flash ? [250, 250, 250] : [30, 30, 36]);
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) set(x, y, paint.flash ? [250, 250, 250] : (paint.back ?? [30, 30, 36]));
   if (paint.flash) return { width, height, data };
 
   const keys = keyGeometry(scene);
@@ -126,8 +139,13 @@ function draw(scene: Scene, paint: Paint = {}): Frame {
     const right = key.black ? key.right : key.right - 2;
     const dark: RGB = [block.color[0] * 0.3, block.color[1] * 0.3, block.color[2] * 0.3];
     const middle = (left + right) / 2;
+    for (let d = 1; d <= (block.halo ?? 0); d++) {
+      const fade = 0.5 * (1 - (d - 1) / block.halo!);
+      const glow: RGB = [30 + (block.color[0] - 30) * fade, 30 + (block.color[1] - 30) * fade, 36 + (block.color[2] - 36) * fade];
+      for (const y of [Math.round(block.bottom) + d, Math.round(block.top) - d]) if (y < scene.top) for (let x = left; x < right; x++) set(x, y, glow);
+    }
     for (let y = Math.max(0, Math.round(block.top)); y <= Math.min(scene.top - 1, Math.round(block.bottom)); y++) {
-      const edge = y === Math.round(block.top) || y === Math.round(block.bottom);
+      const edge = !block.halo && (y === Math.round(block.top) || y === Math.round(block.bottom));
       const label = block.label && y >= block.bottom - 7 && y <= block.bottom - 3;
       // En una fila, el borde oscuro de la letra tapa el centro del bloque (como el travesaño de una «A»)
       const crossbar = label && Math.round(y) === Math.round(block.bottom - 5);
@@ -137,6 +155,18 @@ function draw(scene: Scene, paint: Paint = {}): Frame {
         const inLabel = label && x >= left + 1 && x < right - 1;
         if (hollow && Math.abs(x - middle) <= scene.white * 0.3) {
           set(x, y, [75, 75, 75]);
+          continue;
+        }
+        const fromBottom = Math.round(block.bottom) - y;
+        if (block.cross?.includes(fromBottom) && Math.abs(x - middle) <= (right - left) * 0.3) {
+          set(x, y, [30, 30, 36]);
+          continue;
+        }
+        if (block.box && fromBottom >= 1 && fromBottom <= block.box) {
+          // Una «E» blanca: trazo vertical y tres rayas, con margen gris de 3 filas arriba y abajo
+          const inLetter = fromBottom >= 4 && fromBottom <= block.box - 3;
+          const stroke = inLetter && (Math.abs(x - (middle - 4)) <= 1 || ((fromBottom - 4) % 8 <= 1 && x >= middle - 4 && x <= middle + 5));
+          set(x, y, stroke ? [240, 240, 240] : [95, 98, 100]);
           continue;
         }
         const dimCenter = crossbar && Math.abs(x - middle) <= scene.white * 0.25;
@@ -152,6 +182,9 @@ function draw(scene: Scene, paint: Paint = {}): Frame {
     const middle = (key.left + key.right) / 2;
     for (let y = scene.top - 14; y < scene.top; y++) for (let x = Math.ceil(middle - 1.5 * scene.white); x < middle + 1.5 * scene.white; x++) set(x, y, [250, 250, 250]);
   }
+  (paint.fadeTop ?? []).forEach((keep, y) => {
+    for (let i = y * width * 4; i < (y + 1) * width * 4; i += 4) for (let c = 0; c < 3; c++) data[i + c] *= keep;
+  });
   return { width, height, data };
 }
 
@@ -303,7 +336,8 @@ describe('de los cuadros a notas', () => {
     const notes = read(frames(MELODY, 70, 2));
     expect(notes.map((note) => note.midi)).toEqual([60, 62, 64, 65, 67, 61]);
     notes.forEach((note, i) => {
-      expect(note.start).toBeCloseTo(MELODY[i][1] / FPS, 5);
+      // Medio cuadro antes del primero en que se ve encendida: se encendió en algún momento desde el anterior
+      expect(note.start).toBeCloseTo((MELODY[i][1] - 0.5) / FPS, 5);
       expect(note.duration).toBeCloseTo(MELODY[i][2] / FPS, 5);
     });
   });
@@ -314,7 +348,7 @@ describe('de los cuadros a notas', () => {
     paints.forEach((paint) => (paint.lit = paint.lit!.filter((midi) => midi !== 64)));
     const notes = read(paints);
     expect(notes.map((note) => note.midi)).toEqual([60, 62, 64, 65, 67, 61]);
-    expect(notes[2].start).toBeCloseTo(30 / FPS, 5);
+    expect(notes[2].start).toBeCloseTo((30 - 0.5) / FPS, 5);
   });
 
   it('solo con bloques (sin teclas encendidas) también lee la melodía', () => {
@@ -362,7 +396,9 @@ describe('de los cuadros a notas', () => {
     const sample = video(scene, [{ blocks: [60], color: [250, 250, 250] }, {}, { blocks: [64], color: [250, 250, 250] }, {}]);
     const background = medianFrame(sample);
     const [found] = findKeyboards(background, rowActivity(sample, background));
-    expect(tuneFallRows(found, sample, background)).toBe(found);
+    const tuned = tuneFallRows(found, sample, background);
+    expect(tuned.fallGap).toBe(found.fallGap);
+    expect(tuned.colorBlocks).toBeUndefined();
   });
 
   it('una tecla que brilla un instante sin bloque encima (el destello de la vecina) no es una nota', () => {
@@ -397,7 +433,7 @@ describe('bloques que caen: la zona completa', { timeout: 30_000 }, () => {
   const SPEED = 120;
   const GREEN: RGB = [110, 200, 40];
   const BLUE: RGB = [90, 150, 245];
-  type Note = { midi: number; start: number; duration: number; color?: RGB };
+  type Note = { midi: number; start: number; duration: number; color?: RGB; cross?: number[]; box?: number; halo?: number };
 
   /**
    * Cada cuadro con los bloques donde van en ese momento: la orilla de abajo toca el teclado cuando empieza la nota.
@@ -413,20 +449,27 @@ describe('bloques que caen: la zona completa', { timeout: 30_000 }, () => {
           bottom: BASE.top - 1 - (note.start - t) * SPEED,
           top: BASE.top - (note.start + note.duration - t) * SPEED,
           color: note.color ?? GREEN,
-          label: true,
+          label: !note.cross && !note.box && !note.halo,
+          halo: note.halo,
+          cross: note.cross,
+          box: note.box,
         }))
         .filter((block) => block.bottom >= 0 && block.top < BASE.top);
       return { falling, ...extra(f, t) };
     });
   }
 
-  function readMoving(paints: Paint[]) {
+  function zoneOf(paints: Paint[]) {
     const all = video(BASE, paints);
     const sample = all.filter((_, f) => f % 3 === 0);
     const background = medianFrame(sample);
     const activity = rowActivity(sample, background);
     const keyboard = tuneFallRows(findKeyboards(background, activity)[0], sample, background);
-    const zone = fallZone(keyboard, activity);
+    return { all, background, keyboard, zone: fallZone(keyboard, activity, background) };
+  }
+
+  function readMoving(paints: Paint[]) {
+    const { all, background, keyboard, zone } = zoneOf(paints);
     if (!zone) return null;
     return notesFromBlocks(
       all.map((frame) => zoneBlocks(frame, background, keyboard, zone)),
@@ -539,6 +582,179 @@ describe('bloques que caen: la zona completa', { timeout: 30_000 }, () => {
     expectMelody(readMoving(paints)?.notes);
   });
 
+  function expectNotes(notes: HeardNote[] | undefined, expected: Note[], tolerance = 0.04) {
+    expect(notes?.map((note) => note.midi)).toEqual(expected.map((note) => note.midi));
+    notes!.forEach((note, i) => {
+      expect(Math.abs(note.start - expected[i].start), `inicio de la nota ${i + 1}`).toBeLessThan(tolerance);
+      expect(Math.abs(note.duration - expected[i].duration), `duración de la nota ${i + 1}`).toBeLessThan(tolerance);
+    });
+  }
+
+  describe('una tecla que suena casi todo el video no desaparece', () => {
+    // El Sol se repite sin parar: tiene color en más del 75 % de los cuadros, y por eso parecería parte del fondo
+    const held: Note[] = Array.from({ length: 7 }, (_, i) => ({ midi: 67, start: 0.5 + i * 0.6, duration: 0.6 }));
+    const others: Note[] = [
+      { midi: 60, start: 0.8, duration: 0.5 },
+      { midi: 64, start: 1.6, duration: 0.5 },
+      { midi: 60, start: 2.6, duration: 0.5 },
+      { midi: 64, start: 3.6, duration: 0.5 },
+    ];
+    const notes = [...held, ...others].sort((a, b) => a.start - b.start || a.midi - b.midi);
+
+    it('con fondo oscuro', () => {
+      expectNotes(readMoving(movingPaints(notes, 5.0))?.notes, notes);
+    });
+
+    it('con fondo de color', () => {
+      const purple = (): Partial<Paint> => ({ back: [70, 30, 130] });
+      expectNotes(readMoving(movingPaints(notes, 5.0, purple))?.notes, notes);
+    });
+  });
+
+  it('una nota que suena más de la mitad del video no se confunde con el fondo', () => {
+    // El Sol se ve casi todo el tiempo en su columna: la mediana de los cuadros sería el color del bloque
+    const notes: Note[] = [
+      { midi: 67, start: 0.5, duration: 3.4 },
+      { midi: 60, start: 0.6, duration: 0.5 },
+      { midi: 64, start: 1.3, duration: 0.5 },
+      { midi: 60, start: 2.0, duration: 0.5 },
+      { midi: 64, start: 2.8, duration: 0.5 },
+    ];
+    expectNotes(readMoving(movingPaints(notes, 4.6))?.notes, notes);
+  });
+
+  it('una letra con contorno oscuro que cruza el centro del bloque no lo parte', () => {
+    // Como una «E» blanca con borde: tres rayas oscuras por el centro y el color del bloque a los lados
+    const notes: Note[] = [
+      { midi: 62, start: 0.5, duration: 0.5, cross: [4, 8, 12] },
+      { midi: 62, start: 1.0, duration: 0.5, cross: [4, 8, 12] },
+      { midi: 65, start: 1.6, duration: 0.4, cross: [4, 8, 12] },
+      { midi: 67, start: 2.1, duration: 1.0, cross: [4, 8, 12] },
+    ];
+    expectNotes(readMoving(movingPaints(notes, 4.0))?.notes, notes);
+  });
+
+  it('una cajita de letra más alta que ancha, abajo del bloque, es parte del bloque', () => {
+    // Gris y blanca, sin color, de 30 filas con teclas de 24 px de ancho
+    const notes: Note[] = [
+      { midi: 60, start: 0.5, duration: 0.5, box: 30 },
+      { midi: 60, start: 1.0, duration: 0.5, box: 30 },
+      { midi: 64, start: 1.6, duration: 0.6, box: 30 },
+    ];
+    expectNotes(readMoving(movingPaints(notes, 3.6))?.notes, notes);
+  });
+
+  it('una franja clara arriba, como una partitura que corre, termina la zona de caída', () => {
+    // Blanca, con notas grises y un cursor azul que se mueven de lado; los bloques pasan por detrás
+    const strip = (f: number): Partial<Paint> => ({
+      rects: [
+        { x0: 0, y0: 0, x1: 480, y1: 50, color: [245, 245, 245] },
+        { x0: (f * 7) % 470, y0: 8, x1: ((f * 7) % 470) + 6, y1: 42, color: [70, 70, 70] },
+        { x0: (f * 3) % 470, y0: 0, x1: ((f * 3) % 470) + 8, y1: 50, color: [120, 170, 240] },
+      ],
+    });
+    const paints = movingPaints(MELODY, 4.6, strip);
+    expect(zoneOf(paints).zone!.top).toBeGreaterThanOrEqual(50);
+    expectMelody(readMoving(paints)?.notes);
+  });
+
+  it('una raya clara encima del teclado (donde suenan las notas) no termina la zona de caída', () => {
+    // Como en el video de Spider-Man: unas filas arriba del teclado, más gruesa que una raya de 3 filas
+    const line = (): Partial<Paint> => ({ rects: [{ x0: 0, y0: 164, x1: 480, y1: 170, color: [90, 90, 90] }] });
+    const paints = movingPaints(MELODY, 4.6, line);
+    expect(zoneOf(paints).zone!.top).toBeLessThan(20);
+    expectMelody(readMoving(paints)?.notes);
+  });
+
+  it('una nota larga se lee completa aunque su orilla de abajo se atore unas filas arriba del final de la zona', () => {
+    // Como cuando un destello chico encima del teclado tapa la punta del bloque que ya está sonando
+    const keys = [60, 62, 64].map((midi, i) => ({ x: 20 + i * 24, y: 0, halfWidth: 10, black: false, pitchClass: midi % 12, midi }));
+    const keyboard: Keyboard = { top: 202, blackBottom: 260, keys, whiteWidth: 24, score: 1 };
+    const zone = { top: 0, bottom: 199 };
+    const notes: Note[] = [
+      { midi: 60, start: 1.0, duration: 2.0 },
+      { midi: 62, start: 0.8, duration: 0.5 },
+      { midi: 64, start: 1.4, duration: 0.5 },
+      { midi: 62, start: 2.0, duration: 0.5 },
+      { midi: 64, start: 2.6, duration: 0.5 },
+    ];
+    const frames = Array.from({ length: Math.round(4.5 * FPS) }, (_, f) =>
+      notes
+        .map((note) => {
+          const t = f / FPS;
+          const bottom = Math.round(keyboard.top - 1 - (note.start - t) * SPEED);
+          const top = Math.round(keyboard.top - (note.start + note.duration - t) * SPEED);
+          return { key: keys.findIndex((key) => key.midi === note.midi), top: Math.max(0, top), bottom: Math.min(196, bottom), hue: 95 };
+        })
+        .filter((block) => block.bottom >= 0 && block.top <= 196 && block.top <= block.bottom),
+    );
+    const reading = notesFromBlocks(frames, keyboard, zone, FPS);
+    const long = reading?.notes.find((note) => note.midi === 60);
+    expect(long).toBeDefined();
+    expect(Math.abs(long!.start - 1.0)).toBeLessThan(0.04);
+    expect(Math.abs(long!.duration - 2.0)).toBeLessThan(0.06);
+  });
+
+  describe('un halo alrededor del bloque no adelanta la nota', () => {
+    // 10 filas de luz a 6 px por cuadro: como en los videos con brillo, unos 80 ms antes si se tomara como bloque
+    const spaced = (color?: RGB): Note[] => [
+      { midi: 60, start: 0.5, duration: 0.5, halo: 10, color },
+      { midi: 64, start: 1.3, duration: 0.5, halo: 10, color },
+      { midi: 67, start: 2.1, duration: 0.8, halo: 10, color },
+      { midi: 60, start: 3.2, duration: 0.5, halo: 10, color },
+    ];
+
+    it('con bloques de color', () => {
+      expectNotes(readMoving(movingPaints(spaced(), 4.4))?.notes, spaced());
+    });
+
+    it('con bloques blancos', () => {
+      const white = spaced([242, 242, 242]);
+      expectNotes(readMoving(movingPaints(white, 4.4))?.notes, white);
+    });
+  });
+
+  it('un bloque largo sigue cayendo aunque el video oscurezca la fila por donde entra', () => {
+    // Como en un video real: la primera fila conserva poco más de la mitad de la luz, y queda cortado por arriba varios segundos
+    const long: Note[] = [
+      { midi: 60, start: 2.2, duration: 3 },
+      { midi: 64, start: 5.6, duration: 0.6 },
+    ];
+    const fadeTop = [0.58, 0.68, 0.74, 0.8, 0.84, 0.88, 0.92, 0.96];
+    expectNotes(readMoving(movingPaints(long, 7, () => ({ fadeTop })))?.notes, long);
+  });
+
+  describe('bloques sin color', () => {
+    const WHITE: RGB = [242, 242, 242];
+    const GRAY: RGB = [184, 184, 184];
+
+    it('los blancos y grises se leen como bloques: inicio y duración exactos', () => {
+      const notes = MELODY.map((note, i) => ({ ...note, color: i % 2 ? GRAY : WHITE }));
+      const reading = readMoving(movingPaints(notes, 4.6));
+      expect(reading).not.toBeNull();
+      expectNotes(reading!.notes, notes);
+      expect(reading!.handsByColor).toBe(false);
+    });
+
+    it('una nota blanca que suena casi todo el video no desaparece', () => {
+      const held: Note[] = Array.from({ length: 7 }, (_, i) => ({ midi: 67, start: 0.5 + i * 0.6, duration: 0.6, color: WHITE }));
+      const others: Note[] = [
+        { midi: 60, start: 0.8, duration: 0.5, color: WHITE },
+        { midi: 64, start: 1.6, duration: 0.5, color: GRAY },
+        { midi: 60, start: 2.6, duration: 0.5, color: WHITE },
+        { midi: 64, start: 3.6, duration: 0.5, color: GRAY },
+      ];
+      const notes = [...held, ...others].sort((a, b) => a.start - b.start || a.midi - b.midi);
+      expectNotes(readMoving(movingPaints(notes, 5.0))?.notes, notes);
+    });
+
+    it('en un video de bloques de color, un letrero blanco que cae sigue sin ser nota', () => {
+      const sign = (_: number, t: number): Partial<Paint> => ({ falling: [{ midi: 72, top: t * SPEED - 20, bottom: t * SPEED, color: WHITE }] });
+      const paints = movingPaints(MELODY, 4.6).map((paint, f) => ({ ...paint, falling: [...(paint.falling ?? []), ...(sign(f, f / FPS).falling ?? [])] }));
+      expectMelody(readMoving(paints)?.notes);
+    });
+  });
+
   it('con el destello blanco sobre la tecla que suena, se lee igual', () => {
     const glow = (_: number, t: number) => ({ glow: MELODY.filter((note) => t >= note.start && t < note.start + note.duration).map((note) => note.midi) });
     expectMelody(readMoving(movingPaints(MELODY, 4.6, glow))?.notes);
@@ -584,5 +800,124 @@ describe('bloques que caen: la zona completa', { timeout: 30_000 }, () => {
   it('si los bloques no caen (siempre en el mismo lugar), no hay lectura por bloques', () => {
     const paints: Paint[] = Array.from({ length: 40 }, (_, f) => ({ blocks: f % 10 < 6 ? [60] : [64] }));
     expect(readMoving(paints)).toBeNull();
+  });
+
+  describe('el video completo, como lo lee la app', () => {
+    const sourceOf = (paints: Paint[], scene = BASE): FrameSource => {
+      const frames = video(scene, paints);
+      return { seconds: frames.length / FPS, frame: async (t) => frames[Math.min(frames.length - 1, Math.max(0, Math.round(t * FPS)))] };
+    };
+    const readAll = (paints: Paint[]) => readFrames(sourceOf(paints), () => {});
+    const later = (seconds: number, notes = MELODY) => notes.map((note) => ({ ...note, start: note.start + seconds }));
+
+    it('una intro y un final en blanco (sin teclado a la vista) no cambian lo que se lee', async () => {
+      const notes = later(1.5);
+      const paints = movingPaints(notes, 7).map((paint, f) => (f < 24 || f >= 124 ? { flash: true } : paint));
+      const reading = await readAll(paints);
+      expect(reading.keyboards[0].byBlocks).toBe(true);
+      expect(reading.keyboards[0].keyboard.colorBlocks).toBe(true);
+      expect(reading.changingBackground).toBe(false);
+      expectNotes(reading.keyboards[0].notes, notes);
+    });
+
+    it('una marca de agua quieta en la zona no atrasa las notas que siguen a un silencio', async () => {
+      const notes = [...MELODY, ...later(6)];
+      const mark = () => ({ rects: [{ x0: 300, y0: 50, x1: 340, y1: 62, color: [240, 60, 90] as RGB }] });
+      const reading = await readAll(movingPaints(notes, 10.6, mark));
+      expectNotes(reading.keyboards[0].notes, notes);
+    });
+
+    it('con la barra del programa tapando el principio de la zona, las notas largas que entran por debajo se leen', async () => {
+      // Como la barra de Synthesia: casi del color del fondo, así que la zona sigue, pero los bloques no se ven tras ella
+      const bar = () => ({ rects: [{ x0: 0, y0: 0, x1: BASE.width, y1: 25, color: [58, 58, 64] as RGB }] });
+      const notes: Note[] = [
+        { midi: 60, start: 1.6, duration: 1.2 },
+        { midi: 64, start: 3.2, duration: 1.2 },
+        { midi: 67, start: 4.8, duration: 1.2 },
+        { midi: 62, start: 6.2, duration: 0.25 },
+        { midi: 65, start: 6.6, duration: 1.2 },
+      ];
+      const reading = await readAll(movingPaints(notes, 8.4, bar));
+      expectNotes(reading.keyboards[0].notes, notes, 0.05);
+    });
+
+    it('bloques de un color apagado (poca diferencia entre canales) se leen como bloques de color', async () => {
+      const dull: RGB = [70, 92, 122];
+      const notes = MELODY.map((note) => ({ ...note, color: dull }));
+      const reading = await readAll(movingPaints(notes, 4.6, () => ({ back: [40, 40, 46] })));
+      expect(reading.keyboards[0].keyboard.dullBlocks).toBe(true);
+      expectNotes(reading.keyboards[0].notes, notes);
+    });
+
+    it('si la imagen de fondo cambia a lo largo del video, se lee por tramos y avisa', async () => {
+      const backs: RGB[] = [
+        [30, 30, 36],
+        [120, 70, 40],
+        [40, 60, 110],
+      ];
+      const notes = [...MELODY, ...later(4.1), ...later(8.2)];
+      const reading = await readAll(movingPaints(notes, 12.6, (_, t) => ({ back: backs[Math.min(2, Math.floor(t / 4.2))] })));
+      expect(reading.changingBackground).toBe(true);
+      expect(reading.keyboards[0].byBlocks).toBe(true);
+      expectNotes(reading.keyboards[0].notes, notes, 0.05);
+    });
+
+    it('un teclado con sombra arriba de las blancas (como los dibujados en 3D) se encuentra completo', () => {
+      const shaded = video(BASE, [{}, {}, {}]).map((frame) => {
+        // Las primeras filas de las teclas blancas, en gris: fila por fila ya no parecen teclado
+        for (let y = BASE.top; y < BASE.top + 8; y++) {
+          for (let x = 0; x < frame.width; x++) {
+            const i = (y * frame.width + x) * 4;
+            if (frame.data[i] > 200) frame.data.fill(125, i, i + 3);
+          }
+        }
+        return frame;
+      });
+      const { keyboard } = keyboardOf(BASE, shaded);
+      expect(keyboard.top).toBe(BASE.top);
+    });
+
+    it('el nombre de la nota en letras sueltas, pegado debajo del bloque de una tecla negra, es parte del bloque', () => {
+      const { background, keyboard, zone } = zoneOf(movingPaints(MELODY, 4.6));
+      const key = keyboard.keys.findIndex((item) => item.midi === 61);
+      const x = Math.round(keyboard.keys[key].x);
+      const strokes = (y0: number) => [
+        { x0: x - 3, y0, x1: x - 2, y1: y0 + 8, color: [200, 200, 200] as RGB },
+        { x0: x + 2, y0, x1: x + 3, y1: y0 + 8, color: [200, 200, 200] as RGB },
+      ];
+      const block = { midi: 61, top: 60, bottom: 90, color: BLUE };
+      const of = (paint: Paint) => zoneBlocks(draw(BASE, paint), background, keyboard, zone!).filter((item) => item.key === key);
+      // Solo el bloque
+      const alone = of({ falling: [block] }).map((item) => item.bottom + zone!.top);
+      expect(alone).toHaveLength(1);
+      expect(Math.abs(alone[0] - 90)).toBeLessThanOrEqual(1);
+      // Con las letras debajo: el bloque llega hasta donde terminan
+      expect(of({ falling: [block], rects: strokes(92) }).map((item) => item.bottom + zone!.top)).toEqual([99]);
+      // Las letras solas (sin bloque encima) no son un bloque
+      expect(of({ rects: strokes(92) })).toEqual([]);
+    });
+
+    it('sabe en qué cuadros no se ve el teclado y cuánto cambia un cuadro respecto a otro', () => {
+      const [plain, flash, playing] = video(BASE, [{}, { flash: true }, { lit: [60, 64, 67], blocks: [60] }]);
+      const { keyboard, background } = keyboardOf(BASE);
+      expect(keyboardVisible(plain, background, keyboard)).toBe(true);
+      expect(keyboardVisible(playing, background, keyboard)).toBe(true);
+      expect(keyboardVisible(flash, background, keyboard)).toBe(false);
+      expect(changedShare(playing, background, 0, BASE.top - 4)).toBeLessThan(0.05);
+      expect(changedShare(flash, background, 0, BASE.top - 4)).toBeGreaterThan(0.95);
+    });
+
+    it('lo quieto se quita, pero no una grabación congelada ni una nota que se repite', () => {
+      const logo = { key: 3, top: 10, bottom: 20, hue: 0 };
+      const falling = (f: number) => ({ key: 7, top: 5 + 6 * f, bottom: 30 + 6 * f, hue: 100 });
+      const frames = Array.from({ length: 30 }, (_, f) => [logo, falling(f)]);
+      expect(dropStatic(frames).every((blocks) => blocks.length === 1 && blocks[0].key === 7)).toBe(true);
+      // Congelada: 15 cuadros idénticos y luego sigue cayendo; el bloque que cae se conserva en todos
+      const frozen = Array.from({ length: 30 }, (_, f) => [falling(f < 15 ? 0 : f - 14)]);
+      expect(dropStatic(frozen).every((blocks) => blocks.length === 1)).toBe(true);
+      // Una nota que se repite cada medio segundo pasa por el mismo lugar, pero no está quieta
+      const repeated = Array.from({ length: 40 }, (_, f) => [falling(f % 10)]);
+      expect(dropStatic(repeated).every((blocks) => blocks.length === 1)).toBe(true);
+    });
   });
 });

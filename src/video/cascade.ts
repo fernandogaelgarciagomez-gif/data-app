@@ -22,6 +22,10 @@ export type Keyboard = {
   fallGap?: number;
   /** Los bloques tienen color: lo blanco o gris que pase encima (destellos, chispas, letreros) no es una nota. */
   colorBlocks?: boolean;
+  /** Los bloques son blancos o grises: lo que no es fondo cuenta aunque no tenga color. */
+  plainBlocks?: boolean;
+  /** Los bloques son de un color apagado (un azul tenue sobre una imagen): en lo oscuro basta menos color para ser bloque. */
+  dullBlocks?: boolean;
 };
 
 const NOTE_OF_WHITE = [0, 2, 4, 5, 7, 9, 11];
@@ -29,22 +33,72 @@ const luminance = (data: Uint8ClampedArray, i: number) => 0.299 * data[i] + 0.58
 
 // ---------- Fondo ----------
 
-/** Cuadro "sin notas": la mediana de cada píxel en varios cuadros. Quita los bloques que caen y las teclas encendidas. */
+/** Con al menos esta parte de los cuadros sin color en un píxel, su fondo sale solo de esos cuadros. */
+const MIN_PLAIN_BACKGROUND = 0.25;
+
+/**
+ * Cuadro "sin notas": la mediana de cada píxel en varios cuadros. Quita los bloques que caen y las teclas encendidas.
+ * Si una nota suena más de la mitad del tiempo (un bajo largo, un acorde que se repite), la mediana sería el color del
+ * bloque y el bloque se confundiría con el fondo. Por eso, si en un píxel una buena parte de los cuadros no tiene
+ * color (fondo negro o gris, teclas blancas o negras), la mediana sale solo de esos. Un logo de color quieto sigue igual.
+ */
 export function medianFrame(frames: Frame[]): Frame {
   const { width, height } = frames[0];
   const data = new Uint8ClampedArray(width * height * 4);
-  const values = new Uint8Array(frames.length);
-  const middle = Math.floor(frames.length / 2);
-  for (let i = 0; i < data.length; i++) {
-    if (i % 4 === 3) {
-      data[i] = 255;
-      continue;
+  const n = frames.length;
+  const plain = new Uint8Array(n);
+  const values = new Uint8Array(n);
+  for (let i = 0; i < data.length; i += 4) {
+    let plainCount = 0;
+    for (let f = 0; f < n; f++) {
+      plain[f] = isPlain(frames[f].data, i) ? 1 : 0;
+      plainCount += plain[f];
     }
-    for (let f = 0; f < frames.length; f++) values[f] = frames[f].data[i];
-    values.sort();
-    data[i] = values[middle];
+    const onlyPlain = plainCount < n && plainCount >= Math.max(1, n * MIN_PLAIN_BACKGROUND);
+    for (let c = 0; c < 3; c++) {
+      let count = 0;
+      for (let f = 0; f < n; f++) if (!onlyPlain || plain[f]) values[count++] = frames[f].data[i + c];
+      const used = values.subarray(0, count).sort();
+      data[i + c] = used[Math.floor(count / 2)];
+    }
+    data[i + 3] = 255;
   }
+  restoreRowBackground(frames, data, width, height);
   return { width, height, data };
+}
+
+/** Cuadros en los que un píxel debe verse como el resto de su fila para tomar ese color como su fondo. */
+const MIN_ROW_BACKGROUND_SAMPLES = 2;
+
+/**
+ * Una tecla que suena casi todo el video deja su color como fondo aunque sobre la mediana de lo que no tiene color (o el
+ * fondo sí tiene color). El fondo de una fila es casi igual en todo el ancho: si un píxel quedó de color, pero en
+ * algunos cuadros se vio como el resto de su fila, su fondo real es ese. Lo que nunca se ve así (un logo fijo) no cambia.
+ */
+function restoreRowBackground(frames: Frame[], data: Uint8ClampedArray, width: number, height: number): void {
+  const n = frames.length;
+  const line = new Uint8Array(width);
+  const values = new Uint8Array(n);
+  const row = [0, 0, 0];
+  for (let y = 0; y < height; y++) {
+    for (let c = 0; c < 3; c++) {
+      for (let x = 0; x < width; x++) line[x] = data[(y * width + x) * 4 + c];
+      row[c] = line.sort()[Math.floor(width / 2)];
+    }
+    const nearRow = (pixels: Uint8ClampedArray, i: number) => Math.hypot(pixels[i] - row[0], pixels[i + 1] - row[1], pixels[i + 2] - row[2]) < BLOCK_DISTANCE;
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      // Lo gris u oscuro de una fila clara es su propio dibujo; un bloque blanco en una fila oscura, no
+      const dimmerPlain = isPlain(data, i) && luminance(data, i) <= 0.299 * row[0] + 0.587 * row[1] + 0.114 * row[2];
+      if (dimmerPlain || nearRow(data, i)) continue;
+      const matching = frames.filter((frame) => nearRow(frame.data, i));
+      if (matching.length < MIN_ROW_BACKGROUND_SAMPLES) continue;
+      for (let c = 0; c < 3; c++) {
+        matching.forEach((frame, f) => (values[f] = frame.data[i + c]));
+        data[i + c] = values.subarray(0, matching.length).sort()[Math.floor(matching.length / 2)];
+      }
+    }
+  }
 }
 
 /** Cuánto cambia cada fila del video respecto al fondo (promedio por píxel): donde caen las notas cambia mucho. */
@@ -253,13 +307,19 @@ export function findKeyboards(background: Frame, activity?: Float32Array): Keybo
 
   const keyboards: Keyboard[] = [];
   for (const band of bands) {
-    const height = band[band.length - 1].y - band[0].y + 1;
     const whiteWidth = band[0].result.whiteWidth;
+    const middle = band[Math.floor(band.length / 2)];
+    // La franja sigue hacia arriba y hacia abajo mientras se vean las mismas negras: en un teclado con sombras o en 3D
+    // hay filas donde el gris de las blancas confunde la búsqueda fila por fila, y el teclado quedaría más corto
+    let top = band[0].y;
+    let blackBottom = band[band.length - 1].y;
+    while (top > 0 && sameBlackKeys(background, top - 1, middle.result.keys)) top--;
+    while (blackBottom < background.height - 1 && sameBlackKeys(background, blackBottom + 1, middle.result.keys)) blackBottom++;
+    const height = blackBottom - top + 1;
     // Una tecla negra es más alta que ancha
     if (height < whiteWidth * 0.8) continue;
-    const top = band[0].y;
-    const blackBottom = band[band.length - 1].y;
-    const middle = band[Math.floor(band.length / 2)];
+    // Dos franjas del mismo teclado (partido por unas filas confusas) dan el mismo resultado: basta una
+    if (keyboards.some((other) => other.top === top && other.blackBottom === blackBottom)) continue;
     const keys = buildKeys(background, top, blackBottom, middle.result);
     let above = 0;
     if (activity) {
@@ -275,6 +335,68 @@ export function findKeyboards(background: Frame, activity?: Float32Array): Keybo
     keyboards.push({ top, blackBottom, keys, whiteWidth, score: (1 + above) * regular });
   }
   return keyboards.sort((a, b) => b.score - a.score);
+}
+
+/** Con más de esta parte de la franja de las teclas negras cambiada, en ese cuadro no se ve el teclado. */
+const KEYBOARD_HIDDEN = 0.4;
+
+/**
+ * ¿Se ve el teclado en este cuadro? En la intro, el final o una transición no: lo que cambia ahí no son notas, y esos
+ * cuadros no deben contar para buscar dónde caen los bloques ni de qué color son. Se mira la franja de las teclas
+ * negras: unas teclas encendidas la cambian poco; otra escena, casi toda.
+ */
+export function keyboardVisible(frame: Frame, background: Frame, keyboard: Keyboard): boolean {
+  const { width } = frame;
+  const first = keyboard.keys[0];
+  const last = keyboard.keys[keyboard.keys.length - 1];
+  const x0 = Math.max(0, Math.round(first.x - first.halfWidth));
+  const x1 = Math.min(width - 1, Math.round(last.x + last.halfWidth));
+  const height = keyboard.blackBottom - keyboard.top;
+  let changed = 0;
+  let total = 0;
+  for (const part of [0.25, 0.5, 0.75]) {
+    const y = Math.round(keyboard.top + height * part);
+    for (let x = x0; x <= x1; x++) {
+      const i = (y * width + x) * 4;
+      total++;
+      if (Math.abs(luminance(frame.data, i) - luminance(background.data, i)) > 60) changed++;
+    }
+  }
+  return changed <= total * KEYBOARD_HIDDEN;
+}
+
+/** Cuánto más oscura debe verse una tecla negra que las blancas de sus lados. */
+const BLACK_KEY_CONTRAST = 40;
+
+/** ¿Se ven en esta fila las teclas negras `keys` (de otra fila del mismo teclado)? Casi todas, más oscuras que sus lados. */
+function sameBlackKeys(frame: Frame, y: number, keys: Run[]): boolean {
+  const { width, data } = frame;
+  const at = (x: number) => luminance(data, (y * width + Math.max(0, Math.min(width - 1, Math.round(x)))) * 4);
+  let dark = 0;
+  for (const run of keys) {
+    const size = run.end - run.start;
+    // Las blancas se miran pegadas a la negra, a medio ancho de negra de su orilla
+    if (at(center(run)) + BLACK_KEY_CONTRAST < Math.min(at(run.start - size * 0.5), at(run.end - 1 + size * 0.5))) dark++;
+  }
+  return dark >= keys.length * 0.85;
+}
+
+/**
+ * Qué parte de las filas `top` a `bottom` es distinta entre dos cuadros (uno puede ser el fondo). Se mira uno de cada
+ * dos píxeles. Los bloques que caen tapan poco de lo que hay encima del teclado; si cambia casi todo, cambió el fondo.
+ */
+export function changedShare(frame: Frame, other: Frame, top: number, bottom: number): number {
+  const { width } = frame;
+  let changed = 0;
+  let total = 0;
+  for (let y = Math.max(0, top); y <= Math.min(frame.height - 1, bottom); y += 2) {
+    for (let x = 0; x < width; x += 2) {
+      const i = (y * width + x) * 4;
+      total++;
+      if (Math.hypot(frame.data[i] - other.data[i], frame.data[i + 1] - other.data[i + 1], frame.data[i + 2] - other.data[i + 2]) >= BLOCK_DISTANCE) changed++;
+    }
+  }
+  return total > 0 ? changed / total : 0;
 }
 
 /** Recorre el teclado por octavas (el video no dice cuál es el Do central). */
@@ -319,13 +441,37 @@ export function fallRows(keyboard: Keyboard): number[] {
 }
 
 const BLOCK_DISTANCE = 60;
+/** Un píxel con color claro sobre un fondo sin color es bloque desde esta distancia, aunque en luz se parezcan. */
+const COLOR_DISTANCE = 35;
+/** Menos que esto entre el canal más alto y el más bajo: el fondo ahí no tiene color. */
+const FLAT_BACKGROUND = 30;
+/** Lo mismo cuando los bloques son de un color apagado (`dullBlocks`). */
+const DULL_DISTANCE = 40;
 /** Menos que esto entre el canal más alto y el más bajo es blanco o gris: un destello, no un bloque de color. */
 const PLAIN_SATURATION = 60;
 /** Una fila sirve para leer bloques si a lo más esta parte de lo que cambia en ella es blanco o gris. */
 const MAX_PLAIN_SHARE = 0.35;
+/** Si esta parte de lo que cambia encima del teclado no tiene color, los bloques son blancos o grises. */
+const MIN_PLAIN_BLOCKS = 0.7;
+/** Con bloques sin color: el percentil de luz que representa a los bloques del cuadro, y debajo de qué parte de él es halo. */
+const PLAIN_LEVEL = 0.75;
+const PLAIN_HALO = 0.7;
 
+const saturation = (data: Uint8ClampedArray, i: number) => Math.max(data[i], data[i + 1], data[i + 2]) - Math.min(data[i], data[i + 1], data[i + 2]);
+
+/** Blanco o gris: menos de `PLAIN_SATURATION` entre el canal más alto y el más bajo. */
 const isPlain = (data: Uint8ClampedArray, i: number) =>
   Math.max(data[i], data[i + 1], data[i + 2]) - Math.min(data[i], data[i + 1], data[i + 2]) < PLAIN_SATURATION;
+
+/**
+ * Para decidir de qué color son los bloques de un video: en lo oscuro basta menos diferencia entre canales para que
+ * sea color (una cuarta parte del más alto). Un azul apagado sobre una imagen de fondo sigue siendo azul. No sirve
+ * para leer cada cuadro: ahí las chispas tenues pasarían por bloques.
+ */
+const isDull = (data: Uint8ClampedArray, i: number) => {
+  const max = Math.max(data[i], data[i + 1], data[i + 2]);
+  return max - Math.min(data[i], data[i + 1], data[i + 2]) < Math.min(PLAIN_SATURATION, Math.max(25, max * 0.25));
+};
 
 /**
  * Elige a qué altura leer los bloques. Muchos videos dibujan un destello blanco justo encima de la tecla que suena,
@@ -339,9 +485,11 @@ export function tuneFallRows(keyboard: Keyboard, samples: Frame[], background: F
   const farthest = Math.min(keyboard.top - 5, Math.round((keyboard.blackBottom - keyboard.top) * 1.2));
   const changed: number[] = [];
   const plain: number[] = [];
+  const dull: number[] = [];
   for (let gap = 0; gap <= farthest + 4; gap++) {
     let all = 0;
     let white = 0;
+    let faint = 0;
     const y = keyboard.top - gap;
     if (gap >= nearest && y >= 0) {
       for (const frame of samples) {
@@ -350,21 +498,31 @@ export function tuneFallRows(keyboard: Keyboard, samples: Frame[], background: F
           if (Math.hypot(frame.data[i] - base[i], frame.data[i + 1] - base[i + 1], frame.data[i + 2] - base[i + 2]) < BLOCK_DISTANCE) continue;
           all++;
           if (isPlain(frame.data, i)) white++;
+          if (isDull(frame.data, i)) faint++;
         }
       }
     }
     changed.push(all);
     plain.push(white);
+    dull.push(faint);
   }
-  // Se compara con la fila donde pasa más color (los bloques), no con la del destello, que cambia mucho más
-  const colored = changed.map((all, gap) => all - plain[gap]);
-  const busiest = Math.max(1, ...colored);
-  const share = (gap: number) => plain[gap] / Math.max(1, changed[gap]);
-  const usable = (gap: number) => colored[gap] >= busiest * 0.25 && share(gap) <= MAX_PLAIN_SHARE;
-  for (let gap = nearest; gap <= farthest; gap++) {
-    if (usable(gap) && usable(gap + 2) && usable(gap + 4)) return { ...keyboard, fallGap: gap, colorBlocks: true };
+  // Primero con la regla de siempre; si así no hay franja de color, con la de colores apagados
+  for (const [colorless, dullBlocks] of [
+    [plain, false],
+    [dull, true],
+  ] as const) {
+    // Se compara con la fila donde pasa más color (los bloques), no con la del destello, que cambia mucho más
+    const colored = changed.map((all, gap) => all - colorless[gap]);
+    const busiest = Math.max(1, ...colored);
+    const share = (gap: number) => colorless[gap] / Math.max(1, changed[gap]);
+    const usable = (gap: number) => colored[gap] >= busiest * 0.25 && share(gap) <= MAX_PLAIN_SHARE;
+    for (let gap = nearest; gap <= farthest; gap++) {
+      if (usable(gap) && usable(gap + 2) && usable(gap + 4)) return { ...keyboard, fallGap: gap, colorBlocks: true, ...(dullBlocks ? { dullBlocks } : {}) };
+    }
   }
-  return keyboard;
+  const total = changed.reduce((sum, value) => sum + value, 0);
+  const totalPlain = plain.reduce((sum, value) => sum + value, 0);
+  return total > 0 && totalPlain / total >= MIN_PLAIN_BLOCKS ? { ...keyboard, plainBlocks: true } : keyboard;
 }
 
 /**
@@ -379,7 +537,7 @@ export function blocksOverKeys(frame: Frame, background: Frame, keyboard: Keyboa
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
       const distance = Math.hypot(frame.data[i] - background.data[i], frame.data[i + 1] - background.data[i + 1], frame.data[i + 2] - background.data[i + 2]);
-      if (distance >= BLOCK_DISTANCE && !(keyboard.colorBlocks && isPlain(frame.data, i))) covered[x] = 1;
+      if (distance >= BLOCK_DISTANCE && !(keyboard.colorBlocks && (keyboard.dullBlocks ? isDull : isPlain)(frame.data, i))) covered[x] = 1;
     }
   }
   const out = new Uint8Array(keyboard.keys.length);
@@ -489,8 +647,10 @@ export function detectNotes(readings: FrameReading[], keys: VideoKey[], fps: num
 
   const tolerance = SAME_NOTE_SECONDS * fps;
   const lag = typicalLag(pressed, falling, fps);
+  // Una tecla que se ve encendida en un cuadro se encendió en algún momento desde el cuadro anterior: en promedio, medio
+  // cuadro antes
   const note = (key: number, start: number, frames: number): HeardNote => ({
-    start: Math.max(0, start) / fps,
+    start: Math.max(0, start - 0.5) / fps,
     duration: Math.max(1, frames) / fps,
     midi: keys[key].midi,
     amplitude: 1,
@@ -567,10 +727,36 @@ export type ZoneBlock = { key: number; top: number; bottom: number; hue: number 
 const BRIGHT = 150;
 /** Una fila más oscura que esta parte de lo más claro que tiene arriba y abajo es el hueco entre dos bloques. */
 const GAP_RATIO = 0.6;
+/** Hasta cuántos anchos de blanca abajo del color de un bloque puede seguir su letra (clara, sin color). */
+const LABEL_BELOW = 1.3;
 const MIN_LIGHT = 40;
+/** Una fila con menos de esta parte del ancho del bloque distinta del fondo son letras o chispas, no bloque. */
+const LABEL_FILL = 0.6;
 
-/** La zona de caída: desde justo encima del teclado (o del destello) hacia arriba, mientras haya movimiento. */
-export function fallZone(keyboard: Keyboard, activity: Float32Array): FallZone | null {
+/** Más que esto entre el color de fondo de una fila y el de justo encima del teclado ya no es la zona de caída. */
+const ZONE_BACKGROUND_DISTANCE = 60;
+/**
+ * Filas seguidas con otro fondo para que la zona termine, en anchos de blanca: una raya (como la línea donde suenan
+ * las notas) no la corta; una franja que tapa la caída (una partitura que corre) mide mucho más.
+ */
+const ZONE_BACKGROUND_WIDTHS = 1;
+
+/** El color de fondo de una fila sobre el teclado: la mediana de cada canal (letreros y rayas delgadas no cuentan). */
+function rowBackground(background: Frame, y: number, x0: number, x1: number): [number, number, number] {
+  const channels: number[][] = [[], [], []];
+  for (let x = x0; x <= x1; x++) {
+    const i = (y * background.width + x) * 4;
+    for (let c = 0; c < 3; c++) channels[c].push(background.data[i + c]);
+  }
+  return channels.map((values) => values.sort((a, b) => a - b)[Math.floor(values.length / 2)]) as [number, number, number];
+}
+
+/**
+ * La zona de caída: desde justo encima del teclado (o del destello) hacia arriba, mientras haya movimiento y el fondo
+ * siga igual. Con el fondo, se detiene donde empieza otra cosa encima (una franja con la partitura, un panel): lo que
+ * se mueve ahí no cae, y los bloques que entran se ven cortados por ella.
+ */
+export function fallZone(keyboard: Keyboard, activity: Float32Array, background?: Frame): FallZone | null {
   const bottom = keyboard.top - (keyboard.fallGap ?? defaultFallGap(keyboard));
   if (bottom < 2) return null;
   const near: number[] = [];
@@ -578,9 +764,34 @@ export function fallZone(keyboard: Keyboard, activity: Float32Array): FallZone |
   near.sort((a, b) => a - b);
   const reference = near[Math.floor(near.length / 2)];
   if (!(reference > 0)) return null;
+  const first = keyboard.keys[0];
+  const lastKey = keyboard.keys[keyboard.keys.length - 1];
+  const x0 = Math.max(0, Math.round(first.x - first.halfWidth));
+  const x1 = background ? Math.min(background.width - 1, Math.round(lastKey.x + lastKey.halfWidth)) : 0;
+  // El fondo de la zona: la mediana de las filas de justo encima del teclado (la de más abajo puede ser una raya o un
+  // destello que marca dónde suena la nota)
+  let base: [number, number, number] | null = null;
+  if (background) {
+    const colors: [number, number, number][] = [];
+    for (let y = bottom; y > Math.max(-1, bottom - 20); y--) colors.push(rowBackground(background, y, x0, x1));
+    base = [0, 1, 2].map((c) => colors.map((color) => color[c]).sort((a, b) => a - b)[Math.floor(colors.length / 2)]) as [number, number, number];
+  }
   let top = bottom;
   let quiet = 0;
+  let other = 0;
+  let matched = false;
   for (let y = bottom; y >= 0; y--) {
+    if (background && base) {
+      const [r, g, b] = rowBackground(background, y, x0, x1);
+      if (Math.hypot(r - base[0], g - base[1], b - base[2]) > ZONE_BACKGROUND_DISTANCE) {
+        // Lo distinto antes de llegar al fondo de la zona (la raya o el destello de abajo) no la termina
+        if (matched && ++other >= Math.max(4, Math.round(keyboard.whiteWidth * ZONE_BACKGROUND_WIDTHS))) break;
+        if (matched) continue;
+      } else {
+        matched = true;
+        other = 0;
+      }
+    }
     if (activity[y] >= reference * 0.25) {
       top = y;
       quiet = 0;
@@ -613,6 +824,15 @@ const pixelDistance = (data: Uint8ClampedArray, base: Uint8ClampedArray, i: numb
 export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, zone: FallZone): ZoneBlock[] {
   const { width, data } = frame;
   const base = background.data;
+  const colorless = keyboard.dullBlocks ? isDull : isPlain;
+  // Un bloque apagado se aleja menos del fondo
+  const apart = keyboard.dullBlocks ? DULL_DISTANCE : BLOCK_DISTANCE;
+  // Distinto del fondo: lejos de su color, o con color claro donde el fondo no tiene. Un bloque azul oscuro sobre una
+  // imagen gris se parece al fondo en luz, pero no en color; el halo tenue de un bloque no llega a tener color claro.
+  const differs = (at: number) => {
+    const distance = pixelDistance(data, base, at);
+    return distance >= apart || (distance >= COLOR_DISTANCE && !isPlain(data, at) && saturation(base, at) < FLAT_BACKGROUND);
+  };
   const rows = zone.bottom - zone.top + 1;
   const keys = keyboard.keys;
   const nk = keys.length;
@@ -620,8 +840,32 @@ export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, 
   // Por fila y tecla: el tono del bloque de color que cae ahí (+1; 0 = nada) y lo más claro cerca del centro
   const hue = new Float32Array(rows * nk);
   const light = new Float32Array(rows * nk);
+  // Qué parte del ancho del bloque de esa tecla no es fondo en esa fila: un bloque lo llena; un letrero suelto, no
+  const fill = new Float32Array(rows * nk).fill(1);
   const half = Math.max(1, Math.round(ww * 0.2));
+  // Por tecla: dónde empiezan y terminan los tramos de color que le tocaron (su bloque mide lo mismo en todas las filas)
+  const starts: number[][] = keys.map(() => []);
+  const ends: number[][] = keys.map(() => []);
   type ColorRun = Run & { pixels: number; colored: number; sin: number; cos: number };
+  // Bloques sin color: el halo alrededor de un bloque blanco, más tenue, no cuenta, o marcaría la tecla vecina y
+  // adelantaría la nota. Se compara con lo claro que es la mayoría de lo que se ve en el cuadro (un título suelto no pesa)
+  let plainFloor = 0;
+  if (keyboard.plainBlocks) {
+    const histogram = new Uint32Array(256);
+    let visible = 0;
+    for (let r = 0; r < rows; r++) {
+      for (let x = 0; x < width; x++) {
+        const i = ((zone.top + r) * width + x) * 4;
+        if (!differs(i)) continue;
+        histogram[Math.round(luminance(data, i))]++;
+        visible++;
+      }
+    }
+    let seen = 0;
+    let level = 0;
+    while (level < 255 && seen + histogram[level] < visible * PLAIN_LEVEL) seen += histogram[level++];
+    plainFloor = level * PLAIN_HALO;
+  }
   for (let r = 0; r < rows; r++) {
     const y = zone.top + r;
     keys.forEach((key, k) => {
@@ -629,7 +873,7 @@ export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, 
       const cx = Math.round(key.x);
       for (let x = Math.max(0, cx - half); x <= Math.min(width - 1, cx + half); x++) {
         const i = (y * width + x) * 4;
-        if (pixelDistance(data, base, i) >= BLOCK_DISTANCE) peak = Math.max(peak, luminance(data, i));
+        if (differs(i)) peak = Math.max(peak, luminance(data, i));
       }
       light[r * nk + k] = peak;
     });
@@ -639,11 +883,14 @@ export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, 
     let crossedBackground = false;
     for (let x = 0; x < width; x++) {
       const i = (y * width + x) * 4;
-      if (pixelDistance(data, base, i) < BLOCK_DISTANCE) {
+      if (!differs(i)) {
         crossedBackground = true;
         continue;
       }
-      const colored = !isPlain(data, i);
+      // Tenue no es bloque, pero tampoco es hueco: puede ser el interior gris de una letra
+      if (luminance(data, i) < plainFloor) continue;
+      const plainPixel = colorless(data, i);
+      const colored = !plainPixel || keyboard.plainBlocks === true;
       if (!colored && luminance(data, i) <= BRIGHT) continue;
       let last = runs[runs.length - 1];
       const reachable = last && (x - last.end <= ww * 0.35 || (!crossedBackground && x - last.end <= ww));
@@ -655,7 +902,8 @@ export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, 
       last.end = x + 1;
       last.pixels++;
       if (colored) {
-        const angle = (hueOf(data, i) * Math.PI) / 180;
+        // Sin color no hay tono que comparar: todos los bloques cuentan como del mismo color
+        const angle = plainPixel ? 0 : (hueOf(data, i) * Math.PI) / 180;
         last.colored++;
         last.sin += Math.sin(angle);
         last.cos += Math.cos(angle);
@@ -674,12 +922,42 @@ export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, 
         // Lo más claro en todo el ancho del bloque, márgenes incluidos: en un bloque corto la letra lo ocupa casi
         // todo y su borde oscuro parecería un hueco si solo se mirara el centro
         let peak = 0;
-        for (let px = Math.round(run.start + (size * part) / count); px < Math.round(run.start + (size * (part + 1)) / count); px++) {
+        const from = Math.round(run.start + (size * part) / count);
+        const to = Math.round(run.start + (size * (part + 1)) / count);
+        for (let px = from; px < to; px++) {
           const i = (y * width + px) * 4;
-          if (pixelDistance(data, base, i) >= BLOCK_DISTANCE) peak = Math.max(peak, luminance(data, i));
+          if (differs(i)) peak = Math.max(peak, luminance(data, i));
         }
         light[r * nk + best] = Math.max(light[r * nk + best], peak);
+        starts[best].push(from);
+        ends[best].push(to);
       }
+    }
+  }
+
+  // Una letra con contorno oscuro (como una «E» blanca con borde) cruza el centro del bloque con rayas oscuras, pero a
+  // sus lados sigue el color del bloque; el hueco entre dos notas, no. Por eso lo más claro de cada fila se mide en todo
+  // el ancho del bloque de esa tecla (la mediana de sus tramos, sin la orilla), no solo en el centro.
+  for (let k = 0; k < nk; k++) {
+    if (starts[k].length < 3) continue;
+    const left = starts[k].sort((a, b) => a - b)[Math.floor(starts[k].length / 2)];
+    const right = ends[k].sort((a, b) => a - b)[Math.floor(ends[k].length / 2)];
+    const margin = Math.max(1, Math.round((right - left) * 0.1));
+    const x0 = Math.max(0, left + margin);
+    const x1 = Math.min(width, right - margin);
+    if (x1 - x0 < 2) continue;
+    for (let r = 0; r < rows; r++) {
+      const y = zone.top + r;
+      let peak = 0;
+      let filled = 0;
+      for (let x = x0; x < x1; x++) {
+        const i = (y * width + x) * 4;
+        if (!differs(i)) continue;
+        peak = Math.max(peak, luminance(data, i));
+        filled++;
+      }
+      if (peak > light[r * nk + k]) light[r * nk + k] = peak;
+      fill[r * nk + k] = filled / (x1 - x0);
     }
   }
 
@@ -687,6 +965,9 @@ export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, 
   // en una cajita gris) no lo corta: arriba o abajo de ella el bloque sigue igual de claro.
   const blocks: ZoneBlock[] = [];
   const spread = Math.max(3, Math.round(ww * 0.4));
+  // La letra va abajo del bloque, a veces en una cajita gris más alta que ancha: hacia abajo se cruza más. Abajo de un
+  // bloque solo hay fondo (no cuenta), el borde con la nota siguiente (sigue cortando) o el destello del teclado.
+  const below = Math.max(spread, Math.round(ww * LABEL_BELOW));
   const reach = Math.max(2, Math.round(ww * 0.26));
   const candidate = new Uint8Array(rows);
   for (let k = 0; k < nk; k++) {
@@ -695,7 +976,7 @@ export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, 
     for (let r = 0; r < rows; r++) {
       if (!hue[r * nk + k]) continue;
       any = true;
-      for (let d = -spread; d <= spread; d++) if (r + d >= 0 && r + d < rows && light[(r + d) * nk + k] >= MIN_LIGHT) candidate[r + d] = 1;
+      for (let d = -spread; d <= below; d++) if (r + d >= 0 && r + d < rows && light[(r + d) * nk + k] >= MIN_LIGHT) candidate[r + d] = 1;
     }
     if (!any) continue;
     const inBlock = (r: number) => {
@@ -709,6 +990,8 @@ export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, 
       const sides = r === 0 ? down : r === rows - 1 ? up : Math.min(up, down);
       return light[r * nk + k] >= GAP_RATIO * sides;
     };
+    // El último bloque de esta tecla y la fila donde terminó su tramo (antes de recortar el halo)
+    let above: { block: ZoneBlock; end: number } | null = null;
     let start = -1;
     let colored = 0;
     let sin = 0;
@@ -728,7 +1011,39 @@ export function zoneBlocks(frame: Frame, background: Frame, keyboard: Keyboard, 
         cos += Math.cos(angle);
       }
       if (!on && start >= 0) {
-        if (colored >= 3 && colored >= (r - start) * 0.3) blocks.push({ key: k, top: start, bottom: r - 1, hue: meanHue(sin, cos) });
+        const length = r - start;
+        let solid = 0;
+        for (let row = start; row < r; row++) if (fill[row * nk + k] >= LABEL_FILL) solid++;
+        if (solid < length * 0.5 || colored < 3 || colored < length * 0.3) {
+          // Letras sueltas (casi ninguna fila llena el ancho) o algo sin color. Pegado debajo de un bloque es el nombre de
+          // la nota, que Synthesia escribe en la parte de abajo de los bloques de las teclas negras: el bloque llega hasta
+          // ahí. Solo, son chispas o un letrero, no un bloque.
+          // (si a esa altura la tecla de al lado tiene un bloque, lo que se ve es su orilla, no un letrero)
+          let beside = 0;
+          for (let row = start; row < r; row++) if ((k > 0 && hue[row * nk + k - 1]) || (k + 1 < nk && hue[row * nk + k + 1])) beside++;
+          if (above && start - above.end <= reach + 1 && length <= below && beside < length * 0.5) {
+            above.block.bottom = r - 1;
+            above.end = r;
+          }
+        } else {
+          // El halo alrededor del bloque es de su color, pero más tenue: se recorta de las dos orillas, o adelantaría la nota.
+          // Una orilla que toca el límite de la zona no se recorta: ahí el bloque está cortado, y muchos videos oscurecen
+          // esas filas; si bajara, un bloque largo que aún entra parecería crecer en lugar de caer y se perdería.
+          const body: number[] = [];
+          for (let row = start; row < r; row++) body.push(light[row * nk + k]);
+          body.sort((a, b) => a - b);
+          const floor = GAP_RATIO * body[Math.floor(body.length / 2)];
+          let top = start;
+          let bottom = r - 1;
+          if (r < rows) while (bottom > top && light[bottom * nk + k] < floor) bottom--;
+          if (start > 0) while (top < bottom && light[top * nk + k] < floor) top++;
+          above = null;
+          if (bottom - top + 1 >= 3) {
+            const block = { key: k, top, bottom, hue: meanHue(sin, cos) };
+            blocks.push(block);
+            above = { block, end: r };
+          }
+        }
         start = -1;
       }
     }
@@ -914,13 +1229,77 @@ export function handsByColor(notes: { hue: number; midi: number }[]): ('right' |
   return group.map((g) => (g === leftGroup ? 'left' : 'right'));
 }
 
+/** A menos de esta parte del ancho de una blanca de la orilla de abajo de la zona, un bloque ya llegó. */
+const PIN_WIDTHS = 0.75;
+
 export type BlockReading = { notes: HeardNote[]; speed: number; handsByColor: boolean };
 
+/** Un bloque que sigue idéntico durante estos cuadros seguidos (medio segundo a 20 por segundo) no cae: es parte del video. */
+const STATIC_FRAMES = 10;
+
+/**
+ * Quita lo que está quieto dentro de la zona: un logo, una marca de agua, la barra de avance del programa. Un bloque
+ * que cae no dura medio segundo en el mismo lugar; uno que tapa toda la zona (una nota muy larga) sí, pero no tiene
+ * orillas a la vista y no dice nada. Si se quedaran, al callar la música parecería que el video se congeló. Tiene que
+ * verse idéntico en todos esos cuadros: una nota que se repite cada medio segundo pasa por el mismo lugar, pero no se queda.
+ */
+export function dropStatic(frames: ZoneBlock[][]): ZoneBlock[][] {
+  const id = (block: ZoneBlock) => (block.key * 4096 + block.top) * 4096 + block.bottom;
+  // Solo cuentan los cuadros donde algo cambió: si todo está idéntico, el video se repitió o la grabación se congeló
+  const changed = frames.map((blocks, f) => f === 0 || blocks.length !== frames[f - 1].length || blocks.some((block, i) => id(block) !== id(frames[f - 1][i])));
+  // Cuántos cuadros seguidos (de los que cambiaron) lleva cada bloque idéntico, contando hacia atrás y hacia adelante
+  const since = frames.map(() => new Map<number, number>());
+  const until = frames.map(() => new Map<number, number>());
+  for (let f = 0; f < frames.length; f++) {
+    for (const block of frames[f]) since[f].set(id(block), (since[f - 1]?.get(id(block)) ?? 0) + (changed[f] ? 1 : 0));
+  }
+  for (let f = frames.length - 1; f >= 0; f--) {
+    for (const block of frames[f]) until[f].set(id(block), (until[f + 1]?.get(id(block)) ?? 0) + (changed[f + 1] ?? true ? 1 : 0));
+  }
+  return frames.map((blocks, f) => blocks.filter((block) => since[f].get(id(block))! + until[f].get(id(block))! <= STATIC_FRAMES));
+}
+
+/**
+ * Donde los bloques entran a la zona no siempre es su primera fila: la barra de arriba del programa puede tapar unas
+ * filas más, o dejarlos ver a medias. Un bloque que entra se queda con la orilla de arriba en esa fila mientras la de
+ * abajo baja, así que esa fila junta muchas más orillas de arriba que cualquier otra. Los bloques que llegan hasta ahí
+ * se marcan como cortados (orilla de arriba en 0), o parecerían crecer en lugar de caer y se perderían.
+ */
+export function cutAtCeiling(frames: ZoneBlock[][], rows: number): ZoneBlock[][] {
+  const reach = Math.max(4, Math.floor(rows * 0.35));
+  const tops = new Array<number>(reach).fill(0);
+  const keys = Array.from({ length: reach }, () => new Set<number>());
+  let total = 0;
+  for (const blocks of frames) {
+    for (const block of blocks) {
+      if (block.top > 0 && block.top < reach) {
+        tops[block.top]++;
+        keys[block.top].add(block.key);
+      }
+      total++;
+    }
+  }
+  let ceiling = 1;
+  for (let row = 2; row < reach; row++) if (tops[row] > tops[ceiling]) ceiling = row;
+  const others = tops.filter((_, row) => row > 0 && Math.abs(row - ceiling) > 1);
+  const usual = others.reduce((sum, count) => sum + count, 0) / Math.max(1, others.length);
+  // Una fila normal junta una orilla por cada bloque que pasa; el techo, una por cada cuadro en que un bloque entra
+  // (y en varias teclas: una sola cosa que crece desde un punto fijo es una animación, no el techo)
+  if (tops[ceiling] < Math.max(10, usual * 5) || tops[ceiling] < total * 0.02 || keys[ceiling].size < 3) ceiling = 0;
+  if (ceiling === 0) return frames;
+  // Lo que queda entero por encima del techo es la propia barra (su avance, sus botones), no un bloque
+  return frames.map((blocks) => blocks.filter((block) => block.bottom > ceiling + 1).map((block) => (block.top <= ceiling + 1 ? { ...block, top: 0 } : block)));
+}
+
 /** De los bloques vistos en cada cuadro a notas: cuándo empieza y termina cada una, y con qué mano va. */
-export function notesFromBlocks(frames: ZoneBlock[][], keyboard: Keyboard, zone: FallZone, fps: number): BlockReading | null {
+export function notesFromBlocks(seen: ZoneBlock[][], keyboard: Keyboard, zone: FallZone, fps: number): BlockReading | null {
+  const frames = dropStatic(cutAtCeiling(seen, zone.bottom - zone.top + 1));
   const rows = zone.bottom - zone.top + 1;
-  const last = rows - 1;
-  const speed = fallSpeed(frames, rows);
+  // Una orilla de abajo muy cerca del final de la zona no es la del bloque: ya llegó al teclado o se metió en el destello
+  // que marca la nota (en algunos videos, unas filas arriba de la última). Se toma como cortada.
+  const pin = Math.max(2, Math.round(keyboard.whiteWidth * PIN_WIDTHS));
+  const last = Math.max(1, rows - 1 - pin);
+  const speed = fallSpeed(frames, last + 1);
   if (!speed) return null;
   // Fila (dentro de la zona) donde el bloque toca el teclado y suena
   const hit = keyboard.top - zone.top;
@@ -945,6 +1324,8 @@ export function notesFromBlocks(frames: ZoneBlock[][], keyboard: Keyboard, zone:
         if (Math.abs(expected) >= 2 && other.top === block.top && other.bottom === block.bottom) same = true;
         const shift = edgeShift(other, block, last);
         if (shift === null || Math.abs(shift - expected) > Math.max(2.5, Math.abs(expected) * 0.25)) continue;
+        // Con poco tiempo de por medio la tolerancia es mayor que lo que debía bajar: quieto no cuenta como caer
+        if (Math.abs(shift) < Math.abs(expected) / 2) continue;
         // Si se ven las dos orillas en los dos cuadros, bajan lo mismo (un bloque que crece o se encoge no cae)
         const whole = other.top > 0 && block.top > 0 && other.bottom < last && block.bottom < last;
         if (whole && Math.abs(block.top - other.top - (block.bottom - other.bottom)) > 2) continue;

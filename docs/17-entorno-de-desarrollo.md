@@ -37,6 +37,7 @@ pnpm contenido:revisar     # revisa las lecciones y regenera revision/guion-lecc
 pnpm contenido:partituras  # regenera las partituras MusicXML de los ejercicios
 pnpm e2e                   # Playwright; la primera vez: pnpm exec playwright install chromium
 pnpm e2e:contenido         # toca las 72 partituras completas con la cascada (unos 8 minutos)
+pnpm video:medir           # mide el lector de Video a partitura con los videos de referencias/video/medicion (necesita Edge; scripts/video/README.md)
 docker compose up          # respaldo local: app en localhost:8080 y servidor en localhost:8000 (desde la raíz)
 .venv\Scripts\python -m pytest -q   # pruebas del servidor (desde servidor/)
 ```

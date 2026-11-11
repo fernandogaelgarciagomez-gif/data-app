@@ -10,6 +10,7 @@ import { measureMap, nextSpeed, planRun, weakestSpan, type Hands, type MeasureSc
 import type { ScoreViewerHandle } from '../../score/ScoreViewer';
 import type { ParsedScore } from '../../score/timeline';
 import { recordAttempt } from '../../progress/progress';
+import { useMidiStore } from '../../state/midiStore';
 import { useSettingsStore } from '../../state/settingsStore';
 
 export type TimedPhase = 'idle' | 'count-in' | 'playing' | 'done';
@@ -77,6 +78,8 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
   const frame = useRef(0);
   const repeatTimer = useRef(0);
   const sounding = useRef(new Set<number>());
+  // Hay una pasada en curso, contando el arranque del reloj y la pausa entre repeticiones
+  const busy = useRef(false);
 
   const silenceAccompaniment = () => {
     for (const midi of sounding.current) playNote(midi, 0, false);
@@ -104,6 +107,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
     const opts = latest.current;
     if (!opts.score) return;
     halt();
+    busy.current = true;
     setResult(null);
     setLive(null);
 
@@ -198,12 +202,14 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       conteos: { ok: final.counts.onTime, tarde: final.counts.late, error: final.counts.wrong, omitida: final.counts.missed, extra: final.counts.extra },
       compases: map.map((measure) => measure.score),
     }).then(show, () => show());
+    busy.current = false;
     opts.onResult?.({ precision: final.precision, stars: final.stars, passed: final.precision * 100 >= opts.minimo });
     setPhase('done');
   };
 
   const stop = useCallback(() => {
     halt();
+    busy.current = false;
     setPhase('idle');
     setLastPass(null);
   }, []);
@@ -227,6 +233,16 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
         if (!hit) latest.current.onWrong(event.midi);
       }),
     [],
+  );
+
+  // Si el teclado se desconecta a media pasada, se detiene: no se califica como si el alumno hubiera dejado de tocar.
+  // El aviso lo da KeyboardLostBanner.
+  useEffect(
+    () =>
+      useMidiStore.subscribe((state, previous) => {
+        if (previous.status === 'connected' && state.status !== 'connected' && busy.current) stop();
+      }),
+    [stop],
   );
 
   useEffect(() => halt, []);

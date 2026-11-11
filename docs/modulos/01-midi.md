@@ -82,7 +82,7 @@ Tocas cualquier tecla: se ilumina en el teclado virtual con su nombre en españo
 | Navegador sin Web MIDI | "Tu navegador no puede leer teclados. Usa Chrome o Edge." |
 | Permiso denegado | "Necesitamos permiso para leer tu teclado." + botón reintentar |
 | Ningún dispositivo | "Conecta tu teclado por USB y enciéndelo." + ilustración del puerto |
-| Desconexión durante práctica | Pausa automática y aviso *(pendiente: hoy solo cambia el indicador de conexión de arriba)* |
+| Desconexión durante práctica | "Se desconectó tu teclado. Revisa el cable USB y que esté encendido." El aviso se quita solo cuando el teclado vuelve. En modo tiempo la pasada se detiene sin calificarse; en modo espera la partitura se queda donde iba (2026-11-10, `src/ui/KeyboardLostBanner.tsx`). *Probado con el teclado simulado; falta con el PSR-E383.* |
 
 ## Criterios de aceptación
 Con el PSR-E383 todo funciona (prueba del 2026-10-31); faltan las mediciones en números.

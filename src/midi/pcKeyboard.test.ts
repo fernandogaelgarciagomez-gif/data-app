@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { midiBus } from './bus';
 import { MAX_PC_OCTAVE, MIN_PC_OCTAVE, pcKeyToMidi, shiftOctave, startPcKeyboard } from './pcKeyboard';

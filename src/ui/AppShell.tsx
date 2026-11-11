@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useSettingsStore } from '../state/settingsStore';
 import { APP_VERSION } from '../version';
 import { ConnectionBadge } from './ConnectionBadge';
+import { KeyboardLostBanner } from './KeyboardLostBanner';
 import { ProfileBadge } from './ProfileBadge';
 import { ProfilePicker, Toasts } from './ProgressOverlay';
 import { UpdateBanner } from './UpdateBanner';
@@ -175,6 +176,7 @@ export function AppShell() {
 
       <Toasts />
       <UpdateBanner />
+      <KeyboardLostBanner />
       <ProfilePicker />
 
       {!fitScreen && (

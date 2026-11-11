@@ -29,6 +29,9 @@ Cuentas y perfiles entraban en la semana 5. Se hicieron los perfiles locales; Su
 
 En todas las unidades falta la prueba de Fer en el teclado y la revisión del maestro (`18-backlog.md`).
 
+## Cronograma con fechas (2026-11-10)
+El asesor pidió el cronograma por fechas. Las 8 semanas van del 29 de octubre al 23 de diciembre de 2026. Lo hecho va del 28 de octubre al 8 de noviembre, según el historial de Git. Lo planeado está en `18-backlog.md`, sección "Lo que falta, por fechas", y en la Tabla 1 de `Proyecto_final_Data.docx`. Las fechas planeadas se ajustan cuando se sepa la del concurso.
+
 ## Ritmo de trabajo
 Fer dedica 3–4 h diarias (≈ 21–28 h/semana). El plan necesita ~20 h/semana, así que queda margen; la semana 8 sirve de colchón y pruebas con personas.
 

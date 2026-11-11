@@ -19,6 +19,7 @@ Abre <http://localhost:5173> en **Chrome, Edge o Brave** (Safari no tiene Web MI
 pnpm test     # pruebas unitarias
 pnpm e2e      # pruebas de interfaz con Playwright (la primera vez: pnpm exec playwright install chromium)
 pnpm e2e:contenido  # toca las 72 partituras completas con la cascada (unos 8 minutos)
+pnpm video:medir    # mide el lector de Video a partitura (scripts/video/README.md)
 pnpm build    # revisión de tipos y versión de producción (con el service worker)
 pnpm preview  # sirve la versión de producción en localhost:4173 para probarla sin internet
 ```
