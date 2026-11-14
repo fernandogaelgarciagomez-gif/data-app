@@ -2,7 +2,7 @@
   "id": "u03-l02",
   "unidad": 3,
   "titulo": "La mano izquierda",
-  "duracionMin": 12,
+  "duracionMin": 13,
   "objetivos": [
     "Colocar la mano izquierda en posición de Do",
     "Tocar melodías de cinco notas con la mano izquierda"
@@ -12,6 +12,14 @@
       "tipo": "explicacion",
       "texto": "La mano izquierda también tiene su **posición de Do**. Busca el Do una octava abajo del Do central. Ahí va el dedo 5. Los demás dedos van en Re, Mi, Fa y Sol. El pulgar queda en Sol.",
       "video": "manos/03-posicion-do.webm"
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: lee en clave de Fa",
+      "rango": ["C3", "G3"],
+      "clave": "fa",
+      "aciertos": 8,
+      "repaso": true
     },
     {
       "tipo": "quiz",

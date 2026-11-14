@@ -2,7 +2,7 @@
   "id": "u10-l01",
   "unidad": 10,
   "titulo": "Compás de seis octavos",
-  "duracionMin": 13,
+  "duracionMin": 14,
   "objetivos": [
     "Contar el compás de 6/8",
     "Sentir el pulso en dos grupos de tres"
@@ -11,6 +11,14 @@
     {
       "tipo": "explicacion",
       "texto": "En el compás de **seis octavos** caben seis corcheas. Se agrupan de tres en tres. Por eso se siente en dos pulsos largos, como un barco que se mece. Uno, dos, tres; cuatro, cinco, seis."
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: las dos posiciones",
+      "rango": ["C4", "D5"],
+      "clave": "sol",
+      "aciertos": 12,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

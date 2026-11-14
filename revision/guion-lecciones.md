@@ -158,23 +158,24 @@
 13. **Ritmo:** `u02-l03-ritmo-2.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
 14. **Bit:** ¡Tienes ritmo! Ya sabes qué tecla tocar y cuánto dura. En la siguiente lección juntas las dos cosas para tocar melodías.
 
-### u02-l04 · Compás de cuatro cuartos (15 min)
+### u02-l04 · Compás de cuatro cuartos (16 min)
 
 **Objetivos:** Contar compases de cuatro tiempos; Tocar melodías de Do a Sol con la mano derecha; Tocar un fragmento de la Oda a la alegría.
 
 1. **Bit:** Los tiempos se agrupan en **compases**. Una **línea divisoria** separa un compás del siguiente. Es una raya vertical que atraviesa el pentagrama. _[imagen: compas.svg]_
-2. **Bit:** Al inicio verás dos números, uno sobre otro: cuatro y cuatro. Se lee **cuatro cuartos**. El cuatro de arriba dice que cada compás tiene cuatro tiempos. El de abajo dice que la negra vale un tiempo. _[imagen: indicacion-compas.svg]_
-3. **Bit:** Cuenta en voz alta con el clic: uno, dos, tres, cuatro. Al pasar la línea divisoria, vuelve a empezar en uno. Al final de la pieza hay una **doble barra**: dos rayas que significan fin. _[imagen: doble-barra.svg · metrónomo a 60]_
-4. **Quiz:** En cuatro cuartos, ¿cuántos tiempos tiene cada compás? → 2 / 3 / **4** ✓
-5. **Quiz:** Un compás tiene una blanca y una negra. ¿Qué le falta para completarse? → **Una negra** ✓ / Una blanca / Una redonda
-6. **Ejercicio:** `u02-l04-melodia-1.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-7. **Ejercicio:** `u02-l04-melodia-1.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
-8. **Ejercicio:** `u02-l04-melodia-2.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
-9. **Bit:** Ahora, una melodía famosa. La compuso Ludwig van Beethoven hace unos doscientos años. Usa las mismas cinco notas que ya conoces. Primero tócala sin prisa. Yo te espero en cada nota.
-10. **Ejercicio:** `oda-alegria-facil.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-11. **Canción:** `oda-alegria-facil.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
-12. **Cápsula:** `capsulas/guido-de-arezzo.md` (210 palabras)
-13. **Bit:** ¡Terminaste la Unidad 2! Mi visor aprendió expresiones nuevas. Mira esta sonrisa. En la Unidad 3 conocerás la clave de Fa y tu mano izquierda.
+2. **Calentamiento: lee en clave de Sol:** notas al azar en clave de sol, de Do4, Sol4; 8 aciertos seguidos
+3. **Bit:** Al inicio verás dos números, uno sobre otro: cuatro y cuatro. Se lee **cuatro cuartos**. El cuatro de arriba dice que cada compás tiene cuatro tiempos. El de abajo dice que la negra vale un tiempo. _[imagen: indicacion-compas.svg]_
+4. **Bit:** Cuenta en voz alta con el clic: uno, dos, tres, cuatro. Al pasar la línea divisoria, vuelve a empezar en uno. Al final de la pieza hay una **doble barra**: dos rayas que significan fin. _[imagen: doble-barra.svg · metrónomo a 60]_
+5. **Quiz:** En cuatro cuartos, ¿cuántos tiempos tiene cada compás? → 2 / 3 / **4** ✓
+6. **Quiz:** Un compás tiene una blanca y una negra. ¿Qué le falta para completarse? → **Una negra** ✓ / Una blanca / Una redonda
+7. **Ejercicio:** `u02-l04-melodia-1.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+8. **Ejercicio:** `u02-l04-melodia-1.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Ejercicio:** `u02-l04-melodia-2.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+10. **Bit:** Ahora, una melodía famosa. La compuso Ludwig van Beethoven hace unos doscientos años. Usa las mismas cinco notas que ya conoces. Primero tócala sin prisa. Yo te espero en cada nota.
+11. **Ejercicio:** `oda-alegria-facil.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+12. **Canción:** `oda-alegria-facil.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+13. **Cápsula:** `capsulas/guido-de-arezzo.md` (210 palabras)
+14. **Bit:** ¡Terminaste la Unidad 2! Mi visor aprendió expresiones nuevas. Mira esta sonrisa. En la Unidad 3 conocerás la clave de Fa y tu mano izquierda.
 
 ## Unidad 3 · Clave de Fa y mano izquierda
 
@@ -197,25 +198,26 @@
    Pista: La está entre la segunda y la tercera negra de cada grupo de tres.
 11. **Bit:** ¡Ya lees en las dos claves! En la siguiente lección tu mano izquierda va a tocar su primera melodía.
 
-### u03-l02 · La mano izquierda (12 min)
+### u03-l02 · La mano izquierda (13 min)
 
 **Objetivos:** Colocar la mano izquierda en posición de Do; Tocar melodías de cinco notas con la mano izquierda.
 
 1. **Bit:** La mano izquierda también tiene su **posición de Do**. Busca el Do una octava abajo del Do central. Ahí va el dedo 5. Los demás dedos van en Re, Mi, Fa y Sol. El pulgar queda en Sol. _[video: manos/03-posicion-do.webm]_
-2. **Quiz:** En la posición de Do de la mano izquierda, ¿qué dedo toca el Do? → 1 / 3 / **5** ✓
-3. **Pruébalo:** Con tu mano izquierda, toca el Do con el dedo 5. → _en orden: Do3_  
+2. **Calentamiento: lee en clave de Fa:** notas al azar en clave de fa, de Do3, Sol3; 8 aciertos seguidos
+3. **Quiz:** En la posición de Do de la mano izquierda, ¿qué dedo toca el Do? → 1 / 3 / **5** ✓
+4. **Pruébalo:** Con tu mano izquierda, toca el Do con el dedo 5. → _en orden: Do3_  
    Pista: Es el Do que está una octava abajo del Do central.
-4. **Pruébalo:** Ahora el Sol, con el pulgar. → _en orden: Sol3_  
+5. **Pruébalo:** Ahora el Sol, con el pulgar. → _en orden: Sol3_  
    Pista: El pulgar es el dedo 1. Está sobre Sol.
-5. **Pruébalo:** Toca con el dedo 3. → _en orden: Mi3_  
+6. **Pruébalo:** Toca con el dedo 3. → _en orden: Mi3_  
    Pista: El dedo de en medio está sobre Mi.
-6. **Bit:** Fíjate en algo curioso. En la mano derecha, subir es ir del dedo 1 al 5. En la izquierda es al revés: subes del dedo 5 al 1. Los números bajan mientras las notas suben.
-7. **Pruébalo:** Con la izquierda, toca de Do a Sol. Usa los dedos 5, 4, 3, 2 y 1. → _en orden: Do3, Re3, Mi3, Fa3, Sol3_
-8. **Pruébalo:** Ahora de regreso: dedos 1, 2, 3, 4 y 5. → _en orden: Sol3, Fa3, Mi3, Re3, Do3_
-9. **Ejercicio:** `u03-l02-izquierda-1.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
-10. **Ejercicio:** `u03-l02-izquierda-1.musicxml` a 60 BPM, modo tiempo, mano izq, mínimo 80 %
-11. **Ejercicio:** `u03-l02-izquierda-2.musicxml` a 66 BPM, modo tiempo, mano izq, mínimo 80 %
-12. **Bit:** ¡Tu mano izquierda ya toca melodías! En la siguiente lección conocerás los silencios. Son los momentos en que la música respira.
+7. **Bit:** Fíjate en algo curioso. En la mano derecha, subir es ir del dedo 1 al 5. En la izquierda es al revés: subes del dedo 5 al 1. Los números bajan mientras las notas suben.
+8. **Pruébalo:** Con la izquierda, toca de Do a Sol. Usa los dedos 5, 4, 3, 2 y 1. → _en orden: Do3, Re3, Mi3, Fa3, Sol3_
+9. **Pruébalo:** Ahora de regreso: dedos 1, 2, 3, 4 y 5. → _en orden: Sol3, Fa3, Mi3, Re3, Do3_
+10. **Ejercicio:** `u03-l02-izquierda-1.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+11. **Ejercicio:** `u03-l02-izquierda-1.musicxml` a 60 BPM, modo tiempo, mano izq, mínimo 80 %
+12. **Ejercicio:** `u03-l02-izquierda-2.musicxml` a 66 BPM, modo tiempo, mano izq, mínimo 80 %
+13. **Bit:** ¡Tu mano izquierda ya toca melodías! En la siguiente lección conocerás los silencios. Son los momentos en que la música respira.
 
 ### u03-l03 · Los silencios (13 min)
 
@@ -233,24 +235,25 @@
 10. **Ejercicio:** `u03-l03-pregunta-respuesta.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
 11. **Bit:** ¡Sabes tocar y también callar a tiempo! En la siguiente lección conocerás un compás de tres tiempos: el del vals.
 
-### u03-l04 · Compás de tres cuartos (15 min)
+### u03-l04 · Compás de tres cuartos (16 min)
 
 **Objetivos:** Contar compases de tres tiempos; Reconocer la blanca con puntillo; Tocar una canción con las manos alternadas.
 
 1. **Bit:** Hasta ahora contabas cuatro tiempos por compás. Ahora vas a contar tres: uno, dos, tres. Se escribe con un tres sobre un cuatro y se lee **tres cuartos**. Es el compás del vals. _[imagen: tres-cuartos.svg · metrónomo a 60]_
-2. **Bit:** Un **puntillo** es un punto a la derecha de la nota. Le suma la mitad de lo que dura. Una blanca dura dos tiempos; con puntillo, dura tres. Llena completo un compás de tres cuartos. _[imagen: blanca-puntillo.svg]_
-3. **Quiz:** ¿Cuántos tiempos dura una blanca con puntillo? → 2 / **3** ✓ / 4
-4. **Quiz:** En tres cuartos, ¿qué cabe en un compás? → Una redonda / **Una blanca con puntillo** ✓ / Dos blancas
-5. **Ritmo:** `u03-l04-ritmo-tres.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
-6. **Ejercicio:** `u03-l04-mi-primer-vals.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-7. **Ejercicio:** `u03-l04-mi-primer-vals.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
-8. **Pruébalo *(repaso)*:** Repaso: toca el Do central con la derecha. Luego, el Do de abajo con la izquierda. → _en orden: Do4, Do3_  
+2. **Calentamiento: lee en clave de Sol:** notas al azar en clave de sol, de Do4, Sol4; 10 aciertos seguidos
+3. **Bit:** Un **puntillo** es un punto a la derecha de la nota. Le suma la mitad de lo que dura. Una blanca dura dos tiempos; con puntillo, dura tres. Llena completo un compás de tres cuartos. _[imagen: blanca-puntillo.svg]_
+4. **Quiz:** ¿Cuántos tiempos dura una blanca con puntillo? → 2 / **3** ✓ / 4
+5. **Quiz:** En tres cuartos, ¿qué cabe en un compás? → Una redonda / **Una blanca con puntillo** ✓ / Dos blancas
+6. **Ritmo:** `u03-l04-ritmo-tres.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+7. **Ejercicio:** `u03-l04-mi-primer-vals.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+8. **Ejercicio:** `u03-l04-mi-primer-vals.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Pruébalo *(repaso)*:** Repaso: toca el Do central con la derecha. Luego, el Do de abajo con la izquierda. → _en orden: Do4, Do3_  
    Pista: El Do de la izquierda está una octava abajo del Do central.
-9. **Bit:** Ahora, una canción a dos manos. Las manos se turnan: primero canta la derecha y luego le contesta la izquierda. Solo al final tocan juntas.
-10. **Ejercicio:** `vals-de-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-11. **Canción:** `vals-de-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
-12. **Cápsula:** `capsulas/el-vals.md` (197 palabras)
-13. **Bit:** ¡Terminaste la Unidad 3! Mira mis brazos: ahora tienen placas de color. En la Unidad 4 tus dos manos van a tocar al mismo tiempo.
+10. **Bit:** Ahora, una canción a dos manos. Las manos se turnan: primero canta la derecha y luego le contesta la izquierda. Solo al final tocan juntas.
+11. **Ejercicio:** `vals-de-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+12. **Canción:** `vals-de-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+13. **Cápsula:** `capsulas/el-vals.md` (197 palabras)
+14. **Bit:** ¡Terminaste la Unidad 3! Mira mis brazos: ahora tienen placas de color. En la Unidad 4 tus dos manos van a tocar al mismo tiempo.
 
 ## Unidad 4 · Legato y manos juntas
 
@@ -267,19 +270,20 @@
 7. **Ejercicio:** `u04-l01-legato.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
 8. **Bit:** ¡Tus notas ya cantan ligadas! En la siguiente lección verás otra curva que se parece, pero hace algo distinto.
 
-### u04-l02 · Ligadura de valor (11 min)
+### u04-l02 · Ligadura de valor (12 min)
 
 **Objetivos:** Reconocer la ligadura de valor; Sumar la duración de las notas ligadas.
 
 1. **Bit:** A veces una curva une dos notas iguales, en la misma línea o espacio. Es una **ligadura de valor**. Tocas la nota una sola vez. La sostienes lo que duran las dos juntas. _[imagen: ligadura-valor.svg]_
-2. **Bit:** Por ejemplo, una blanca ligada a una negra dura tres tiempos. Tocas la tecla en el uno y la sueltas después del tres. La ligadura de valor también puede cruzar la línea divisoria. _[metrónomo a 60]_
-3. **Quiz:** Una redonda ligada a una blanca, ¿cuántos tiempos dura? → 4 / 5 / **6** ✓
-4. **Quiz:** ¿Cómo distingues una ligadura de valor de una de expresión? → **La de valor une dos notas iguales** ✓ / La de valor es más larga / No hay diferencia
-5. **Ritmo:** `u04-l02-ligaduras.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
-6. **Ejercicio:** `u04-l02-melodia-ligada.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
-7. **Pruébalo *(repaso)*:** Repaso: encuentra todos los Si de tu teclado. → _todas las teclas: Si_  
+2. **Calentamiento: lee en clave de Fa:** notas al azar en clave de fa, de Do3, Sol3; 10 aciertos seguidos
+3. **Bit:** Por ejemplo, una blanca ligada a una negra dura tres tiempos. Tocas la tecla en el uno y la sueltas después del tres. La ligadura de valor también puede cruzar la línea divisoria. _[metrónomo a 60]_
+4. **Quiz:** Una redonda ligada a una blanca, ¿cuántos tiempos dura? → 4 / 5 / **6** ✓
+5. **Quiz:** ¿Cómo distingues una ligadura de valor de una de expresión? → **La de valor une dos notas iguales** ✓ / La de valor es más larga / No hay diferencia
+6. **Ritmo:** `u04-l02-ligaduras.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+7. **Ejercicio:** `u04-l02-melodia-ligada.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+8. **Pruébalo *(repaso)*:** Repaso: encuentra todos los Si de tu teclado. → _todas las teclas: Si_  
    Pista: Si está justo a la derecha de cada grupo de tres negras.
-8. **Bit:** ¡Muy bien! Ya sabes sostener notas largas. En la siguiente lección vas a sentir qué tiempos del compás pesan más.
+9. **Bit:** ¡Muy bien! Ya sabes sostener notas largas. En la siguiente lección vas a sentir qué tiempos del compás pesan más.
 
 ### u04-l03 · Tiempos fuertes y débiles (11 min)
 
@@ -295,24 +299,26 @@
 7. **Quiz:** En tres cuartos, ¿qué tiempo es el fuerte? → **El uno** ✓ / El dos / El tres
 8. **Bit:** ¡Tu música ya tiene pulso propio! En la siguiente lección llega el gran reto. Vas a tocar con las dos manos a la vez.
 
-### u04-l04 · Manos juntas (15 min)
+### u04-l04 · Manos juntas (17 min)
 
 **Objetivos:** Tocar con las dos manos al mismo tiempo; Reconocer el movimiento paralelo y el contrario; Tocar Martinillo a dos manos.
 
 1. **Bit:** Hasta ahora tus manos se turnaban. Ahora van a tocar juntas. Al principio cuesta un poco, y es normal. Vamos a empezar despacio.
-2. **Pruébalo:** Pon las dos manos en posición de Do. Toca los dos Do al mismo tiempo. Usa el dedo 5 de la izquierda y el pulgar de la derecha. → _juntas: Do3, Do4_  
+2. **Calentamiento: mano derecha:** notas al azar en clave de sol, de Do4, Sol4; 8 aciertos seguidos
+3. **Calentamiento: mano izquierda:** notas al azar en clave de fa, de Do3, Sol3; 8 aciertos seguidos
+4. **Pruébalo:** Pon las dos manos en posición de Do. Toca los dos Do al mismo tiempo. Usa el dedo 5 de la izquierda y el pulgar de la derecha. → _juntas: Do3, Do4_  
    Pista: Baja las dos teclas en el mismo instante, como si aplaudieras.
-3. **Bit:** Cuando las dos manos suben juntas, o bajan juntas, se llama **movimiento paralelo**. Las manos caminan en la misma dirección, como dos amigos que pasean. _[imagen: movimiento-paralelo.svg]_
-4. **Ejercicio:** `u04-l04-paralelo.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-5. **Bit:** Cuando una mano sube y la otra baja, se llama **movimiento contrario**. Es como un espejo. Y tiene un truco: las dos manos usan los mismos números de dedo. _[imagen: movimiento-contrario.svg]_
-6. **Pruébalo:** Junta los dos pulgares. El izquierdo va en Sol y el derecho en el Do central. Tócalos al mismo tiempo. → _juntas: Sol3, Do4_
-7. **Ejercicio:** `u04-l04-contrario.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-8. **Ejercicio:** `u04-l04-dos-manos.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-9. **Bit:** Ahora, una canción que seguro conoces: Martinillo. La mano derecha canta la melodía. La izquierda sostiene un Do grave, como una campana. Al final, la izquierda toca sola.
-10. **Ejercicio:** `martinillo.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-11. **Canción:** `martinillo.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
-12. **Cápsula:** `capsulas/el-canon.md` (205 palabras)
-13. **Bit:** ¡Terminaste la Unidad 4! Mira mis audífonos: ahora tienen luz. En la Unidad 5 vas a conocer las teclas negras por su nombre.
+5. **Bit:** Cuando las dos manos suben juntas, o bajan juntas, se llama **movimiento paralelo**. Las manos caminan en la misma dirección, como dos amigos que pasean. _[imagen: movimiento-paralelo.svg]_
+6. **Ejercicio:** `u04-l04-paralelo.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+7. **Bit:** Cuando una mano sube y la otra baja, se llama **movimiento contrario**. Es como un espejo. Y tiene un truco: las dos manos usan los mismos números de dedo. _[imagen: movimiento-contrario.svg]_
+8. **Pruébalo:** Junta los dos pulgares. El izquierdo va en Sol y el derecho en el Do central. Tócalos al mismo tiempo. → _juntas: Sol3, Do4_
+9. **Ejercicio:** `u04-l04-contrario.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+10. **Ejercicio:** `u04-l04-dos-manos.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+11. **Bit:** Ahora, una canción que seguro conoces: Martinillo. La mano derecha canta la melodía. La izquierda sostiene un Do grave, como una campana. Al final, la izquierda toca sola.
+12. **Ejercicio:** `martinillo.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+13. **Canción:** `martinillo.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
+14. **Cápsula:** `capsulas/el-canon.md` (205 palabras)
+15. **Bit:** ¡Terminaste la Unidad 4! Mira mis audífonos: ahora tienen luz. En la Unidad 5 vas a conocer las teclas negras por su nombre.
 
 ## Unidad 5 · Sostenidos, bemoles y medios tonos
 
@@ -353,18 +359,19 @@
 9. **Ejercicio:** `u05-tres-teclas-negras.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
 10. **Bit:** ¡Las teclas negras ya no son un misterio! En la siguiente lección aprenderás cuánto dura un sostenido en la partitura.
 
-### u05-l03 · Becuadro y alteraciones (12 min)
+### u05-l03 · Becuadro y alteraciones (13 min)
 
 **Objetivos:** Saber hasta dónde dura una alteración accidental; Reconocer el becuadro.
 
 1. **Bit:** Un sostenido o un bemol escrito junto a una nota es una **alteración accidental**. Su efecto dura hasta la siguiente línea divisoria. Si el mismo Fa vuelve a aparecer en ese compás, sigue siendo sostenido.
-2. **Bit:** ¿Y si quieres regresar al Fa blanco antes de la barra? Para eso existe el **becuadro**. Cancela el sostenido o el bemol. La nota vuelve a ser la tecla blanca de siempre. _[imagen: becuadro.svg]_
-3. **Quiz:** En este compás, ¿qué nota es la última? _[pentagrama, clave sol: Fa♯4, Sol4, Fa4]_ → Fa / **Fa sostenido** ✓
-4. **Quiz:** ¿Y ahora? ¿Qué nota es la última? _[pentagrama, clave sol: Fa♯4, Sol4, Fa♮4]_ → **Fa** ✓ / Fa sostenido
-5. **Quiz:** ¿Hasta dónde dura una alteración accidental? → Solo en esa nota / **Hasta la línea divisoria** ✓ / Toda la canción
-6. **Ejercicio:** `u05-l03-alteraciones.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-7. **Ejercicio:** `u05-l03-alteraciones.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
-8. **Bit:** ¡Lees sostenidos, bemoles y becuadros! En la siguiente lección descubrirás la receta secreta de las escalas.
+2. **Calentamiento: lee en clave de Sol:** notas al azar en clave de sol, de Do4, Sol4; 10 aciertos seguidos
+3. **Bit:** ¿Y si quieres regresar al Fa blanco antes de la barra? Para eso existe el **becuadro**. Cancela el sostenido o el bemol. La nota vuelve a ser la tecla blanca de siempre. _[imagen: becuadro.svg]_
+4. **Quiz:** En este compás, ¿qué nota es la última? _[pentagrama, clave sol: Fa♯4, Sol4, Fa4]_ → Fa / **Fa sostenido** ✓
+5. **Quiz:** ¿Y ahora? ¿Qué nota es la última? _[pentagrama, clave sol: Fa♯4, Sol4, Fa♮4]_ → **Fa** ✓ / Fa sostenido
+6. **Quiz:** ¿Hasta dónde dura una alteración accidental? → Solo en esa nota / **Hasta la línea divisoria** ✓ / Toda la canción
+7. **Ejercicio:** `u05-l03-alteraciones.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+8. **Ejercicio:** `u05-l03-alteraciones.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Bit:** ¡Lees sostenidos, bemoles y becuadros! En la siguiente lección descubrirás la receta secreta de las escalas.
 
 ### u05-l04 · La escala mayor (15 min)
 
@@ -459,19 +466,20 @@
 
 ## Unidad 7 · Corcheas y puntillos
 
-### u07-l01 · La corchea (12 min)
+### u07-l01 · La corchea (13 min)
 
 **Objetivos:** Reconocer la corchea; Contar uno y dos y; Tocar ritmos y melodías con corcheas.
 
 1. **Bit:** Hasta ahora la nota más rápida era la negra: un tiempo. Hoy conoces una nota que dura la mitad. Se llama **corchea**. Es una negra con una banderita en la plica. _[imagen: corchea.svg]_
-2. **Bit:** Dos corcheas caben en un tiempo. Por eso suelen ir unidas con una barra. Para contarlas, di y entre los números. Así: uno y, dos y, tres y, cuatro y. _[imagen: corcheas-barra.svg · metrónomo a 60]_
-3. **Quiz:** ¿Cuántas corcheas caben en una negra? → **Dos** ✓ / Una / Cuatro
-4. **Bit:** Vamos a tocar ritmos con el Do central. Las negras van en los números. Las corcheas van en el número y en la y. Cuenta en voz alta mientras tocas.
-5. **Ritmo:** `u07-l01-corcheas.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
-6. **Bit:** Ahora con melodía. Pon la mano en la posición de Do. Las corcheas suben rápido y la blanca descansa.
-7. **Ejercicio:** `u07-l01-melodia-corcheas.musicxml` a 66 BPM, modo espera, mano der, mínimo 80 %
-8. **Ejercicio:** `u07-l01-melodia-corcheas.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
-9. **Bit:** ¡Ya tocas notas más rápidas! En la siguiente lección verás qué hace un puntito junto a una nota.
+2. **Calentamiento: lee de Sol a Re:** notas al azar en clave de sol, de Sol4, Re5; 10 aciertos seguidos
+3. **Bit:** Dos corcheas caben en un tiempo. Por eso suelen ir unidas con una barra. Para contarlas, di y entre los números. Así: uno y, dos y, tres y, cuatro y. _[imagen: corcheas-barra.svg · metrónomo a 60]_
+4. **Quiz:** ¿Cuántas corcheas caben en una negra? → **Dos** ✓ / Una / Cuatro
+5. **Bit:** Vamos a tocar ritmos con el Do central. Las negras van en los números. Las corcheas van en el número y en la y. Cuenta en voz alta mientras tocas.
+6. **Ritmo:** `u07-l01-corcheas.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
+7. **Bit:** Ahora con melodía. Pon la mano en la posición de Do. Las corcheas suben rápido y la blanca descansa.
+8. **Ejercicio:** `u07-l01-melodia-corcheas.musicxml` a 66 BPM, modo espera, mano der, mínimo 80 %
+9. **Ejercicio:** `u07-l01-melodia-corcheas.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+10. **Bit:** ¡Ya tocas notas más rápidas! En la siguiente lección verás qué hace un puntito junto a una nota.
 
 ### u07-l02 · Negra con puntillo (12 min)
 
@@ -487,20 +495,21 @@
 8. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
 9. **Bit:** ¡Muy bien! En la siguiente lección tocarás una pieza lenta, a paso normal y rápida.
 
-### u07-l03 · Tempo y metrónomo (13 min)
+### u07-l03 · Tempo y metrónomo (14 min)
 
 **Objetivos:** Saber qué es el tempo; Conocer las palabras Adagio, Andante, Moderato y Allegro; Tocar la misma pieza a tres tempos.
 
 1. **Bit:** El **tempo** es la velocidad del pulso. Se mide en pulsos por minuto. Sesenta pulsos por minuto es un pulso cada segundo. Escucha el metrónomo a sesenta. _[metrónomo a 60]_
-2. **Bit:** Ahora a cien pulsos por minuto. Es más rápido, pero el pulso sigue igual de parejo. Ese es el trabajo del **metrónomo**. Marca un pulso que no se adelanta ni se atrasa. _[metrónomo a 100]_
-3. **Bit:** Muchas partituras dicen el tempo con palabras en italiano. **Adagio** es lento. **Andante** es al paso de alguien que camina. **Moderato** es moderado. **Allegro** es rápido y alegre.
-4. **Quiz:** ¿Cuál de estas palabras indica el tempo más rápido? → **Allegro** ✓ / Andante / Adagio
-5. **Quiz:** Andante quiere decir… → **Al paso de alguien que camina** ✓ / Muy rápido / Muy lento
-6. **Bit:** Vamos a tocar la misma melodía a tres tempos. Primero Adagio, a sesenta. Luego Andante, a setenta y seis. Al final Moderato, a noventa. Las notas no cambian, solo la velocidad.
-7. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
-8. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 76 BPM, modo tiempo, mano der, mínimo 80 %
-9. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 90 BPM, modo tiempo, mano der, mínimo 80 %
-10. **Bit:** Un consejo de Bit: aprende lento y sube el tempo poco a poco. En Partituras puedes bajar la velocidad y subirla sola. En la siguiente lección conocerás la síncopa.
+2. **Calentamiento: lee en clave de Fa:** notas al azar en clave de fa, de Sol2, Re3; 10 aciertos seguidos
+3. **Bit:** Ahora a cien pulsos por minuto. Es más rápido, pero el pulso sigue igual de parejo. Ese es el trabajo del **metrónomo**. Marca un pulso que no se adelanta ni se atrasa. _[metrónomo a 100]_
+4. **Bit:** Muchas partituras dicen el tempo con palabras en italiano. **Adagio** es lento. **Andante** es al paso de alguien que camina. **Moderato** es moderado. **Allegro** es rápido y alegre.
+5. **Quiz:** ¿Cuál de estas palabras indica el tempo más rápido? → **Allegro** ✓ / Andante / Adagio
+6. **Quiz:** Andante quiere decir… → **Al paso de alguien que camina** ✓ / Muy rápido / Muy lento
+7. **Bit:** Vamos a tocar la misma melodía a tres tempos. Primero Adagio, a sesenta. Luego Andante, a setenta y seis. Al final Moderato, a noventa. Las notas no cambian, solo la velocidad.
+8. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 76 BPM, modo tiempo, mano der, mínimo 80 %
+10. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 90 BPM, modo tiempo, mano der, mínimo 80 %
+11. **Bit:** Un consejo de Bit: aprende lento y sube el tempo poco a poco. En Partituras puedes bajar la velocidad y subirla sola. En la siguiente lección conocerás la síncopa.
 
 ### u07-l04 · La síncopa (15 min)
 
@@ -534,20 +543,21 @@
 8. **Quiz:** ¿Y entre estas? _[pentagrama, clave sol: Do4, Do5]_ → **Octava** ✓ / Séptima / Quinta
 9. **Bit:** ¡Ya sabes medir distancias! En la siguiente lección vas a tocar dos notas al mismo tiempo.
 
-### u08-l02 · De la segunda a la quinta (13 min)
+### u08-l02 · De la segunda a la quinta (14 min)
 
 **Objetivos:** Distinguir intervalos melódicos y armónicos; Tocar notas dobles con la mano derecha.
 
 1. **Bit:** Si tocas las dos notas una después de otra, el intervalo es **melódico**. Si las tocas al mismo tiempo, es **armónico**. En la partitura, las notas armónicas se escriben una encima de la otra. _[imagen: melodico-armonico.svg]_
-2. **Pruébalo:** Toca Do y Mi al mismo tiempo. Usa los dedos 1 y 3 de la derecha. → _juntas: Do4, Mi4_  
+2. **Calentamiento: las dos posiciones:** notas al azar en clave de sol, de Do4, Re5; 12 aciertos seguidos
+3. **Pruébalo:** Toca Do y Mi al mismo tiempo. Usa los dedos 1 y 3 de la derecha. → _juntas: Do4, Mi4_  
    Pista: Baja los dos dedos juntos, como si fueran uno.
-3. **Pruébalo:** Ahora una segunda armónica: Do y Re juntos, con los dedos 1 y 2. → _juntas: Do4, Re4_
-4. **Pruébalo:** Una cuarta: Do y Fa juntos, con los dedos 1 y 4. → _juntas: Do4, Fa4_
-5. **Pruébalo:** Y una quinta: Do y Sol juntos, con los dedos 1 y 5. → _juntas: Do4, Sol4_
-6. **Bit:** Escucha la diferencia. La segunda suena apretada. La tercera suena dulce. La quinta suena abierta y fuerte. Cada intervalo tiene su color.
-7. **Ejercicio:** `u08-l02-notas-dobles.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-8. **Ejercicio:** `u08-l02-notas-dobles.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
-9. **Bit:** ¡Tu mano derecha ya toca dos notas a la vez! En la siguiente lección conocerás los intervalos grandes: sexta, séptima y octava.
+4. **Pruébalo:** Ahora una segunda armónica: Do y Re juntos, con los dedos 1 y 2. → _juntas: Do4, Re4_
+5. **Pruébalo:** Una cuarta: Do y Fa juntos, con los dedos 1 y 4. → _juntas: Do4, Fa4_
+6. **Pruébalo:** Y una quinta: Do y Sol juntos, con los dedos 1 y 5. → _juntas: Do4, Sol4_
+7. **Bit:** Escucha la diferencia. La segunda suena apretada. La tercera suena dulce. La quinta suena abierta y fuerte. Cada intervalo tiene su color.
+8. **Ejercicio:** `u08-l02-notas-dobles.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+9. **Ejercicio:** `u08-l02-notas-dobles.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+10. **Bit:** ¡Tu mano derecha ya toca dos notas a la vez! En la siguiente lección conocerás los intervalos grandes: sexta, séptima y octava.
 
 ### u08-l03 · Sexta, séptima y octava (12 min)
 
@@ -580,20 +590,21 @@
 
 ## Unidad 9 · Tríadas y acompañamiento
 
-### u09-l01 · Qué es una tríada (12 min)
+### u09-l01 · Qué es una tríada (13 min)
 
 **Objetivos:** Saber qué es una tríada; Construir las tríadas de Do, Fa y Sol.
 
 1. **Bit:** Una **tríada** son tres notas que suenan juntas. Se arma con terceras, una encima de otra. La nota de abajo se llama **fundamental** y le da nombre al acorde.
-2. **Bit:** Desde Do: Do es la fundamental. Una tercera arriba está Mi. Otra tercera arriba está Sol. Do, Mi y Sol forman la tríada de Do. Se tocan con los dedos 1, 3 y 5. _[imagen: triada-do.svg]_
-3. **Pruébalo:** Toca juntos Do, Mi y Sol, empezando en el Do central. → _juntas: Do4, Mi4, Sol4_  
+2. **Calentamiento de oído: tercera o quinta:** la app toca un intervalo y el alumno elige entre 3M, 5J; 5 rondas, mínimo 4 aciertos
+3. **Bit:** Desde Do: Do es la fundamental. Una tercera arriba está Mi. Otra tercera arriba está Sol. Do, Mi y Sol forman la tríada de Do. Se tocan con los dedos 1, 3 y 5. _[imagen: triada-do.svg]_
+4. **Pruébalo:** Toca juntos Do, Mi y Sol, empezando en el Do central. → _juntas: Do4, Mi4, Sol4_  
    Pista: Salta una tecla blanca entre cada dedo.
-4. **Bit:** La misma receta funciona desde cualquier nota. Desde Fa: Fa, La y Do. Desde Sol: Sol, Si y Re. Salta siempre una tecla blanca.
-5. **Pruébalo:** Toca la tríada de Fa: Fa, La y Do juntos. → _juntas: Fa4, La4, Do5_
-6. **Pruébalo:** Ahora la tríada de Sol: Sol, Si y Re juntos. → _juntas: Sol4, Si4, Re5_
-7. **Quiz:** ¿Qué notas forman la tríada de Fa? → **Fa, La y Do** ✓ / Fa, Sol y La / Fa, Si y Re
-8. **Ejercicio:** `u09-l01-triadas.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-9. **Bit:** ¡Ya construyes acordes! En la siguiente lección oirás por qué unos suenan alegres y otros tristes.
+5. **Bit:** La misma receta funciona desde cualquier nota. Desde Fa: Fa, La y Do. Desde Sol: Sol, Si y Re. Salta siempre una tecla blanca.
+6. **Pruébalo:** Toca la tríada de Fa: Fa, La y Do juntos. → _juntas: Fa4, La4, Do5_
+7. **Pruébalo:** Ahora la tríada de Sol: Sol, Si y Re juntos. → _juntas: Sol4, Si4, Re5_
+8. **Quiz:** ¿Qué notas forman la tríada de Fa? → **Fa, La y Do** ✓ / Fa, Sol y La / Fa, Si y Re
+9. **Ejercicio:** `u09-l01-triadas.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+10. **Bit:** ¡Ya construyes acordes! En la siguiente lección oirás por qué unos suenan alegres y otros tristes.
 
 ### u09-l02 · Mayor y menor (13 min)
 
@@ -610,114 +621,121 @@
 8. **Ejercicio:** `u09-l02-mayor-menor.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
 9. **Bit:** ¡Ya distingues alegre y triste! En la siguiente lección aprenderás a leer acordes con letras.
 
-### u09-l03 · Cifrado americano (12 min)
+### u09-l03 · Cifrado americano (13 min)
 
 **Objetivos:** Leer los acordes en cifrado americano; Tocar acordes leyendo su letra.
 
 1. **Bit:** En las canciones con acordes, cada acorde se escribe con una letra. Es el **cifrado americano**. A es La, B es Si y C es Do. D es Re, E es Mi, F es Fa y G es Sol. _[imagen: cifrado.svg]_
-2. **Bit:** La letra sola es un acorde mayor: C es Do mayor. Si lleva una m minúscula, es menor: Am es La menor. Así, una canción puede decir C, Am, F, G.
-3. **Quiz:** ¿Qué acorde es F? → **Fa mayor** ✓ / Fa menor / Sol mayor
-4. **Quiz:** ¿Qué acorde es Dm? → **Re menor** ✓ / Re mayor / Do menor
-5. **Pruébalo *(repaso)*:** Toca el acorde G. → _juntas: Sol, Si, Re_  
+2. **Calentamiento de oído: mayor o menor:** la app toca un intervalo y el alumno elige entre 3M, 3m; 6 rondas, mínimo 5 aciertos
+3. **Bit:** La letra sola es un acorde mayor: C es Do mayor. Si lleva una m minúscula, es menor: Am es La menor. Así, una canción puede decir C, Am, F, G.
+4. **Quiz:** ¿Qué acorde es F? → **Fa mayor** ✓ / Fa menor / Sol mayor
+5. **Quiz:** ¿Qué acorde es Dm? → **Re menor** ✓ / Re mayor / Do menor
+6. **Pruébalo *(repaso)*:** Toca el acorde G. → _juntas: Sol, Si, Re_  
    Pista: G es Sol mayor: Sol, Si y Re.
-6. **Pruébalo:** Toca el acorde Am. → _juntas: La, Do, Mi_  
+7. **Pruébalo:** Toca el acorde Am. → _juntas: La, Do, Mi_  
    Pista: Am es La menor: La, Do y Mi.
-7. **Ejercicio:** `u09-l03-cifrado.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-8. **Ejercicio:** `u09-l03-cifrado.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
-9. **Bit:** ¡Ya lees acordes! En la siguiente lección vas a acompañar una melodía con la mano izquierda.
+8. **Ejercicio:** `u09-l03-cifrado.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
+9. **Ejercicio:** `u09-l03-cifrado.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
+10. **Bit:** ¡Ya lees acordes! En la siguiente lección vas a acompañar una melodía con la mano izquierda.
 
-### u09-l04 · Melodía y acordes (16 min)
+### u09-l04 · Melodía y acordes (17 min)
 
 **Objetivos:** Conocer los acordes I, IV y V; Acompañar una melodía con acordes en la mano izquierda.
 
 1. **Bit:** En Do mayor, tres acordes hacen casi todo el trabajo. Do es el **I**, Fa es el **IV** y Sol es el **V**. Se numeran según su lugar en la escala: primera, cuarta y quinta nota.
-2. **Bit:** Con la mano izquierda no hace falta saltar lejos. Do es Do, Mi y Sol. Para Fa, deja el Do y mueve los otros dedos a Fa y La. Para Sol, baja a Si, Re y Sol. _[imagen: acordes-izquierda.svg]_
-3. **Pruébalo:** Con la izquierda, toca Do, Fa y La juntos. Es el acorde de Fa. → _juntas: Do3, Fa3, La3_
-4. **Pruébalo:** Ahora Si, Re y Sol juntos. Es el acorde de Sol. → _juntas: Si2, Re3, Sol3_
-5. **Bit:** La canción de la unidad se llama **Tres acordes**. La derecha toca la melodía. La izquierda toca un acorde por compás. Son Do, Do, Fa, Sol, Do, Fa, Sol y Do.
-6. **Ejercicio:** `tres-acordes.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-7. **Canción:** `tres-acordes.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
-8. **Bit:** Un regalo más: la progresión del Canon de Pachelbel. Se escribió hace más de trescientos años. Ocho acordes que muchísimas canciones siguen usando. La izquierda toca la fundamental.
-9. **Ejercicio:** `progresion-canon.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-10. **Cápsula:** `capsulas/tres-acordes.md` (239 palabras)
-11. **Bit:** ¡Terminaste la Unidad 9! Ahora tengo un teclado flotante propio. En la Unidad 10 vamos a ponerle expresión a la música.
+2. **Calentamiento de oído:** la app toca un intervalo y el alumno elige entre 2M, 3M, 5J, 8J; 6 rondas, mínimo 5 aciertos
+3. **Bit:** Con la mano izquierda no hace falta saltar lejos. Do es Do, Mi y Sol. Para Fa, deja el Do y mueve los otros dedos a Fa y La. Para Sol, baja a Si, Re y Sol. _[imagen: acordes-izquierda.svg]_
+4. **Pruébalo:** Con la izquierda, toca Do, Fa y La juntos. Es el acorde de Fa. → _juntas: Do3, Fa3, La3_
+5. **Pruébalo:** Ahora Si, Re y Sol juntos. Es el acorde de Sol. → _juntas: Si2, Re3, Sol3_
+6. **Bit:** La canción de la unidad se llama **Tres acordes**. La derecha toca la melodía. La izquierda toca un acorde por compás. Son Do, Do, Fa, Sol, Do, Fa, Sol y Do.
+7. **Ejercicio:** `tres-acordes.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+8. **Canción:** `tres-acordes.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+9. **Bit:** Un regalo más: la progresión del Canon de Pachelbel. Se escribió hace más de trescientos años. Ocho acordes que muchísimas canciones siguen usando. La izquierda toca la fundamental.
+10. **Ejercicio:** `progresion-canon.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+11. **Cápsula:** `capsulas/tres-acordes.md` (239 palabras)
+12. **Bit:** ¡Terminaste la Unidad 9! Ahora tengo un teclado flotante propio. En la Unidad 10 vamos a ponerle expresión a la música.
 
 ## Unidad 10 · Expresión
 
-### u10-l01 · Compás de seis octavos (13 min)
+### u10-l01 · Compás de seis octavos (14 min)
 
 **Objetivos:** Contar el compás de 6/8; Sentir el pulso en dos grupos de tres.
 
 1. **Bit:** En el compás de **seis octavos** caben seis corcheas. Se agrupan de tres en tres. Por eso se siente en dos pulsos largos, como un barco que se mece. Uno, dos, tres; cuatro, cinco, seis.
-2. **Bit:** Cada grupo de tres corcheas dura lo mismo que una negra con puntillo. El metrónomo marca los dos pulsos del compás. Cuenta seis, pero siente dos. _[metrónomo a 60]_
-3. **Quiz:** ¿Cuántas corcheas caben en un compás de 6/8? → **Seis** ✓ / Tres / Ocho
-4. **Quiz:** En 6/8, ¿en cuántos pulsos se siente el compás? → **En dos** ✓ / En seis / En cuatro
-5. **Ritmo:** `u10-l01-seis-octavos.musicxml` a 90 BPM, con la tecla Do4, mínimo 80 %
-6. **Bit:** Una **barcarola** es la canción de los gondoleros de Venecia. Siempre va en 6/8, como el vaivén de la barca. Toca la Barcarola de Bit a dos manos.
-7. **Ejercicio:** `barcarola-de-bit.musicxml` a 72 BPM, modo espera, mano ambas, mínimo 80 %
-8. **Ejercicio:** `barcarola-de-bit.musicxml` a 90 BPM, modo tiempo, mano ambas, mínimo 80 %
-9. **Bit:** ¡Ya te meces en seis octavos! En la siguiente lección vas a tocar notas cortas y saltarinas.
+2. **Calentamiento: las dos posiciones:** notas al azar en clave de sol, de Do4, Re5; 12 aciertos seguidos
+3. **Bit:** Cada grupo de tres corcheas dura lo mismo que una negra con puntillo. El metrónomo marca los dos pulsos del compás. Cuenta seis, pero siente dos. _[metrónomo a 60]_
+4. **Quiz:** ¿Cuántas corcheas caben en un compás de 6/8? → **Seis** ✓ / Tres / Ocho
+5. **Quiz:** En 6/8, ¿en cuántos pulsos se siente el compás? → **En dos** ✓ / En seis / En cuatro
+6. **Ritmo:** `u10-l01-seis-octavos.musicxml` a 90 BPM, con la tecla Do4, mínimo 80 %
+7. **Bit:** Una **barcarola** es la canción de los gondoleros de Venecia. Siempre va en 6/8, como el vaivén de la barca. Toca la Barcarola de Bit a dos manos.
+8. **Ejercicio:** `barcarola-de-bit.musicxml` a 72 BPM, modo espera, mano ambas, mínimo 80 %
+9. **Ejercicio:** `barcarola-de-bit.musicxml` a 90 BPM, modo tiempo, mano ambas, mínimo 80 %
+10. **Bit:** ¡Ya te meces en seis octavos! En la siguiente lección vas a tocar notas cortas y saltarinas.
 
-### u10-l02 · Staccato (11 min)
+### u10-l02 · Staccato (12 min)
 
 **Objetivos:** Reconocer el staccato; Tocar notas cortas y notas ligadas.
 
 1. **Bit:** Un punto encima o debajo de una nota se llama **staccato**. Pide tocarla corta, como si la tecla quemara. El dedo toca y se levanta enseguida. _[imagen: staccato.svg]_
-2. **Quiz:** ¿Qué es lo contrario del staccato? → **El legato** ✓ / El acento / El silencio
-3. **Bit:** El staccato no cambia el ritmo. La nota empieza en su lugar, pero suena menos tiempo. Lo que sobra queda en silencio hasta la nota siguiente.
-4. **Ejercicio:** `u10-l02-staccato.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
-5. **Ejercicio:** `u10-l02-staccato.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
-6. **Bit:** Escucha la diferencia: el primer compás salta y el tercero canta. En la siguiente lección vas a tocar suave y fuerte.
+2. **Calentamiento de oído:** la app toca un intervalo y el alumno elige entre 3m, 3M, 5J; 6 rondas, mínimo 5 aciertos
+3. **Quiz:** ¿Qué es lo contrario del staccato? → **El legato** ✓ / El acento / El silencio
+4. **Bit:** El staccato no cambia el ritmo. La nota empieza en su lugar, pero suena menos tiempo. Lo que sobra queda en silencio hasta la nota siguiente.
+5. **Ejercicio:** `u10-l02-staccato.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
+6. **Ejercicio:** `u10-l02-staccato.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+7. **Bit:** Escucha la diferencia: el primer compás salta y el tercero canta. En la siguiente lección vas a tocar suave y fuerte.
 
-### u10-l03 · Dinámica (13 min)
+### u10-l03 · Dinámica (14 min)
 
 **Objetivos:** Leer los matices pp, p, mf, f y ff; Tocar suave y fuerte a propósito.
 
 1. **Bit:** La **dinámica** es qué tan fuerte o suave suena la música. Se escribe con letras debajo del pentagrama. **p** es piano, suave. **f** es forte, fuerte. **mf** es medio fuerte. _[imagen: matices.svg]_
-2. **Bit:** Si se repite la letra, se exagera. **pp** es muy suave y **ff** es muy fuerte. Tu teclado mide la fuerza de cada tecla. Más rápido bajas el dedo, más fuerte suena.
-3. **Pruébalo:** Toca el Do central muy suave, como un susurro. → _cualquiera de: Do4 · fuerza suave_  
+2. **Calentamiento: lee en clave de Fa:** notas al azar en clave de fa, de Sol2, Sol3; 12 aciertos seguidos
+3. **Bit:** Si se repite la letra, se exagera. **pp** es muy suave y **ff** es muy fuerte. Tu teclado mide la fuerza de cada tecla. Más rápido bajas el dedo, más fuerte suena.
+4. **Pruébalo:** Toca el Do central muy suave, como un susurro. → _cualquiera de: Do4 · fuerza suave_  
    Pista: Baja el dedo despacio, casi sin peso.
-4. **Pruébalo:** Ahora tócalo fuerte, con decisión. → _cualquiera de: Do4 · fuerza fuerte_  
+5. **Pruébalo:** Ahora tócalo fuerte, con decisión. → _cualquiera de: Do4 · fuerza fuerte_  
    Pista: Deja caer el peso del brazo sobre el dedo.
-5. **Bit:** Los cambios poco a poco también se escriben. **Crescendo** quiere decir que el sonido crece. **Diminuendo** quiere decir que se apaga. A veces se dibujan como una cuña abierta o cerrada.
-6. **Quiz:** ¿Qué matiz es más suave? → **pp** ✓ / mf / f
-7. **Ejercicio:** `u10-l03-dinamica.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
-8. **Bit:** ¡Tu música ya tiene volumen propio! En la siguiente lección leerás los signos que repiten partes de la partitura.
+6. **Bit:** Los cambios poco a poco también se escriben. **Crescendo** quiere decir que el sonido crece. **Diminuendo** quiere decir que se apaga. A veces se dibujan como una cuña abierta o cerrada.
+7. **Quiz:** ¿Qué matiz es más suave? → **pp** ✓ / mf / f
+8. **Ejercicio:** `u10-l03-dinamica.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
+9. **Bit:** ¡Tu música ya tiene volumen propio! En la siguiente lección leerás los signos que repiten partes de la partitura.
 
-### u10-l04 · Signos de repetición (16 min)
+### u10-l04 · Signos de repetición (17 min)
 
 **Objetivos:** Leer la barra de repetición; Tocar La despedida de Bit con matices, staccato y repetición.
 
 1. **Bit:** Para no escribir dos veces lo mismo, la música usa la **barra de repetición**. Es una barra gruesa con dos puntos. Al llegar a los puntos, regresas a la otra barra. _[imagen: repeticion.svg]_
-2. **Bit:** Si no hay barra de inicio, regresas al principio de la pieza. El cursor de la partitura te lleva solo: síguelo cuando regrese.
-3. **Quiz:** La barra de repetición cierra el compás 4 y no hay barra de inicio. ¿Qué tocas? → **Los compases 1 a 4 dos veces y luego sigues** ✓ / Solo el compás 4 dos veces / Toda la pieza dos veces
-4. **Ejercicio:** `u10-l04-repeticion.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
-5. **Bit:** Llegamos a la pieza final: **La despedida de Bit**. Junta todo: matices, staccato y una repetición. Empieza medio fuerte y termina suave.
-6. **Ejercicio:** `despedida-de-bit.musicxml` a 66 BPM, modo espera, mano ambas, mínimo 80 %
-7. **Canción:** `despedida-de-bit.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
-8. **Cápsula:** `capsulas/director-de-orquesta.md` (233 palabras)
-9. **Bit:** ¡Terminaste las diez unidades! Ahora soy Bit versión diez, completo. Ya lees partituras, tocas con las dos manos y le pones expresión. Sigue tocando todos los días.
+2. **Calentamiento de oído:** la app toca un intervalo y el alumno elige entre 2M, 3M, 4J, 5J; 8 rondas, mínimo 7 aciertos
+3. **Bit:** Si no hay barra de inicio, regresas al principio de la pieza. El cursor de la partitura te lleva solo: síguelo cuando regrese.
+4. **Quiz:** La barra de repetición cierra el compás 4 y no hay barra de inicio. ¿Qué tocas? → **Los compases 1 a 4 dos veces y luego sigues** ✓ / Solo el compás 4 dos veces / Toda la pieza dos veces
+5. **Ejercicio:** `u10-l04-repeticion.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
+6. **Bit:** Llegamos a la pieza final: **La despedida de Bit**. Junta todo: matices, staccato y una repetición. Empieza medio fuerte y termina suave.
+7. **Ejercicio:** `despedida-de-bit.musicxml` a 66 BPM, modo espera, mano ambas, mínimo 80 %
+8. **Canción:** `despedida-de-bit.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
+9. **Cápsula:** `capsulas/director-de-orquesta.md` (233 palabras)
+10. **Bit:** ¡Terminaste las diez unidades! Ahora soy Bit versión diez, completo. Ya lees partituras, tocas con las dos manos y le pones expresión. Sigue tocando todos los días.
 
 ## Unidad extra (se abre al terminar la Unidad 9) · Acordes para acompañar canciones
 
-### ua-l01 · Los cuatro acordes del pop (14 min)
+### ua-l01 · Los cuatro acordes del pop (15 min)
 
 **Objetivos:** Tocar C, G, Am y F con la mano izquierda; Encadenar la progresión I–V–vi–IV sin saltos.
 
 1. **Bit:** Esta es la unidad de acordes. Muchas canciones de pop usan los mismos **cuatro acordes**: C, G, Am y F. En números romanos se escriben **I, V, vi y IV**. Con estos cuatro puedes acompañar cientos de canciones.
-2. **Pruébalo:** Con la izquierda, toca C: Do, Mi y Sol juntos, abajo del Do central. → _juntas: Do3, Mi3, Sol3_  
+2. **Calentamiento de oído: mayor o menor:** la app toca un intervalo y el alumno elige entre 3M, 3m; 6 rondas, mínimo 5 aciertos
+3. **Pruébalo:** Con la izquierda, toca C: Do, Mi y Sol juntos, abajo del Do central. → _juntas: Do3, Mi3, Sol3_  
    Pista: Pon el meñique en el Do que está una octava abajo del Do central.
-3. **Pruébalo:** Ahora G sin saltar: Si, Re y Sol juntos. → _juntas: Si2, Re3, Sol3_  
+4. **Pruébalo:** Ahora G sin saltar: Si, Re y Sol juntos. → _juntas: Si2, Re3, Sol3_  
    Pista: Desde C, el meñique baja a Si y el dedo 3 baja a Re. El pulgar se queda en Sol.
-4. **Bit:** El tercer acorde es **Am**, La menor. Desde C solo cambia una nota: el pulgar sube de Sol a La. El cuarto es **F**. Desde Am, el dedo 3 sube de Mi a Fa.
-5. **Pruébalo:** Toca Am: Do, Mi y La juntos. → _juntas: Do3, Mi3, La3_  
+5. **Bit:** El tercer acorde es **Am**, La menor. Desde C solo cambia una nota: el pulgar sube de Sol a La. El cuarto es **F**. Desde Am, el dedo 3 sube de Mi a Fa.
+6. **Pruébalo:** Toca Am: Do, Mi y La juntos. → _juntas: Do3, Mi3, La3_  
    Pista: Es el acorde de C con el pulgar una tecla más arriba.
-6. **Pruébalo:** Toca F: Do, Fa y La juntos. → _juntas: Do3, Fa3, La3_  
+7. **Pruébalo:** Toca F: Do, Fa y La juntos. → _juntas: Do3, Fa3, La3_  
    Pista: Es Am con el dedo 3 una tecla más arriba.
-7. **Bit:** Ahora los cuatro seguidos, uno por compás: C, G, Am y F. Cuenta cuatro tiempos en cada uno. Cambia de acorde moviendo solo los dedos que hacen falta.
-8. **Ejercicio:** `ua-l01-cuatro-acordes.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
-9. **Ejercicio:** `ua-l01-cuatro-acordes.musicxml` a 60 BPM, modo tiempo, mano izq, mínimo 80 %
-10. **Bit:** ¡Ya tienes la progresión más famosa del pop! En la siguiente lección suenan estos acordes en otro orden. Su color es más oscuro.
+8. **Bit:** Ahora los cuatro seguidos, uno por compás: C, G, Am y F. Cuenta cuatro tiempos en cada uno. Cambia de acorde moviendo solo los dedos que hacen falta.
+9. **Ejercicio:** `ua-l01-cuatro-acordes.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %
+10. **Ejercicio:** `ua-l01-cuatro-acordes.musicxml` a 60 BPM, modo tiempo, mano izq, mínimo 80 %
+11. **Bit:** ¡Ya tienes la progresión más famosa del pop! En la siguiente lección suenan estos acordes en otro orden. Su color es más oscuro.
 
 ### ua-l02 · La progresión del reggaetón (13 min)
 
@@ -769,22 +787,23 @@
 9. **Ejercicio:** `ua-l04-ranchera.musicxml` a 90 BPM, modo tiempo, mano ambas, mínimo 80 %
 10. **Bit:** ¡Tres estilos con los mismos acordes! En la última lección vas a leer cifrado arriba de una letra.
 
-### ua-l05 · Leer cifrado de canciones (15 min)
+### ua-l05 · Leer cifrado de canciones (16 min)
 
 **Objetivos:** Seguir el cifrado escrito arriba de una letra; Tocar Canta con Bit con melodía y acordes.
 
 1. **Bit:** En los cancioneros, los acordes van escritos **arriba de la letra**. Cada cifrado cae justo en la sílaba donde cambias de acorde. No necesitas pentagrama: sigues la letra y cambias cuando llega el cifrado.
-2. **Quiz:** Arriba de la letra dice: C, G, Am, F. ¿Qué acorde tocas después de G? → **Am** ✓ / F / C
-3. **Quiz:** ¿Qué quiere decir la m en Am? → **Que es un acorde menor** ✓ / Que es un acorde mayor / Que se toca con la mano derecha
-4. **Pruébalo:** Lee el cifrado y toca el acorde: F. → _juntas: Fa, La, Do_  
+2. **Calentamiento de oído:** la app toca un intervalo y el alumno elige entre 3m, 3M, 5J, 8J; 8 rondas, mínimo 7 aciertos
+3. **Quiz:** Arriba de la letra dice: C, G, Am, F. ¿Qué acorde tocas después de G? → **Am** ✓ / F / C
+4. **Quiz:** ¿Qué quiere decir la m en Am? → **Que es un acorde menor** ✓ / Que es un acorde mayor / Que se toca con la mano derecha
+5. **Pruébalo:** Lee el cifrado y toca el acorde: F. → _juntas: Fa, La, Do_  
    Pista: F es Fa mayor: Fa, La y Do.
-5. **Pruébalo:** Ahora toca Am. → _juntas: La, Do, Mi_  
+6. **Pruébalo:** Ahora toca Am. → _juntas: La, Do, Mi_  
    Pista: Am es La menor: La, Do y Mi.
-6. **Bit:** Esta es la canción de la unidad: **Canta con Bit**. La izquierda sigue el cifrado C, G, Am y F, uno por compás. La derecha toca la melodía en la posición de Do. Si quieres, canta mientras tocas.
-7. **Ejercicio:** `canta-con-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-8. **Canción:** `canta-con-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
-9. **Cápsula:** `capsulas/cuatro-acordes.md` (198 palabras)
-10. **Bit:** ¡Terminaste la unidad de acordes! Con cuatro acordes y un buen ritmo ya puedes acompañar canciones. Para practicar las tuyas, prueba MP3 a piano en Herramientas.
+7. **Bit:** Esta es la canción de la unidad: **Canta con Bit**. La izquierda sigue el cifrado C, G, Am y F, uno por compás. La derecha toca la melodía en la posición de Do. Si quieres, canta mientras tocas.
+8. **Ejercicio:** `canta-con-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+9. **Canción:** `canta-con-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+10. **Cápsula:** `capsulas/cuatro-acordes.md` (198 palabras)
+11. **Bit:** ¡Terminaste la unidad de acordes! Con cuatro acordes y un buen ritmo ya puedes acompañar canciones. Para practicar las tuyas, prueba MP3 a piano en Herramientas.
 
 ## Material pendiente
 

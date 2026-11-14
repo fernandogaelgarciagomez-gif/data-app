@@ -222,7 +222,7 @@ export function ReadingStep({ step, done, onComplete }: StepProps<'lectura'>) {
   const [letterKey] = vexKey(target).split('/');
   return (
     <div className="space-y-5">
-      <p className="etiqueta">{step.titulo ?? 'Lectura'}</p>
+      <p className="etiqueta">{step.titulo ?? 'Lectura'}{step.repaso ? ' · repaso' : ''}</p>
       <p className="text-texto-2">
         {step.clave === 'ninguna' ? 'Toca la nota que dice Bit, en cualquier octava.' : 'Toca la nota del pentagrama.'} Necesitas {step.aciertos} aciertos
         seguidos.
@@ -323,7 +323,7 @@ export function EarStep({ step, done, onComplete }: StepProps<'oido'>) {
 
   return (
     <div className="space-y-5">
-      <p className="etiqueta">{step.titulo ?? 'Entrenamiento de oído'}</p>
+      <p className="etiqueta">{step.titulo ?? 'Entrenamiento de oído'}{step.repaso ? ' · repaso' : ''}</p>
       <p className="text-texto-2">
         Escucha dos notas y elige la distancia entre ellas. Necesitas {goal} de {step.rondas}.
       </p>

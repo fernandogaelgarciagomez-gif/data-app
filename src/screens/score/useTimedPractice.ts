@@ -6,6 +6,7 @@ import { playNote } from '../../audio/output';
 import { midiBus } from '../../midi/bus';
 import { gradePerformance, windowsFor, type GradeResult, type PlayedNote } from '../../practice/grader';
 import { clicksPerBar, isCompound, meterFrom } from '../../practice/metronome';
+import { createTakeRecorder, idealTake, takeNoteOff, takeNoteOn, type TakeNote, type TakeRecorder } from '../../practice/playback';
 import { measureMap, nextSpeed, planRun, weakestSpan, type Hands, type MeasureScore, type RunPlan } from '../../practice/session';
 import type { ScoreViewerHandle } from '../../score/ScoreViewer';
 import type { ParsedScore } from '../../score/timeline';
@@ -47,6 +48,8 @@ export type TimedResult = {
   previousBest?: number;
   isFullRun: boolean;
   speed: number;
+  /** Para escuchar la pasada: lo que tocó el alumno y cómo va la partitura a ese tempo. */
+  take: { mine: TakeNote[]; ideal: TakeNote[] };
 };
 
 type Run = {
@@ -54,6 +57,7 @@ type Run = {
   bpm: number;
   startPerf: number;
   played: PlayedNote[];
+  recorder: TakeRecorder;
   level: ReturnType<typeof useSettingsStore.getState>['level'];
   latencyMs: number;
   speed: number;
@@ -135,6 +139,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       bpm,
       startPerf: clock.startPerf + countInBeats * secondsPerBeat * 1000,
       played: [],
+      recorder: createTakeRecorder(),
       level: settings.level,
       latencyMs: settings.latencyMs,
       speed: opts.speed,
@@ -188,7 +193,15 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
 
     const map = measureMap(final, current.plan.measures);
     const show = (previousBest?: number) =>
-      setResult({ grade: final, map, span: weakestSpan(map), previousBest, isFullRun: current.isFullRun, speed: current.speed });
+      setResult({
+        grade: final,
+        map,
+        span: weakestSpan(map),
+        previousBest,
+        isFullRun: current.isFullRun,
+        speed: current.speed,
+        take: { mine: current.recorder.notes, ideal: idealTake(current.plan.expected, current.bpm) },
+      });
     recordAttempt({
       partituraId: opts.scoreId,
       leccionId: opts.leccionId,
@@ -230,11 +243,22 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
         const current = run.current;
         if (!current) return;
         current.played.push({ midi: event.midi, t: event.t });
+        takeNoteOn(current.recorder, event.midi, event.velocity, event.t - current.latencyMs - current.startPerf);
         const graded = grade(current);
         setLive(graded);
         const t = event.t - current.latencyMs;
         const hit = graded.notes.some((note) => note.tPlayed === t && (note.verdict === 'on-time' || note.verdict === 'late'));
         if (!hit) latest.current.onWrong(event.midi);
+      }),
+    [],
+  );
+
+  // Al soltar la tecla se sabe cuánto duró la nota, para poder escuchar la pasada después
+  useEffect(
+    () =>
+      midiBus.on('noteOff', (event) => {
+        const current = run.current;
+        if (current) takeNoteOff(current.recorder, event.midi, event.t - current.latencyMs - current.startPerf);
       }),
     [],
   );

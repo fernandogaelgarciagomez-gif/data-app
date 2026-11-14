@@ -2,7 +2,7 @@
   "id": "u04-l02",
   "unidad": 4,
   "titulo": "Ligadura de valor",
-  "duracionMin": 11,
+  "duracionMin": 12,
   "objetivos": [
     "Reconocer la ligadura de valor",
     "Sumar la duración de las notas ligadas"
@@ -12,6 +12,14 @@
       "tipo": "explicacion",
       "texto": "A veces una curva une dos notas iguales, en la misma línea o espacio. Es una **ligadura de valor**. Tocas la nota una sola vez. La sostienes lo que duran las dos juntas.",
       "imagen": "ligadura-valor.svg"
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: lee en clave de Fa",
+      "rango": ["C3", "G3"],
+      "clave": "fa",
+      "aciertos": 10,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

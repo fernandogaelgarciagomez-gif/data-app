@@ -2,12 +2,20 @@
   "id": "ua-l01",
   "unidad": 11,
   "titulo": "Los cuatro acordes del pop",
-  "duracionMin": 14,
+  "duracionMin": 15,
   "objetivos": ["Tocar C, G, Am y F con la mano izquierda", "Encadenar la progresión I–V–vi–IV sin saltos"],
   "pasos": [
     {
       "tipo": "explicacion",
       "texto": "Esta es la unidad de acordes. Muchas canciones de pop usan los mismos **cuatro acordes**: C, G, Am y F. En números romanos se escriben **I, V, vi y IV**. Con estos cuatro puedes acompañar cientos de canciones."
+    },
+    {
+      "tipo": "oido",
+      "titulo": "Calentamiento de oído: mayor o menor",
+      "modo": "intervalo",
+      "opciones": ["3M", "3m"],
+      "rondas": 6,
+      "repaso": true
     },
     {
       "tipo": "pruebalo",

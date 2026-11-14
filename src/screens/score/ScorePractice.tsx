@@ -401,6 +401,7 @@ export function ScorePractice({
         precision={grade.precision}
         stats={stats}
         map={timedResult.map}
+        take={timedResult.take}
         span={lessonMode ? null : timedResult.span}
         best={best}
         onRetry={() => void timed.start()}

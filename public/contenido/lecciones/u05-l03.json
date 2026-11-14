@@ -2,7 +2,7 @@
   "id": "u05-l03",
   "unidad": 5,
   "titulo": "Becuadro y alteraciones",
-  "duracionMin": 12,
+  "duracionMin": 13,
   "objetivos": [
     "Saber hasta dónde dura una alteración accidental",
     "Reconocer el becuadro"
@@ -11,6 +11,14 @@
     {
       "tipo": "explicacion",
       "texto": "Un sostenido o un bemol escrito junto a una nota es una **alteración accidental**. Su efecto dura hasta la siguiente línea divisoria. Si el mismo Fa vuelve a aparecer en ese compás, sigue siendo sostenido."
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: lee en clave de Sol",
+      "rango": ["C4", "G4"],
+      "clave": "sol",
+      "aciertos": 10,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

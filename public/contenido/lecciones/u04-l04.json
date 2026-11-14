@@ -2,7 +2,7 @@
   "id": "u04-l04",
   "unidad": 4,
   "titulo": "Manos juntas",
-  "duracionMin": 15,
+  "duracionMin": 17,
   "objetivos": [
     "Tocar con las dos manos al mismo tiempo",
     "Reconocer el movimiento paralelo y el contrario",
@@ -12,6 +12,22 @@
     {
       "tipo": "explicacion",
       "texto": "Hasta ahora tus manos se turnaban. Ahora van a tocar juntas. Al principio cuesta un poco, y es normal. Vamos a empezar despacio."
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: mano derecha",
+      "rango": ["C4", "G4"],
+      "clave": "sol",
+      "aciertos": 8,
+      "repaso": true
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: mano izquierda",
+      "rango": ["C3", "G3"],
+      "clave": "fa",
+      "aciertos": 8,
+      "repaso": true
     },
     {
       "tipo": "pruebalo",

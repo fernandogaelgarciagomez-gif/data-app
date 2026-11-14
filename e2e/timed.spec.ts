@@ -48,6 +48,22 @@ test('tocar con metrónomo: califica cada nota y muestra el resultado por compá
   await expect(panel.getByTitle('Compás 3: 75 %')).toBeVisible();
   await expect(panel.getByTitle('Compás 5: 75 %')).toBeVisible();
   await expect(panel.getByTitle('Compás 6: 100 %')).toBeVisible();
+
+  // Escuchar la pasada: suena lo que se tocó (con la nota equivocada), y luego cómo va la partitura
+  const sounded = (from: number) =>
+    page.evaluate((start) => window.fakeMidi.sent.slice(start).filter(({ bytes }) => bytes[0] === 0x90 && bytes[2] > 0).map(({ bytes }) => bytes[1]), from);
+  const sentBefore = await page.evaluate(() => window.fakeMidi.sent.length);
+  await panel.getByRole('button', { name: '▶ Mi pasada' }).click();
+  await expect(panel.getByRole('button', { name: '■ Detener' })).toBeVisible();
+  await expect.poll(() => sounded(sentBefore), { timeout: 20_000 }).toEqual(expect.arrayContaining([notes[10].midi + 1]));
+  expect((await sounded(sentBefore)).slice(0, 5)).toEqual(notes.slice(0, 5).map((note) => note.midi));
+  await panel.getByRole('button', { name: '■ Detener' }).click();
+  await expect(panel.getByRole('button', { name: '▶ Mi pasada' })).toBeVisible();
+
+  const sentAfter = await page.evaluate(() => window.fakeMidi.sent.length);
+  await panel.getByRole('button', { name: '▶ Cómo va' }).click();
+  await expect.poll(() => sounded(sentAfter), { timeout: 20_000 }).toEqual(expect.arrayContaining([notes[10].midi]));
+  expect(await sounded(sentAfter)).not.toContain(notes[10].midi + 1);
 });
 
 test('una pasada sin tocar nada no aprueba, y se compara con el intento guardado', async ({ page }) => {

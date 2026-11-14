@@ -2,7 +2,7 @@
   "id": "u09-l01",
   "unidad": 9,
   "titulo": "Qué es una tríada",
-  "duracionMin": 12,
+  "duracionMin": 13,
   "objetivos": [
     "Saber qué es una tríada",
     "Construir las tríadas de Do, Fa y Sol"
@@ -11,6 +11,14 @@
     {
       "tipo": "explicacion",
       "texto": "Una **tríada** son tres notas que suenan juntas. Se arma con terceras, una encima de otra. La nota de abajo se llama **fundamental** y le da nombre al acorde."
+    },
+    {
+      "tipo": "oido",
+      "titulo": "Calentamiento de oído: tercera o quinta",
+      "modo": "intervalo",
+      "opciones": ["3M", "5J"],
+      "rondas": 5,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

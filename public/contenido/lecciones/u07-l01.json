@@ -2,7 +2,7 @@
   "id": "u07-l01",
   "unidad": 7,
   "titulo": "La corchea",
-  "duracionMin": 12,
+  "duracionMin": 13,
   "objetivos": [
     "Reconocer la corchea",
     "Contar uno y dos y",
@@ -13,6 +13,14 @@
       "tipo": "explicacion",
       "texto": "Hasta ahora la nota más rápida era la negra: un tiempo. Hoy conoces una nota que dura la mitad. Se llama **corchea**. Es una negra con una banderita en la plica.",
       "imagen": "corchea.svg"
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: lee de Sol a Re",
+      "rango": ["G4", "D5"],
+      "clave": "sol",
+      "aciertos": 10,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

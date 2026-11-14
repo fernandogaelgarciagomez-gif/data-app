@@ -1,4 +1,7 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { playNote } from '../../audio/output';
+import { unlockAudio } from '../../audio/piano';
+import { playTake, type TakeNote } from '../../practice/playback';
 import { describeSpan, SUGGESTED_SPEED, type MeasureScore } from '../../practice/session';
 import { Bit3D } from '../../ui/Bit3D';
 import { Button } from '../../ui/Button';
@@ -58,17 +61,58 @@ type ResultsPanelProps = {
   span?: { from: number; to: number } | null;
   /** Línea de comparación con el mejor intento. */
   best?: ReactNode;
+  /** Para escuchar la pasada y compararla con la partitura (solo en modo tiempo). */
+  take?: { mine: TakeNote[]; ideal: TakeNote[] };
   onRetry: () => void;
   onClose: () => void;
   onPractice?: (from: number, to: number, speed?: number) => void;
 };
+
+/** Escuchar lo que tocaste y cómo va la partitura, uno tras otro, para oír la diferencia. */
+function ListenButtons({ take }: { take: { mine: TakeNote[]; ideal: TakeNote[] } }) {
+  const [playing, setPlaying] = useState<'mine' | 'ideal' | null>(null);
+  const stop = useRef<(() => void) | null>(null);
+
+  const halt = () => {
+    stop.current?.();
+    stop.current = null;
+    setPlaying(null);
+  };
+  // Al cerrar el resultado o volver a tocar, se calla
+  useEffect(() => halt, []);
+
+  const listen = (which: 'mine' | 'ideal') => {
+    const same = playing === which;
+    halt();
+    if (same) return;
+    setPlaying(which);
+    void unlockAudio().then(() => {
+      stop.current = playTake(take[which], (midi, velocity, on) => playNote(midi, velocity, on), () => {
+        stop.current = null;
+        setPlaying(null);
+      });
+    });
+  };
+
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="etiqueta">Escuchar</span>
+      <Button variant="secondary" className="px-3! py-1.5!" onClick={() => listen('mine')} disabled={take.mine.length === 0} aria-pressed={playing === 'mine'} data-sonido="no">
+        {playing === 'mine' ? '■ Detener' : '▶ Mi pasada'}
+      </Button>
+      <Button variant="secondary" className="px-3! py-1.5!" onClick={() => listen('ideal')} aria-pressed={playing === 'ideal'} data-sonido="no">
+        {playing === 'ideal' ? '■ Detener' : '▶ Cómo va'}
+      </Button>
+    </div>
+  );
+}
 
 /** Bit celebra con 3 estrellas y da ánimo con menos de 60 % (docs/modulos/11-mascota-y-narracion.md). */
 export function resultIntro(stars: number, precision: number) {
   return stars === 3 ? 'celebrate' : precision < 0.6 ? 'cheer' : 'wave';
 }
 
-export function ResultsPanel({ passed, stars, precision, stats, map, span, best, onRetry, onClose, onPractice }: ResultsPanelProps) {
+export function ResultsPanel({ passed, stars, precision, stats, map, span, best, take, onRetry, onClose, onPractice }: ResultsPanelProps) {
   const level = useBitLevel();
   return (
     <section className="tarjeta w-full max-w-3xl" aria-labelledby="resultado">
@@ -98,6 +142,8 @@ export function ResultsPanel({ passed, stars, precision, stats, map, span, best,
         </div>
 
         {map && onPractice && <MeasureMap map={map} onPractice={onPractice} />}
+
+        {take && <ListenButtons take={take} />}
 
         {span && onPractice && (
           <p className="text-sm">

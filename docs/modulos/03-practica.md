@@ -73,7 +73,9 @@
 - **Modo espera con tramo y mano (2026-11-05):** en Partituras, el modo espera también tiene Manos, Desde y Hasta (al cambiarlos se empieza de nuevo). El cursor empieza en el tramo, termina al pasar su último compás y, con una mano, solo pide las notas de esa mano: las posiciones donde solo toca la otra se saltan solas, como un silencio. La otra mano no suena. Código: `waitTarget` en `src/practice/waitMode.ts`.
 - **Partituras de una sola mano (corregido el 2026-11-05):** un pentagrama solo se lee como mano derecha aunque esté en clave de Fa, y los pasos con `"manos": "izq"` (lecciones 3.2, 8.3, A.1, A.2 y A.3) dejaban la pasada en modo tiempo sin notas que calificar: la app tocaba toda la melodía y el paso salía con 100 % sin tocar nada. Ahora, en una partitura de una sola mano, la mano elegida no aplica.
 - **Tramos con repeticiones (2026-11-05):** Desde/Hasta toma la vez en que el tramo suena seguido. Antes, en una pieza con la repetición de los compases 1–8, practicar 1–4 tomaba desde el primer 1 hasta el último 4, o sea 1–8 y otra vez 1–4.
-- **Pendiente:** modo escuchar, calificación de duración y dinámica y colorear las notas en la partitura.
+- **Escuchar tu pasada (2026-11-14):** el resultado del modo tiempo tiene **Escuchar → ▶ Mi pasada** y **▶ Cómo va**. La primera reproduce lo que tocaste, con la fuerza y la duración de cada nota; la segunda, la partitura a ese mismo tempo. Suenan por la salida de sonido elegida y se pueden detener. La pasada no se guarda: se pierde al cerrar el resultado. Código: `src/practice/playback.ts` (8 pruebas).
+- **La otra mano la toca la app:** al practicar una sola mano en modo tiempo, la app toca la otra (`accompaniment` en `src/practice/session.ts`). Ya existía desde la semana 4.
+- **Pendiente:** modo escuchar antes de tocar, calificación de duración y dinámica y colorear las notas en la partitura.
 
 ## Lección automática
 Convierte cualquier partitura en una lección por pasos, con el método de siempre: por tramos, cada mano, lento y luego a tiempo. Usa el modo espera y el modo tiempo con las herramientas que ya existían (tramo, manos, velocidad).

@@ -172,3 +172,66 @@ test('MP3 a piano: convierte un audio de piano en una partitura y la guarda', as
   await expect(page.getByRole('heading', { name: 'Escala del piano' })).toBeVisible();
   await expect(page.locator('.vf-stavenote').first()).toBeVisible();
 });
+
+test('escalas: marca la nota que sigue con su dedo, avisa la equivocada y al terminar dice si salió limpia', async ({ page }) => {
+  await page.goto('/herramientas?vista=escalas');
+  const list = page.getByRole('list', { name: 'Notas de Do mayor' });
+  await expect(list).toHaveAttribute('data-sigue', '60');
+  await expect(list.locator('[aria-current="step"]')).toHaveText(/1\s*Do/);
+
+  // Una tecla equivocada no avanza y dice cuál sigue
+  await tap(page, 61);
+  await expect(page.getByText(/^Esa fue .+\. Sigue Do4, con el dedo 1\.$/)).toBeVisible();
+  await expect(list).toHaveAttribute('data-sigue', '60');
+
+  // Sube y baja siguiendo lo que marca la pantalla
+  for (let i = 0; i < 15; i++) {
+    const midi = Number(await list.getAttribute('data-sigue'));
+    await tap(page, midi);
+    if (i < 14) await expect(list).not.toHaveAttribute('data-sigue', String(midi));
+  }
+  await expect(page.getByText(/Terminaste con 1 error\. 94 % en/)).toBeVisible();
+
+  // Otra escala y la otra mano: empieza de cero, una octava abajo
+  await page.getByLabel('Tonalidad').selectOption({ label: 'Sol mayor' });
+  await page.getByRole('button', { name: 'Izquierda' }).click();
+  const other = page.getByRole('list', { name: 'Notas de Sol mayor' });
+  await expect(other).toHaveAttribute('data-sigue', '55');
+  await expect(other.locator('[aria-current="step"]')).toHaveText(/5\s*Sol/);
+
+  // Sin errores sale limpia y guarda el mejor tiempo
+  for (let i = 0; i < 15; i++) await tap(page, Number(await other.getAttribute('data-sigue')));
+  await expect(page.getByText(/¡Limpia! 100 % en/)).toBeVisible();
+  await expect(page.getByText(/Es tu mejor tiempo limpio en esta computadora\./)).toBeVisible();
+});
+
+test('ritmo: cuenta un compás, califica cada golpe y distingue a tiempo, atrasado y sin tocar', async ({ page }) => {
+  await page.goto('/herramientas?vista=ritmo');
+  const board = page.locator('[data-golpes]');
+  const onsets = (await board.getAttribute('data-golpes'))!.split(' ').map(Number);
+  const beatMs = Number(await board.getAttribute('data-pulso'));
+  expect(onsets.length).toBeGreaterThanOrEqual(2);
+
+  await page.getByRole('button', { name: '▶ Empezar' }).click();
+  await expect(page.getByText(/Escucha el conteo/)).toBeVisible();
+  const handle = await page.waitForFunction((status) => {
+    const clicks = window.fakeMidi.sent.filter(({ bytes }) => bytes[0] === status);
+    return clicks.length >= 2 ? clicks[0].at! : null;
+  }, DRUM_NOTE_ON);
+  const start = (await handle.jsonValue())! + 4 * beatMs; // un compás de conteo
+
+  // Todos a tiempo, menos el segundo (180 ms tarde) y el último (sin tocar)
+  const hits = onsets.slice(0, -1).map((beat, i) => ({ midi: 60, at: start + beat * beatMs + (i === 1 ? 180 : 0) }));
+  await playAt(page, hits);
+
+  await expect(board).toHaveAttribute('data-fase', 'done', { timeout: 20_000 });
+  await expect(page.getByText('✕ sin tocar')).toHaveCount(1);
+  await expect(page.getByText('→ atrasado')).toHaveCount(onsets.length > 2 ? 1 : 0);
+  await expect(page.getByText('✓ a tiempo')).toHaveCount(onsets.length > 2 ? onsets.length - 2 : 1);
+  await expect(page.getByText(new RegExp(`de ${onsets.length} a tiempo`))).toBeVisible();
+
+  // Otro ritmo borra la calificación
+  await page.getByRole('button', { name: 'Otro ritmo' }).click();
+  await expect(board).toHaveAttribute('data-fase', 'ready');
+  await expect(page.getByText('✕ sin tocar')).toHaveCount(0);
+});

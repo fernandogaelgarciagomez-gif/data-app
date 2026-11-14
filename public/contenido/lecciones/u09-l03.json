@@ -2,7 +2,7 @@
   "id": "u09-l03",
   "unidad": 9,
   "titulo": "Cifrado americano",
-  "duracionMin": 12,
+  "duracionMin": 13,
   "objetivos": [
     "Leer los acordes en cifrado americano",
     "Tocar acordes leyendo su letra"
@@ -12,6 +12,14 @@
       "tipo": "explicacion",
       "texto": "En las canciones con acordes, cada acorde se escribe con una letra. Es el **cifrado americano**. A es La, B es Si y C es Do. D es Re, E es Mi, F es Fa y G es Sol.",
       "imagen": "cifrado.svg"
+    },
+    {
+      "tipo": "oido",
+      "titulo": "Calentamiento de oído: mayor o menor",
+      "modo": "intervalo",
+      "opciones": ["3M", "3m"],
+      "rondas": 6,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

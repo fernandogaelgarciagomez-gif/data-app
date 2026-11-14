@@ -2,7 +2,7 @@
   "id": "u08-l02",
   "unidad": 8,
   "titulo": "De la segunda a la quinta",
-  "duracionMin": 13,
+  "duracionMin": 14,
   "objetivos": [
     "Distinguir intervalos melódicos y armónicos",
     "Tocar notas dobles con la mano derecha"
@@ -12,6 +12,14 @@
       "tipo": "explicacion",
       "texto": "Si tocas las dos notas una después de otra, el intervalo es **melódico**. Si las tocas al mismo tiempo, es **armónico**. En la partitura, las notas armónicas se escriben una encima de la otra.",
       "imagen": "melodico-armonico.svg"
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: las dos posiciones",
+      "rango": ["C4", "D5"],
+      "clave": "sol",
+      "aciertos": 12,
+      "repaso": true
     },
     {
       "tipo": "pruebalo",

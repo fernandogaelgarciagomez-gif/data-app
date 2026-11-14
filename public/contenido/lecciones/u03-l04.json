@@ -2,7 +2,7 @@
   "id": "u03-l04",
   "unidad": 3,
   "titulo": "Compás de tres cuartos",
-  "duracionMin": 15,
+  "duracionMin": 16,
   "objetivos": [
     "Contar compases de tres tiempos",
     "Reconocer la blanca con puntillo",
@@ -14,6 +14,14 @@
       "texto": "Hasta ahora contabas cuatro tiempos por compás. Ahora vas a contar tres: uno, dos, tres. Se escribe con un tres sobre un cuatro y se lee **tres cuartos**. Es el compás del vals.",
       "imagen": "tres-cuartos.svg",
       "metronomo": 60
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: lee en clave de Sol",
+      "rango": ["C4", "G4"],
+      "clave": "sol",
+      "aciertos": 10,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

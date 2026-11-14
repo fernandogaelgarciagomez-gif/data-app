@@ -2,7 +2,7 @@
   "id": "u10-l03",
   "unidad": 10,
   "titulo": "Dinámica",
-  "duracionMin": 13,
+  "duracionMin": 14,
   "objetivos": [
     "Leer los matices pp, p, mf, f y ff",
     "Tocar suave y fuerte a propósito"
@@ -12,6 +12,14 @@
       "tipo": "explicacion",
       "texto": "La **dinámica** es qué tan fuerte o suave suena la música. Se escribe con letras debajo del pentagrama. **p** es piano, suave. **f** es forte, fuerte. **mf** es medio fuerte.",
       "imagen": "matices.svg"
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: lee en clave de Fa",
+      "rango": ["G2", "G3"],
+      "clave": "fa",
+      "aciertos": 12,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

@@ -2,7 +2,7 @@
   "id": "u09-l04",
   "unidad": 9,
   "titulo": "Melodía y acordes",
-  "duracionMin": 16,
+  "duracionMin": 17,
   "objetivos": [
     "Conocer los acordes I, IV y V",
     "Acompañar una melodía con acordes en la mano izquierda"
@@ -11,6 +11,14 @@
     {
       "tipo": "explicacion",
       "texto": "En Do mayor, tres acordes hacen casi todo el trabajo. Do es el **I**, Fa es el **IV** y Sol es el **V**. Se numeran según su lugar en la escala: primera, cuarta y quinta nota."
+    },
+    {
+      "tipo": "oido",
+      "titulo": "Calentamiento de oído",
+      "modo": "intervalo",
+      "opciones": ["2M", "3M", "5J", "8J"],
+      "rondas": 6,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

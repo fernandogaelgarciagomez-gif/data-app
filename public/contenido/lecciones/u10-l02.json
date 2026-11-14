@@ -2,7 +2,7 @@
   "id": "u10-l02",
   "unidad": 10,
   "titulo": "Staccato",
-  "duracionMin": 11,
+  "duracionMin": 12,
   "objetivos": [
     "Reconocer el staccato",
     "Tocar notas cortas y notas ligadas"
@@ -12,6 +12,14 @@
       "tipo": "explicacion",
       "texto": "Un punto encima o debajo de una nota se llama **staccato**. Pide tocarla corta, como si la tecla quemara. El dedo toca y se levanta enseguida.",
       "imagen": "staccato.svg"
+    },
+    {
+      "tipo": "oido",
+      "titulo": "Calentamiento de oído",
+      "modo": "intervalo",
+      "opciones": ["3m", "3M", "5J"],
+      "rondas": 6,
+      "repaso": true
     },
     {
       "tipo": "quiz",

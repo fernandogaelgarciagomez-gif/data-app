@@ -2,7 +2,7 @@
   "id": "u10-l04",
   "unidad": 10,
   "titulo": "Signos de repetición",
-  "duracionMin": 16,
+  "duracionMin": 17,
   "objetivos": [
     "Leer la barra de repetición",
     "Tocar La despedida de Bit con matices, staccato y repetición"
@@ -12,6 +12,14 @@
       "tipo": "explicacion",
       "texto": "Para no escribir dos veces lo mismo, la música usa la **barra de repetición**. Es una barra gruesa con dos puntos. Al llegar a los puntos, regresas a la otra barra.",
       "imagen": "repeticion.svg"
+    },
+    {
+      "tipo": "oido",
+      "titulo": "Calentamiento de oído",
+      "modo": "intervalo",
+      "opciones": ["2M", "3M", "4J", "5J"],
+      "rondas": 8,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

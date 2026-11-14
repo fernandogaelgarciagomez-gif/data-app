@@ -2,7 +2,7 @@
   "id": "u07-l03",
   "unidad": 7,
   "titulo": "Tempo y metrónomo",
-  "duracionMin": 13,
+  "duracionMin": 14,
   "objetivos": [
     "Saber qué es el tempo",
     "Conocer las palabras Adagio, Andante, Moderato y Allegro",
@@ -13,6 +13,14 @@
       "tipo": "explicacion",
       "texto": "El **tempo** es la velocidad del pulso. Se mide en pulsos por minuto. Sesenta pulsos por minuto es un pulso cada segundo. Escucha el metrónomo a sesenta.",
       "metronomo": 60
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: lee en clave de Fa",
+      "rango": ["G2", "D3"],
+      "clave": "fa",
+      "aciertos": 10,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

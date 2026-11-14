@@ -2,7 +2,7 @@
   "id": "u02-l04",
   "unidad": 2,
   "titulo": "Compás de cuatro cuartos",
-  "duracionMin": 15,
+  "duracionMin": 16,
   "objetivos": [
     "Contar compases de cuatro tiempos",
     "Tocar melodías de Do a Sol con la mano derecha",
@@ -13,6 +13,14 @@
       "tipo": "explicacion",
       "texto": "Los tiempos se agrupan en **compases**. Una **línea divisoria** separa un compás del siguiente. Es una raya vertical que atraviesa el pentagrama.",
       "imagen": "compas.svg"
+    },
+    {
+      "tipo": "lectura",
+      "titulo": "Calentamiento: lee en clave de Sol",
+      "rango": ["C4", "G4"],
+      "clave": "sol",
+      "aciertos": 8,
+      "repaso": true
     },
     {
       "tipo": "explicacion",

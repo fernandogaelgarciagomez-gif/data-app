@@ -2,12 +2,20 @@
   "id": "ua-l05",
   "unidad": 11,
   "titulo": "Leer cifrado de canciones",
-  "duracionMin": 15,
+  "duracionMin": 16,
   "objetivos": ["Seguir el cifrado escrito arriba de una letra", "Tocar Canta con Bit con melodía y acordes"],
   "pasos": [
     {
       "tipo": "explicacion",
       "texto": "En los cancioneros, los acordes van escritos **arriba de la letra**. Cada cifrado cae justo en la sílaba donde cambias de acorde. No necesitas pentagrama: sigues la letra y cambias cuando llega el cifrado."
+    },
+    {
+      "tipo": "oido",
+      "titulo": "Calentamiento de oído",
+      "modo": "intervalo",
+      "opciones": ["3m", "3M", "5J", "8J"],
+      "rondas": 8,
+      "repaso": true
     },
     {
       "tipo": "quiz",
