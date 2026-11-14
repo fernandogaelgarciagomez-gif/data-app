@@ -1,13 +1,41 @@
 # 11. Concurso
 
-**[PENDIENTE]** Casi todo: nombre del concurso, sede, fecha, categoría, requisitos, criterios de evaluación, formato de entrega.
+Datos tomados el 2026-11-14 de la convocatoria del XXIX CNPyPE 2027 y de la guía de operación que pasó el asesor (edición 2026; el asesor indicó usar esa).
 
-## Materiales probables
+## Datos del concurso
+- **Nombre:** XXIX Concurso Nacional de Prototipos y Proyectos de Emprendimiento 2027 (CNPyPE), de la DGETI.
+- **Categoría y modalidad:** alumno, **prototipo didáctico** (lo indicó el asesor el 2026-11-14). **[PENDIENTE]** Línea de investigación: falta definirla con el asesor para el FOREG; el informe no la menciona. Nombre para la protección del proyecto: **Data Piano** (acordado con el asesor, 2026-11-14).
+- **Registro de la fase local:** del 9 al 20 de noviembre de 2026 en el SIGPE (<https://dgeti.sep.gob.mx/sigpe/>), sin prórroga. Lo hace el comité del plantel (subdirector, vinculador y presidente de la ALIDET). El FOREG se descarga desde el 23 de noviembre.
+- **Fase local:** presencial, entre el 30 de noviembre y el 18 de diciembre de 2026. **[PENDIENTE]** fecha exacta en el plantel. Se pasa con 80 puntos o más.
+- **Fase estatal:** a más tardar el 19 de marzo de 2027, presencial o virtual. Si es virtual, video de máximo 10 minutos en YouTube, con todos los autores exponiendo.
+- **Fase nacional:** del 7 al 11 de junio de 2027.
+- **Asesor:** adscrito al plantel, con carga frente a grupo y cédula; desde la fase estatal necesita la constancia del curso de metodología de investigación. No puede estar presente durante la exposición.
+
+## Entregables
+| Entregable | Requisito | Estado |
+|---|---|---|
+| Informe | 16 a 27 cuartillas, sin portada, Arial 11 a 1.5, títulos en negritas a la izquierda, número de registro y nombre del proyecto en el encabezado, APA 7. Impreso y engargolado con portada transparente y contraportada **amarilla** | `../Proyecto_final_Data.docx` adaptado el 2026-11-14 (26 páginas). Falta el número de registro en el encabezado |
+| Bitácora | Libro de actas foliado, escrita a mano, con evidencias pegadas, comentarios y firma de los asesores en cada hoja; portada con firma de vinculación y sello | **[PENDIENTE]** Se deja para después (2026-11-14). El historial de Git no cuenta como bitácora |
+| Manual de usuario | Obligatorio. Portada, índice, introducción, requisitos previos, descripción general, guía de uso, mantenimiento, solución de problemas, glosario, apéndices y datos de contacto. Impreso, engargolado, cubiertas transparentes | `../manuales/Manual_de_usuario_Data.docx` (2026-11-14, 19 páginas, 12 capturas). Falta el número de registro, el correo de contacto, que Fer lo revise e imprimirlo |
+| Manual de instalación | Portada, índice, introducción, requisitos previos, procedimiento, configuración posterior, verificación, solución de problemas, mantenimiento, anexos y datos de contacto | `../manuales/Manual_de_instalacion_Data.docx` (2026-11-14, 13 páginas). Falta lo mismo que en el de usuario |
+| Cartel | Tríptico de coroplast, foamboard o cartón corrugado, o lona con portabanner; máximo 120 cm de ancho, 100 cm de alto y 60 cm de fondo, sobre la mesa. Elementos abajo | **[PENDIENTE]** |
+| Formatos | FOREG, FOAPA (con identificación de madre, padre o tutor), FOCOMO y FOAS (con constancia de situación profesional del asesor), con firma del director y sello | **[PENDIENTE]** |
+| FOHE | Por las pruebas con principiantes: muestra de la guía de observación y, si hay menores, firma de sus padres o tutores | **[PENDIENTE]** |
+
+Los archivos para el SIGPE se nombran con el número de registro: `_FOREG`, `_FOAPA`, `_FOCOMO`, `_FOAS`, `_INFORME` y `_DOCS` (un solo PDF con bitácora, cartel, constancias y manuales).
+
+## Cómo se califica (prototipo didáctico, 100 puntos)
+- **Informe (40):** un parámetro por apartado. El plagio de 15 % o más descalifica; también se anota un porcentaje de IA (el asesor dijo que no hay problema).
+- **Modalidad (20):** resuelve una necesidad educativa con recursos de autoevaluación y coevaluación; facilita el aprendizaje autónomo y los recursos sociocognitivos; aplica teorías y métodos con dominio; es innovador. Data todavía no tiene coevaluación.
+- **Exposición y materiales (40):** dominio al exponer, demostración, contextos de aplicación, operación del prototipo, bitácora, cartel, manuales y materiales.
+- **Sanciones sobre el promedio:** informe hasta -8, bitácora hasta -3, manuales hasta -4 y cartel hasta -6.
+
+## Materiales
 - Demo en vivo (unos 6 min, guion abajo): conectar teclado → lección → tocar y calificar → importar → MP3 a piano.
-- Video de respaldo (2–3 min).
-- Póster o presentación.
-- Documento técnico (esta documentación resumida).
+- Video de respaldo (2–3 min); si la fase estatal es virtual, video de exposición de máximo 10 minutos.
+- Cartel, bitácora, manuales e informe impreso (tabla de arriba).
 - Repositorio de código.
+
 
 ## Guion de demo (versión 2, 2026-11-01)
 Unos 6 minutos, pensado para el prototipo como está hoy. Se ajusta cuando se sepa cuánto tiempo da el concurso: si hay menos, se quitan los pasos 6 y 7; si hay más, se agrega el entrenamiento de oído.
@@ -44,7 +72,7 @@ Unos 6 minutos, pensado para el prototipo como está hoy. Se ajusta cuando se se
 | MP3 a piano tarda | Tener el arreglo ya guardado en Tus partituras y abrirlo directo |
 
 ## Póster (borrador, 2026-11-01)
-Contenido para un póster vertical de 60 × 90 cm con el estilo de la app (fondo oscuro, morado y magenta, ver `15-diseno-visual.md`). Faltan el formato oficial, el logotipo final y los datos del equipo.
+**El formato cambió (2026-11-14):** el concurso pide un cartel científico en tríptico o lona, de máximo 120 × 100 cm, con estos elementos: título y número de registro, introducción, planteamiento del problema y justificación, objetivos, hipótesis, marco teórico, tipo de investigación, resultados, análisis y discusión, conclusiones y referencias. Cada elemento que falte resta de 0.5 a 1 punto. El contenido de abajo es el borrador anterior, para un póster vertical de 60 × 90 cm con el estilo de la app (fondo oscuro, morado y magenta, ver `15-diseno-visual.md`); sirve para la parte visual, pero hay que reacomodarlo en esos elementos. Faltan el logotipo final y el número de registro.
 
 1. **Encabezado:** "DATA" con el logotipo y la frase "Un maestro de piano gratuito que escucha lo que tocas". Escuela, equipo y asesor.
 2. **El problema** (3 líneas): aprender solo no te corrige; las clases cuestan; las apps conocidas son de pago y en inglés.

@@ -19,7 +19,7 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "Un **acento** es un signo como una flechita acostada sobre la nota. Indica que esa nota va más fuerte que las demás. Tu teclado mide la fuerza de cada tecla, así que Data puede escucharlo.",
+      "texto": "Un **acento** es un signo como una flechita acostada sobre la nota. Indica que esa nota va más fuerte que las demás. Tu teclado mide la fuerza de cada tecla, así que Data Piano puede escucharlo.",
       "imagen": "acento.svg"
     },
     {

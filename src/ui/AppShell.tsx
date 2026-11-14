@@ -140,12 +140,12 @@ export function AppShell() {
 
       <header className="sticky top-0 z-30 border-b border-linea/70 bg-fondo/60 backdrop-blur-md">
         <div className="mx-auto flex max-w-[84rem] items-center gap-4 px-4 pt-3">
-          <Link to="/" className="group flex items-center gap-2 pb-3" aria-label="Data, inicio">
+          <Link to="/" className="group flex items-center gap-2 pb-3" aria-label="Data Piano, inicio">
             <span className="relative flex size-7 items-center justify-center">
               <span className="absolute inset-0 rotate-45 rounded-[4px] border border-primario/70 transition-transform duration-500 group-hover:rotate-[225deg]" />
               <span className="size-2 rounded-full bg-secundario shadow-[0_0_10px_var(--color-secundario)]" />
             </span>
-            <span className="texto-neon font-titulo text-xl font-bold tracking-[0.35em] animate-parpadeo">DATA</span>
+            <span className="texto-neon font-titulo text-xl font-bold tracking-[0.2em] whitespace-nowrap animate-parpadeo">DATA PIANO</span>
           </Link>
           <SectionNav pathname={pathname} />
           <div className="flex items-center gap-3 pb-3">
@@ -188,7 +188,7 @@ export function AppShell() {
 
       {!fitScreen && (
         <footer className="mx-auto w-full max-w-6xl px-4 pb-6 font-datos text-sm uppercase tracking-[0.1em] text-texto-2/60">
-          Data · prototipo v{APP_VERSION} · gratis y en español · sonido de piano: Salamander Grand Piano (CC-BY 3.0)
+          Data Piano · prototipo v{APP_VERSION} · gratis y en español · sonido de piano: Salamander Grand Piano (CC-BY 3.0)
         </footer>
       )}
     </div>

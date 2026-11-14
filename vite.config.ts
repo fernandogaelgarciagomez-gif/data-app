@@ -21,8 +21,8 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['icono.svg'],
       manifest: {
-        name: 'Data · Aprende piano',
-        short_name: 'Data',
+        name: 'Data Piano · Aprende piano',
+        short_name: 'Data Piano',
         description: 'Aprende piano desde cero con tu teclado. Gratis y en español.',
         lang: 'es-MX',
         start_url: '/',

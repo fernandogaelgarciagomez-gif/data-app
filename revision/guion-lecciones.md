@@ -291,7 +291,7 @@
 
 1. **Bit:** En cada compás hay tiempos que pesan más. El primero siempre es el más fuerte: es el **tiempo fuerte**. Los demás son **tiempos débiles**. Escucha el clic y aplaude más fuerte en el uno. _[metrónomo a 60]_
 2. **Bit:** En cuatro cuartos se siente así: fuerte, débil, medio, débil. En tres cuartos: fuerte, débil, débil. Por eso el vals se baila con un paso grande y dos pequeños.
-3. **Bit:** Un **acento** es un signo como una flechita acostada sobre la nota. Indica que esa nota va más fuerte que las demás. Tu teclado mide la fuerza de cada tecla, así que Data puede escucharlo. _[imagen: acento.svg]_
+3. **Bit:** Un **acento** es un signo como una flechita acostada sobre la nota. Indica que esa nota va más fuerte que las demás. Tu teclado mide la fuerza de cada tecla, así que Data Piano puede escucharlo. _[imagen: acento.svg]_
 4. **Pruébalo:** Toca el Do central con acento, más fuerte de lo normal. → _en orden: Do4 · fuerza fuerte_  
    Pista: Deja caer el peso del brazo sobre el dedo.
 5. **Ritmo:** `u04-l03-acentos.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %

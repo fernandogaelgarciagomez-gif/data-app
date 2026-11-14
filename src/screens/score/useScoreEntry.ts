@@ -41,7 +41,7 @@ export function useScoreEntry(id: string, imported: boolean): LoadedScore {
       if (!found) return missing();
       setLoaded({
         entry: found,
-        subtitle: `${found.compositor === 'Data' ? 'Ejercicio original de Data' : found.compositor} · ${unitLabel(found.unidad)} · ${found.tempo} BPM`,
+        subtitle: `${found.compositor === 'Data' ? 'Ejercicio original de Data Piano' : found.compositor} · ${unitLabel(found.unidad)} · ${found.tempo} BPM`,
         composition: false,
       });
     }, missing);

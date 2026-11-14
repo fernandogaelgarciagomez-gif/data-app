@@ -9,17 +9,17 @@ describe('pageTitle', () => {
   });
 
   it('cada sección pone su nombre', () => {
-    expect(pageTitle('/partituras')).toBe('Partituras · Data');
-    expect(pageTitle('/conexion')).toBe('Mi teclado · Data');
-    for (const { to, label } of SECTIONS.slice(1)) expect(pageTitle(to)).toBe(`${label} · Data`);
+    expect(pageTitle('/partituras')).toBe('Partituras · Data Piano');
+    expect(pageTitle('/conexion')).toBe('Mi teclado · Data Piano');
+    for (const { to, label } of SECTIONS.slice(1)) expect(pageTitle(to)).toBe(`${label} · Data Piano`);
   });
 
   it('una partitura o una lección abierta conserva el de su sección', () => {
-    expect(pageTitle('/partituras/oda-a-la-alegria')).toBe('Partituras · Data');
-    expect(pageTitle('/lecciones/1.1')).toBe('Lecciones · Data');
+    expect(pageTitle('/partituras/oda-a-la-alegria')).toBe('Partituras · Data Piano');
+    expect(pageTitle('/lecciones/1.1')).toBe('Lecciones · Data Piano');
   });
 
   it('una dirección que no existe se queda con el título de Inicio', () => {
-    expect(pageTitle('/no-existe')).toBe('Data · Aprende piano');
+    expect(pageTitle('/no-existe')).toBe('Data Piano · Aprende piano');
   });
 });

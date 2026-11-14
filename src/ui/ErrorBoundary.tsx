@@ -54,7 +54,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           </h1>
           <p className="text-texto-2">
             {missingFile
-              ? 'Tu progreso está guardado. Puede haber una versión nueva de Data o faltar internet: recarga la página.'
+              ? 'Tu progreso está guardado. Puede haber una versión nueva de Data Piano o faltar internet: recarga la página.'
               : 'Tu progreso está guardado. Inténtalo otra vez; si sigue igual, recarga la página.'}
           </p>
           <div className="flex flex-wrap justify-center gap-3">

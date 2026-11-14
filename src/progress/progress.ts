@@ -305,13 +305,13 @@ export function parseBackup(json: string): Backup {
   try {
     data = JSON.parse(json);
   } catch {
-    throw new UserError('El archivo no es un respaldo de Data.');
+    throw new UserError('El archivo no es un respaldo de Data Piano.');
   }
-  if (typeof data !== 'object' || data === null) throw new UserError('El archivo no es un respaldo de Data.');
+  if (typeof data !== 'object' || data === null) throw new UserError('El archivo no es un respaldo de Data Piano.');
   const backup = data as Partial<Record<keyof Backup, unknown>>;
-  if (backup.app !== 'data') throw new UserError('El archivo no es un respaldo de Data.');
+  if (backup.app !== 'data') throw new UserError('El archivo no es un respaldo de Data Piano.');
   if (typeof backup.version === 'number' && backup.version > 1) {
-    throw new UserError('Este respaldo es de una versión más nueva de Data. Actualiza la app y vuelve a importarlo.');
+    throw new UserError('Este respaldo es de una versión más nueva de Data Piano. Actualiza la app y vuelve a importarlo.');
   }
   const isList = (value: unknown) => Array.isArray(value) && value.every((item) => typeof item === 'object' && item !== null);
   const complete = BACKUP_LISTS.every((list) => isList(backup[list])) && (backup.biblioteca === undefined || isList(backup.biblioteca));

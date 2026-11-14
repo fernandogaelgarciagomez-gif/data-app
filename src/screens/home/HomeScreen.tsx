@@ -56,12 +56,13 @@ export function HomeScreen() {
           <p className="etiqueta">Prototipo v{APP_VERSION}</p>
           <h1 className="resplandor">
             <span className="texto-neon block font-titulo text-7xl font-bold tracking-[0.25em] sm:text-8xl">DATA</span>
+            <span className="texto-neon block font-titulo text-4xl font-bold tracking-[0.25em] sm:text-5xl">PIANO</span>
           </h1>
           <p className="font-titulo text-2xl text-texto">
             Un maestro de piano gratuito que <span className="text-secundario">escucha</span> lo que tocas.
           </p>
           <p className="max-w-xl text-texto-2">
-            Conecta tu teclado por USB y aprende desde cero: Data reconoce cada tecla, la dibuja en la partitura y te dice si fue la nota
+            Conecta tu teclado por USB y aprende desde cero: Data Piano reconoce cada tecla, la dibuja en la partitura y te dice si fue la nota
             correcta, a tiempo y con la fuerza indicada.
           </p>
           <div className="flex flex-wrap items-center gap-4">

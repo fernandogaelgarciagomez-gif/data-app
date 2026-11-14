@@ -52,6 +52,7 @@ powershell -ExecutionPolicy Bypass -File docker/abrir-docker.ps1
 | `.github/workflows/` | Integración continua: corre `pnpm verificar` y las pruebas del servidor en cada push |
 | `revision/` | Guion legible de las lecciones, para probarlas y para el maestro |
 | `docs/` | Documentación completa del proyecto (empieza por `docs/README.md`) |
+| `manuales/` | Manual de usuario y manual de instalación para el concurso, con sus capturas |
 | `servidor/` | Servidor de partituras (PDF → MusicXML) con FastAPI y Audiveris; ver `servidor/README.md` |
 
 ## Estado

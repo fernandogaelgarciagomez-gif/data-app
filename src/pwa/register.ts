@@ -16,6 +16,6 @@ export function startPwa(): void {
   if (import.meta.env.DEV || !('serviceWorker' in navigator)) return;
   const updateSW = registerSW({
     onNeedRefresh: () => usePwaStore.setState({ needRefresh: true, update: () => void updateSW(true) }),
-    onOfflineReady: () => pushToast('Listo: Data ya funciona sin internet.'),
+    onOfflineReady: () => pushToast('Listo: Data Piano ya funciona sin internet.'),
   });
 }

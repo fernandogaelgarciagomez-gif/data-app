@@ -1,6 +1,6 @@
 # 8. Plan de trabajo (8 semanas)
 
-Semanas contadas desde el inicio; se ajusta cuando se sepa la fecha del concurso **[PENDIENTE]**.
+Semanas contadas desde el inicio. El concurso es el XXIX CNPyPE 2027: registro hasta el 20 de noviembre de 2026 y fase local entre el 30 de noviembre y el 18 de diciembre (`11-concurso.md`).
 
 | Semana | Código | Contenido | Entregable |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Cuentas y perfiles entraban en la semana 5. Se hicieron los perfiles locales; Su
 En todas las unidades falta la prueba de Fer en el teclado y la revisión del maestro (`18-backlog.md`).
 
 ## Cronograma con fechas (2026-11-10)
-El asesor pidió el cronograma por fechas. Las 8 semanas van del 29 de octubre al 23 de diciembre de 2026. Lo hecho va del 28 de octubre al 8 de noviembre, según el historial de Git. Lo planeado está en `18-backlog.md`, sección "Lo que falta, por fechas", y en la Tabla 1 de `Proyecto_final_Data.docx`. Las fechas planeadas se ajustan cuando se sepa la del concurso.
+El asesor pidió el cronograma por fechas. Las 8 semanas van del 29 de octubre al 23 de diciembre de 2026. Lo hecho va del 28 de octubre al 8 de noviembre, según el historial de Git. Lo planeado está en `18-backlog.md`, sección "Lo que falta, por fechas", y en la Tabla 1 de `Proyecto_final_Data.docx`. El 2026-11-14 las fechas planeadas se reacomodaron con las del concurso: lo que pide la fase local (pruebas con principiantes, bitácora, manuales y cartel) queda antes del 30 de noviembre.
 
 ## Ritmo de trabajo
 Fer dedica 3–4 h diarias (≈ 21–28 h/semana). El plan necesita ~20 h/semana, así que queda margen; la semana 8 sirve de colchón y pruebas con personas.

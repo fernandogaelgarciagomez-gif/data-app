@@ -42,7 +42,7 @@ export function OfflineCard({ delay = 0 }: { delay?: number }) {
   return (
     <Card title="Sin internet" delay={delay} className="lg:col-span-2">
       <p className="text-sm text-texto-2">
-        Data funciona sin internet una vez que la abriste con conexión. Lo único que necesita internet es leer partituras en PDF, a menos que el servidor de
+        Data Piano funciona sin internet una vez que la abriste con conexión. Lo único que necesita internet es leer partituras en PDF, a menos que el servidor de
         partituras corra en esta computadora.
       </p>
       {!status ? (

@@ -12,11 +12,11 @@ export const SECTIONS = [
 ];
 
 // El mismo de index.html: es el de Inicio y el de cualquier dirección que no sea de una sección
-const BASE_TITLE = 'Data · Aprende piano';
+const BASE_TITLE = 'Data Piano · Aprende piano';
 
-/** Título de la pestaña del navegador para una dirección de la app: «Partituras · Data». */
+/** Título de la pestaña del navegador para una dirección de la app: «Partituras · Data Piano». */
 export function pageTitle(pathname: string): string {
   const root = `/${pathname.split('/')[1] ?? ''}`;
   const section = SECTIONS.find((item) => item.to === root);
-  return section && root !== '/' ? `${section.label} · Data` : BASE_TITLE;
+  return section && root !== '/' ? `${section.label} · Data Piano` : BASE_TITLE;
 }

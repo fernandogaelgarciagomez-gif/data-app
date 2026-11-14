@@ -656,7 +656,7 @@ export function arrange(heard: HeardNote[], options: ArrangeOptions): Arrangemen
   const shifted = beatNotes.map((note) => ({ ...note, midi: note.midi + shift }));
   const end = Math.max(...shifted.map((note) => note.start + note.duration));
   const bars = Math.max(1, Math.ceil(end / beats));
-  const base = { title: options.title, composer: 'Arreglo de Data a partir de un audio', tempo: Math.round(tempo.bpm), beats, beatType: 4, fifths: keyFifths(finalKey) };
+  const base = { title: options.title, composer: 'Arreglo de Data Piano a partir de un audio', tempo: Math.round(tempo.bpm), beats, beatType: 4, fifths: keyFifths(finalKey) };
 
   // Piano solo: se respetan todas las notas, cada una en su mano (la que trae, o por altura)
   if (options.kind === 'piano') {

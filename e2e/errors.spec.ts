@@ -13,14 +13,14 @@ base('si el archivo de una pantalla ya no está en el servidor, avisa y el resto
   await expect(notice).toContainText('Esta pantalla no se pudo descargar');
   await expect(notice.getByRole('button', { name: 'Recargar la página' })).toBeVisible();
   await expect(notice.getByRole('button', { name: 'Intentar otra vez' })).toHaveCount(0);
-  await expect(page).toHaveTitle('Tocar libre · Data');
+  await expect(page).toHaveTitle('Tocar libre · Data Piano');
   expect(errors.join('\n')).toMatch(/dynamically imported module/);
 
   // Las pestañas siguen funcionando y el aviso no se queda en la otra pantalla
   await page.getByRole('link', { name: 'Ajustes', exact: true }).first().click();
   await expect(page.getByRole('alert')).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible();
-  await expect(page).toHaveTitle('Ajustes · Data');
+  await expect(page).toHaveTitle('Ajustes · Data Piano');
 
   // Con el archivo otra vez en el servidor, recargar abre la pantalla
   await page.unroute('**/assets/FreePlayScreen-*.js');
@@ -34,7 +34,7 @@ test('un respaldo que no sirve se rechaza diciendo por qué, en español', async
   const input = page.locator('input[type="file"]');
 
   await input.setInputFiles({ name: 'foto.json', mimeType: 'application/json', buffer: Buffer.from('esto no es un respaldo') });
-  await expect(page.getByText('El archivo no es un respaldo de Data.')).toBeVisible();
+  await expect(page.getByText('El archivo no es un respaldo de Data Piano.')).toBeVisible();
 
   const cut = JSON.stringify({ app: 'data', version: 1, progreso: [] });
   await input.setInputFiles({ name: 'cortado.json', mimeType: 'application/json', buffer: Buffer.from(cut) });

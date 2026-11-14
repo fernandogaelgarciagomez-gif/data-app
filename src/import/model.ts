@@ -260,7 +260,7 @@ export function toMusicXml(model: ScoreModel): string {
   <work><work-title>${esc(model.title)}</work-title></work>
   <identification>
     <creator type="composer">${esc(model.composer)}</creator>
-    <encoding><software>Data</software></encoding>
+    <encoding><software>Data Piano</software></encoding>
   </identification>
   <part-list>
     <score-part id="P1"><part-name>Piano</part-name></score-part>
