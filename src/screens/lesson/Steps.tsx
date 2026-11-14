@@ -1,6 +1,6 @@
 // Un componente por tipo de paso (docs/modulos/05-lecciones.md). Los pasos con partitura los arma LessonScreen
 // con ScorePractice. Cada paso llama a onComplete cuando el alumno lo resolvió.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { startClock, stopClock } from '../../audio/clock';
 import { playNote } from '../../audio/output';
 import { unlockAudio } from '../../audio/piano';
@@ -42,11 +42,15 @@ export function ExplanationStep({ step, onComplete }: StepProps<'explicacion'>) 
   const narration = useSettingsStore((state) => state.narration);
   const level = useBitLevel();
 
-  useEffect(() => {
+  // Se narra una vez al llegar al paso: encender o apagar la voz a medio paso no lo repite
+  const arrive = useEffectEvent(() => {
     onComplete();
     if (narration) narrate(step.texto);
+  });
+  useEffect(() => {
+    arrive();
     return stopNarration;
-  }, [step]); // se narra una vez al llegar al paso
+  }, [step]);
 
   // Algunas explicaciones suenan con el metrónomo de fondo
   useEffect(() => {
@@ -90,6 +94,7 @@ export function PruebaloStep({ step, done, onComplete }: StepProps<'pruebalo'>) 
   const [feedback, setFeedback] = useState<string | null>(null);
   const latest = useRef(state);
   latest.current = state;
+  const complete = useEffectEvent(onComplete);
   const keyboard = KEYBOARD_RANGES[keyboardSize];
 
   useEffect(
@@ -103,7 +108,7 @@ export function PruebaloStep({ step, done, onComplete }: StepProps<'pruebalo'>) 
         bitReact(result.outcome === 'wrong' ? 'miss' : 'good');
         if (result.outcome === 'wrong') setFeedback(`${result.reason === 'nota' ? `Esa fue ${noteName(event.midi, naming)}. ` : ''}${WRONG_TEXT[result.reason!]}`);
         else setFeedback(null);
-        if (result.outcome === 'done') onComplete();
+        if (result.outcome === 'done') complete();
       }),
     [step, keyboard, naming],
   );
@@ -189,6 +194,7 @@ export function ReadingStep({ step, done, onComplete }: StepProps<'lectura'>) {
   const [miss, setMiss] = useState<number | null>(null);
   const latest = useRef({ target, streak });
   latest.current = { target, streak };
+  const complete = useEffectEvent(onComplete);
 
   useEffect(
     () =>
@@ -202,8 +208,8 @@ export function ReadingStep({ step, done, onComplete }: StepProps<'lectura'>) {
           setStreak(next);
           setMiss(null);
           bitReact('good');
-          if (next >= step.aciertos) onComplete();
-          else setTarget(nextReadingNote(pool, current));
+          if (next >= step.aciertos) complete();
+          else setTarget(nextReadingNote(readingPool(step.rango), current));
         } else {
           setStreak(0);
           setMiss(event.midi);
@@ -251,8 +257,9 @@ export function ReadingStep({ step, done, onComplete }: StepProps<'lectura'>) {
 
 export function CapsuleStep({ step, onComplete }: StepProps<'capsula'>) {
   const [text, setText] = useState<string | null>(null);
+  const complete = useEffectEvent(onComplete);
   useEffect(() => {
-    onComplete();
+    complete();
     loadText(step.markdown).then(setText, () => setText('No se pudo cargar la cápsula.'));
   }, [step]);
   return (

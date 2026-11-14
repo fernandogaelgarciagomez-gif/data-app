@@ -2,6 +2,7 @@
 // y repartir en dos manos por altura. Los ritmos de un MIDI tocado a mano pueden salir raros: para eso está el editor.
 import { Midi } from '@tonejs/midi';
 import { quantize, type ScoreEvent, type ScoreModel } from './model';
+import { UserError } from '../errors';
 
 /** Do central: de aquí hacia arriba va la mano derecha. */
 export const HAND_SPLIT = 60;
@@ -35,7 +36,7 @@ export function midiToModel(data: ArrayBuffer, title: string): ScoreModel {
   const notes: RawNote[] = midi.tracks
     .filter((track) => !track.instrument.percussion && track.channel !== 9)
     .flatMap((track) => track.notes.map((note) => ({ midi: note.midi, startBeats: note.ticks / ppq, durationBeats: note.durationTicks / ppq })));
-  if (notes.length === 0) throw new Error('El archivo MIDI no tiene notas de piano.');
+  if (notes.length === 0) throw new UserError('El archivo MIDI no tiene notas de piano.');
   // Si la música empieza tarde (silencio inicial), se recorre al primer compás
   const measureBeats = beats * (4 / beatType);
   const first = Math.min(...notes.map((note) => note.startBeats));

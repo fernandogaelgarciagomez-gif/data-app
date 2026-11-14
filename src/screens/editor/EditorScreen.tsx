@@ -18,7 +18,7 @@ import { getImported, updateImported } from '../../import/library';
 import { modelFromParsed, toMusicXml, type ScoreModel } from '../../import/model';
 import { midiBus } from '../../midi/bus';
 import { noteName } from '../../music/notes';
-import { useProgressStore } from '../../progress/progress';
+import { toastError, useProgressStore } from '../../progress/progress';
 import { ScoreViewer } from '../../score/ScoreViewer';
 import { parseScore } from '../../score/timeline';
 import { useSettingsStore } from '../../state/settingsStore';
@@ -127,8 +127,15 @@ export function EditorScreen() {
 
   const save = async () => {
     setSaving(true);
-    await updateImported(Number(id), { musicxml: xml, titulo: model.title, tempo: model.tempo, editada: true });
-    setSaving(false);
+    try {
+      await updateImported(Number(id), { musicxml: xml, titulo: model.title, tempo: model.tempo, editada: true });
+    } catch (error) {
+      // Los cambios siguen en pantalla para volver a intentarlo
+      toastError('No se pudieron guardar los cambios. Inténtalo otra vez.')(error);
+      return;
+    } finally {
+      setSaving(false);
+    }
     setDirty(false);
     navigate(`/partituras/mias/${id}`);
   };

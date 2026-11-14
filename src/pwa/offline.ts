@@ -13,11 +13,35 @@ export type OfflineStatus = {
   /** Muestras del piano guardadas, de `pianoTotal`. */
   piano: number;
   pianoTotal: number;
+  /** El navegador prometió no borrar el progreso para liberar espacio (`keepProgress`). */
+  kept: boolean;
 };
+
+/**
+ * Pide al navegador que no borre lo guardado (progreso, partituras propias, la app) cuando al disco le falte espacio.
+ * Chrome lo concede solo, sin preguntar, a los sitios instalados o muy usados; por eso se pide en cada visita.
+ */
+export async function keepProgress(): Promise<boolean> {
+  try {
+    if (!navigator.storage?.persist) return false;
+    return (await navigator.storage.persisted()) || (await navigator.storage.persist());
+  } catch {
+    return false;
+  }
+}
+
+async function progressKept(): Promise<boolean> {
+  try {
+    return (await navigator.storage?.persisted?.()) ?? false;
+  } catch {
+    return false;
+  }
+}
 
 export async function offlineStatus(): Promise<OfflineStatus> {
   const pianoTotal = SAMPLE_URLS.length;
-  if (!('serviceWorker' in navigator) || typeof caches === 'undefined') return { supported: false, app: false, piano: 0, pianoTotal };
+  const kept = await progressKept();
+  if (!('serviceWorker' in navigator) || typeof caches === 'undefined') return { supported: false, app: false, piano: 0, pianoTotal, kept };
   const names = await caches.keys();
   const app = names.some((name) => name.startsWith('workbox-precache')) && (await navigator.serviceWorker.getRegistration()) !== undefined;
   let piano = 0;
@@ -26,7 +50,7 @@ export async function offlineStatus(): Promise<OfflineStatus> {
     const saved = new Set((await cache.keys()).map((request) => request.url));
     piano = SAMPLE_URLS.filter((url) => saved.has(url)).length;
   }
-  return { supported: true, app, piano, pianoTotal };
+  return { supported: true, app, piano, pianoTotal, kept };
 }
 
 /**

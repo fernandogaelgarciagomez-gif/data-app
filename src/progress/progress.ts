@@ -4,6 +4,7 @@ import { create } from 'zustand';
 import { readStored, writeStored } from '../state/storage';
 import { db, type Attempt, type ImportedScore, type LessonProgress, type PracticeDay, type Profile } from './db';
 import { ACHIEVEMENTS, activityGap, completedUnits, earnedAchievements, localDay, streakDays, type AchievementId, type UnitInfo } from './rules';
+import { UserError, userMessage } from '../errors';
 
 const ACTIVE_PROFILE_KEY = 'data.perfil';
 const FLUSH_MS = 15_000;
@@ -58,6 +59,14 @@ export function pushToast(text: string): void {
   window.setTimeout(() => set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) })), 4500);
 }
 
+/**
+ * Para una promesa que nadie espera (un clic que guarda o borra): si falla, el alumno lo ve en un aviso
+ * en vez de que no pase nada. Uso: `void guardar().catch(toastError('No se pudo guardar.'))`.
+ */
+export function toastError(fallback: string): (error: unknown) => void {
+  return (error) => pushToast(userMessage(error, fallback));
+}
+
 function requireProfile(): number {
   const id = get().profileId;
   if (id === null) throw new Error('No hay un perfil activo');
@@ -71,7 +80,7 @@ export function activeProfile(timeoutMs = 15_000): Promise<number> {
   return new Promise((resolve, reject) => {
     const timer = window.setTimeout(() => {
       unsubscribe();
-      reject(new Error('No se pudo abrir tu perfil. Recarga la página e intenta de nuevo.'));
+      reject(new UserError('No se pudo abrir tu perfil. Recarga la página e intenta de nuevo.'));
     }, timeoutMs);
     const unsubscribe = useProgressStore.subscribe((state) => {
       if (state.profileId === null) return;
@@ -274,6 +283,31 @@ type Backup = {
   biblioteca?: Omit<ImportedScore, 'perfilId' | 'id'>[];
 };
 
+const BACKUP_LISTS = ['progreso', 'intentos', 'logros', 'sesiones'] as const;
+
+/**
+ * Revisa el archivo antes de tocar el progreso guardado: un archivo cualquiera, un respaldo cortado
+ * o uno de una versión más nueva se rechazan con un mensaje que el alumno entiende.
+ */
+export function parseBackup(json: string): Backup {
+  let data: unknown;
+  try {
+    data = JSON.parse(json);
+  } catch {
+    throw new UserError('El archivo no es un respaldo de Data.');
+  }
+  if (typeof data !== 'object' || data === null) throw new UserError('El archivo no es un respaldo de Data.');
+  const backup = data as Partial<Record<keyof Backup, unknown>>;
+  if (backup.app !== 'data') throw new UserError('El archivo no es un respaldo de Data.');
+  if (typeof backup.version === 'number' && backup.version > 1) {
+    throw new UserError('Este respaldo es de una versión más nueva de Data. Actualiza la app y vuelve a importarlo.');
+  }
+  const isList = (value: unknown) => Array.isArray(value) && value.every((item) => typeof item === 'object' && item !== null);
+  const complete = BACKUP_LISTS.every((list) => isList(backup[list])) && (backup.biblioteca === undefined || isList(backup.biblioteca));
+  if (backup.version !== 1 || !complete) throw new UserError('El respaldo está incompleto o dañado. Tu progreso no cambió.');
+  return data as Backup;
+}
+
 /** El progreso del perfil activo como JSON, para "Exportar mi progreso". */
 export async function exportProgress(): Promise<string> {
   const perfilId = await activeProfile();
@@ -294,8 +328,7 @@ export async function exportProgress(): Promise<string> {
 
 /** Reemplaza el progreso del perfil activo con un respaldo. */
 export async function importProgress(json: string): Promise<void> {
-  const backup = JSON.parse(json) as Backup;
-  if (backup.app !== 'data' || backup.version !== 1) throw new Error('El archivo no es un respaldo de Data.');
+  const backup = parseBackup(json);
   const perfilId = await activeProfile();
   await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones, db.biblioteca], async () => {
     await db.progreso.where('perfilId').equals(perfilId).delete();

@@ -2,6 +2,7 @@
 // en tres niveles. Sin pantalla ni audio, para poder probarlo con notas inventadas.
 import type { ScoreEvent, ScoreModel } from '../import/model';
 import { HAND_SPLIT, notesToHands } from '../import/midi';
+import { UserError } from '../errors';
 
 /** Una nota escuchada en el audio (o leída de un video), en segundos. `hand`: si se sabe con qué mano va. */
 export type HeardNote = { start: number; duration: number; midi: number; amplitude: number; hand?: 'right' | 'left' };
@@ -630,7 +631,7 @@ export type ArrangeOptions = {
 /** De las notas escuchadas a una partitura para piano. */
 export function arrange(heard: HeardNote[], options: ArrangeOptions): Arrangement {
   const cleaned = options.exact ? [...heard].filter((note) => note.duration > 0).sort((a, b) => a.start - b.start) : cleanNotes(heard);
-  if (cleaned.length === 0) throw new Error('No se escucharon notas claras en el audio.');
+  if (cleaned.length === 0) throw new UserError('No se escucharon notas claras en el audio.');
   const detected = estimateTempo(cleaned);
   const pulse = options.exact || options.fromVideo ? inferPulse(cleaned) : null;
   // Sin tempo elegido por el alumno: el de la rejilla de las notas; si no la siguen, el que se lee mejor (corcheas, no semicorcheas)

@@ -1,7 +1,9 @@
 # 10. Pruebas
 
-## Estado (7 de noviembre de 2026)
-`pnpm test` corre **457 pruebas unitarias** en 34 archivos. Desde el 2026-11-10 corren sin navegador simulado, salvo los 17 archivos que lo piden con `// @vitest-environment jsdom` en la primera línea; una prueba nueva que use `document`, `DOMParser` o IndexedDB necesita esa línea. En la última corrida completa (2026-11-11) pasaron las 457:
+## Estado (13 de noviembre de 2026)
+`pnpm verificar` (2026-11-13) es el comando de antes de subir cambios: corre el lint (`pnpm lint`, oxlint), los tipos (`pnpm tipos`), las pruebas unitarias y la revisión de la documentación (`pnpm docs:revisar`), y se detiene en lo primero que falle. GitHub Actions lo repite en cada push y pull request, junto con las pruebas del servidor (`.github/workflows/ci.yml`); el detalle está en `17-entorno-de-desarrollo.md`, "Calidad del código".
+
+`pnpm test` corre **480 pruebas unitarias** en 38 archivos. Desde el 2026-11-10 corren sin navegador simulado, salvo los 18 archivos que lo piden con `// @vitest-environment jsdom` en la primera línea; una prueba nueva que use `document`, `DOMParser` o IndexedDB necesita esa línea. En la última corrida completa (2026-11-13) pasaron las 480:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -25,7 +27,7 @@
 | `src/lessons/images/images.test.tsx` | Imágenes de las lecciones: existen las 69 que piden las lecciones y no sobra ninguna, cada una con su descripción, las de teclado y las demás se dibujan como SVG, y un nombre que no existe no dibuja nada |
 | `src/lessons/notes.test.ts` | Pasos Pruébalo (en orden, alguna, todas en 61 teclas, rango, acorde, fuerza, octava equivocada), juego de lectura, rondas de oído y que todas las notas de las 45 lecciones se puedan leer |
 | `src/progress/rules.test.ts` | Racha (días seguidos, riesgo, cambio de mes), últimos 7 días, tiempo de práctica, candados, estrellas de la lección, unidades completas, logros |
-| `src/progress/progress.test.ts` | IndexedDB con `fake-indexeddb`: primer perfil (sin duplicados al abrir dos veces), intentos y mejor intento, lecciones, logros con aviso, minutos, perfiles separados y borrado, exportar e importar |
+| `src/progress/progress.test.ts` | IndexedDB con `fake-indexeddb`: primer perfil (sin duplicados al abrir dos veces), intentos y mejor intento, lecciones, logros con aviso, minutos, perfiles separados y borrado, exportar e importar; un archivo que no es respaldo, uno cortado o uno de una versión más nueva se rechazan con su mensaje (un `UserError`) y el progreso no cambia; `toastError` avisa lo que falló |
 | `src/import/import.test.ts` | Figuras, nombres con sostenidos o bemoles, MusicXML que la app vuelve a leer igual (silencios y ligaduras al cruzar la barra), clave de Fa para una sola mano grave, ida y vuelta de una partitura del contenido, bemoles en un pasaje de Si♭, Mi♭ y La♭, tresillos que se vuelven a leer en su lugar, MIDI (cuantizar, manos, acordes, sin batería) y .mxl |
 | `src/import/explain.test.ts` | Título, tempo y armadura; tonalidad, compás y tempo en palabras; acordes en cifrado; posición de la mano; símbolos; dificultad |
 | `src/import/edit.test.ts` | Editor: notas por compás, transponer, alargar y recorrer, reemplazar, borrar, agregar, cambiar de mano; páginas del PDF |
@@ -38,6 +40,10 @@
 | `src/import/title.test.ts` | Nombre de la pieza: el del archivo sin guiones, nombres de cámara, WhatsApp o descarga que no sirven, nombres muy largos y nombre vacío |
 | `src/mp3/arrange.test.ts` | MP3 a piano con una canción inventada: limpieza, tempo, tonalidad, simplificar, melodía, los tres niveles y piano solo; huecos chicos que se cierran y silencios que no; y el modo exacto de Video a partitura: notas repetidas, tempo con decimales en 100 s, compás con anacrusa, tresillos y la mano de cada nota; tempo y compás de las notas de un video (solo negras, semicorcheas, redondas, vals, video largo, sin rejilla y compás elegido) |
 | `src/ui/VirtualKeyboard.test.tsx`, `src/ui/Tabs.test.tsx` | Teclado virtual (61 y 88 teclas, ratón) y pestañas (flechas) |
+| `src/ui/ErrorBoundary.test.tsx` | Barrera de errores: si una pantalla falla al dibujarse sale el aviso y el error se reporta, Intentar otra vez la vuelve a dibujar (o sigue el aviso si vuelve a fallar) y al cambiar de pantalla se quita; si lo que falló fue descargar el archivo de la pantalla, solo ofrece recargar (como lo dicen Chrome, Firefox, Safari y Vite) |
+| `src/errors.test.ts` | Mensajes de error: uno escrito para el alumno (`UserError`) se muestra tal cual; uno del navegador o de una biblioteca se cambia por el mensaje de respaldo y va a la consola; sin espacio para guardar lo dice, aunque el error venga envuelto |
+| `src/pwa/offline.test.ts` | Proteger lo guardado: se le pide al navegador que no lo borre, no se vuelve a pedir si ya está protegido y la app sigue si el navegador dice que no, no sabe o falla |
+| `src/ui/sections.test.ts` | Título de la pestaña del navegador: el de `index.html` en Inicio, el nombre de la sección en las demás (también con una partitura o una lección abierta) y el de Inicio en una dirección que no existe |
 
 El servidor tiene sus propias pruebas con pytest (`servidor/tests/`, 15 pruebas sin Audiveris real): salud, flujo completo hasta el resultado, rechazo de archivos que no son PDF y de más de 10 páginas, tareas que no existen, páginas, confianza por compás y cómo se le pasan a Audiveris las páginas y el PDF. Además, en `test_tuplets.py`, la corrección del dedo 3 leído como tresillo: se quita el tresillo que deja corta su voz, uno de verdad se queda, con dos voces se ajusta el regreso, acordes, digitación conservada, y el compás corregido sale marcado para revisarlo.
 
@@ -47,7 +53,10 @@ El servidor tiene sus propias pruebas con pytest (`servidor/tests/`, 15 pruebas 
 
 **Respaldo con Docker probado (2026-11-02):** con el contenedor de la app apagado, Brave abre las lecciones y dibuja la partitura desde el service worker; de un PDF elegido en la app llega al editor con las notas correctas (en el navegador integrado de Claude, donde el service worker no se registra); y Audiveris lee un PDF en un contenedor sin red. No se probó la laptop completa sin wifi ni el sonido de piano sin internet.
 
-Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 73 pruebas de interfaz con Playwright (abajo). En la corrida completa del 2026-11-10 pasaron las 73. Pendientes: integración con grabaciones reales y pruebas con personas.
+Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 75 pruebas de interfaz con Playwright (abajo). En la corrida completa del 2026-11-13 pasaron las 75. Pendientes: integración con grabaciones reales y pruebas con personas.
+
+## Documentación (`pnpm docs:revisar`, 2026-11-13)
+`scripts/docs/revisar.mjs` revisa los documentos de `docs/` y los README contra el proyecto: que exista cada archivo o carpeta que nombran entre comillas invertidas, que exista cada comando de pnpm, que el índice de `docs/README.md` los nombre a todos y que las cifras sean las de hoy (lecciones, partituras, cápsulas e imágenes, contadas en `public/contenido/`; pruebas de interfaz, listadas con Playwright; pruebas del servidor; archivos con jsdom; versión). Las pruebas unitarias las cuenta del resultado que deja `pnpm verificar` en `.vitest/resultado.json`; sin ese archivo, avisa y no revisa esa cifra. En `08-plan-de-trabajo.md`, `14-decisiones.md` y `18-backlog.md` no revisa rutas ni cifras, porque cuentan lo que pasó en su fecha. No revisa lo que no es un número o una ruta: que una explicación siga siendo cierta se revisa leyendo.
 
 ## Unitarias (Vitest)
 - Conversión MusicXML → notas esperadas (tiempos, manos, acordes).
@@ -77,10 +86,11 @@ Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacc
 | `e2e/video.spec.ts` | Video a partitura: la prueba sube una grabación fija de una escala que cae sobre un teclado dibujado (`e2e/fixtures/escala-cascada.webm`), revisa el teclado encontrado (Do3, Do central), que las notas salieron de los bloques que caen, la tonalidad y las 8 notas, le cambia el nombre a la pieza y la guarda con ese nombre, cambia el tempo a la mitad y el compás a 3/4 |
 | `e2e/tools.spec.ts` | Herramientas: el detector dice el acorde y su inversión; en Oído, la respuesta correcta suma y la equivocada dice cuál era (la prueba sabe el intervalo por las notas que la app manda al teclado); en Lectura cada acierto trae otra nota; Componer graba con el metrónomo, exporta el MusicXML con las notas tocadas y guarda la composición; MP3 a piano convierte un audio de una escala (generado en la prueba) en partitura, en Do mayor, y la guarda con el nombre que se le pone |
 | `e2e/offline.spec.ts` | Abrir lecciones y dibujar una partitura sin internet, desde el service worker |
+| `e2e/errors.spec.ts` | Si el archivo de una pantalla ya no está en el servidor: sale el aviso con Recargar la página (sin Intentar otra vez), las pestañas siguen funcionando, el aviso no se queda al cambiar de pantalla y recargar la abre; de paso, el título de la pestaña del navegador. Un respaldo que no sirve (un archivo cualquiera o uno cortado) se rechaza con su mensaje en pantalla |
 
 `pnpm e2e:contenido` (`e2e/cascade-content.spec.ts`, unos 8 minutos) toca completas **las 72 partituras** siguiendo solo lo que marca la cascada, y exige llegar al final sin un error. Va aparte de `pnpm e2e` por lo que tarda; el 2026-11-03, el 2026-11-07 y el 2026-11-11 pasaron las 72.
 
-Última corrida completa de `pnpm e2e` (2026-11-11, 10.6 minutos): **73 de 73**. `e2e/video.spec.ts` ya no graba su video en cada corrida: con dos navegadores a la vez la grabación salía trabada (2 a 5 cuadros por segundo) y se leían 9 notas en vez de 8. Ahora sube una grabación fija (`e2e/fixtures/escala-cascada.webm`). Las 2 pruebas del teclado que se desconecta a media sesión están en `e2e/keyboard.spec.ts`: el aviso, y que el modo tiempo se detiene sin calificar.
+Última corrida completa de `pnpm e2e` (2026-11-13, 11 minutos): **75 de 75**. `e2e/video.spec.ts` ya no graba su video en cada corrida: con dos navegadores a la vez la grabación salía trabada (2 a 5 cuadros por segundo) y se leían 9 notas en vez de 8. Ahora sube una grabación fija (`e2e/fixtures/escala-cascada.webm`). Las 2 pruebas del teclado que se desconecta a media sesión están en `e2e/keyboard.spec.ts`: el aviso, y que el modo tiempo se detiene sin calificar.
 
 **Medición de Video a partitura (`pnpm video:medir`, 2026-11-11):** no es una prueba que pasa o falla, sino una medida que se repite antes y después de tocar el lector. Lee con el mismo código de la app 86 videos dibujados con notas conocidas (16 estilos) y 17 videos reales, y da precisión, recuperación y F1 nota por nota, tempo y compás, o cobertura y precisión contra los bloques vistos cuando no hay notas de referencia. Los videos y los cuadros viven en `referencias/video/medicion/`, fuera del repositorio; las herramientas, en `scripts/video/` (`scripts/video/README.md`). Resultados en `modulos/13-video-a-partitura.md`.
 

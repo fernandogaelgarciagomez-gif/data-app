@@ -45,6 +45,8 @@ Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `pa
 | Offline | vite-plugin-pwa 2.0 (Workbox) | Instalable y sin internet | MIT |
 | Markdown | Código propio (`src/ui/Markdown.tsx`) | Títulos, párrafos, negritas y cursivas de lecciones y cápsulas | — |
 | Pruebas | Vitest y Playwright | Unitarias y de interfaz (`10-pruebas.md`) | MIT / Apache-2.0 |
+| Lint | oxlint | Errores comunes de TypeScript y React, y dependencias de los efectos (`17-entorno-de-desarrollo.md`) | MIT |
+| Integración continua | GitHub Actions (`.github/workflows/ci.yml`) | `pnpm verificar` y las pruebas del servidor en cada push | Servicio, plan gratuito |
 | Servidor | Python 3.11 en desarrollo (3.10 en la imagen de Docker, con Ubuntu 22.04) + FastAPI | API de OMR y separación | MIT |
 | OMR | Audiveris (Java) | PDF → MusicXML | AGPL-3.0 |
 | OMR respaldo | oemer *(planeado)* | Fotos/escaneos | MIT |
@@ -74,6 +76,10 @@ El progreso se guarda en IndexedDB, así que funciona sin internet. La sincroniz
 - Al abrir la app con internet se guarda todo: el código, las fuentes, las 45 lecciones, las 72 partituras, las cápsulas y el modelo de MP3 a piano (203 archivos, unos 6.5 MB al 2026-11-02).
 - Las 30 muestras del piano Salamander vienen del sitio de Tone.js: se guardan en el caché `piano-salamander` la primera vez que suenan, o todas de una vez con **Ajustes → Sin internet → Guardar el sonido de piano**. Esa tarjeta dice si la app y el piano ya están listos (`src/pwa/offline.ts`).
 - Una versión nueva se descarga sola, pero se aplica hasta que el alumno pulsa **Actualizar** en el aviso de abajo a la izquierda, para no recargar la página a media lección.
+- Si una pantalla falla al dibujarse (por ejemplo, porque su archivo es de una versión que ya no está en el servidor), `src/ui/ErrorBoundary.tsx` muestra un aviso con **Intentar otra vez** y **Recargar la página** en lugar de dejar la app en blanco (2026-11-13). Cuando lo que falló fue descargar el archivo de la pantalla, solo ofrece **Recargar la página**: React guarda ese fallo y volver a dibujar no lo arregla.
+- El título de la pestaña del navegador dice la sección («Partituras · Data»): sale de `src/ui/sections.ts`, la misma lista de las pestañas de arriba (2026-11-13).
+- En Vercel, `vercel.json` marca los archivos de `/assets/` como permanentes (llevan huella en el nombre), igual que `docker/nginx.conf`, y manda `X-Content-Type-Options` y `Referrer-Policy` en todo (2026-11-13).
+- Al abrir, la app le pide al navegador que no borre lo guardado cuando al disco le falte espacio (`keepProgress` en `src/pwa/offline.ts`). Chrome lo concede sin preguntar a los sitios instalados o muy usados; **Ajustes → Sin internet** dice si el progreso ya está protegido (2026-11-13).
 - Es instalable como programa (manifiesto con nombre, colores e íconos en `public/iconos/`).
 - Sin internet solo falta leer PDF (y la separación de voz cuando exista), a menos que el servidor corra en la misma computadora con Docker.
 - Probado el 2026-10-31 con `pnpm preview`: con el servidor apagado, la lección 1.1 y una partitura abren desde el caché.
@@ -107,7 +113,7 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /music         nombres de notas, rangos de teclado                          ← semana 1
   /state         estado global con Zustand (MIDI, teclas, ajustes)            ← semana 1
   /ui            componentes comunes, teclado virtual, haces, pestañas, Bit 2D y
-                 3D (bit3d/), avisos                                          ← semanas 1–2 y 8
+                 3D (bit3d/), avisos y la barrera de errores (ErrorBoundary)  ← semanas 1–2 y 8
   /screens       una carpeta por pantalla (home, connection, free-play,
                  library, score, editor, lesson, lessons, progress, tools,
                  metronome, settings, not-found, images)                      ← semanas 1–8
@@ -131,8 +137,13 @@ El repositorio `data-app` tiene la app en la raíz. Los nombres de carpetas y ar
   /pwa           registro del service worker y estado sin internet            ← semana 8
   /progress      IndexedDB (Dexie), perfiles, intentos, logros, racha, minutos ← semana 5
   version.ts     versión de la app, sale de package.json                      ← semana 8
+  errors.ts      UserError y userMessage: los mensajes de error que ve el alumno
 /public/contenido   lecciones JSON, MusicXML y cápsulas .md (las imágenes se dibujan en src/lessons/images/)
+/e2e                pruebas de interfaz con Playwright (pnpm e2e)
 /scripts/contenido  generar partituras y revisar lecciones (pnpm contenido:*)
+/scripts/video      medir el lector de Video a partitura (pnpm video:medir)
+/scripts/docs       revisar esta documentación contra el código (pnpm docs:revisar)
+/.github/workflows  integración continua (pnpm verificar en cada push)
 /revision           guion legible de las lecciones para probarlas y para el maestro
 /docs               esta documentación
 /servidor           servidor de partituras: FastAPI + Audiveris (Python, Docker)   ← semana 6

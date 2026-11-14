@@ -150,7 +150,7 @@ function PulseCheck({ running, runId, beatClock }: { running: boolean; runId: nu
       const verdict = judgePulse(offset, windowsFor(settings.level, settings.metronome.bpm), period / grid);
       setHits((list) => [...list.slice(-199), { offset, verdict }]);
     });
-  }, [running, pulseCheck]);
+  }, [running, pulseCheck, beatClock]);
 
   const summary = pulseSummary(hits);
   const last = hits[hits.length - 1];
@@ -321,7 +321,8 @@ export function Metronome() {
   runningRef.current = running;
   useEffect(() => {
     if (runningRef.current) start();
-  }, [meter, subdivision]); // start lee el tempo actual; cambiar el tempo no reinicia
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `start` lee el tempo actual; cambiar el tempo no reinicia
+  }, [meter, subdivision]);
   useEffect(() => {
     if (runningRef.current) setClockBpm(bpm);
     beatClock.current = { ...beatClock.current, period: 60000 / bpm };

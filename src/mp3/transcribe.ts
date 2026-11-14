@@ -1,6 +1,7 @@
 // MP3 a piano, parte del navegador (docs/modulos/07-mp3-a-piano.md): leer el audio y escucharlo con Basic Pitch.
 // TensorFlow.js pesa varios MB: se descarga solo cuando el alumno convierte un audio.
 import type { HeardNote } from './arrange';
+import { UserError } from '../errors';
 
 export const MAX_AUDIO_MB = 20;
 export const MAX_AUDIO_MINUTES = 6;
@@ -12,17 +13,17 @@ export type TranscribeStage = 'leyendo' | 'cargando-modelo' | 'escuchando' | 'li
 
 /** Decodifica el archivo y lo pasa a mono a 22 050 Hz. */
 async function decode(file: File): Promise<AudioBuffer> {
-  if (file.size > MAX_AUDIO_MB * 1024 * 1024) throw new Error(`El archivo pesa más de ${MAX_AUDIO_MB} MB.`);
+  if (file.size > MAX_AUDIO_MB * 1024 * 1024) throw new UserError(`El archivo pesa más de ${MAX_AUDIO_MB} MB.`);
   const context = new AudioContext();
   let buffer: AudioBuffer;
   try {
     buffer = await context.decodeAudioData(await file.arrayBuffer());
   } catch {
-    throw new Error('No se pudo leer el audio. Prueba con un MP3, WAV o M4A.');
+    throw new UserError('No se pudo leer el audio. Prueba con un MP3, WAV o M4A.');
   } finally {
     void context.close();
   }
-  if (buffer.duration > MAX_AUDIO_MINUTES * 60) throw new Error(`La canción dura más de ${MAX_AUDIO_MINUTES} minutos.`);
+  if (buffer.duration > MAX_AUDIO_MINUTES * 60) throw new UserError(`La canción dura más de ${MAX_AUDIO_MINUTES} minutos.`);
   const offline = new OfflineAudioContext(1, Math.ceil(buffer.duration * SAMPLE_RATE), SAMPLE_RATE);
   const source = offline.createBufferSource();
   source.buffer = buffer;

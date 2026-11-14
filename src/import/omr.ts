@@ -1,5 +1,7 @@
 // Cliente del servidor de partituras (OMR: PDF → MusicXML), docs/06-modelo-de-datos.md, "API del servidor".
 // El servidor vive en la carpeta servidor/; la app solo lo usa si VITE_SERVIDOR_URL está configurada.
+import { UserError } from '../errors';
+
 
 export type OmrStatus = { estado: 'en_cola' | 'procesando' | 'listo' | 'error'; progreso: number; mensaje?: string };
 export type OmrResult = { musicxml: string; /** Confianza por compás, 0–1. */ confianza: number[] };
@@ -17,16 +19,16 @@ export function omrAvailable(): boolean {
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const base = baseUrl();
-  if (!base) throw new Error('El servidor de partituras no está configurado.');
+  if (!base) throw new UserError('El servidor de partituras no está configurado.');
   let response: Response;
   try {
     response = await fetch(`${base}${path}`, init);
   } catch {
-    throw new Error('No se pudo conectar con el servidor de partituras. Revisa que esté encendido.');
+    throw new UserError('No se pudo conectar con el servidor de partituras. Revisa que esté encendido.');
   }
   if (!response.ok) {
     const detail = await response.json().catch(() => null);
-    throw new Error(detail?.detail ?? `El servidor respondió con un error (${response.status}).`);
+    throw new UserError(detail?.detail ?? `El servidor respondió con un error (${response.status}).`);
   }
   return response.json() as Promise<T>;
 }
@@ -45,10 +47,10 @@ export function parsePages(text: string, max = MAX_PAGES): number[] {
       const [from, to] = [Number(range[1]), Number(range[2])].sort((a, b) => a - b);
       for (let page = from; page <= to; page++) pages.add(page);
     } else if (single) pages.add(Number(single[1]));
-    else throw new Error(`No entiendo "${part}". Escribe páginas como 1-3, 5.`);
+    else throw new UserError(`No entiendo "${part}". Escribe páginas como 1-3, 5.`);
   }
   const list = [...pages].filter((page) => page > 0).sort((a, b) => a - b);
-  if (list.length > max) throw new Error(`Máximo ${max} páginas por partitura.`);
+  if (list.length > max) throw new UserError(`Máximo ${max} páginas por partitura.`);
   return list;
 }
 

@@ -3,9 +3,10 @@ import { Link, useNavigate } from 'react-router';
 import { ACCEPTED, deleteImported, importFile, listImported, MAX_FILE_MB } from '../../import/library';
 import { omrAvailable } from '../../import/omr';
 import type { ImportedScore } from '../../progress/db';
-import { useProgressStore } from '../../progress/progress';
+import { toastError, useProgressStore } from '../../progress/progress';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
+import { userMessage } from '../../errors';
 
 const ORIGIN = { musicxml: 'MusicXML', midi: 'MIDI', pdf: 'PDF', mp3: 'MP3 a piano', video: 'Video', composicion: 'Composición' } as const;
 
@@ -31,7 +32,7 @@ export function ImportCard() {
     void deleteImported(id).then(() => {
       setConfirmDelete(null);
       refresh();
-    });
+    }, toastError('No se pudo borrar la partitura.'));
 
   const handle = async (file: File) => {
     setMessage(null);
@@ -44,7 +45,7 @@ export function ImportCard() {
       const id = await importFile(file);
       navigate(`/partituras/mias/${id}`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo importar el archivo.');
+      setMessage(userMessage(error, 'No se pudo importar el archivo.'));
     } finally {
       setBusy(false);
     }

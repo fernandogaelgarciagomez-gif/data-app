@@ -3,6 +3,7 @@
 import { detectChord } from '../music/chords';
 import { noteName, type Naming } from '../music/notes';
 import type { ExpectedNote, ParsedScore } from '../score/timeline';
+import { UserError } from '../errors';
 
 export { detectChord };
 
@@ -12,7 +13,7 @@ const text = (doc: Document, selector: string) => doc.querySelector(selector)?.t
 
 function parseXml(xml: string): Document {
   const doc = new DOMParser().parseFromString(xml.replace(/^\uFEFF/, ''), 'application/xml');
-  if (doc.querySelector('parsererror')) throw new Error('El archivo no es un MusicXML válido.');
+  if (doc.querySelector('parsererror')) throw new UserError('El archivo no es un MusicXML válido.');
   return doc;
 }
 

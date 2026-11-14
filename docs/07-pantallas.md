@@ -36,7 +36,7 @@ Bienvenida ─► Cuenta ─► Elegir perfil ─► Conexión ─► Inicio
 | Ajustes | Teclado, sonido, latencia, nomenclatura, tema, ayudas, exportar progreso |
 | Acerca de | Créditos, licencias, libros guía |
 
-## Lo que ya existe en el prototipo (5 de noviembre de 2026)
+## Lo que ya existe en el prototipo (13 de noviembre de 2026)
 Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña por sección, más el avatar del perfil activo y el indicador de conexión del teclado. Desde el 2026-10-31 son 9 pestañas (se sumó Metrónomo), con menos relleno y espaciado de letras para que quepan a 1366 px. Si no caben (ventana angosta o texto grande), se desvanecen en la orilla donde hay más y la pestaña activa se desplaza a la vista. La versión de la app (v0.8) se ve en Inicio y en el pie.
 
 | Pestaña | Ruta | Contenido |
@@ -53,7 +53,7 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 
 Fuera de las pestañas está `/imagenes`, la galería de las 69 imágenes de las lecciones para revisarlas.
 
-Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), Acerca de, y Resultados como pantalla aparte (por ahora aparecen encima de la partitura; al terminar una lección hay una pantalla de fin con Bit). Si una lección o partitura no existe, o si la lección tiene candado, sale un aviso en tarjeta con un botón para volver. El selector de perfil sale al abrir la app si hay más de un perfil. La calibración de latencia está en Mi teclado → Latencia.
+Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel), Acerca de, y Resultados como pantalla aparte (por ahora aparecen encima de la partitura; al terminar una lección hay una pantalla de fin con Bit). Si una lección o partitura no existe, o si la lección tiene candado, sale un aviso en tarjeta con un botón para volver. Si una pantalla falla al dibujarse, sale en su lugar la tarjeta "Esta pantalla tuvo un problema", con Intentar otra vez y Recargar la página; la barra de pestañas sigue funcionando (2026-11-13). Si el teclado se desconecta a media sesión, un aviso lo dice hasta que vuelve (2026-11-10). El selector de perfil sale al abrir la app si hay más de un perfil. La calibración de latencia está en Mi teclado → Latencia.
 
 ## Pantalla de práctica (de arriba abajo)
 1. Barra: ← volver, título, BPM, modo, ▶/⏸, reiniciar.

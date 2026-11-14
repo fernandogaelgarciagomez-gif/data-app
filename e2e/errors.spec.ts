@@ -1,0 +1,42 @@
+import { test as base } from '@playwright/test';
+import { expect, preparePage, test } from './support';
+
+// Sin la prueba de support.ts: aquí el error no atrapado es justo lo que se espera
+base('si el archivo de una pantalla ya no está en el servidor, avisa y el resto de la app sigue viva', async ({ page }) => {
+  const errors = await preparePage(page);
+  await page.route('**/assets/FreePlayScreen-*.js', (route) => route.abort());
+
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Tocar libre', exact: true }).first().click();
+
+  const notice = page.getByRole('alert');
+  await expect(notice).toContainText('Esta pantalla no se pudo descargar');
+  await expect(notice.getByRole('button', { name: 'Recargar la página' })).toBeVisible();
+  await expect(notice.getByRole('button', { name: 'Intentar otra vez' })).toHaveCount(0);
+  await expect(page).toHaveTitle('Tocar libre · Data');
+  expect(errors.join('\n')).toMatch(/dynamically imported module/);
+
+  // Las pestañas siguen funcionando y el aviso no se queda en la otra pantalla
+  await page.getByRole('link', { name: 'Ajustes', exact: true }).first().click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible();
+  await expect(page).toHaveTitle('Ajustes · Data');
+
+  // Con el archivo otra vez en el servidor, recargar abre la pantalla
+  await page.unroute('**/assets/FreePlayScreen-*.js');
+  await page.goBack();
+  await page.getByRole('button', { name: 'Recargar la página' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Tocar libre' })).toBeVisible();
+});
+
+test('un respaldo que no sirve se rechaza diciendo por qué, en español', async ({ page }) => {
+  await page.goto('/progreso');
+  const input = page.locator('input[type="file"]');
+
+  await input.setInputFiles({ name: 'foto.json', mimeType: 'application/json', buffer: Buffer.from('esto no es un respaldo') });
+  await expect(page.getByText('El archivo no es un respaldo de Data.')).toBeVisible();
+
+  const cut = JSON.stringify({ app: 'data', version: 1, progreso: [] });
+  await input.setInputFiles({ name: 'cortado.json', mimeType: 'application/json', buffer: Buffer.from(cut) });
+  await expect(page.getByText('El respaldo está incompleto o dañado. Tu progreso no cambió.')).toBeVisible();
+});

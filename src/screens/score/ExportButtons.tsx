@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { download, fileName, MIDI_TYPE, modelFromXml, modelToMidi, MUSICXML_TYPE } from '../../compose/export';
 import { Button } from '../../ui/Button';
+import { userMessage } from '../../errors';
 
 type ExportButtonsProps = {
   xml: string;
@@ -22,7 +23,7 @@ export function ExportButtons({ xml, title, composer = '', className = '', onExp
       action();
       onExport?.();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo exportar la partitura.');
+      setMessage(userMessage(error, 'No se pudo exportar la partitura.'));
     }
   };
 
@@ -34,7 +35,7 @@ export function ExportButtons({ xml, title, composer = '', className = '', onExp
       await printScore(xml, title);
       onExport?.();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo preparar el PDF.');
+      setMessage(userMessage(error, 'No se pudo preparar el PDF.'));
     } finally {
       setPrinting(false);
     }

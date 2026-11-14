@@ -20,6 +20,7 @@ import { Card } from '../../ui/Card';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Toggle } from '../../ui/Toggle';
 import { ExportButtons } from '../score/ExportButtons';
+import { userMessage } from '../../errors';
 
 /** Compases de conteo antes de grabar. */
 const COUNT_IN_BARS = 1;
@@ -219,7 +220,7 @@ export function ComposeTool() {
       const id = await saveImported(finalXml, 'composicion', finalTitle);
       navigate(then === 'editar' ? `/partituras/mias/${id}/editar` : `/partituras/mias/${id}`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo guardar la composición.');
+      setMessage(userMessage(error, 'No se pudo guardar la composición.'));
       setSaving(false);
     }
   };

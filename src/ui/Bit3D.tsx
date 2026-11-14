@@ -57,7 +57,7 @@ export function Bit3D({ level = 0, mood = 'normal', className = 'mx-auto size-72
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
-    // El nivel y el ánimo se pasan después con setLevel y setMood; la vista y la entrada son de un solo uso
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- el nivel y el ánimo se pasan después con setLevel y setMood; la vista y la entrada son de un solo uso
   }, []);
 
   useEffect(() => sceneRef.current?.setLevel(level), [level, ready]);

@@ -26,8 +26,7 @@ describe('activeProfile', () => {
     vi.useFakeTimers();
     useProgressStore.setState({ profileId: null });
     const waiting = activeProfile(1000);
-    const failure = expect(waiting).rejects.toThrow('No se pudo abrir tu perfil');
-    await vi.advanceTimersByTimeAsync(1000);
-    await failure;
+    // La espera se arma antes de adelantar el reloj, para que el rechazo ya tenga quién lo atienda
+    await Promise.all([expect(waiting).rejects.toThrow('No se pudo abrir tu perfil'), vi.advanceTimersByTimeAsync(1000)]);
   });
 });

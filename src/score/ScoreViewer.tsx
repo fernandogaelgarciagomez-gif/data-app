@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
 import { continuesTie, osmdPitchToMidi } from './osmdNotes';
+import { userMessage } from '../errors';
 
 // Tinta sobre la tarjeta oscura y sobre papel (Ajustes → Pantalla → Partitura)
 const INK = '#ece6ff';
@@ -170,7 +171,7 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       .catch((reason: unknown) => {
         if (cancelled) return;
         setLoading(false);
-        setError(reason instanceof Error ? reason.message : 'No se pudo abrir la partitura.');
+        setError(userMessage(reason, 'No se pudo abrir la partitura.'));
       });
 
     return () => {

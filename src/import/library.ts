@@ -6,6 +6,7 @@ import { scoreInfo } from './explain';
 import { midiToModel } from './midi';
 import { toMusicXml } from './model';
 import { unzipMxl } from './mxl';
+import { UserError } from '../errors';
 
 export const MAX_FILE_MB = 20;
 export const ACCEPTED = '.musicxml,.xml,.mxl,.mid,.midi';
@@ -14,13 +15,13 @@ const baseName = (name: string) => name.replace(/\.[^.]+$/, '').replace(/[_-]+/g
 
 /** Convierte un archivo en MusicXML. Lanza un error con un mensaje para el alumno si no se puede. */
 export async function fileToMusicXml(file: File): Promise<{ xml: string; origen: ImportedScore['origen'] }> {
-  if (file.size > MAX_FILE_MB * 1024 * 1024) throw new Error(`El archivo pesa más de ${MAX_FILE_MB} MB.`);
+  if (file.size > MAX_FILE_MB * 1024 * 1024) throw new UserError(`El archivo pesa más de ${MAX_FILE_MB} MB.`);
   const extension = file.name.split('.').pop()?.toLowerCase() ?? '';
   if (extension === 'mxl') return { xml: await unzipMxl(await file.arrayBuffer()), origen: 'musicxml' };
   if (extension === 'musicxml' || extension === 'xml') return { xml: await file.text(), origen: 'musicxml' };
   if (extension === 'mid' || extension === 'midi') return { xml: toMusicXml(midiToModel(await file.arrayBuffer(), baseName(file.name))), origen: 'midi' };
-  if (extension === 'pdf') throw new Error('Los PDF se leen con el servidor de partituras.');
-  throw new Error('Ese tipo de archivo no se puede importar. Usa MusicXML (.musicxml, .xml, .mxl) o MIDI (.mid).');
+  if (extension === 'pdf') throw new UserError('Los PDF se leen con el servidor de partituras.');
+  throw new UserError('Ese tipo de archivo no se puede importar. Usa MusicXML (.musicxml, .xml, .mxl) o MIDI (.mid).');
 }
 
 /** Importa un archivo a la biblioteca del perfil activo. Devuelve el id. */
@@ -35,7 +36,7 @@ export async function saveImported(xml: string, origen: ImportedScore['origen'],
   const trimmed = xml.replace(/^\uFEFF/, '').trim();
   const clean = trimmed.startsWith('<?xml') ? trimmed : `<?xml version="1.0" encoding="UTF-8"?>\n${trimmed}`;
   const parsed = parseScore(clean);
-  if (parsed.notes.length === 0) throw new Error('La partitura no tiene notas que tocar.');
+  if (parsed.notes.length === 0) throw new UserError('La partitura no tiene notas que tocar.');
   const info = scoreInfo(clean);
   return db.biblioteca.add({
     perfilId: await activeProfile(),

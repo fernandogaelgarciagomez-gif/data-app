@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { stopNarration } from '../../audio/narration';
 import { lessonNumber, loadLesson, loadUnits, type Lesson, type Step, type Unit } from '../../lessons/content';
 import type { Hands } from '../../practice/session';
-import { completeLesson, useProgressStore } from '../../progress/progress';
+import { completeLesson, toastError, useProgressStore } from '../../progress/progress';
 import { BIT_UPGRADES, completedUnits, isLessonOpen, lessonAfter, lessonStars } from '../../progress/rules';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 import { useSettingsStore } from '../../state/settingsStore';
@@ -94,7 +94,8 @@ export function LessonScreen() {
     const stars = lessonStars(graded.map((result) => result.stars!));
     const precision = graded.length ? graded.reduce((sum, result) => sum + (result.precision ?? 0), 0) / graded.length : 1;
     const unitsBefore = completedUnits(units, completed);
-    await completeLesson(lesson.id, stars, precision);
+    // Si no se pudo guardar, el alumno ve su resultado de todos modos y un aviso de que no quedó guardado
+    await completeLesson(lesson.id, stars, precision).catch(toastError('No se pudo guardar tu avance de esta lección.'));
     const unitsAfter = completedUnits(units, new Set([...completed, lesson.id]));
     const newUnit = unitsAfter.find((unit) => !unitsBefore.includes(unit));
     setFinished({

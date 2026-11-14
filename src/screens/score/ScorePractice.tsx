@@ -6,7 +6,7 @@ import { windowsFor } from '../../practice/grader';
 import { clicksPerBar, meterFrom } from '../../practice/metronome';
 import { handsIn, planRun, SPEEDS, type Hands } from '../../practice/session';
 import { createWaitState, finishWait, waitNoteOn, waitResult, waitTarget, type WaitState } from '../../practice/waitMode';
-import { recordAttempt } from '../../progress/progress';
+import { recordAttempt, toastError } from '../../progress/progress';
 import { scoreSource, scoreUrl, type ScoreEntry } from '../../score/library';
 import { ScoreViewer, type CursorState, type ScoreViewerHandle } from '../../score/ScoreViewer';
 import { parseScore, type ParsedScore } from '../../score/timeline';
@@ -213,7 +213,8 @@ export function ScorePractice({
     return () => {
       cancelled = true;
     };
-  }, [entry]); // el tramo se fija al montar: la lección automática cambia la `key` en cada paso
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- el tramo se fija al montar: la lección automática cambia la `key` en cada paso
+  }, [entry]);
 
   const restart = () => {
     timed.stop();
@@ -266,9 +267,10 @@ export function ScorePractice({
       cancion: isSong,
       precision: waitScore.precision,
       estrellas: waitScore.stars,
-    }).catch(() => undefined);
+    }).catch(toastError('No se pudo guardar este intento.'));
     onResult?.({ precision: waitScore.precision, stars: waitScore.stars, passed });
-  }, [wait.finishedAt]); // un aviso por intento terminado
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- un aviso por intento terminado, con los valores de ese momento
+  }, [wait.finishedAt]);
 
   useEffect(
     () =>

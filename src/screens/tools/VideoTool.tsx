@@ -14,6 +14,7 @@ import { TitleField } from '../../ui/TitleField';
 import { Toggle } from '../../ui/Toggle';
 import { shiftOctave, type Frame, type Keyboard } from '../../video/cascade';
 import { MAX_VIDEO_MB, MAX_VIDEO_MINUTES, VIDEO_ACCEPT, readCascadeVideo, type VideoReading, type VideoStage } from '../../video/read';
+import { userMessage } from '../../errors';
 
 const STAGE_TEXT: Record<VideoStage, string> = {
   abriendo: 'Abriendo el video…',
@@ -112,7 +113,7 @@ export function VideoTool() {
       setReading({ ...output, name });
       setTitle(name === 'Mi video' ? '' : name);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo leer el video.');
+      setMessage(userMessage(error, 'No se pudo leer el video.'));
       setProgress(null);
     }
   };
@@ -125,7 +126,7 @@ export function VideoTool() {
       const id = await saveImported(toMusicXml({ ...result.value.model, title: name }), 'video', name);
       navigate(`/partituras/mias/${id}`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo guardar la partitura.');
+      setMessage(userMessage(error, 'No se pudo guardar la partitura.'));
       setSaving(false);
     }
   };

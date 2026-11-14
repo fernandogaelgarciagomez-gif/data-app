@@ -1,4 +1,4 @@
-import { chooseProfile, useProgressStore } from '../progress/progress';
+import { chooseProfile, toastError, useProgressStore } from '../progress/progress';
 import { Avatar } from './Avatar';
 
 /** Avisos de logros, abajo a la derecha. */
@@ -33,7 +33,7 @@ export function ProfilePicker() {
             <button
               key={profile.id}
               type="button"
-              onClick={() => void chooseProfile(profile.id!)}
+              onClick={() => void chooseProfile(profile.id!).catch(toastError('No se pudo abrir ese perfil.'))}
               className="group flex w-32 flex-col items-center gap-3 rounded-lg p-3 transition hover:bg-superficie-2/60"
             >
               <Avatar name={profile.avatar} className="size-24 text-5xl transition group-hover:scale-105" />

@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { AVATARS, chooseProfile, createProfile, deleteProfile, renameProfile, useProgressStore, type Avatar as AvatarName } from '../../progress/progress';
+import {
+  AVATARS,
+  chooseProfile,
+  createProfile,
+  deleteProfile,
+  renameProfile,
+  toastError,
+  useProgressStore,
+  type Avatar as AvatarName,
+} from '../../progress/progress';
 import { Avatar } from '../../ui/Avatar';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -60,7 +69,7 @@ export function ProfilesCard() {
               {profile.id === profileId && <span className="font-datos text-sm text-acento">ACTIVO</span>}
               <div className="ml-auto flex flex-wrap gap-2">
                 {profile.id !== profileId && (
-                  <Button variant="secondary" className="px-3! py-1.5!" onClick={() => void chooseProfile(profile.id!)}>
+                  <Button variant="secondary" className="px-3! py-1.5!" onClick={() => void chooseProfile(profile.id!).catch(toastError('No se pudo abrir ese perfil.'))}>
                     Usar
                   </Button>
                 )}
@@ -69,7 +78,7 @@ export function ProfilesCard() {
                 </Button>
                 {profiles.length > 1 &&
                   (confirmDelete === profile.id ? (
-                    <Button variant="secondary" className="px-3! py-1.5! text-error!" onClick={() => void deleteProfile(profile.id!).then(() => setConfirmDelete(null))}>
+                    <Button variant="secondary" className="px-3! py-1.5! text-error!" onClick={() => void deleteProfile(profile.id!).then(() => setConfirmDelete(null), toastError('No se pudo borrar el perfil.'))}>
                       ¿Borrar {profile.nombre} y su progreso? Sí
                     </Button>
                   ) : (
@@ -96,7 +105,7 @@ export function ProfilesCard() {
             </label>
             <AvatarPicker value={avatar} onChange={setAvatar} />
             <div className="flex gap-2">
-              <Button onClick={() => void save()}>{editing === 'new' ? 'Crear perfil' : 'Guardar'}</Button>
+              <Button onClick={() => void save().catch(toastError('No se pudo guardar el perfil.'))}>{editing === 'new' ? 'Crear perfil' : 'Guardar'}</Button>
               <Button variant="secondary" onClick={() => setEditing(null)}>
                 Cancelar
               </Button>

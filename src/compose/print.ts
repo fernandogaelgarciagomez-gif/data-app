@@ -1,5 +1,6 @@
 // Exportar a PDF: la partitura se dibuja en tinta negra sobre hojas tamaño carta y se abre el diálogo de impresión
 // del navegador, donde se elige "Guardar como PDF". Así no hace falta otra biblioteca.
+import { UserError } from '../errors';
 
 /** Ancho de una hoja carta a 96 ppp, menos los márgenes, en px: OSMD acomoda los compases a este ancho. */
 const PAGE_WIDTH_PX = 720;
@@ -53,7 +54,7 @@ export async function printScore(xml: string, title: string): Promise<void> {
   const view = frame.contentWindow;
   if (!doc || !view) {
     frame.remove();
-    throw new Error('El navegador no dejó preparar la impresión.');
+    throw new UserError('El navegador no dejó preparar la impresión.');
   }
   doc.open();
   doc.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title>

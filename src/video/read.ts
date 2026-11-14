@@ -19,6 +19,7 @@ import {
   type Keyboard,
   type ZoneBlock,
 } from './cascade';
+import { UserError } from '../errors';
 
 export const VIDEO_ACCEPT = 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v';
 export const MAX_VIDEO_MB = 200;
@@ -61,7 +62,7 @@ function waitFor(video: HTMLVideoElement, event: 'loadedmetadata' | 'seeked' | '
       video.removeEventListener(event, done);
       video.removeEventListener('error', fail);
       // Un MP4 también falla si viene en un formato que el navegador no trae (H.265, por ejemplo, en algunos de TikTok)
-      reject(new Error('El navegador no pudo abrir este video. Prueba con un MP4 (H.264) o WebM, o conviértelo a uno de esos formatos.'));
+      reject(new UserError('El navegador no pudo abrir este video. Prueba con un MP4 (H.264) o WebM, o conviértelo a uno de esos formatos.'));
     };
     video.addEventListener(event, done);
     video.addEventListener('error', fail);
@@ -189,7 +190,7 @@ export async function readFrames(source: FrameSource, onProgress: (stage: VideoS
   }
   const scene = findScene(samples);
   if (scene.keyboards.length === 0) {
-    throw new Error('No se encontró un teclado en el video. Funciona con videos de notas que caen sobre un teclado dibujado (tipo Synthesia).');
+    throw new UserError('No se encontró un teclado en el video. Funciona con videos de notas que caen sobre un teclado dibujado (tipo Synthesia).');
   }
   let { background, keyboards, zones } = scene;
   let segments: Segment[] = [{ from: 0, to: Infinity, background }];
@@ -231,12 +232,12 @@ export async function readFrames(source: FrameSource, onProgress: (stage: VideoS
 
 /** Lee un video de notas que caen y devuelve las notas de cada teclado que encontró. */
 export async function readCascadeVideo(file: File, onProgress: (stage: VideoStage, fraction: number) => void): Promise<VideoReading> {
-  if (file.size > MAX_VIDEO_MB * 1024 * 1024) throw new Error(`El video pesa más de ${MAX_VIDEO_MB} MB.`);
+  if (file.size > MAX_VIDEO_MB * 1024 * 1024) throw new UserError(`El video pesa más de ${MAX_VIDEO_MB} MB.`);
   onProgress('abriendo', 0);
   const { video, url, seconds } = await openVideo(file);
   try {
-    if (!Number.isFinite(seconds) || seconds <= 0) throw new Error('No se pudo saber cuánto dura el video.');
-    if (seconds > MAX_VIDEO_MINUTES * 60) throw new Error(`El video dura más de ${MAX_VIDEO_MINUTES} minutos. Recórtalo a la parte que quieres aprender.`);
+    if (!Number.isFinite(seconds) || seconds <= 0) throw new UserError('No se pudo saber cuánto dura el video.');
+    if (seconds > MAX_VIDEO_MINUTES * 60) throw new UserError(`El video dura más de ${MAX_VIDEO_MINUTES} minutos. Recórtalo a la parte que quieres aprender.`);
     const scale = Math.min(1, MAX_WIDTH / video.videoWidth);
     const width = Math.max(1, Math.round(video.videoWidth * scale));
     const height = Math.max(1, Math.round(video.videoHeight * scale));

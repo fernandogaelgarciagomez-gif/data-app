@@ -12,6 +12,7 @@ import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { TitleField } from '../../ui/TitleField';
 import { Toggle } from '../../ui/Toggle';
+import { userMessage } from '../../errors';
 
 const STAGE_TEXT: Record<TranscribeStage, string> = {
   leyendo: 'Leyendo el audio…',
@@ -50,7 +51,7 @@ export function Mp3Tool() {
     try {
       return { value: arrange(heard.notes, { title: heard.name, kind, level, simplify, bpm: bpm ?? undefined }), error: null };
     } catch (error) {
-      return { value: null, error: error instanceof Error ? error.message : 'No se pudo arreglar la canción.' };
+      return { value: null, error: userMessage(error, 'No se pudo arreglar la canción.') };
     }
   }, [heard, kind, level, simplify, bpm]);
 
@@ -65,7 +66,7 @@ export function Mp3Tool() {
       setHeard({ ...output, name });
       setTitle(name === 'Mi canción' ? '' : name);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo escuchar el audio.');
+      setMessage(userMessage(error, 'No se pudo escuchar el audio.'));
       setProgress(null);
     }
   };
@@ -78,7 +79,7 @@ export function Mp3Tool() {
       const id = await saveImported(toMusicXml({ ...result.value.model, title: name }), 'mp3', name);
       navigate(`/partituras/mias/${id}`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo guardar la partitura.');
+      setMessage(userMessage(error, 'No se pudo guardar la partitura.'));
       setSaving(false);
     }
   };

@@ -14,7 +14,7 @@ Creado el 2026-11-02: <https://github.com/fernandogaelgarciagomez-gif/data-app>.
 | `data-contenido` | Descartado: el contenido vive en `public/contenido/` de `data-app` (decisión del 2026-10-29) |
 
 ## Herramientas
-Node 24 LTS, pnpm, Git, Docker Desktop, VS Code (ESLint, Prettier, Tailwind IntelliSense), MuseScore 4 (para escribir y revisar MusicXML), Blender 4, Python 3.11, Piper TTS.
+Node 24 LTS, pnpm, Git, Docker Desktop, VS Code (extensiones Oxc, EditorConfig y Tailwind IntelliSense), MuseScore 4 (para escribir y revisar MusicXML), Blender 4, Python 3.11, Piper TTS.
 
 Estado en la laptop (revisado el 2026-10-28 y el 2026-10-29):
 
@@ -30,7 +30,11 @@ Estado en la laptop (revisado el 2026-10-28 y el 2026-10-29):
 ```
 pnpm install
 pnpm dev                   # app en localhost:5173
+pnpm verificar             # antes de subir cambios: lint, tipos, pruebas unitarias y documentación (unos 2 minutos)
 pnpm test                  # Vitest
+pnpm lint                  # oxlint (.oxlintrc.json)
+pnpm tipos                 # revisa los tipos con TypeScript, sin compilar
+pnpm docs:revisar          # revisa la documentación contra el código: rutas, comandos y cifras
 pnpm build                 # revisa tipos y genera dist/ (con el service worker de la PWA)
 pnpm preview               # sirve dist/ en localhost:4173: así se prueba la app sin internet
 pnpm contenido:revisar     # revisa las lecciones y regenera revision/guion-lecciones.md
@@ -56,9 +60,18 @@ Web MIDI no funciona en el navegador integrado de la app de Claude: para probar 
 - Respaldo local para el día sin internet: `docker compose up` en la raíz construye la app (`Dockerfile`, nginx con `docker/nginx.conf`) apuntada al servidor local y el servidor de partituras. La primera vez necesita internet para descargar y construir las imágenes: hay que hacerlo antes de la demo. La versión de Audiveris (5.11.0) ya viene indicada en `docker-compose.yml`; para probar sin Audiveris, usa `$env:OMR_ENGINE="fake"; docker compose up` en PowerShell (`OMR_ENGINE=fake docker compose up` en Git Bash). Los contenedores tienen `restart: unless-stopped`: se levantan solos al abrir Docker hasta que se paren con `docker compose stop`. Ojo: la app en `localhost:8080` es otro sitio para el navegador que `localhost:5173` o Vercel, así que tiene su propio progreso; pásalo con Progreso → Respaldo (exportar e importar).
 - Base de datos: Supabase, cuando exista el proyecto (migraciones SQL en una carpeta `supabase/` que todavía no existe).
 
+## Calidad del código (2026-11-13)
+- **Un solo comando:** `pnpm verificar` corre, en orden, `pnpm lint`, `pnpm tipos`, las pruebas unitarias y `pnpm docs:revisar`. Se detiene en lo primero que falle. GitHub Actions (`.github/workflows/ci.yml`) corre lo mismo en cada push y pull request, junto con las pruebas del servidor.
+- **Lint:** oxlint con las reglas de errores y de código sospechoso, más las de hooks de React, `===`, sin `any` y sin `console.log` en la app (`.oxlintrc.json`). Un efecto declara todo lo que usa; una omisión a propósito lleva `// oxlint-disable-next-line react-hooks/exhaustive-deps -- razón`. Para leer un valor del momento sin volver a correr el efecto se usa `useEffectEvent` (ejemplos en `src/screens/lesson/Steps.tsx`).
+- **Tipos:** `strict` y, además, `noImplicitReturns`, `noImplicitOverride` y `verbatimModuleSyntax` (un tipo se importa con `import type` o con `type` dentro de las llaves).
+- **Documentación:** `scripts/docs/revisar.mjs` falla si un documento nombra un archivo o un comando de pnpm que no existe, o si una cifra (lecciones, partituras, cápsulas, imágenes, pruebas, versión) ya no coincide. Para que revise una frase nueva con cifra, se agrega a la lista `CLAIMS` del programa.
+- **Formato:** `.editorconfig` (UTF-8, fin de línea LF, 2 espacios; 4 en Python). Node 24 (`engines` en `package.json`).
+
 ## Convenciones
 - Ramas: `feat/…`, `fix/…`, `contenido/…`.
 - Commits en español, en presente: "agrega metrónomo".
 - Código en inglés; textos de la app en español.
+- Mensajes de error (`src/errors.ts`): lo que la app rechaza a propósito se lanza con `UserError`, en español y diciendo qué hacer. Una pantalla muestra un error con `userMessage(error, 'No se pudo…')`, nunca con `error.message`: así un error del navegador o de una biblioteca, que viene en inglés, no llega al alumno. Un clic que guarda o borra sin que nadie espere la promesa termina en `.catch(toastError('No se pudo…'))` (`src/progress/progress.ts`): si falla, sale un aviso en vez de que no pase nada.
 - Pull request a `main` aunque trabajes solo (sirve de bitácora).
+- Antes de cada `git push`: `pnpm verificar`. Si cambió algo que se ve en pantalla, también `pnpm e2e`.
 - Tareas en GitHub Issues + Projects con las columnas: Pendiente, En curso, Probar en teclado, Hecho.

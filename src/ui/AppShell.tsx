@@ -3,27 +3,16 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useSettingsStore } from '../state/settingsStore';
 import { APP_VERSION } from '../version';
 import { ConnectionBadge } from './ConnectionBadge';
+import { ErrorBoundary } from './ErrorBoundary';
 import { KeyboardLostBanner } from './KeyboardLostBanner';
 import { ProfileBadge } from './ProfileBadge';
 import { ProfilePicker, Toasts } from './ProgressOverlay';
 import { UpdateBanner } from './UpdateBanner';
 import { SciFiBackground } from './SciFiBackground';
+import { SECTIONS, pageTitle } from './sections';
 
 // Ancho de la orilla desvanecida de las pestañas, en px
 const FADE = 24;
-
-// Una pestaña por sección de la app
-const SECTIONS = [
-  { to: '/', label: 'Inicio', end: true },
-  { to: '/lecciones', label: 'Lecciones' },
-  { to: '/partituras', label: 'Partituras' },
-  { to: '/libre', label: 'Tocar libre' },
-  { to: '/herramientas', label: 'Herramientas' },
-  { to: '/metronomo', label: 'Metrónomo' },
-  { to: '/progreso', label: 'Progreso' },
-  { to: '/conexion', label: 'Mi teclado' },
-  { to: '/ajustes', label: 'Ajustes' },
-];
 
 function SectionTab({ to, label, end }: { to: string; label: string; end?: boolean }) {
   return (
@@ -128,6 +117,10 @@ export function AppShell() {
   const { pathname } = useLocation();
   const section = pathname.split('/')[1] ?? '';
   useScreenSettings();
+  // El título de la pestaña del navegador dice en qué sección estás: se ve en el historial y lo anuncian los lectores de pantalla
+  useEffect(() => {
+    document.title = pageTitle(pathname);
+  }, [pathname]);
   // Una partitura o una lección abierta ocupa justo la pantalla: sin scroll de página ni pie.
   const fitScreen = /^\/(partituras|lecciones)\/[^/]+/.test(pathname);
 
@@ -171,7 +164,9 @@ export function AppShell() {
         key={section}
         className={`mx-auto w-full max-w-6xl flex-1 px-4 animate-entrar ${fitScreen ? 'flex min-h-0 flex-col py-4' : 'py-8'}`}
       >
-        <Outlet />
+        <ErrorBoundary resetKey={pathname}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
 
       <Toasts />

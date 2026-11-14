@@ -1,5 +1,7 @@
 // Convierte un MusicXML en la línea de tiempo de notas esperadas (docs/03-arquitectura.md, "Formato interno").
 // Los tiempos se miden en negras: 1 beat = 1 negra.
+import { UserError } from '../errors';
+
 
 export type Hand = 'right' | 'left';
 
@@ -77,7 +79,7 @@ export function parseTimeline(xml: string): ExpectedNote[] {
 /** Lee un MusicXML (partwise): notas esperadas, compases y fracción de compás. */
 export function parseScore(xml: string): ParsedScore {
   const doc = new DOMParser().parseFromString(xml, 'application/xml');
-  if (doc.querySelector('parsererror')) throw new Error('El archivo no es un MusicXML válido.');
+  if (doc.querySelector('parsererror')) throw new UserError('El archivo no es un MusicXML válido.');
 
   const notes: ExpectedNote[] = [];
   const measures: Measure[] = [];

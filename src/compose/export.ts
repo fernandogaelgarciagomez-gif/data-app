@@ -55,6 +55,7 @@ export function modelFromXml(xml: string, title: string, composer = ''): ScoreMo
 /** Nombre de archivo sin los caracteres que Windows no acepta. */
 export function fileName(title: string, extension: string): string {
   const clean = title
+    // oxlint-disable-next-line no-control-regex -- los caracteres de control son justo los que Windows rechaza
     .replace(/[\\/:*?"<>|\u0000-\u001f]/g, '')
     .replace(/\s+/g, ' ')
     .trim()

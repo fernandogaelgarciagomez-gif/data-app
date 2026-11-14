@@ -1,4 +1,5 @@
 // MusicXML comprimido (.mxl): un ZIP con el MusicXML dentro. Se lee sin librerías, con DecompressionStream.
+import { UserError } from '../errors';
 
 const textDecoder = new TextDecoder();
 
@@ -26,12 +27,12 @@ function zipEntries(bytes: Uint8Array): Entry[] {
       break;
     }
   }
-  if (end < 0) throw new Error('El archivo .mxl está dañado.');
+  if (end < 0) throw new UserError('El archivo .mxl está dañado.');
   const count = view.getUint16(end + 10, true);
   let position = view.getUint32(end + 16, true);
   const entries: Entry[] = [];
   for (let i = 0; i < count; i++) {
-    if (view.getUint32(position, true) !== 0x02014b50) throw new Error('El archivo .mxl está dañado.');
+    if (view.getUint32(position, true) !== 0x02014b50) throw new UserError('El archivo .mxl está dañado.');
     const method = view.getUint16(position + 10, true);
     const compressedSize = view.getUint32(position + 20, true);
     const nameLength = view.getUint16(position + 28, true);
@@ -53,7 +54,7 @@ async function readEntry(bytes: Uint8Array, entry: Entry): Promise<string> {
   const data = bytes.subarray(start, start + entry.compressedSize);
   if (entry.method === 0) return textDecoder.decode(data);
   if (entry.method === 8) return textDecoder.decode(await inflateRaw(data));
-  throw new Error('El archivo .mxl usa una compresión que la app no conoce.');
+  throw new UserError('El archivo .mxl usa una compresión que la app no conoce.');
 }
 
 /** Saca el MusicXML de un .mxl: el que indica META-INF/container.xml, o el primero que encuentre. */
@@ -67,6 +68,6 @@ export async function unzipMxl(data: ArrayBuffer): Promise<string> {
     target = entries.find((entry) => entry.name === rootfile);
   }
   target ??= entries.find((entry) => !entry.name.startsWith('META-INF/') && /\.(musicxml|xml)$/i.test(entry.name));
-  if (!target) throw new Error('El archivo .mxl no trae una partitura MusicXML.');
+  if (!target) throw new UserError('El archivo .mxl no trae una partitura MusicXML.');
   return readEntry(bytes, target);
 }

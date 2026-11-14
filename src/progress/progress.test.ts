@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { UserError } from '../errors';
 import { db } from './db';
 import {
   chooseProfile,
@@ -13,6 +14,7 @@ import {
   initProgress,
   recordAttempt,
   setUnits,
+  toastError,
   trackNote,
   useProgressStore,
 } from './progress';
@@ -109,5 +111,32 @@ describe('progreso en IndexedDB', () => {
     expect(useProgressStore.getState().lessons['u01-l01'].estrellas).toBe(3);
     expect(await db.intentos.where('perfilId').equals(other).count()).toBe(1);
     await expect(importProgress('{"app":"otra"}')).rejects.toThrow('respaldo de Data');
+  });
+
+  it('un archivo que no sirve se rechaza con un mensaje claro y el progreso no cambia', async () => {
+    await initProgress();
+    await completeLesson('u01-l01', 3, 1);
+    const backup = JSON.parse(await exportProgress()) as Record<string, unknown>;
+
+    await expect(importProgress('esto no es JSON')).rejects.toThrow('no es un respaldo de Data');
+    await expect(importProgress('null')).rejects.toThrow('no es un respaldo de Data');
+    // Con UserError, la pantalla muestra este mensaje y no el genérico (src/errors.ts)
+    await expect(importProgress('null')).rejects.toBeInstanceOf(UserError);
+    await expect(importProgress(JSON.stringify({ ...backup, intentos: undefined }))).rejects.toBeInstanceOf(UserError);
+    await expect(importProgress(JSON.stringify({ ...backup, version: 2 }))).rejects.toThrow('versión más nueva');
+    await expect(importProgress(JSON.stringify({ ...backup, intentos: undefined }))).rejects.toThrow('incompleto o dañado');
+    await expect(importProgress(JSON.stringify({ ...backup, sesiones: [null] }))).rejects.toThrow('incompleto o dañado');
+    await expect(importProgress(JSON.stringify({ ...backup, biblioteca: 'no' }))).rejects.toThrow('incompleto o dañado');
+
+    expect(useProgressStore.getState().lessons['u01-l01'].estrellas).toBe(3);
+    expect(await db.progreso.count()).toBe(1);
+  });
+
+  it('toastError avisa lo que falló: el mensaje del error si es para el alumno, y si no el de respaldo', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    toastError('No se pudo guardar.')(new UserError('El archivo pesa más de 10 MB.'));
+    toastError('No se pudo guardar.')(new TypeError('Failed to fetch'));
+    expect(useProgressStore.getState().toasts.map((toast) => toast.text).slice(-2)).toEqual(['El archivo pesa más de 10 MB.', 'No se pudo guardar.']);
+    vi.restoreAllMocks();
   });
 });

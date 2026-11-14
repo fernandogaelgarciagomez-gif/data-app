@@ -5,6 +5,7 @@ import { MAX_PAGES, omrAvailable, omrHealth, omrResult, omrStatus, parsePages, s
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import type { ReviewState } from './EditorScreen';
+import { UserError, userMessage } from '../../errors';
 
 const POLL_MS = 2000;
 
@@ -49,7 +50,7 @@ export function PdfImportScreen() {
     try {
       list = parsePages(pages);
     } catch (problem) {
-      setError(problem instanceof Error ? problem.message : 'Revisa las páginas.');
+      setError(userMessage(problem, 'Revisa las páginas.'));
       return;
     }
     try {
@@ -58,7 +59,7 @@ export function PdfImportScreen() {
       while (!cancelled.current) {
         const status = await omrStatus(taskId);
         setProgress(status.progreso);
-        if (status.estado === 'error') throw new Error(status.mensaje ?? 'El servidor no pudo leer la partitura.');
+        if (status.estado === 'error') throw new UserError(status.mensaje ?? 'El servidor no pudo leer la partitura.');
         if (status.estado === 'listo') break;
         await new Promise((resolve) => window.setTimeout(resolve, POLL_MS));
       }
@@ -69,7 +70,7 @@ export function PdfImportScreen() {
       navigate(`/partituras/mias/${id}/editar`, { state });
     } catch (problem) {
       setProgress(null);
-      setError(problem instanceof Error ? problem.message : 'No se pudo leer la partitura.');
+      setError(userMessage(problem, 'No se pudo leer la partitura.'));
     }
   };
 

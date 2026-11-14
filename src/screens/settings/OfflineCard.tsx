@@ -62,6 +62,11 @@ export function OfflineCard({ delay = 0 }: { delay?: number }) {
               label="El sonido de piano"
               detail={pianoReady ? `${status.piano} de ${status.pianoTotal} sonidos guardados` : `${status.piano} de ${status.pianoTotal} sonidos guardados; sin ellos suena un sintetizador`}
             />
+            <Row
+              ok={status.kept}
+              label="Tu progreso"
+              detail={status.kept ? 'protegido: el navegador no lo borra para liberar espacio' : 'guardado en este navegador, que podría borrarlo si al disco le falta espacio: instala Data o exporta un respaldo en Progreso'}
+            />
           </ul>
           <div className="mt-4 flex flex-wrap items-center gap-3">
             {!pianoReady && (

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { loadUnits, type Unit } from '../../lessons/content';
-import { exportProgress, importProgress, useProgressStore } from '../../progress/progress';
+import { exportProgress, importProgress, toastError, useProgressStore } from '../../progress/progress';
 import { ACHIEVEMENTS, BIT_UPGRADES, completedUnits, lastDays, localDay, streakDays } from '../../progress/rules';
 import { Bit3D } from '../../ui/Bit3D';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
+import { userMessage } from '../../errors';
 
 const WEEKDAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
@@ -51,7 +52,7 @@ export function ProgressScreen() {
       await importProgress(await file.text());
       setMessage('Progreso importado.');
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'No se pudo importar el archivo.');
+      setMessage(userMessage(error, 'No se pudo importar el archivo.'));
     }
   };
 
@@ -125,7 +126,7 @@ export function ProgressScreen() {
       <Card title="Respaldo" delay={160}>
         <p className="text-sm text-texto-2">Tu progreso vive en este navegador. Guarda un respaldo para llevarlo a otra computadora.</p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
-          <Button variant="secondary" onClick={() => void download()}>
+          <Button variant="secondary" onClick={() => void download().catch(toastError('No se pudo exportar tu progreso.'))}>
             Exportar mi progreso
           </Button>
           <Button variant="secondary" onClick={() => fileInput.current?.click()}>

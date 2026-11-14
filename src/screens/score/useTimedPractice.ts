@@ -9,7 +9,7 @@ import { clicksPerBar, isCompound, meterFrom } from '../../practice/metronome';
 import { measureMap, nextSpeed, planRun, weakestSpan, type Hands, type MeasureScore, type RunPlan } from '../../practice/session';
 import type { ScoreViewerHandle } from '../../score/ScoreViewer';
 import type { ParsedScore } from '../../score/timeline';
-import { recordAttempt } from '../../progress/progress';
+import { recordAttempt, toastError } from '../../progress/progress';
 import { useMidiStore } from '../../state/midiStore';
 import { useSettingsStore } from '../../state/settingsStore';
 
@@ -169,7 +169,8 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       frame.current = requestAnimationFrame(follow);
     };
     frame.current = requestAnimationFrame(follow);
-  }, []); // lee todo de refs
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- lee todo de refs, y `finish` solo se llama después, con los valores de ese momento
+  }, []);
 
   const finish = (current: Run) => {
     const opts = latest.current;
@@ -201,7 +202,10 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       estrellas: final.stars,
       conteos: { ok: final.counts.onTime, tarde: final.counts.late, error: final.counts.wrong, omitida: final.counts.missed, extra: final.counts.extra },
       compases: map.map((measure) => measure.score),
-    }).then(show, () => show());
+    }).then(show, (error: unknown) => {
+      toastError('No se pudo guardar este intento.')(error);
+      show();
+    });
     busy.current = false;
     opts.onResult?.({ precision: final.precision, stars: final.stars, passed: final.precision * 100 >= opts.minimo });
     setPhase('done');

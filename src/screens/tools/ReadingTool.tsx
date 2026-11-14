@@ -1,5 +1,5 @@
 // Lectura a primera vista (docs/modulos/08-herramientas.md): "Encuentra la nota" contrarreloj y estadísticas por nota.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { nextReadingNote } from '../../lessons/notes';
 import { midiBus } from '../../midi/bus';
 import { noteName } from '../../music/notes';
@@ -30,10 +30,13 @@ export function ReadingTool() {
   const best = Number(readStored(bestKey(clef, level)) ?? 0);
   const score = hits.filter((hit) => hit.ok).length;
 
-  const show = (previous: number | null) => {
-    setTarget(nextReadingNote(pool, previous));
-    shownAt.current = performance.now();
-  };
+  const show = useCallback(
+    (previous: number | null) => {
+      setTarget(nextReadingNote(pool, previous));
+      shownAt.current = performance.now();
+    },
+    [pool],
+  );
 
   const start = () => {
     setHits([]);
@@ -58,6 +61,7 @@ export function ReadingTool() {
   // Guarda el mejor resultado al terminar
   useEffect(() => {
     if (phase === 'over' && score > best) writeStored(bestKey(clef, level), String(score));
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- solo al terminar la ronda, con los aciertos de ese momento
   }, [phase]);
 
   useEffect(
@@ -74,7 +78,7 @@ export function ReadingTool() {
           setMiss(event.midi);
         }
       }),
-    [pool],
+    [show],
   );
 
   const stats = readingStats(hits).slice(0, 5);

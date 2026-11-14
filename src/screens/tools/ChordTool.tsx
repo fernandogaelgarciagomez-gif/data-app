@@ -34,7 +34,7 @@ function Detector() {
   const naming = useSettingsStore((state) => state.naming);
   const held = useMemo(() => Object.keys(active).map(Number).sort((a, b) => a - b), [active]);
   const chord = analyzeChord(held, naming);
-  const staff = useMemo(() => staffFor(held), [held.join(',')]);
+  const staff = useMemo(() => staffFor(held), [held]);
   const distinct = new Set(held.map((midi) => midi % 12)).size;
 
   let title = 'Presiona varias teclas a la vez';
@@ -72,8 +72,8 @@ function Dictionary({ onShow }: { onShow: (midis: number[]) => void }) {
   const naming = useSettingsStore((state) => state.naming);
   const [root, setRoot] = useState(0);
   const [quality, setQuality] = useState<ChordQuality>('major');
-  const keys = chordKeys(root, quality);
-  const staff = useMemo(() => staffFor(keys), [keys.join(',')]);
+  const keys = useMemo(() => chordKeys(root, quality), [root, quality]);
+  const staff = useMemo(() => staffFor(keys), [keys]);
 
   const choose = (nextRoot: number, nextQuality: ChordQuality) => {
     setRoot(nextRoot);
