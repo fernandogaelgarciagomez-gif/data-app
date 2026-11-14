@@ -1,7 +1,8 @@
 // Escalas y arpegios de la pestaña Herramientas (docs/modulos/08-herramientas.md): las notas de cada escala con su
 // digitación, y la práctica nota por nota, de subida y de bajada. Sin pantalla, para poder probarlo.
+import { gridOffset, judgePulse } from '../practice/pulse';
 
-export type ScaleKind = 'mayor' | 'menor' | 'arpegio-mayor' | 'arpegio-menor';
+export type ScaleKind = 'mayor' | 'menor' | 'menor-armonica' | 'arpegio-mayor' | 'arpegio-menor';
 export type ScaleHand = 'der' | 'izq';
 
 export type Scale = {
@@ -24,6 +25,8 @@ const STEPS: Record<ScaleKind, number[]> = {
   mayor: [0, 2, 4, 5, 7, 9, 11, 12],
   // Menor natural: la misma armadura que su relativa mayor
   menor: [0, 2, 3, 5, 7, 8, 10, 12],
+  // Menor armónica: la natural con la séptima nota medio tono arriba
+  'menor-armonica': [0, 2, 3, 5, 7, 8, 11, 12],
   'arpegio-mayor': [0, 4, 7, 12],
   'arpegio-menor': [0, 3, 7, 12],
 };
@@ -96,6 +99,8 @@ function build(kind: ScaleKind, order: number[], table: Record<number, { der: st
 export const SCALES: Scale[] = [
   ...build('mayor', MAJOR_ORDER, MAJOR_FINGERS, (root) => `${root} mayor`),
   ...build('menor', MINOR_ORDER, MINOR_FINGERS, (root) => `${root} menor`),
+  // La armónica se toca con los mismos dedos que la natural
+  ...build('menor-armonica', MINOR_ORDER, MINOR_FINGERS, (root) => `${root} menor armónica`),
   ...build('arpegio-mayor', ARPEGGIO_ORDER, MAJOR_ARPEGGIOS, (root) => `Arpegio de ${root} mayor`),
   ...build('arpegio-menor', [9, 2, 4], MINOR_ARPEGGIOS, (root) => `Arpegio de ${root} menor`),
 ];
@@ -134,10 +139,12 @@ export type ScaleRun = {
   wrong: number | null;
   startedAt: number | null;
   finishedAt: number | null;
+  /** Cuándo se tocó cada nota correcta, para compararla con el metrónomo. */
+  times: number[];
 };
 
 export function createScaleRun(notes: ScaleNote[]): ScaleRun {
-  return { notes, index: 0, errors: 0, wrong: null, startedAt: null, finishedAt: null };
+  return { notes, index: 0, errors: 0, wrong: null, startedAt: null, finishedAt: null, times: [] };
 }
 
 /** Una tecla tocada: si es la que sigue, avanza; si no, cuenta un error y se queda esperando. El reloj arranca con la primera nota correcta. */
@@ -150,6 +157,7 @@ export function scaleNoteOn(run: ScaleRun, midi: number, t: number): ScaleRun {
     index,
     wrong: null,
     startedAt: run.startedAt ?? t,
+    times: [...run.times, t],
     finishedAt: index === run.notes.length ? t : null,
   };
 }
@@ -165,4 +173,14 @@ export function scaleResult(run: ScaleRun): ScaleResult | null {
     clean: run.errors === 0,
     ms: run.finishedAt - run.startedAt,
   };
+}
+
+/**
+ * Con el metrónomo encendido: cuántas notas cayeron con el pulso. `beatAt` es cualquier pulso que ya sonó,
+ * `periodMs` lo que dura un pulso, y las ventanas son las de la exigencia elegida (src/practice/grader.ts).
+ * Una nota por pulso: lo que se revisa es que la escala salga pareja.
+ */
+export function scalePulse(times: number[], beatAt: number, periodMs: number, windows: { onTime: number; late: number }): { onTime: number; total: number } {
+  const onTime = times.filter((t) => judgePulse(gridOffset(t, beatAt, periodMs), windows, periodMs) === 'on-time').length;
+  return { onTime, total: times.length };
 }

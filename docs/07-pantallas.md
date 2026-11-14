@@ -41,7 +41,7 @@ Navegación por **pestañas** (pedido de Fer): una barra arriba con una pestaña
 
 | Pestaña | Ruta | Contenido |
 |---|---|---|
-| Inicio | `/` | Bit con sus mejoras (dormido si llevas 3 días sin practicar), botón para continuar la lección que sigue, racha con recordatorio, minutos de hoy, lecciones y logros |
+| Inicio | `/` | Bit con sus mejoras (dormido si llevas 3 días sin practicar), botón para continuar la lección que sigue, **Práctica de hoy** (hasta tres repasos cortos hechos con el progreso del alumno), racha con recordatorio, minutos de hoy, lecciones y logros |
 | Lecciones | `/lecciones` y `/lecciones/:id` | Ruta por unidad con candados, estrellas y "Continuar". La lección: barra de pasos, el paso en el centro, teclado abajo y Anterior / Siguiente; cabe en la pantalla. Al terminar, estrellas y mejora de Bit si completaste la unidad |
 | Mi teclado | `/conexion` | Pestañas internas: Estado, Última nota, Canales, Historial, Latencia (`?vista=nota`, `?vista=latencia`, etc.). Debajo, siempre visibles, los haces de luz y el teclado virtual |
 | Tocar libre | `/libre` | Pentagrama en vivo con lo que tocas (modo libre). Bit chico junto al título baila con lo que tocas |

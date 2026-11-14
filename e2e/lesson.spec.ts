@@ -53,3 +53,41 @@ test('el respaldo lleva el progreso a otro navegador', async ({ page, browser })
   await expect(otherPage.getByText('1 de 40 lecciones')).toBeVisible();
   await other.close();
 });
+
+test('práctica de hoy: arma el repaso con lo que el alumno ya hizo y marca lo que abre', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText('Cuando termines tus primeras lecciones, aquí aparecerá cada día un repaso corto hecho para ti.')).toBeVisible();
+
+  // Un alumno que ya leyó en clave de Sol, dejó la lección 1.3 en 2 estrellas y tocó flojo la Oda a la alegría
+  const yesterday = Date.now() - 86_400_000;
+  const lesson = (leccionId: string, estrellas: number) => ({ leccionId, completada: true, mejorPrecision: 0.9, estrellas, intentos: 1, fechaPrimera: yesterday, fechaUltima: yesterday });
+  const backup = {
+    app: 'data',
+    version: 1,
+    perfil: { nombre: 'Alumno', avatar: 'oso' },
+    progreso: [lesson('u01-l03', 2), lesson('u02-l02', 3)],
+    intentos: [{ partituraId: 'oda-alegria-facil', fecha: yesterday, bpm: 72, modo: 'tiempo', manos: 'both', completa: true, cancion: true, precision: 0.62, estrellas: 1 }],
+    logros: [],
+    sesiones: [],
+  };
+  await page.goto('/progreso');
+  await page.locator('input[type="file"]').setInputFiles({ name: 'respaldo.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
+  await expect(page.getByText('Progreso importado.')).toBeVisible();
+
+  await page.getByRole('link', { name: 'Inicio', exact: true }).first().click();
+  const card = page.locator('section', { has: page.getByRole('heading', { name: 'Práctica de hoy' }) });
+  await expect(card.getByText('3 repasos cortos, en este orden. Unos 10 minutos.')).toBeVisible();
+  const tasks = card.getByRole('listitem');
+  await expect(tasks.nth(0)).toContainText('Lectura: encuentra la nota');
+  await expect(tasks.nth(1)).toContainText('Repasa la Lección 1.3: Agudo y grave');
+  await expect(tasks.nth(1)).toContainText('La dejaste en 2 de 3 estrellas.');
+  await expect(tasks.nth(2)).toContainText('Vuelve a tocar Oda a la alegría (fragmento)');
+  await expect(tasks.nth(2)).toContainText('Tu última pasada completa fue de 62 %.');
+
+  // Abrir una tarea lleva a su pantalla y, al volver, queda marcada
+  await tasks.nth(0).getByRole('link').click();
+  await expect(page).toHaveURL(/\/herramientas\?vista=lectura$/);
+  await page.getByRole('link', { name: 'Inicio', exact: true }).first().click();
+  await expect(tasks.nth(0)).toContainText('Ya la abriste hoy.');
+  await expect(tasks.nth(1)).not.toContainText('Ya la abriste hoy.');
+});

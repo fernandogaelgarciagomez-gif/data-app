@@ -40,3 +40,14 @@ test('un respaldo que no sirve se rechaza diciendo por qué, en español', async
   await input.setInputFiles({ name: 'cortado.json', mimeType: 'application/json', buffer: Buffer.from(cut) });
   await expect(page.getByText('El respaldo está incompleto o dañado. Tu progreso no cambió.')).toBeVisible();
 });
+
+test('con el teclado de la computadora, lo primero es Saltar al contenido, que brinca las pestañas', async ({ page }) => {
+  await page.goto('/ajustes');
+  await expect(page.getByRole('heading', { level: 1, name: 'Ajustes' })).toBeVisible();
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('button', { name: 'Saltar al contenido' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main#contenido')).toBeFocused();
+});

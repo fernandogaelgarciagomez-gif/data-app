@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { isBlackKey } from '../music/notes';
-import { SCALES, createScaleRun, findScale, scaleNoteOn, scaleResult, scaleSequence, scaleStart, scaleUp, type ScaleHand } from './scales';
+import { SCALES, createScaleRun, findScale, scaleNoteOn, scalePulse, scaleResult, scaleSequence, scaleStart, scaleUp, type ScaleHand } from './scales';
 
 const HANDS: ScaleHand[] = ['der', 'izq'];
 const midis = (id: string, hand: ScaleHand) => scaleUp(findScale(id), hand).map((note) => note.midi);
 
 describe('escalas y arpegios', () => {
-  it('ofrece las 12 mayores, 7 menores y 9 arpegios', () => {
+  it('ofrece las 12 mayores, 7 menores naturales, 7 armónicas y 9 arpegios', () => {
     expect(SCALES.filter((scale) => scale.kind === 'mayor')).toHaveLength(12);
     expect(SCALES.filter((scale) => scale.kind === 'menor')).toHaveLength(7);
+    expect(SCALES.filter((scale) => scale.kind === 'menor-armonica')).toHaveLength(7);
     expect(SCALES.filter((scale) => scale.kind.startsWith('arpegio'))).toHaveLength(9);
     expect(new Set(SCALES.map((scale) => scale.id)).size).toBe(SCALES.length);
   });
@@ -23,6 +24,11 @@ describe('escalas y arpegios', () => {
   it('La menor natural usa solo teclas blancas y Sol mayor lleva Fa sostenido', () => {
     expect(midis('menor-9', 'der').every((midi) => !isBlackKey(midi))).toBe(true);
     expect(midis('mayor-7', 'der')).toContain(78);
+  });
+
+  it('la menor armónica sube la séptima nota medio tono: La menor armónica lleva Sol sostenido', () => {
+    expect(midis('menor-armonica-9', 'der')).toEqual([57, 59, 60, 62, 64, 65, 68, 69]);
+    expect(findScale('menor-armonica-9').name).toBe('La menor armónica');
   });
 
   it('los arpegios son fundamental, tercera, quinta y octava', () => {
@@ -116,5 +122,20 @@ describe('práctica de una escala', () => {
     expect(scaleResult(run)).toBeNull();
     for (const note of notes) run = scaleNoteOn(run, note.midi, 0);
     expect(scaleNoteOn(run, 61, 10)).toBe(run);
+    expect(run.times).toHaveLength(notes.length);
+  });
+});
+
+describe('scalePulse', () => {
+  const windows = { onTime: 100, late: 250 };
+
+  it('cuenta las notas que cayeron con el pulso, una por pulso', () => {
+    // Pulsos cada 1000 ms desde 5000: dos notas a tiempo, una 300 ms tarde y una 200 ms antes
+    expect(scalePulse([5010, 6050, 7300, 7800], 5000, 1000, windows)).toEqual({ onTime: 2, total: 4 });
+  });
+
+  it('sirve con cualquier pulso de referencia, también uno posterior a las notas', () => {
+    expect(scalePulse([5000, 6000], 9000, 1000, windows)).toEqual({ onTime: 2, total: 2 });
+    expect(scalePulse([], 0, 1000, windows)).toEqual({ onTime: 0, total: 0 });
   });
 });

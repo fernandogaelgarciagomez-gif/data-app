@@ -6,6 +6,7 @@ import { Bit3D } from '../../ui/Bit3D';
 import { ButtonLink } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { APP_VERSION } from '../../version';
+import { DailyPractice } from './DailyPractice';
 
 const EQ_BARS = [0.6, 1, 0.75, 0.9, 0.5, 0.85, 0.65, 1, 0.7, 0.55, 0.95, 0.6];
 const SLEEP_DAYS = 3;
@@ -84,6 +85,8 @@ export function HomeScreen() {
         </div>
         <Bit3D level={level} mood={sleeping ? 'sleep' : 'normal'} />
       </section>
+
+      <DailyPractice />
 
       <section className="grid gap-5 sm:grid-cols-3" aria-label="Hoy">
         <Card>

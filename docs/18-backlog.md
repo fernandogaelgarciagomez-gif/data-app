@@ -155,6 +155,10 @@ Fechas propuestas el 2026-11-10, las mismas de la Tabla 1 del documento. Las 8 s
 - [x] Lectura de ritmo, el "Lee el compás" pendiente (2026-11-14, `modulos/08-herramientas.md`): dos compases en tres niveles, con conteo y cada golpe calificado. *Falta probarlo con el PSR-E383.*
 - [x] Escuchar tu pasada en el resultado del modo tiempo, junto a cómo va la partitura (2026-11-14, `modulos/03-practica.md`). *Falta probarlo con el PSR-E383.*
 - [x] Calentamientos de lectura y de oído en 18 lecciones (2026-11-14, `modulos/05-lecciones.md`): de 6 pasos de lectura y 2 de oído a 18 y 9. *Borrador: falta la revisión del maestro y que Fer los pruebe.*
+- [x] Práctica de hoy en Inicio (2026-11-14, `modulos/09-progreso.md`): hasta tres repasos cortos hechos con el progreso del alumno. *Falta verla con alumnos y con el PSR-E383.*
+- [x] Escalas: 7 menores armónicas y práctica con metrónomo; Ritmo: corcheas con barra (2026-11-14, `modulos/08-herramientas.md`).
+- [x] Saltar al contenido con el teclado de la computadora y revisión de accesibilidad de 20 pantallas, sin controles sin nombre (2026-11-14).
+- [x] Revisar `noUncheckedIndexedAccess` (2026-11-14): de 198 avisos fuera de los módulos numéricos y las pruebas, 119 revisados uno por uno y ninguno un error; se queda apagado (`14-decisiones.md`).
 - [x] Mensajes de error siempre en español (2026-11-13, `src/errors.ts`): los 13 lugares que mostraban el mensaje de cualquier error ahora solo muestran los escritos para el alumno; hay un mensaje propio cuando el navegador se queda sin espacio.
 - [x] Guardar o borrar ya no falla en silencio (2026-11-13): aviso si no se puede guardar la corrección de una partitura, el avance de una lección, un intento o un perfil, borrar una partitura o un perfil, o exportar el progreso. *Los avisos no se probaron provocando el fallo de IndexedDB en el navegador, solo `toastError` con pruebas unitarias.*
 - [x] Título de la pestaña del navegador por sección, aviso si el navegador no tiene JavaScript y cabeceras en `vercel.json` (2026-11-13). *Las cabeceras se ven hasta el siguiente despliegue.*

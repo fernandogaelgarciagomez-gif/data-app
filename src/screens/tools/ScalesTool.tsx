@@ -1,20 +1,24 @@
 // Escalas y arpegios (docs/modulos/08-herramientas.md): eliges la escala y la mano, ves cada nota con su dedo
 // y la practicas nota por nota, de subida y de bajada. La lógica está en src/tools/scales.ts.
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { setClickVolume, startClock, stopClock } from '../../audio/clock';
 import { playNote } from '../../audio/output';
 import { unlockAudio } from '../../audio/piano';
 import { midiBus } from '../../midi/bus';
 import { noteName } from '../../music/notes';
+import { windowsFor } from '../../practice/grader';
 import { useSettingsStore } from '../../state/settingsStore';
 import { readStored, writeStored } from '../../state/storage';
-import { SCALES, createScaleRun, findScale, scaleNoteOn, scaleResult, scaleSequence, type ScaleHand, type ScaleKind } from '../../tools/scales';
+import { SCALES, createScaleRun, findScale, scaleNoteOn, scalePulse, scaleResult, scaleSequence, type ScaleHand, type ScaleKind } from '../../tools/scales';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Toggle } from '../../ui/Toggle';
 
 type Group = 'escalas' | 'arpegios';
-const GROUP_KINDS: Record<Group, ScaleKind[]> = { escalas: ['mayor', 'menor'], arpegios: ['arpegio-mayor', 'arpegio-menor'] };
+const GROUP_KINDS: Record<Group, ScaleKind[]> = { escalas: ['mayor', 'menor', 'menor-armonica'], arpegios: ['arpegio-mayor', 'arpegio-menor'] };
+/** Tempos del metrónomo, una nota por pulso; 0 es sin metrónomo. */
+const TEMPOS = [0, 60, 80, 100];
 
 /** Lo que dura cada nota al escuchar la escala. */
 const LISTEN_MS = 380;
@@ -34,6 +38,9 @@ export function ScalesTool() {
   const [flash, setFlash] = useState<number | null>(null);
   const [listening, setListening] = useState<number | null>(null);
   const timers = useRef<number[]>([]);
+  const [tempo, setTempo] = useState(0);
+  // Un pulso del metrónomo que ya sonó, en el reloj de las notas tocadas; null si está apagado
+  const beatAt = useRef<number | null>(null);
   const result = scaleResult(run);
   const best = Number(readStored(bestKey(scale.id, hand)) ?? 0);
 
@@ -65,6 +72,21 @@ export function ScalesTool() {
     [],
   );
 
+  // El metrónomo suena mientras esté elegido un tempo: una nota por pulso
+  useEffect(() => {
+    if (tempo === 0) return;
+    let cancelled = false;
+    setClickVolume(useSettingsStore.getState().metronome.volume);
+    void startClock({ bpm: tempo, clicksPerBar: 4 }).then((clock) => {
+      if (!cancelled && !clock.cancelled) beatAt.current = clock.startPerf;
+    });
+    return () => {
+      cancelled = true;
+      beatAt.current = null;
+      stopClock();
+    };
+  }, [tempo]);
+
   // La tecla equivocada se marca un momento en el teclado
   useEffect(() => {
     if (flash === null) return;
@@ -93,6 +115,19 @@ export function ScalesTool() {
       timers.current.push(window.setTimeout(stopListening, notes.length * LISTEN_MS));
     });
   };
+
+  // Con metrónomo: cuántas notas cayeron con el pulso, descontando la latencia calibrada
+  const pulse = useMemo(() => {
+    if (run.finishedAt === null || tempo === 0 || beatAt.current === null) return null;
+    const settings = useSettingsStore.getState();
+    return scalePulse(
+      run.times.map((t) => t - settings.latencyMs),
+      beatAt.current,
+      60000 / tempo,
+      windowsFor(settings.level, tempo),
+    );
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- solo al terminar, con el metrónomo de ese momento
+  }, [run.finishedAt]);
 
   const choices = SCALES.filter((item) => GROUP_KINDS[group].includes(item.kind));
   const current = listening ?? (result ? null : run.index);
@@ -137,6 +172,7 @@ export function ScalesTool() {
               { value: 'izq', text: 'Izquierda' },
             ]}
           />
+          <Toggle label="Metrónomo" value={tempo} onChange={setTempo} options={TEMPOS.map((value) => ({ value, text: value === 0 ? 'Sin' : String(value) }))} />
           <Button variant="secondary" onClick={listening === null ? listen : stopListening}>
             {listening === null ? '▶ Escuchar' : '■ Detener'}
           </Button>
@@ -147,7 +183,7 @@ export function ScalesTool() {
 
         <p className="mb-3 text-texto-2">
           Toca {scale.name} con la mano {hand === 'der' ? 'derecha' : 'izquierda'}: sube y baja, una nota a la vez. El número es el dedo (1 es el
-          pulgar).
+          pulgar).{tempo > 0 && ' Con el metrónomo, toca una nota en cada pulso.'}
         </p>
 
         {/* data-sigue: la nota que toca ahora, para las pruebas de interfaz */}
@@ -185,6 +221,7 @@ export function ScalesTool() {
               <p className="font-titulo text-xl text-ok">
                 {result.clean ? '¡Limpia!' : `Terminaste con ${result.errors} ${result.errors === 1 ? 'error' : 'errores'}.`} {Math.round(result.precision * 100)} % en{' '}
                 {seconds(result.ms)}.
+                {pulse && ` ${pulse.onTime} de ${pulse.total} notas con el pulso.`}
               </p>
               <p className="text-sm text-texto-2">
                 {result.clean && (best === 0 || result.ms < best)

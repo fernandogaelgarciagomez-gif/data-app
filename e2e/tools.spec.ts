@@ -203,6 +203,14 @@ test('escalas: marca la nota que sigue con su dedo, avisa la equivocada y al ter
   for (let i = 0; i < 15; i++) await tap(page, Number(await other.getAttribute('data-sigue')));
   await expect(page.getByText(/¡Limpia! 100 % en/)).toBeVisible();
   await expect(page.getByText(/Es tu mejor tiempo limpio en esta computadora\./)).toBeVisible();
+
+  // Con metrónomo dice cuántas notas cayeron con el pulso; la menor armónica está entre las escalas
+  await page.getByLabel('Tonalidad').selectOption({ label: 'La menor armónica' });
+  await page.getByRole('group', { name: 'Metrónomo' }).getByRole('button', { name: '60' }).click();
+  await page.waitForFunction((status) => window.fakeMidi.sent.filter(({ bytes }) => bytes[0] === status).length >= 2, DRUM_NOTE_ON);
+  const harmonic = page.getByRole('list', { name: 'Notas de La menor armónica' });
+  for (let i = 0; i < 15; i++) await tap(page, Number(await harmonic.getAttribute('data-sigue')));
+  await expect(page.getByText(/\d+ de 15 notas con el pulso\./)).toBeVisible();
 });
 
 test('ritmo: cuenta un compás, califica cada golpe y distingue a tiempo, atrasado y sin tocar', async ({ page }) => {

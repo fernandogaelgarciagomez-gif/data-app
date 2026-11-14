@@ -128,6 +128,16 @@ export function AppShell() {
     <div className={`relative flex flex-col ${fitScreen ? 'h-dvh' : 'min-h-screen'}`}>
       <SciFiBackground />
 
+      {/* Para quien navega con el teclado de la computadora: brinca las nueve pestañas. Solo se ve al recibir el foco. */}
+      <button
+        type="button"
+        onClick={() => document.getElementById('contenido')?.focus()}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:border focus:border-acento focus:bg-fondo focus:px-4 focus:py-2 focus:text-sm focus:text-texto"
+        data-sonido="no"
+      >
+        Saltar al contenido
+      </button>
+
       <header className="sticky top-0 z-30 border-b border-linea/70 bg-fondo/60 backdrop-blur-md">
         <div className="mx-auto flex max-w-[84rem] items-center gap-4 px-4 pt-3">
           <Link to="/" className="group flex items-center gap-2 pb-3" aria-label="Data, inicio">
@@ -162,7 +172,9 @@ export function AppShell() {
 
       <main
         key={section}
-        className={`mx-auto w-full max-w-6xl flex-1 px-4 animate-entrar ${fitScreen ? 'flex min-h-0 flex-col py-4' : 'py-8'}`}
+        id="contenido"
+        tabIndex={-1}
+        className={`mx-auto w-full max-w-6xl flex-1 px-4 outline-none animate-entrar ${fitScreen ? 'flex min-h-0 flex-col py-4' : 'py-8'}`}
       >
         <ErrorBoundary resetKey={pathname}>
           <Outlet />

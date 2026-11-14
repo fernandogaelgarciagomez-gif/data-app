@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Accidental, Dot, Formatter, Renderer, Stave, StaveNote, Voice, VoiceMode } from 'vexflow/bravura';
+import { Accidental, Beam, Dot, Formatter, Renderer, Stave, StaveNote, Voice, VoiceMode } from 'vexflow/bravura';
 import type { Staff } from '../lessons/content';
 import { parseNote } from '../music/notes';
 
@@ -84,8 +84,14 @@ export function StaticStaff({ staff, highlightIndex, className = '' }: { staff: 
 
     const notes = staff.notas.map((text, i) => toStaveNote(text, clef, i === highlightIndex));
     const voice = new Voice({ numBeats: 4, beatValue: 4 }).setMode(VoiceMode.SOFT).addTickables(notes);
+    // Las corcheas seguidas se unen con una barra por tiempo, como en cualquier partitura; antes de dibujar, para que no salgan con corchete
+    const beams = Beam.generateBeams(notes);
     new Formatter().joinVoices([voice]).format([voice], drawWidth - (stave.getNoteStartX() - 8) - 40);
     voice.draw(ctx, stave);
+    for (const beam of beams) {
+      beam.setStyle({ fillStyle: INK, strokeStyle: INK });
+      beam.setContext(ctx).draw();
+    }
   }, [staff, highlightIndex, width, fontReady]);
 
   return <div ref={container} className={`flex w-full justify-center ${className}`} style={{ height: HEIGHT }} aria-hidden="true" />;

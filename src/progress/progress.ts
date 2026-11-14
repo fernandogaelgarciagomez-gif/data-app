@@ -184,6 +184,17 @@ export async function recordAttempt(attempt: NewAttempt): Promise<number | undef
   return previous;
 }
 
+/** Los intentos del perfil activo desde hace `days` días, para armar la práctica de hoy (src/progress/daily.ts). */
+export async function recentAttempts(days: number, now = Date.now()): Promise<Attempt[]> {
+  const perfilId = await activeProfile();
+  const since = now - days * 86_400_000;
+  return db.intentos
+    .where('perfilId')
+    .equals(perfilId)
+    .filter((attempt) => attempt.fecha >= since)
+    .toArray();
+}
+
 /** Marca una lección como completada y guarda su mejor resultado. */
 export async function completeLesson(leccionId: string, estrellas: number, precision: number): Promise<void> {
   const perfilId = requireProfile();
