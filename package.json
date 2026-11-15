@@ -2,7 +2,7 @@
   "name": "data-app",
   "private": true,
   "version": "0.8.0",
-  "description": "Data: app web gratuita para aprender piano desde cero con un teclado MIDI",
+  "description": "Data Piano: app web gratuita para aprender piano desde cero con un teclado MIDI",
   "type": "module",
   "engines": {
     "node": "24.x"

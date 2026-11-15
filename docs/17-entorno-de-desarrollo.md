@@ -67,6 +67,18 @@ Web MIDI no funciona en el navegador integrado de la app de Claude: para probar 
 - **Documentación:** `scripts/docs/revisar.mjs` falla si un documento nombra un archivo o un comando de pnpm que no existe, o si una cifra (lecciones, partituras, cápsulas, imágenes, pruebas, versión) ya no coincide. Para que revise una frase nueva con cifra, se agrega a la lista `CLAIMS` del programa.
 - **Formato:** `.editorconfig` (UTF-8, fin de línea LF, 2 espacios; 4 en Python). Node 24 (`engines` en `package.json`).
 
+## Al volver a trabajar en el proyecto (regla, 2026-11-15)
+Pedido de Fer: **cada vez que se trabaja en el proyecto se actualizan, en la misma sesión, la documentación, la bitácora, los manuales y el informe.** Vale para Fer y para cualquier asistente que trabaje en el repositorio. Un cambio no está terminado hasta que estas cuatro cosas dicen lo mismo que el código.
+
+| Qué | Cuándo | Cómo |
+|---|---|---|
+| Documentación (`docs/`) | Siempre | El documento del módulo que cambió, `14-decisiones.md` con cada decisión y su motivo, `18-backlog.md` con lo hecho y lo que falta, y `README.md` si cambia el estado. `pnpm docs:revisar` debe pasar |
+| Bitácora | Siempre que haya una sesión de trabajo | Una entrada nueva en `scripts/concurso/bitacora.py` con la fecha real, y volver a generar `bitacora/Guion_bitacora_Data.docx`. Fer la pasa a mano al libro de actas ese mismo día y el asesor la firma |
+| Manuales (`manuales/`) | Si cambió algo que el alumno ve o cómo se instala | Corregir el texto en `scripts/concurso/manuales.py`, volver a tomar las capturas de las pantallas que cambiaron y generar los dos manuales |
+| Informe (`Proyecto_final_Data.docx`) | Si cambian los resultados, las cifras, el cronograma o lo que hace el prototipo | Editarlo sin pasar de 27 cuartillas y sin escribir nada que no esté confirmado. El cartel (`cartel/cartel.html`) debe decir lo mismo que el informe |
+
+Los comandos están en `scripts/concurso/README.md`. Antes de subir: `pnpm verificar`, y `pnpm e2e` si cambió algo que se ve en pantalla.
+
 ## Convenciones
 - Ramas: `feat/…`, `fix/…`, `contenido/…`.
 - Commits en español, en presente: "agrega metrónomo".

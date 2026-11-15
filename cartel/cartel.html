@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<title>Cartel · Data Piano</title>
+<!--
+  Cartel científico del XXIX CNPyPE 2027 (docs/11-concurso.md).
+  120 × 90 cm en tres paneles de 30, 60 y 30 cm: sirve como tríptico (se dobla en las líneas punteadas) o como lona.
+  Todo el texto sale de Proyecto_final_Data.docx. Para generar el PDF: node cartel/generar.mjs
+-->
+<style>
+  @font-face { font-family: 'Space Grotesk'; font-weight: 500; src: url('../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Space Grotesk'; font-weight: 700; src: url('../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 700; src: url('../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 700; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2') format('woff2'); }
+
+  @page { size: 1200mm 900mm; margin: 0; }
+  :root {
+    --fondo: #08050f; --superficie: #110b1f; --superficie-2: #1a1130; --linea: #2d2150;
+    --texto: #f0ebff; --texto-2: #c3badf; --primario: #b46cff; --secundario: #ff4fd8; --acento: #42e8ff; --ok: #3dffa2; --tarde: #ffc23d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200mm; height: 900mm; }
+  body {
+    font-family: 'Inter', Arial, sans-serif; font-size: 25pt; line-height: 1.34; color: var(--texto);
+    background:
+      radial-gradient(ellipse 60% 45% at 78% 8%, rgba(255, 79, 216, 0.16), transparent 70%),
+      radial-gradient(ellipse 55% 50% at 12% 95%, rgba(66, 232, 255, 0.10), transparent 70%),
+      radial-gradient(ellipse 70% 60% at 45% 40%, rgba(180, 108, 255, 0.13), transparent 75%),
+      var(--fondo);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    position: relative; overflow: hidden;
+  }
+  /* Dobleces del tríptico */
+  .doblez { position: absolute; top: 0; bottom: 0; width: 0; border-left: 0.6mm dashed rgba(180, 108, 255, 0.28); }
+
+  header { height: 150mm; padding: 16mm 24mm 0; display: grid; grid-template-columns: 252mm 1fr 252mm; column-gap: 48mm; align-items: center; }
+  .plantel { display: flex; align-items: center; gap: 8mm; font-size: 22pt; color: var(--texto-2); line-height: 1.25; }
+  .plantel img { width: 78mm; height: 78mm; border-radius: 50%; background: #fff; }
+  .titulo { text-align: center; }
+  .marca { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 138pt; letter-spacing: 0.22em; line-height: 1;
+    background: linear-gradient(90deg, var(--primario), var(--acento) 55%, var(--secundario)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .nombre { font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 41pt; margin-top: 5mm; }
+  .registro { text-align: right; font-size: 22pt; color: var(--texto-2); line-height: 1.3; }
+  .registro b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 30pt; color: var(--acento); margin-bottom: 3mm; }
+
+  main { display: grid; grid-template-columns: 300mm 600mm 300mm; height: 716mm; }
+  .panel { padding: 8mm 24mm 0; display: flex; flex-direction: column; gap: 9mm; }
+  section { background: rgba(17, 11, 31, 0.86); border: 0.5mm solid var(--linea); border-radius: 4mm; padding: 8mm 9mm 9mm; position: relative; }
+  section::before { content: ''; position: absolute; left: 0; top: 7mm; width: 1.6mm; height: 13mm; background: var(--primario); border-radius: 0 1mm 1mm 0; }
+  h2 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 37pt; line-height: 1.1; margin-bottom: 5mm; color: #fff; }
+  h2 span { font-family: 'JetBrains Mono', monospace; color: var(--primario); margin-right: 3mm; }
+  h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24pt; color: var(--acento); margin: 4mm 0 2mm; }
+  p + p { margin-top: 4mm; }
+  ul { list-style: none; }
+  li { padding-left: 8mm; position: relative; margin-top: 3mm; }
+  li::before { content: ''; position: absolute; left: 1mm; top: 4.4mm; width: 3mm; height: 3mm; background: var(--secundario); transform: rotate(45deg); }
+  b, strong { color: #fff; font-weight: 700; }
+  .cita { color: var(--texto-2); }
+  .pregunta { font-family: 'Space Grotesk', sans-serif; font-weight: 500; font-size: 27.5pt; line-height: 1.25; color: #fff; border-left: 1.2mm solid var(--secundario); padding-left: 6mm; margin-bottom: 5mm; }
+  .h { color: var(--tarde); font-weight: 700; }
+
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; }
+  figure img { width: 100%; display: block; border-radius: 3mm; border: 0.5mm solid var(--linea); }
+  figcaption { font-size: 18.5pt; color: var(--texto-2); margin-top: 2.5mm; text-align: center; font-style: italic; }
+  .arq img { background: #fff; padding: 3mm; }
+
+  .cifras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5mm; margin-bottom: 6mm; }
+  .cifra { background: var(--superficie-2); border: 0.5mm solid var(--linea); border-radius: 3mm; padding: 5mm 4mm; text-align: center; }
+  .cifra b { display: block; font-family: 'JetBrains Mono', monospace; font-size: 40pt; line-height: 1.05; color: var(--acento); }
+  .cifra span { display: block; font-size: 18pt; line-height: 1.2; color: var(--texto-2); margin-top: 2mm; }
+  .res { display: grid; grid-template-columns: 1.25fr 1fr; gap: 9mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 20.5pt; line-height: 1.22; }
+  th { text-align: left; font-family: 'Space Grotesk', sans-serif; color: var(--acento); border-bottom: 0.6mm solid var(--primario); padding: 2mm 3mm; }
+  td { border-bottom: 0.3mm solid var(--linea); padding: 2.6mm 3mm; vertical-align: top; }
+  .si { color: var(--ok); font-weight: 700; } .falta { color: var(--tarde); font-weight: 700; }
+  .barra { display: grid; grid-template-columns: 78mm 1fr 27mm; align-items: center; gap: 3mm; font-size: 20pt; line-height: 1.15; margin-top: 3.6mm; }
+  .barra i { display: block; height: 8mm; border-radius: 1.5mm; background: linear-gradient(90deg, var(--primario), var(--secundario)); }
+  .barra em { font-family: 'JetBrains Mono', monospace; font-style: normal; font-weight: 700; color: #fff; text-align: right; }
+  .nota { font-size: 18pt; color: var(--texto-2); margin-top: 3mm; font-style: italic; }
+
+  .refs p { font-size: 18.5pt; line-height: 1.24; padding-left: 9mm; text-indent: -9mm; color: var(--texto-2); overflow-wrap: anywhere; }
+  .refs p + p { margin-top: 3mm; }
+  .derecho { font-size: 27.5pt; }
+  .izquierdo { font-size: 23.6pt; gap: 8mm; }
+  footer { position: absolute; left: 0; right: 0; bottom: 9mm; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 25pt; color: var(--acento); letter-spacing: 0.04em; }
+  footer span { color: var(--texto-2); font-family: 'Inter', sans-serif; font-weight: 400; font-size: 20pt; letter-spacing: 0; }
+</style>
+</head>
+<body>
+  <div class="doblez" style="left: 300mm"></div>
+  <div class="doblez" style="left: 900mm"></div>
+
+  <header>
+    <div class="plantel">
+      <img src="img/logo-cbtis82.png" alt="Logotipo del CBTis No. 82" />
+      <div>Centro de Bachillerato Tecnológico industrial y de servicios No. 82<br />Taxco de Alarcón, Guerrero</div>
+    </div>
+    <div class="titulo">
+      <div class="marca">DATA PIANO</div>
+      <div class="nombre">Data: aplicación web para aprender piano desde cero con un teclado MIDI</div>
+    </div>
+    <div class="registro">
+      <b>[N.º DE REGISTRO]</b>
+      Prototipo didáctico · categoría alumno<br />
+      Autor: Fernando Gael García Gómez<br />
+      Asesor: Mtro. Gustavo Arturo Martínez Ríos
+    </div>
+  </header>
+
+  <main>
+    <!-- Panel izquierdo -->
+    <div class="panel izquierdo">
+      <section>
+        <h2><span>//</span>Introducción</h2>
+        <p>Aprender piano sin un maestro es difícil: un libro o un video explican qué tocar, pero no escuchan al alumno. <b>Data</b> es una aplicación web de costo bajo o mínimo y en español que enseña piano desde cero con un teclado real conectado por USB.</p>
+        <p>Recibe cada tecla por MIDI, la dibuja en la partitura y le dice al alumno si tocó la nota correcta y a tiempo. Las lecciones las guía Bit, un oso androide creado para el proyecto.</p>
+      </section>
+      <section>
+        <h2><span>//</span>Planteamiento del problema y justificación</h2>
+        <p class="pregunta">¿Una aplicación web que detecta por MIDI lo que toca el alumno y lo corrige en tiempo real permite que un principiante aprenda las bases del piano sin un maestro presente?</p>
+        <p>Los libros y los videos no dan retroalimentación. Las aplicaciones más conocidas cobran una suscripción y se centran en tocar canciones. En México solo el 73.6 % de los hogares tiene conexión a internet <span class="cita">(INEGI, 2025)</span>.</p>
+        <p>Data une la teoría y la corrección de un maestro, aprovecha teclados que ya existen en muchos hogares y funciona sin internet.</p>
+      </section>
+      <section>
+        <h2><span>//</span>Objetivos</h2>
+        <p><b>General.</b> Desarrollar, en ocho semanas, un prototipo que enseñe piano desde cero, detecte por MIDI lo que toca el alumno y lo retroalimente en tiempo real, de modo que un principiante complete las Unidades 1 y 2 sin ayuda externa.</p>
+        <ul>
+          <li>Implementar la conexión por Web MIDI: detección en menos de 2 s y respuesta menor a 50 ms.</li>
+          <li>Programar un motor de calificación que coincida con un maestro en 9 de 10 intentos.</li>
+          <li>Diseñar una ruta de 10 unidades y unas 40 lecciones desde cero.</li>
+          <li>Integrar la importación de partituras en MusicXML, MIDI y PDF.</li>
+          <li>Evaluar el prototipo con 3 a 5 principiantes y un maestro de música.</li>
+        </ul>
+      </section>
+      <section>
+        <h2><span>//</span>Hipótesis</h2>
+        <p><span class="h">H1.</span> El uso de Data con un teclado MIDI permite que un principiante complete la Unidad 1 sin ayuda en menos de 30 minutos y alcance al menos 80 % de precisión en la Unidad 2.</p>
+        <p><span class="h">H2.</span> La calificación automática de Data coincide con la de un maestro de música en al menos 9 de cada 10 intentos.</p>
+      </section>
+    </div>
+
+    <!-- Panel central -->
+    <div class="panel">
+      <div class="dos">
+        <figure><img src="img/leccion.png" alt="" /><figcaption>Lección 1.1: Bit explica y el alumno toca en su teclado. Elaboración propia.</figcaption></figure>
+        <figure><img src="img/partitura.png" alt="" /><figcaption>Práctica de una partitura con digitación y teclado. Elaboración propia.</figcaption></figure>
+      </div>
+      <div class="dos">
+        <section>
+          <h2><span>//</span>Marco teórico</h2>
+          <ul>
+            <li><b>Herramientas digitales.</b> De 15 estudios revisados, la mayoría reportó efectos positivos en las habilidades musicales, pero faltan estudios más rigurosos <span class="cita">(Liu et al., 2025)</span>.</li>
+            <li><b>El teclado como medio.</b> Minijuegos en un controlador MIDI desarrollan habilidades en el teclado <span class="cita">(Tarondo et al., 2024)</span>.</li>
+            <li><b>Gamificación.</b> Mejora el rendimiento y la motivación <span class="cita">(Soria-Vílchez y Palazón-Herrera, 2023)</span>. Data usa estrellas, racha y logros.</li>
+            <li><b>Web MIDI.</b> Permite a una página recibir los mensajes del teclado <span class="cita">(Wilson, 2026)</span>.</li>
+            <li><b>MusicXML.</b> Formato abierto de partituras <span class="cita">(W3C Music Notation Community Group, 2021)</span>; es el formato interno de Data.</li>
+          </ul>
+        </section>
+        <div style="display: flex; flex-direction: column; gap: 9mm;">
+          <section>
+            <h2><span>//</span>Tipo de investigación</h2>
+            <p><b>Tecnológica o aplicada</b>, de nivel <b>descriptivo</b> con un componente exploratorio y enfoque <b>mixto</b> <span class="cita">(Hernández-Sampieri y Mendoza, 2023)</span>: datos de cada intento y observación de las sesiones. Desarrollo ágil e incremental, en ciclos de una semana.</p>
+          </section>
+          <figure class="arq"><img src="img/arquitectura.png" alt="" /><figcaption>Arquitectura general de Data. Elaboración propia.</figcaption></figure>
+        </div>
+      </div>
+      <section>
+        <h2><span>//</span>Resultados <span style="font-family: Inter; font-weight: 400; font-size: 20pt; color: var(--texto-2);">parciales, al 8 de noviembre de 2026</span></h2>
+        <div class="cifras">
+          <div class="cifra"><b>45</b><span>lecciones en borrador y 72 partituras</span></div>
+          <div class="cifra"><b>1–5 ms</b><span>entre notas casi simultáneas; llegaron todas</span></div>
+          <div class="cifra"><b>100 %</b><span>de alturas al leer 4 PDF (169 notas)</span></div>
+          <div class="cifra"><b>15–18 s</b><span>por página al leer un PDF</span></div>
+          <div class="cifra"><b>534</b><span>pruebas automáticas: 448 unitarias, 15 del servidor y 71 de interfaz</span></div>
+        </div>
+        <div class="res">
+          <table>
+            <tr><th>Objetivo medible</th><th>Meta</th><th>Estado</th></tr>
+            <tr><td>Detección del teclado</td><td>&lt; 2 s</td><td><span class="falta">Funciona;</span> falta cronometrarla</td></tr>
+            <tr><td>Latencia de la tecla a la pantalla</td><td>&lt; 50 ms</td><td><span class="falta">Funciona;</span> falta medirla</td></tr>
+            <tr><td>Unidad 1 sin ayuda</td><td>&lt; 30 min</td><td><span class="falta">Pendiente:</span> pruebas con principiantes</td></tr>
+            <tr><td>Coincidencia con un maestro</td><td>9 de 10</td><td><span class="falta">Pendiente:</span> falta la comparación</td></tr>
+            <tr><td>Importar un PDF de una página</td><td>&lt; 2 min</td><td><span class="si">Se cumple</span> en la laptop</td></tr>
+          </table>
+          <div>
+            <h3 style="margin-top: 0;">Video a partitura: acierto (F1)</h3>
+            <div class="barra"><span>Bloques de color</span><i style="width: 99.8%"></i><em>99.8 %</em></div>
+            <div class="barra"><span>Todos los estilos</span><i style="width: 94.4%"></i><em>94.4 %</em></div>
+            <div class="barra"><span>Bloques blancos o grises</span><i style="width: 72.7%"></i><em>72.7 %</em></div>
+            <div class="barra"><span>Solo se encienden las teclas</span><i style="width: 71.7%"></i><em>71.7 %</em></div>
+            <p class="nota">Segunda medición con 18 videos de notas conocidas. Función experimental. Elaboración propia.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Panel derecho -->
+    <div class="panel derecho">
+      <section>
+        <h2><span>//</span>Análisis y discusión</h2>
+        <ul>
+          <li>La prueba de conexión confirma la premisa técnica: el navegador recibe cada tecla sin controladores adicionales. La meta de 50 ms es alcanzable, aunque la latencia total falta medirla.</li>
+          <li>La prueba reveló dos ajustes de diseño: calificar solo el canal 1, porque el acompañamiento llega por los canales 9 y 10, e identificar el teclado por el nombre del puerto.</li>
+          <li>Las pruebas automáticas encontraron seis errores, ya corregidos. Dan confianza en la lógica, pero no sustituyen la prueba con el teclado real ni con personas.</li>
+          <li>En video a partitura las cifras son un techo: los videos de prueba son más limpios que uno real.</li>
+        </ul>
+      </section>
+      <section>
+        <h2><span>//</span>Conclusiones</h2>
+        <ul>
+          <li>El proyecto responde de forma parcial al problema: un teclado común se comunica con el navegador sin instalar nada, y la aplicación ya escucha, dibuja y califica lo que toca el alumno.</li>
+          <li>Las 10 unidades y la unidad extra tienen borrador, producido con un proceso medible.</li>
+          <li>H1 y H2 todavía no se pueden aceptar ni rechazar: se pondrán a prueba con 3 a 5 principiantes y con un maestro de música.</li>
+          <li>Documentar y probar antes de programar evitó dos errores de diseño.</li>
+        </ul>
+      </section>
+      <section class="refs">
+        <h2><span>//</span>Referencias bibliográficas</h2>
+        <p>Hernández-Sampieri, R., y Mendoza Torres, C. P. (2023). <i>Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta</i> (2.ª ed.). McGraw-Hill Interamericana.</p>
+        <p>Instituto Nacional de Estadística y Geografía. (2025). <i>Encuesta Nacional sobre Disponibilidad y Uso de Tecnologías de la Información en los Hogares (ENDUTIH) 2024</i> [Comunicado de prensa].</p>
+        <p>Liu, Y., Tran Van, C., Kiss, B., Oo, T. Z., Szabó, N., y Józsa, K. (2025). The use and effectiveness of digital tools in elementary music education: A systematic review. <i>Music &amp; Science, 8</i>. https://doi.org/10.1177/20592043251363338</p>
+        <p>Soria-Vílchez, A., y Palazón-Herrera, J. (2023). Effects of gamification on preservice primary music teachers’ academic performance, motivation and technology acceptance. <i>Journal of Music, Technology &amp; Education, 16</i>(3), 219–245. https://doi.org/10.1386/jmte_00069_1</p>
+        <p>Tarondo, A., Brambilla, S., y Ludovico, L. A. (2024). Fostering piano keyboard proficiency through interactive minigames on a MIDI controller. En <i>Proceedings of CSEDU 2024</i> (Vol. 1, pp. 597–605). SciTePress. https://doi.org/10.5220/0012743200003693</p>
+        <p>W3C Music Notation Community Group. (2021). <i>MusicXML 4.0</i>. https://www.w3.org/2021/06/musicxml40/</p>
+        <p>Wilson, M. (Ed.). (2026). <i>Web MIDI API</i>. W3C. https://www.w3.org/TR/webmidi/</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>data-app-mocha.vercel.app <span>· Un maestro de piano de costo mínimo que escucha lo que tocas</span></footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+# Documentos del concurso
+
+Programas para volver a generar los manuales y el guion de la bitácora. Necesitan Python 3.11 y, para el índice, Word.
+
+Regla del proyecto: cada vez que se trabaja en él se actualizan la documentación, la bitácora, los manuales y el informe (`docs/17-entorno-de-desarrollo.md`, "Al volver a trabajar en el proyecto").
+
+| Archivo | Qué hace |
+|---|---|
+| `manual_gen.py` | Arma un .docx a partir de una lista de bloques (títulos, párrafos, pasos, tablas, imágenes), con los estilos del informe |
+| `manuales.py` | El texto de los dos manuales. Genera `manuales/Manual_de_usuario_Data.docx` y `manuales/Manual_de_instalacion_Data.docx` |
+| `bitacora.py` | El guion de la bitácora: las entradas por fecha van escritas aquí; los anexos (lecciones, partituras, cambios de Git, tareas, decisiones, pruebas y pendientes) se leen del proyecto. Genera `bitacora/Guion_bitacora_Data.docx` |
+| `indice.ps1` | Abre un .docx en Word, actualiza el índice, dice cuántas páginas tiene y lo guarda |
+| `capturas.spec.ts.txt` | Prueba temporal de Playwright que toma las capturas de `manuales/capturas/` |
+
+## Manuales
+
+Desde la raíz del proyecto, con Word cerrado:
+
+```bash
+python -X utf8 scripts/concurso/manuales.py scripts/concurso Proyecto_final_Data.docx manuales manuales/capturas
+```
+
+```bash
+powershell -ExecutionPolicy Bypass -File scripts/concurso/indice.ps1 -doc "$PWD/manuales/Manual_de_usuario_Data.docx"
+```
+
+```bash
+powershell -ExecutionPolicy Bypass -File scripts/concurso/indice.ps1 -doc "$PWD/manuales/Manual_de_instalacion_Data.docx"
+```
+
+Si cambió una pantalla, primero se vuelven a tomar las capturas: copia `capturas.spec.ts.txt` como `e2e/_capturas.spec.ts`, corre `pnpm exec playwright test e2e/_capturas.spec.ts --project=app` y borra la copia para que no cuente como prueba de interfaz.
+
+Si cambió lo que hace la app (una pestaña, un botón, un mensaje), se corrige el texto en `manuales.py`. Los mensajes que van entre comillas deben ser los mismos que muestra la app.
+
+## Guion de la bitácora
+
+1. Agrega al final de las entradas de `bitacora.py` una `sesion(...)` por cada sesión de trabajo nueva, con su fecha, lo que se hizo, las decisiones, los problemas y la evidencia. Solo lo que conste en Git, en `docs/14-decisiones.md` o en la documentación.
+2. Genera el documento:
+
+```bash
+python -X utf8 scripts/concurso/bitacora.py scripts/concurso Proyecto_final_Data.docx bitacora/Guion_bitacora_Data.docx .
+```
+
+```bash
+powershell -ExecutionPolicy Bypass -File scripts/concurso/indice.ps1 -doc "$PWD/bitacora/Guion_bitacora_Data.docx"
+```
+
+El guion no es la bitácora: la bitácora del concurso se escribe a mano en el libro de actas, el mismo día de cada actividad, y la firma el asesor.
+
+## Cartel
+
+Está aparte, en `cartel/`: se edita `cartel/cartel.html` y se genera con `node cartel/generar.mjs`.
+
+## Informe
+
+`Proyecto_final_Data.docx` se edita directamente. Debe quedar entre 16 y 27 cuartillas; `indice.ps1` dice cuántas páginas tiene.

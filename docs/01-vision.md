@@ -41,8 +41,8 @@ Una app web gratuita, en español, que enseña piano desde cero usando un teclad
 - [ ] Un PDF digital limpio de 1 página se importa y queda practicable en menos de 2 minutos.
 
 ## Nombre
-**Data.** Nombre corto, se escribe **DATA** en el logotipo. Idea: la app convierte lo que tocas en datos (notas, tiempos, fuerza) y los vuelve música y aprendizaje.
-Nota: es una palabra muy común; para buscadores y dominio se puede usar "Data Piano" o "data.piano" como apoyo **[PENDIENTE: dominio]**.
+**Data Piano** desde el 2026-11-14 (antes, Data). En el logotipo se escribe **DATA PIANO**; en Inicio, DATA en grande y PIANO debajo. Idea: la app convierte lo que tocas en datos (notas, tiempos, fuerza) y los vuelve música y aprendizaje.
+Nota: "Data" sola es una palabra muy común; por eso el nombre para la protección del proyecto, acordado con el asesor, es Data Piano (`14-decisiones.md`). El título del informe sigue siendo "Data: aplicación web para aprender piano desde cero con un teclado MIDI" hasta confirmar el nombre del FOREG. **[PENDIENTE: dominio]**.
 
 ## Guía
 **Bit**, oso androide original (ver `modulos/11-mascota-y-narracion.md`).

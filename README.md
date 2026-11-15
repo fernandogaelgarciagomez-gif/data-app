@@ -1,6 +1,6 @@
-# Data
+# Data Piano
 
-App web gratuita y en español para aprender piano desde cero con un teclado real conectado por USB: escucha lo que tocas, lo escribe en la partitura y te dice si fue la nota correcta y a tiempo. La guía es **Bit**, un oso androide original.
+Data Piano (antes Data) es una app web gratuita y en español para aprender piano desde cero con un teclado real conectado por USB: escucha lo que tocas, lo escribe en la partitura y te dice si fue la nota correcta y a tiempo. La guía es **Bit**, un oso androide original.
 
 Publicada en <https://data-app-mocha.vercel.app>.
 
@@ -39,6 +39,8 @@ La app queda en <http://localhost:8080>, y la versión de Audiveris ya viene ind
 powershell -ExecutionPolicy Bypass -File docker/abrir-docker.ps1
 ```
 
+Cada vez que se trabaja en el proyecto se actualizan la documentación, la bitácora, los manuales y el informe: la regla y los pasos están en `docs/17-entorno-de-desarrollo.md`.
+
 ## Dónde está cada cosa
 
 | Carpeta | Contenido |
@@ -53,6 +55,9 @@ powershell -ExecutionPolicy Bypass -File docker/abrir-docker.ps1
 | `revision/` | Guion legible de las lecciones, para probarlas y para el maestro |
 | `docs/` | Documentación completa del proyecto (empieza por `docs/README.md`) |
 | `manuales/` | Manual de usuario y manual de instalación para el concurso, con sus capturas |
+| `cartel/` | Cartel científico del concurso: `cartel.html`, sus imágenes y el PDF de impresión |
+| `bitacora/` | Guion por fechas para escribir a mano la bitácora del concurso |
+| `scripts/concurso/` | Programas para volver a generar los manuales y el guion de la bitácora |
 | `servidor/` | Servidor de partituras (PDF → MusicXML) con FastAPI y Audiveris; ver `servidor/README.md` |
 
 ## Estado
