@@ -1,5 +1,5 @@
 // Composición (docs/modulos/08-herramientas.md): tocar con el metrónomo, ver lo tocado en partitura,
-// escucharlo, guardarlo en "Mis composiciones" para corregirlo en el editor y exportarlo.
+// escucharlo, guardarlo en Mis canciones para corregirlo en el editor y exportarlo.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { atAudioTime, scheduleAt, setClickVolume, startClock, stopClock } from '../../audio/clock';
@@ -230,7 +230,7 @@ export function ComposeTool() {
 
   return (
     <div className="space-y-4">
-      <Card title="Componer">
+      <Card title="Grabar mi canción">
         <p className="text-texto-2">
           Toca con el metrónomo y Bit escribe tu música en la partitura. Después la puedes escuchar, corregir nota por nota en el editor y exportar.
         </p>
@@ -359,7 +359,7 @@ export function ComposeTool() {
         </Card>
       )}
 
-      <LiveKeyboard />
+      <LiveKeyboard compact />
     </div>
   );
 }

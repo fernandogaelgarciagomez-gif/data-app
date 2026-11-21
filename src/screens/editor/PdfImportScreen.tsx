@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { FitBox } from '../../ui/FitBox';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { saveImported } from '../../import/library';
 import { MAX_PAGES, omrAvailable, omrHealth, omrResult, omrStatus, parsePages, submitPdf } from '../../import/omr';
@@ -36,9 +37,9 @@ export function PdfImportScreen() {
   if (!file || !pdfUrl) {
     return (
       <div className="space-y-4">
-        <p>Elige un PDF desde Partituras → Tus partituras.</p>
-        <Link to="/partituras" className="text-primario hover:underline">
-          ← Volver a Partituras
+        <p>Elige un PDF desde Canciones → Mis canciones.</p>
+        <Link to="/partituras?vista=mias" className="text-primario hover:underline">
+          ← Volver a Canciones
         </Link>
       </div>
     );
@@ -75,10 +76,11 @@ export function PdfImportScreen() {
   };
 
   return (
+    <FitBox>
     <div className="space-y-6">
       <header>
-        <Link to="/partituras" className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
-          ← Partituras
+        <Link to="/partituras?vista=mias" className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
+          ← Canciones
         </Link>
         <h1 className="texto-neon mt-2 font-titulo text-4xl font-bold">Leer un PDF</h1>
         <p className="mt-1 text-texto-2">{file.name}</p>
@@ -119,5 +121,6 @@ export function PdfImportScreen() {
         </section>
       </div>
     </div>
+    </FitBox>
   );
 }

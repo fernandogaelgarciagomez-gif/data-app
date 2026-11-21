@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes, useSearchParams } from 'react-router';
 import { startSoundRouting } from './audio/output';
 import { startUiSounds } from './audio/ui';
 import { startPcKeyboard } from './midi/pcKeyboard';
@@ -8,7 +8,8 @@ import { HomeScreen } from './screens/home/HomeScreen';
 import { ConnectionScreen } from './screens/connection/ConnectionScreen';
 import { LibraryScreen } from './screens/library/LibraryScreen';
 import { SettingsScreen } from './screens/settings/SettingsScreen';
-import { ToolsScreen } from './screens/tools/ToolsScreen';
+import { ExercisesScreen } from './screens/tools/ExercisesScreen';
+import { oldToolsTarget } from './ui/sections';
 import { MetronomeScreen } from './screens/metronome/MetronomeScreen';
 import { NotFoundScreen } from './screens/not-found/NotFoundScreen';
 import { PdfImportScreen } from './screens/editor/PdfImportScreen';
@@ -16,8 +17,13 @@ import { RouteScreen } from './screens/lessons/RouteScreen';
 import { ProgressScreen } from './screens/progress/ProgressScreen';
 import { startProgress } from './progress/start';
 
+/** Herramientas ya no es una pestaña: sus vistas se repartieron entre Ejercicios y Canciones. */
+function OldToolsRedirect() {
+  const [params] = useSearchParams();
+  return <Navigate to={oldToolsTarget(params.get('vista'))} replace />;
+}
+
 // VexFlow y OpenSheetMusicDisplay pesan: se descargan solo al abrir esas pantallas.
-const FreePlayScreen = lazy(() => import('./screens/free-play/FreePlayScreen').then((m) => ({ default: m.FreePlayScreen })));
 const ScoreScreen = lazy(() => import('./screens/score/ScoreScreen').then((m) => ({ default: m.ScoreScreen })));
 const AutoLessonScreen = lazy(() => import('./screens/score/AutoLessonScreen').then((m) => ({ default: m.AutoLessonScreen })));
 const EditorScreen = lazy(() => import('./screens/editor/EditorScreen').then((m) => ({ default: m.EditorScreen })));
@@ -41,7 +47,7 @@ export function App() {
           <Route path="lecciones/:id" element={<Suspense fallback={loading}><LessonScreen /></Suspense>} />
           <Route path="progreso" element={<ProgressScreen />} />
           <Route path="conexion" element={<ConnectionScreen />} />
-          <Route path="libre" element={<Suspense fallback={loading}><FreePlayScreen /></Suspense>} />
+          <Route path="libre" element={<Navigate to="/ejercicios?vista=libre" replace />} />
           <Route path="partituras" element={<LibraryScreen />} />
           <Route path="partituras/mias/:id" element={<Suspense fallback={loading}><ScoreScreen imported /></Suspense>} />
           <Route path="partituras/mias/:id/editar" element={<Suspense fallback={loading}><EditorScreen /></Suspense>} />
@@ -49,7 +55,8 @@ export function App() {
           <Route path="partituras/importar-pdf" element={<PdfImportScreen />} />
           <Route path="partituras/:id" element={<Suspense fallback={loading}><ScoreScreen /></Suspense>} />
           <Route path="partituras/:id/leccion" element={<Suspense fallback={loading}><AutoLessonScreen /></Suspense>} />
-          <Route path="herramientas" element={<ToolsScreen />} />
+          <Route path="ejercicios" element={<ExercisesScreen />} />
+          <Route path="herramientas" element={<OldToolsRedirect />} />
           <Route path="metronomo" element={<MetronomeScreen />} />
           <Route path="ajustes" element={<SettingsScreen />} />
           <Route path="imagenes" element={<Suspense fallback={loading}><ImagesScreen /></Suspense>} />

@@ -1,3 +1,4 @@
+import { FitBox } from '../../ui/FitBox';
 import { useEffect, useMemo, useState } from 'react';
 import { lessonNumber, loadLesson, loadUnits, mainOrder, type Unit } from '../../lessons/content';
 import { useProgressStore } from '../../progress/progress';
@@ -50,13 +51,14 @@ export function HomeScreen() {
   const level = completedUnits(units, completed).length;
 
   return (
-    <div className="space-y-12">
-      <section className="grid items-center gap-10 pt-4 lg:grid-cols-[1.2fr_1fr]">
-        <div className="space-y-6">
+    // Todo Inicio cabe en la ventana: a la izquierda la bienvenida y tu día, a la derecha Bit y la práctica de hoy
+    <FitBox>
+      <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+        <div className="space-y-5">
           <p className="etiqueta">Prototipo v{APP_VERSION}</p>
           <h1 className="resplandor">
-            <span className="texto-neon block font-titulo text-7xl font-bold tracking-[0.25em] sm:text-8xl">DATA</span>
-            <span className="texto-neon block font-titulo text-4xl font-bold tracking-[0.25em] sm:text-5xl">PIANO</span>
+            <span className="texto-neon block font-titulo text-6xl font-bold tracking-[0.25em] sm:text-7xl">DATA</span>
+            <span className="texto-neon block font-titulo text-3xl font-bold tracking-[0.25em] sm:text-4xl">PIANO</span>
           </h1>
           <p className="font-titulo text-2xl text-texto">
             Un maestro de piano gratuito que <span className="text-secundario">escucha</span> lo que tocas.
@@ -83,41 +85,45 @@ export function HomeScreen() {
               ))}
             </div>
           </div>
+
+          <section className="grid gap-4 sm:grid-cols-3" aria-label="Hoy">
+            <Card>
+              <p className="etiqueta">Sigue</p>
+              <h2 className="mt-2 font-titulo text-lg font-semibold">{next ? `Lección ${lessonNumber(next)}` : '…'}</h2>
+              <p className="mt-1 text-sm text-texto-2">{nextTitle ?? ''}</p>
+            </Card>
+            <Card delay={80}>
+              <p className="etiqueta">Racha</p>
+              <p className="mt-2 font-datos text-3xl">
+                {streak} <span className="text-base text-texto-2">{streak === 1 ? 'día' : 'días'}</span>
+              </p>
+              <p className="mt-1 text-sm text-texto-2">
+                {streakAtRisk(progress.days, today)
+                  ? `Te faltan ${Math.max(0, 5 - minutesToday)} minutos hoy para no perderla.`
+                  : sleeping
+                    ? 'Bit se quedó dormido. ¡Despiértalo con unas notas!'
+                    : 'Un día cuenta con 5 minutos tocando.'}
+              </p>
+            </Card>
+            <Card delay={160}>
+              <p className="etiqueta">Hoy</p>
+              <p className="mt-2 font-datos text-3xl">
+                {minutesToday} <span className="text-base text-texto-2">min</span>
+              </p>
+              <p className="mt-1 text-sm text-texto-2">
+                {completed.size} lecciones completadas · {Object.keys(progress.achievements).length} logros
+              </p>
+            </Card>
+          </section>
         </div>
-        <Bit3D level={level} mood={sleeping ? 'sleep' : 'normal'} />
-      </section>
 
-      <DailyPractice />
-
-      <section className="grid gap-5 sm:grid-cols-3" aria-label="Hoy">
-        <Card>
-          <p className="etiqueta">Sigue</p>
-          <h2 className="mt-2 font-titulo text-lg font-semibold">{next ? `Lección ${lessonNumber(next)}` : '…'}</h2>
-          <p className="mt-1 text-sm text-texto-2">{nextTitle ?? ''}</p>
-        </Card>
-        <Card delay={80}>
-          <p className="etiqueta">Racha</p>
-          <p className="mt-2 font-datos text-3xl">
-            {streak} <span className="text-base text-texto-2">{streak === 1 ? 'día' : 'días'}</span>
-          </p>
-          <p className="mt-1 text-sm text-texto-2">
-            {streakAtRisk(progress.days, today)
-              ? `Te faltan ${Math.max(0, 5 - minutesToday)} minutos hoy para no perderla.`
-              : sleeping
-                ? 'Bit se quedó dormido. ¡Despiértalo con unas notas!'
-                : 'Un día cuenta con 5 minutos tocando.'}
-          </p>
-        </Card>
-        <Card delay={160}>
-          <p className="etiqueta">Hoy</p>
-          <p className="mt-2 font-datos text-3xl">
-            {minutesToday} <span className="text-base text-texto-2">min</span>
-          </p>
-          <p className="mt-1 text-sm text-texto-2">
-            {completed.size} lecciones completadas · {Object.keys(progress.achievements).length} logros
-          </p>
-        </Card>
-      </section>
-    </div>
+        <div className="space-y-4">
+          <div className="mx-auto max-w-sm">
+            <Bit3D level={level} mood={sleeping ? 'sleep' : 'normal'} />
+          </div>
+          <DailyPractice />
+        </div>
+      </div>
+    </FitBox>
   );
 }

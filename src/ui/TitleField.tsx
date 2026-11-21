@@ -1,4 +1,4 @@
-// Campo "Nombre de la pieza" antes de guardar algo en Tus partituras (MP3 a piano, video a partitura).
+// Campo "Nombre de la pieza" antes de guardar algo en Mis canciones (MP3 a piano, video a partitura).
 import { MAX_TITLE } from '../import/title';
 
 export function TitleField({ value, placeholder, onChange }: { value: string; placeholder: string; onChange: (value: string) => void }) {

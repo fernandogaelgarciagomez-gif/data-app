@@ -1,22 +1,42 @@
-// Una pestaña por sección de la app
+// Una pestaña por sección de la app. Ajustes (engrane) y Mi teclado (indicador de conexión) van a la derecha de la barra.
 export const SECTIONS = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/lecciones', label: 'Lecciones' },
-  { to: '/partituras', label: 'Partituras' },
-  { to: '/libre', label: 'Tocar libre' },
-  { to: '/herramientas', label: 'Herramientas' },
+  { to: '/partituras', label: 'Canciones' },
+  { to: '/ejercicios', label: 'Ejercicios' },
   { to: '/metronomo', label: 'Metrónomo' },
   { to: '/progreso', label: 'Progreso' },
-  { to: '/conexion', label: 'Mi teclado' },
-  { to: '/ajustes', label: 'Ajustes' },
 ];
+
+/** Secciones sin pestaña: se abren desde los botones de la derecha de la barra. */
+const OTHER_SECTIONS = [
+  { to: '/ajustes', label: 'Ajustes' },
+  { to: '/conexion', label: 'Mi teclado' },
+];
+
+/** Las vistas de Herramientas y Tocar libre, que antes eran pestañas, y dónde quedaron ahora. */
+const OLD_VIEWS: Record<string, string> = {
+  acordes: '/ejercicios?vista=acordes',
+  oido: '/ejercicios?vista=oido',
+  lectura: '/ejercicios?vista=lectura',
+  escalas: '/ejercicios?vista=escalas',
+  ritmo: '/ejercicios?vista=ritmo',
+  componer: '/partituras?vista=grabar',
+  mp3: '/partituras?vista=mp3',
+  video: '/partituras?vista=video',
+};
+
+/** A dónde lleva una dirección vieja de Herramientas (`/herramientas?vista=…`). */
+export function oldToolsTarget(view: string | null): string {
+  return (view && OLD_VIEWS[view]) || '/ejercicios';
+}
 
 // El mismo de index.html: es el de Inicio y el de cualquier dirección que no sea de una sección
 const BASE_TITLE = 'Data Piano · Aprende piano';
 
-/** Título de la pestaña del navegador para una dirección de la app: «Partituras · Data Piano». */
+/** Título de la pestaña del navegador para una dirección de la app: «Canciones · Data Piano». */
 export function pageTitle(pathname: string): string {
   const root = `/${pathname.split('/')[1] ?? ''}`;
-  const section = SECTIONS.find((item) => item.to === root);
+  const section = [...SECTIONS, ...OTHER_SECTIONS].find((item) => item.to === root);
   return section && root !== '/' ? `${section.label} · Data Piano` : BASE_TITLE;
 }

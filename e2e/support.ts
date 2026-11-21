@@ -245,3 +245,9 @@ export async function completeFirstLesson(page: Page): Promise<void> {
   await page.getByRole('button', { name: 'Terminar lección ✓' }).click();
   await expect(page.getByRole('heading', { name: '¡Terminaste Conoce tu teclado!' })).toBeVisible();
 }
+
+/** Abre Opciones en el panel de la práctica (manos, tramo, velocidad, repetir, metrónomo), que empieza plegado. */
+export async function openOptions(page: Page): Promise<void> {
+  const details = page.locator('details:has(summary:has-text("Opciones"))');
+  if (!(await details.evaluate((element) => (element as HTMLDetailsElement).open))) await details.locator('summary').click();
+}

@@ -10,7 +10,7 @@ const stat = (page: Page, label: string) => results(page).locator('dt', { hasTex
 async function openInTimedMode(page: Page): Promise<void> {
   await page.goto('/partituras/oda-alegria-facil');
   await expect(page.locator('.vf-stavenote')).toHaveCount(30);
-  await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+  await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
   await expect(page.getByRole('button', { name: '▶ Empezar' })).toBeEnabled();
 }
 

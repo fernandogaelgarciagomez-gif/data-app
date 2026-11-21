@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import type { Page } from '@playwright/test';
-import { BEAT_MS, cascadeDrift, expect, notesOf, onBeat, playAt, test, walkWithCascade, waitForStart } from './support';
+import { BEAT_MS, cascadeDrift, expect, notesOf, onBeat, openOptions, playAt, test, walkWithCascade, waitForStart } from './support';
 
 // El paquete no trae exportaciones que Node pueda leer como módulo
 const { Midi } = createRequire(import.meta.url)('@tonejs/midi') as typeof import('@tonejs/midi');
@@ -212,7 +212,8 @@ test.describe('modo tiempo', () => {
     const beatMs = BEAT_MS * 2;
     await withSettings(page, {});
     await open(page, 'oda-alegria-facil');
-    await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+    await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
+    await openOptions(page);
     await page.getByLabel('Velocidad').selectOption('50');
     await page.getByLabel('Desde').selectOption('3');
     await page.getByLabel('Hasta').selectOption('4');
@@ -231,7 +232,8 @@ test.describe('modo tiempo', () => {
   test('con una sola mano la otra se apaga y la toca la app', async ({ page }) => {
     await withSettings(page, {});
     await open(page, 'barcarola-de-bit');
-    await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+    await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
+    await openOptions(page);
     await page.getByLabel('Manos').selectOption('right');
 
     const own = (hand: string) => page.locator(`[data-cascada] [data-hand="${hand}"]`).evaluateAll((list) => [...new Set(list.map((block) => (block as HTMLElement).dataset.own))]);
@@ -250,7 +252,8 @@ test.describe('modo tiempo', () => {
     const beatMs = 60000 / tempo;
     await withSettings(page, {});
     await open(page, 'u03-l04-mi-primer-vals');
-    await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+    await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
+    await openOptions(page);
     await page.getByLabel('Hasta').selectOption('2');
     await page.getByRole('button', { name: '▶ Empezar' }).click();
     const start = await waitForStart(page, beatMs, 3);
@@ -266,7 +269,8 @@ test.describe('modo tiempo', () => {
     const notes = notesOf(ODE).slice(0, 4);
     await withSettings(page, {});
     await open(page, 'oda-alegria-facil');
-    await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+    await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
+    await openOptions(page);
     await page.getByLabel('Hasta').selectOption('1');
     await page.getByLabel('Repetir').check();
     await page.getByRole('button', { name: '▶ Empezar' }).click();
@@ -283,7 +287,8 @@ test.describe('modo tiempo', () => {
     const notes = notesOf(ODE).slice(0, 8);
     await withSettings(page, {});
     await open(page, 'oda-alegria-facil');
-    await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+    await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
+    await openOptions(page);
     await page.getByLabel('Hasta').selectOption('2');
     await page.getByRole('button', { name: '▶ Empezar' }).click();
     const start = await waitForStart(page);
@@ -302,7 +307,8 @@ test.describe('modo tiempo', () => {
     const notes = notesOf(ODE).slice(0, 4);
     await withSettings(page, {});
     await open(page, 'oda-alegria-facil');
-    await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+    await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
+    await openOptions(page);
     await page.getByLabel('Hasta').selectOption('1');
     await page.getByRole('button', { name: '▶ Empezar' }).click();
     const start = await waitForStart(page);
@@ -365,7 +371,7 @@ test.describe('partituras propias', () => {
 <part id="P1"><measure number="1"><attributes><divisions>1</divisions><key><fifths>0</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>${notes}</measure></part></score-partwise>`;
   const note = (step: string, octave: number, duration = 1) => `<note><pitch><step>${step}</step><octave>${octave}</octave></pitch><duration>${duration}</duration><type>quarter</type></note>`;
   const upload = async (page: Page, name: string, data: Buffer) => {
-    await page.goto('/partituras');
+    await page.goto('/partituras?vista=mias');
     await page.locator('input[type=file]').setInputFiles({ name, mimeType: 'application/octet-stream', buffer: data });
     await expect(page).toHaveURL(/\/partituras\/mias\/\d+$/);
   };
@@ -400,10 +406,10 @@ test.describe('partituras propias', () => {
   });
 
   test('una partitura sin notas se rechaza al importarla', async ({ page }) => {
-    await page.goto('/partituras');
+    await page.goto('/partituras?vista=mias');
     await page.locator('input[type=file]').setInputFiles({ name: 'silencio.musicxml', mimeType: 'text/xml', buffer: Buffer.from(xml('<note><rest/><duration>4</duration><type>whole</type></note>')) });
     await expect(page.locator('.text-tarde')).toBeVisible();
-    await expect(page).toHaveURL(/\/partituras$/);
+    await expect(page).toHaveURL(/\/partituras\?vista=mias$/);
   });
 
   for (const view of ['score', 'cascade'] as const) {
@@ -455,7 +461,7 @@ test.describe('partituras propias', () => {
       return route.fulfill(json({ musicxml: readFileSync(ODE, 'utf-8'), confianza: [1] }));
     });
     await withSettings(page, {});
-    await page.goto('/partituras');
+    await page.goto('/partituras?vista=mias');
     await page.locator('input[type=file]').setInputFiles({ name: 'oda.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4\n') });
     await page.getByRole('button', { name: 'Leer partitura' }).click();
     await expect(page).toHaveURL(/\/editar$/);

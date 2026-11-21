@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { FitBox } from '../../ui/FitBox';
+import { Screen } from '../../ui/Screen';
 import { useSearchParams } from 'react-router';
 import { selectInput, startMidi } from '../../midi/connection';
 import { STUDENT_CHANNEL } from '../../midi/messages';
@@ -243,15 +245,15 @@ export function ConnectionScreen() {
   }, []);
 
   return (
-    <div className="space-y-6">
-      <header>
-        <p className="etiqueta mb-2">Sistema de entrada · Web MIDI</p>
-        <h1 className="texto-neon font-titulo text-4xl font-bold">Mi teclado</h1>
-        <p className="mt-1 text-texto-2">Conecta tu teclado y toca cualquier tecla para probar que todo funciona.</p>
-      </header>
-
+    <Screen
+      label="Sistema de entrada · Web MIDI"
+      title="Mi teclado"
+      description="Conecta tu teclado y toca cualquier tecla para probar que todo funciona."
+      layout="fill"
+    >
       <Tabs
         label="Apartados de Mi teclado"
+        fill
         selected={view}
         onSelect={(next) => setParams(next === 'estado' ? {} : { vista: next }, { replace: true })}
         tabs={[
@@ -262,16 +264,20 @@ export function ConnectionScreen() {
           { id: 'latencia', label: 'Latencia' },
         ]}
       >
-        <div className="max-w-2xl">
+        <FitBox>
+          <div className="max-w-2xl">
           {view === 'estado' && <StatusPanel />}
           {view === 'nota' && <LastNotePanel />}
           {view === 'canales' && <ChannelPanel />}
           {view === 'historial' && <HistoryPanel />}
           {view === 'latencia' && <LatencyPanel />}
-        </div>
+          </div>
+        </FitBox>
       </Tabs>
 
-      <LiveKeyboard />
-    </div>
+      <div className="shrink-0 pt-3">
+        <LiveKeyboard compact />
+      </div>
+    </Screen>
   );
 }

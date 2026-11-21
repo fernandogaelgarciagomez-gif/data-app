@@ -79,7 +79,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
     if (saved && key !== null) writeStored(key, JSON.stringify(saved));
   }, [saved, key]);
 
-  if (entry === null) return <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Partituras' }} />;
+  if (entry === null) return <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Canciones' }} />;
   if (entry === undefined || lesson === undefined || (lesson && !saved)) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (lesson === null || !saved) {
     return <Notice title="Esta partitura no tiene notas que practicar." back={{ to: back, label: 'Volver a la partitura' }} />;
@@ -119,7 +119,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
         <section className="tarjeta w-full max-w-xl text-center">
           <div className="tarjeta-cuerpo space-y-5 p-8">
             <Bit3D level={level} intro={resultIntro(finished.stars, finished.precision)} className="mx-auto -my-4 size-56" />
-            <p className="etiqueta">Lección automática completada</p>
+            <p className="etiqueta">Aprender paso a paso: completado</p>
             <h1 className="texto-neon font-titulo text-3xl font-bold">¡Ya tocas {entry.titulo}!</h1>
             <Stars count={finished.stars} />
             <p className="text-texto-2">
@@ -144,7 +144,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
         <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           {backLink}
           <h1 className="font-titulo text-2xl font-bold">
-            <span className="texto-neon">Lección automática</span> · {entry.titulo}
+            <span className="texto-neon">Aprender paso a paso</span> · {entry.titulo}
           </h1>
         </header>
         <section className="tarjeta min-h-0 flex-1">
@@ -191,7 +191,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
           {backLink}
           <h1 className="font-titulo text-2xl font-bold">
-            <span className="texto-neon">Lección automática</span> · {entry.titulo}
+            <span className="texto-neon">Aprender paso a paso</span> · {entry.titulo}
           </h1>
         </div>
         <div className="flex items-center gap-3">

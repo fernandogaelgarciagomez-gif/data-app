@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { FitBox } from '../../ui/FitBox';
 import { Link, useNavigate, useParams } from 'react-router';
 import { stopNarration } from '../../audio/narration';
 import { lessonNumber, loadLesson, loadUnits, type Lesson, type Step, type Unit } from '../../lessons/content';
@@ -237,10 +238,12 @@ export function LessonScreen() {
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {header}
       <section className="tarjeta min-h-0 flex-1">
-        <div className="tarjeta-cuerpo overflow-y-auto">
+        <div className="tarjeta-cuerpo flex h-full flex-col">
           {/* En las explicaciones ya está Bit grande junto al texto */}
           {step.tipo !== 'explicacion' && <MiniBit size="size-20" className="absolute right-6 top-3 z-10" />}
-          <div key={index} className={`mx-auto animate-entrar px-6 py-8 ${step.tipo === 'explicacion' && step.imagen ? 'max-w-5xl' : 'max-w-2xl'}`}>
+          {/* El paso se achica un poco para caber; si ni así cabe, se desplaza dentro de la tarjeta, nunca la página */}
+          <FitBox>
+          <div key={index} className={`mx-auto animate-entrar px-6 py-5 ${step.tipo === 'explicacion' && step.imagen ? 'max-w-5xl' : 'max-w-3xl'}`}>
             {step.tipo === 'explicacion' && <ExplanationStep step={step} done={done} onComplete={markDone} />}
             {step.tipo === 'pruebalo' && <PruebaloStep step={step} done={done} onComplete={markDone} />}
             {step.tipo === 'quiz' && <QuizStep step={step} done={done} onComplete={markDone} />}
@@ -248,6 +251,7 @@ export function LessonScreen() {
             {step.tipo === 'capsula' && <CapsuleStep step={step} done={done} onComplete={markDone} />}
             {step.tipo === 'oido' && <EarStep step={step} done={done} onComplete={markDone} />}
           </div>
+          </FitBox>
         </div>
       </section>
       <LiveKeyboard compact />

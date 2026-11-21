@@ -9,8 +9,16 @@ const MIN_VISIBLE_BEATS = 6;
 const MAX_VISIBLE_BEATS = 12;
 /** Cuánto tarda la cascada en alcanzar el cursor en modo espera, en ms. */
 const EASE_MS = 90;
-const MAX_LABEL_PX = 11;
+const MAX_LABEL_PX = 14;
 const MIN_LABEL_PX = 7;
+/** Alto mínimo de una nota en la cascada: así el nombre siempre cabe, aunque la nota sea muy corta. */
+export const MIN_BLOCK_PX = 18;
+/** Espacio entre dos notas seguidas en la misma tecla, para que Mi-Mi-Mi no se vea como una sola barra. */
+export const BLOCK_GAP_PX = 3;
+/** Lo más corto que se toma en cuenta: un adorno muy corto no debe estirar toda la cascada. */
+const SHORTEST_COUNTED_BEATS = 0.25;
+/** Aunque las notas sean muy cortas, siempre se ven al menos estas negras. */
+const MIN_BEATS_IN_VIEW = 2;
 const LABEL_SIDE_MARGIN_PX = 1;
 const LABEL_HEIGHT_MARGIN_PX = 3;
 /** Ancho de un carácter de la letra de datos (JetBrains Mono), en proporción a su tamaño. */
@@ -66,6 +74,21 @@ export function labelFontSize(text: string, blockWidth: number, blockHeight: num
   return size < MIN_LABEL_PX || blockHeight < size + LABEL_HEIGHT_MARGIN_PX ? null : size;
 }
 
+/**
+ * Cómo va el nombre dentro de su bloque: en un renglón y, si no cabe a lo ancho (teclas negras angostas), con el
+ * sostenido y la marca en un segundo renglón ("Sol" y "♯"). null si ni así cabe.
+ */
+export function labelLayout(text: string, blockWidth: number, blockHeight: number): { size: number; lines: string[] } | null {
+  const single = labelFontSize(text, blockWidth, blockHeight);
+  if (single !== null) return { size: single, lines: [text] };
+  const sharp = text.indexOf('♯');
+  if (sharp <= 0) return null;
+  const lines = [text.slice(0, sharp), text.slice(sharp).replace(' ', '')];
+  const longest = Math.max(...lines.map((line) => line.length));
+  const size = Math.min(MAX_LABEL_PX, (blockWidth - LABEL_SIDE_MARGIN_PX) / (longest * MONO_CHAR_WIDTH));
+  return size < MIN_LABEL_PX || blockHeight < 2 * size + LABEL_HEIGHT_MARGIN_PX ? null : { size, lines };
+}
+
 /** Dónde va una nota respecto a la línea del teclado: ya pasó, toca ahora o viene en camino. */
 export function blockState(block: Pick<CascadeBlock, 'startBeats'>, beat: number): BlockState {
   if (Math.abs(block.startBeats - beat) < EPSILON) return 'current';
@@ -75,6 +98,22 @@ export function blockState(block: Pick<CascadeBlock, 'startBeats'>, beat: number
 /** Cuántas negras caben a la vista: dos compases, sin que un compás muy corto o muy largo la vuelva incómoda. */
 export function visibleBeats(beatsPerMeasure: number): number {
   return Math.min(MAX_VISIBLE_BEATS, Math.max(MIN_VISIBLE_BEATS, beatsPerMeasure * 2));
+}
+
+/**
+ * Píxeles por negra: dos compases a la vista, pero estirados lo necesario para que la nota más corta mida
+ * MIN_BLOCK_PX más su separación, y luego por el Tamaño del panel. Nunca menos de MIN_BEATS_IN_VIEW a la vista.
+ */
+export function cascadePixelsPerBeat(height: number, beatsPerMeasure: number, shortestBeats: number, zoom = 1): number {
+  if (height <= 0) return 0;
+  const shortest = Math.max(SHORTEST_COUNTED_BEATS, shortestBeats || 1);
+  const fit = Math.max(height / visibleBeats(beatsPerMeasure), (MIN_BLOCK_PX + BLOCK_GAP_PX) / shortest);
+  return Math.min(fit * zoom, height / MIN_BEATS_IN_VIEW);
+}
+
+/** Alto de una nota en px: su duración menos la separación, y nunca menos de MIN_BLOCK_PX. */
+export function blockHeight(durationBeats: number, pixelsPerBeat: number): number {
+  return Math.max(MIN_BLOCK_PX, durationBeats * pixelsPerBeat - BLOCK_GAP_PX);
 }
 
 /** Acerca la cascada a su destino sin brincos, y llega exacto para que la nota quede justo sobre la línea. */

@@ -43,10 +43,14 @@ type ScoreViewerProps = {
   onCursorChange: (state: CursorState) => void;
   /** Tinta oscura para dibujar sobre fondo claro. */
   paper?: boolean;
+  /** Tamaño del dibujo (1 es el de OSMD); se cambia con Tamaño − / + sin volver a cargar la partitura. */
+  zoom?: number;
 };
 
 /** Partitura completa con cursor, dibujada con OpenSheetMusicDisplay. */
-export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(function ScoreViewer({ source, onCursorChange, paper = false }, ref) {
+export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(function ScoreViewer({ source, onCursorChange, paper = false, zoom = 1 }, ref) {
+  const zoomRef = useRef(zoom);
+  zoomRef.current = zoom;
   const container = useRef<HTMLDivElement>(null);
   const osmd = useRef<OpenSheetMusicDisplay | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -144,6 +148,7 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       .load(source)
       .then(() => {
         if (cancelled) return;
+        display.Zoom = zoomRef.current;
         display.render();
         display.cursor.show();
         // Recorre una copia del iterador igual que cursor.next(), sin mover el cursor visible
@@ -180,6 +185,17 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       osmd.current = null;
     };
   }, [source, paper]); // report solo lee refs
+
+  // Al cambiar el tamaño se vuelve a dibujar la misma partitura y el cursor se queda donde iba
+  useEffect(() => {
+    const display = osmd.current;
+    if (!display || loading || error || display.Zoom === zoom) return;
+    display.Zoom = zoom;
+    display.render();
+    display.cursor.update();
+    report();
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- report solo lee refs
+  }, [zoom, loading, error]);
 
   return (
     <div className="relative">

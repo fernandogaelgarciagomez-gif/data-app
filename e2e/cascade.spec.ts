@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { BEAT_MS, expect, notesOf, onBeat, playAt, test, waitForStart } from './support';
+import { BEAT_MS, expect, notesOf, onBeat, openOptions, playAt, test, waitForStart } from './support';
 
 const ODE = 'public/contenido/partituras/oda-alegria-facil.musicxml';
 
@@ -109,7 +109,8 @@ for (const score of ['barcarola-de-bit', 'despedida-de-bit', 'u10-l04-repeticion
 test('en modo tiempo cae al ritmo de la música y marca cada resultado', async ({ page }) => {
   const notes = notesOf(ODE).slice(0, 8);
   await openCascade(page, 'oda-alegria-facil');
-  await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+  await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
+  await openOptions(page);
   await page.getByLabel('Hasta').selectOption('2');
   await page.getByRole('button', { name: '▶ Empezar' }).click();
   const start = await waitForStart(page);

@@ -1,6 +1,6 @@
 # Módulo 13 · Video a partitura
 
-Función experimental (2026-11-05; última medición, 2026-11-11): convierte un video de notas que caen sobre un teclado (tipo Synthesia) en una partitura para practicar. Está en **Herramientas → Video a partitura**. Era la idea original de Fer: subir un video de cascada y aprenderlo en la app.
+Función experimental (2026-11-05; última medición, 2026-11-11): convierte un video de notas que caen sobre un teclado (tipo Synthesia) en una partitura para practicar. Está en **Canciones → Video a partitura** (antes Herramientas). Era la idea original de Fer: subir un video de cascada y aprenderlo en la app.
 
 ## Pasos
 1. **Subir el video** (MP4, WebM o MOV; máx. 200 MB y 6 min). Solo archivos: los enlaces de YouTube o TikTok no funcionan (descargar de esas plataformas va contra sus reglas y el navegador lo bloquea).
@@ -47,7 +47,7 @@ Función experimental (2026-11-05; última medición, 2026-11-11): convierte un 
    - Una nota que termina un poco antes que la siguiente de su mano se alarga hasta ella (estos videos dibujan las notas un 4 % más cortas): una redonda sale redonda y no de 3¾.
    - Cada nota va en la mano de su color si se supo; si no, por altura (Do4 hacia arriba, derecha).
    - El alumno puede cambiar el tempo y llevarla a una tonalidad sencilla.
-8. **Guardar:** con el **nombre de la pieza** que escribe el alumno. Se sugiere el del archivo sin guiones; si el archivo se llama como lo nombra la cámara, WhatsApp o una descarga (`VID_2026…`, `1a9dcf79…`), el campo queda vacío y se guarda como "Mi video" si no se escribe nada (`src/import/title.ts`). Queda en Tus partituras como "Importada de un video", con cascada, lección automática y editor de corrección como cualquier otra.
+8. **Guardar:** con el **nombre de la pieza** que escribe el alumno. Se sugiere el del archivo sin guiones; si el archivo se llama como lo nombra la cámara, WhatsApp o una descarga (`VID_2026…`, `1a9dcf79…`), el campo queda vacío y se guarda como "Mi video" si no se escribe nada (`src/import/title.ts`). Queda en Mis canciones como "Importada de un video", con cascada, lección automática y editor de corrección como cualquier otra.
 
 ## Código
 - `src/video/cascade.ts`: todo lo de arriba sobre cuadros de píxeles, sin pantalla. El teclado: `findKeyboards`, `keyboardVisible`; la zona de caída: `fallZone`, `zoneBlocks`, `cutAtCeiling`, `dropStatic`, `fallSpeed`, `frameClock`, `steadyClock`, `handsByColor` y `notesFromBlocks`; la lectura por las teclas: `readFrame` y `detectNotes`; el fondo: `medianFrame`, `changedShare`. 55 pruebas en `cascade.test.ts` con videos dibujados:

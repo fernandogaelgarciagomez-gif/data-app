@@ -126,12 +126,12 @@ function Dictionary({ onShow }: { onShow: (midis: number[]) => void }) {
 export function ChordTool() {
   const [shown, setShown] = useState<number[]>([]);
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <div className="grid gap-4 xl:grid-cols-2">
         <Detector />
         <Dictionary onShow={setShown} />
       </div>
-      <LiveKeyboard expected={shown} />
+      <LiveKeyboard compact expected={shown} />
     </div>
   );
 }

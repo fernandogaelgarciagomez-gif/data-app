@@ -52,6 +52,10 @@ type SettingsState = {
   paperScore: boolean;
   /** Cómo se ve lo que se practica: la partitura o las notas cayendo. */
   practiceView: PracticeView;
+  /** Tamaño de lo que se practica (Tamaño − / + del panel): agranda las notas que caen o el dibujo de la partitura. */
+  practiceZoom: number;
+  /** El panel lateral de la práctica abierto o plegado a una tira. */
+  practicePanel: boolean;
   /** Clics cortos al usar botones, pestañas y enlaces (src/audio/ui.ts). */
   uiSounds: boolean;
   /** 'calm' deja quieto el fondo, sin barridos ni bordes que giran, aunque el sistema no pida reducir movimiento. */
@@ -70,6 +74,8 @@ type SettingsState = {
   setTextScale: (scale: TextScale) => void;
   setPaperScore: (on: boolean) => void;
   setPracticeView: (view: PracticeView) => void;
+  setPracticeZoom: (zoom: number) => void;
+  setPracticePanel: (open: boolean) => void;
   setMotion: (motion: Motion) => void;
   setUiSounds: (on: boolean) => void;
 };
@@ -77,6 +83,13 @@ type SettingsState = {
 export type TextScale = 100 | 115 | 130 | 150;
 export type Motion = 'full' | 'calm';
 export type PracticeView = 'score' | 'cascade';
+
+export const PRACTICE_ZOOM = { min: 0.7, max: 1.6, step: 0.15 } as const;
+
+/** Tamaño de práctica dentro de sus límites, redondeado para que los pasos no acumulen decimales. */
+export function clampPracticeZoom(zoom: number): number {
+  return Math.round(Math.min(PRACTICE_ZOOM.max, Math.max(PRACTICE_ZOOM.min, zoom)) * 100) / 100;
+}
 
 export const useSettingsStore = create<SettingsState>()(
   persist(
@@ -108,6 +121,8 @@ export const useSettingsStore = create<SettingsState>()(
       textScale: 100,
       paperScore: false,
       practiceView: 'score',
+      practiceZoom: 1,
+      practicePanel: true,
       motion: 'full',
       uiSounds: true,
       setNaming: (naming) => set({ naming }),
@@ -124,6 +139,8 @@ export const useSettingsStore = create<SettingsState>()(
       setTextScale: (textScale) => set({ textScale }),
       setPaperScore: (paperScore) => set({ paperScore }),
       setPracticeView: (practiceView) => set({ practiceView }),
+      setPracticeZoom: (zoom) => set({ practiceZoom: clampPracticeZoom(zoom) }),
+      setPracticePanel: (practicePanel) => set({ practicePanel }),
       setMotion: (motion) => set({ motion }),
       setUiSounds: (uiSounds) => set({ uiSounds }),
     }),

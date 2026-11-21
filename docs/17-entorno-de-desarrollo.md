@@ -26,6 +26,8 @@ Estado en la laptop (revisado el 2026-10-28 y el 2026-10-29):
 | Python 3.11 | ✅ 3.11.9 instalado el 2026-10-29, solo para el usuario, con pip 24.0. Está en el PATH antes que el alias de la Microsoft Store, así que `python` abre el Python real |
 | pnpm | ✅ 12.16.1 instalado el 2026-10-29. En Windows hay que usar `npm install -g --allow-scripts=pnpm pnpm`: sin su script de instalación, el comando `pnpm.cmd` no funciona |
 
+**Laptop nueva (2026-11-21).** La laptop anterior se descompuso y el trabajo del 16 de noviembre, que no se había subido, se perdió. En la nueva se instaló con `winget` (siempre con `--source winget`: el origen `msstore` da error de certificado): Node 24.22 (`OpenJS.NodeJS.24`) y Python 3.12 solo para el usuario (`Python.Python.3.12 --scope user`). pnpm 10 se instaló con `npm install -g pnpm@10`, porque `corepack enable` pide permisos de administrador para escribir en `Program Files`. Git se configuró solo para este repositorio con el mismo nombre y correo de los commits anteriores. Docker, Blender y Piper todavía no están instalados en esta laptop. Desde ese día, cada parte que funciona se sube a GitHub en una rama (`14-decisiones.md`).
+
 ## Comandos
 ```
 pnpm install

@@ -7,11 +7,13 @@ type TabsProps<T extends string> = {
   selected: T;
   onSelect: (id: T) => void;
   label: string;
+  /** El panel recibe el alto que sobra (pantallas sin scroll); sin esto, mide lo que mida su contenido. */
+  fill?: boolean;
   children: ReactNode;
 };
 
 /** Pestañas accesibles: flechas izquierda/derecha, Inicio y Fin para moverse entre ellas. */
-export function Tabs<T extends string>({ tabs, selected, onSelect, label, children }: TabsProps<T>) {
+export function Tabs<T extends string>({ tabs, selected, onSelect, label, fill = false, children }: TabsProps<T>) {
   const baseId = useId();
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -26,12 +28,12 @@ export function Tabs<T extends string>({ tabs, selected, onSelect, label, childr
   };
 
   return (
-    <div>
+    <div className={fill ? 'flex min-h-0 flex-1 flex-col' : undefined}>
       <div
         role="tablist"
         aria-label={label}
         onKeyDown={onKeyDown}
-        className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-linea"
+        className="flex shrink-0 gap-1 overflow-x-auto overflow-y-hidden border-b border-linea"
       >
         {tabs.map((tab, i) => {
           const active = tab.id === selected;
@@ -68,7 +70,7 @@ export function Tabs<T extends string>({ tabs, selected, onSelect, label, childr
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${selected}`}
-        className="pt-5 animate-entrar"
+        className={`animate-entrar ${fill ? 'flex min-h-0 flex-1 flex-col pt-3' : 'pt-5'}`}
       >
         {children}
       </div>

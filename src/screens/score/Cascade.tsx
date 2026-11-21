@@ -1,6 +1,6 @@
 import { memo, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { noteName, KEYBOARD_RANGES, type Naming } from '../../music/notes';
-import { blockState, cascadeBlocks, easeBeat, isOwnHand, labelFontSize, VERDICT_MARK, visibleBeats, type CascadeBlock } from '../../practice/cascade';
+import { blockHeight, blockState, cascadeBlocks, cascadePixelsPerBeat, easeBeat, isOwnHand, labelLayout, VERDICT_MARK, type CascadeBlock } from '../../practice/cascade';
 import type { Verdict } from '../../practice/grader';
 import type { Hands } from '../../practice/session';
 import type { ParsedScore } from '../../score/timeline';
@@ -21,10 +21,10 @@ type BlockProps = { block: CascadeBlock; pixelsPerBeat: number; columnsWidth: nu
 
 const Block = memo(function Block({ block, pixelsPerBeat, columnsWidth, beat, own, naming, verdict }: BlockProps) {
   const state = blockState(block, beat);
-  const height = Math.max(6, block.durationBeats * pixelsPerBeat - 2);
+  const height = blockHeight(block.durationBeats, pixelsPerBeat);
   const name = noteName(block.midi, naming, false);
   const label = verdict ? `${name} ${VERDICT_MARK[verdict]}` : name;
-  const fontSize = labelFontSize(label, (columnsWidth * block.width) / 100, height);
+  const layout = labelLayout(label, (columnsWidth * block.width) / 100, height);
   const color = verdict ? VERDICT_COLOR[verdict] : HAND_COLOR[block.hand];
   const look = !own
     ? 'opacity-25'
@@ -46,10 +46,16 @@ const Block = memo(function Block({ block, pixelsPerBeat, columnsWidth, beat, ow
         width: `${block.width}%`,
         bottom: block.startBeats * pixelsPerBeat,
         height,
-        fontSize: fontSize ?? undefined,
+        fontSize: layout?.size,
       }}
     >
-      {fontSize !== null && label}
+      {layout && (
+        <span className="flex flex-col items-center leading-[1.05]">
+          {layout.lines.map((line) => (
+            <span key={line}>{line}</span>
+          ))}
+        </span>
+      )}
     </div>
   );
 });
@@ -95,7 +101,9 @@ export function Cascade({ score, cursorBeat, beatNow, keyboard, hands, verdicts 
   }, [keyboard]);
 
   const beatsPerMeasure = score.measures[0]?.beats ?? 4;
-  const pixelsPerBeat = frame.height / visibleBeats(beatsPerMeasure);
+  const shortest = useMemo(() => Math.min(...blocks.map((block) => block.durationBeats).filter((beats) => beats > 0)), [blocks]);
+  const zoom = useSettingsStore((state) => state.practiceZoom);
+  const pixelsPerBeat = cascadePixelsPerBeat(frame.height, beatsPerMeasure, Number.isFinite(shortest) ? shortest : 1, zoom);
   const cursor = useRef(cursorBeat);
   cursor.current = cursorBeat;
 

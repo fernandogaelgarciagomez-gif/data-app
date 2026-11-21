@@ -3,7 +3,7 @@ import { expect, KEYBOARD_NAME, tap, test } from './support';
 test.describe('con el teclado conectado', () => {
   test('lo reconoce y escribe la nota que llega', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: 'Mi teclado', exact: true }).first().click();
+    await page.getByRole('link', { name: /Ir a la pantalla de conexión/ }).click();
     await expect(page.getByRole('status')).toContainText(`Teclado conectado: ${KEYBOARD_NAME}`);
 
     await page.goto('/conexion?vista=nota');
@@ -44,7 +44,7 @@ test.describe('si el teclado se desconecta a media sesión', () => {
   test('en modo tiempo detiene la pasada sin calificarla', async ({ page }) => {
     await page.goto('/partituras/oda-alegria-facil');
     await expect(page.locator('.vf-stavenote')).toHaveCount(30);
-    await page.getByRole('button', { name: 'Tiempo', exact: true }).click();
+    await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
     await page.getByRole('button', { name: '▶ Empezar' }).click();
     await expect(page.getByRole('button', { name: '⏹ Detener' })).toBeVisible();
 
