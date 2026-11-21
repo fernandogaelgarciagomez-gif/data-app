@@ -1,7 +1,11 @@
-import { Link } from 'react-router';
+import { Link, useLocation, useSearchParams } from 'react-router';
+import { APP_VERSION } from '../../version';
+import { FitBox } from '../../ui/FitBox';
+import { Screen } from '../../ui/Screen';
+import { Tabs } from '../../ui/Tabs';
 import { playNote } from '../../audio/output';
 import { unlockAudio } from '../../audio/piano';
-import { noteName } from '../../music/notes';
+import { noteName, type Naming } from '../../music/notes';
 import { WINDOWS } from '../../practice/grader';
 import { useAudioStore, type PianoStatus } from '../../state/audioStore';
 import { useKeysStore } from '../../state/keysStore';
@@ -32,20 +36,36 @@ function testSound() {
   });
 }
 
+const TABS = [
+  { id: 'teclado', label: 'Teclado y sonido' },
+  { id: 'practica', label: 'Práctica y Bit' },
+  { id: 'pantalla', label: 'Pantalla' },
+  { id: 'perfiles', label: 'Perfiles' },
+  { id: 'sin-internet', label: 'Sin internet' },
+] as const;
+type View = (typeof TABS)[number]['id'];
+const DEFAULT: View = 'teclado';
+
 export function SettingsScreen() {
+  const [params, setParams] = useSearchParams();
+  const { hash } = useLocation();
+  // `/ajustes#perfiles` (el perfil de la barra de arriba) abre la pestaña de perfiles
+  const asked = params.get('vista') ?? (hash === '#perfiles' ? 'perfiles' : null);
+  const view: View = TABS.some((tab) => tab.id === asked) ? (asked as View) : DEFAULT;
   const settings = useSettingsStore();
   const piano = useAudioStore((state) => state.piano);
   const hasOutput = useMidiStore((state) => state.outputId !== null);
   const pcOctave = useKeysStore((state) => state.pcOctave);
 
   return (
-    <div className="space-y-6">
-      <header>
-        <p className="etiqueta mb-2">Configuración del sistema</p>
-        <h1 className="texto-neon font-titulo text-4xl font-bold">Ajustes</h1>
-      </header>
-
-      <div className="grid gap-6 lg:grid-cols-2">
+    <Screen label="Configuración del sistema" title="Ajustes" layout="fill">
+      {/* Una pestaña por grupo: así cada uno cabe en la ventana sin scroll */}
+      <Tabs label="Ajustes" fill selected={view} onSelect={(next) => setParams(next === DEFAULT ? {} : { vista: next }, { replace: true })} tabs={[...TABS]}>
+        <FitBox>
+      <div className="grid gap-4 lg:grid-cols-2">
+        {view === 'teclado' && (
+          <>
+        <div className="space-y-4">
         <Card title="Teclado y notas">
           <div className="grid gap-4 sm:grid-cols-3">
             <Toggle
@@ -77,6 +97,9 @@ export function SettingsScreen() {
             />
           </div>
         </Card>
+
+        <TypingCard naming={settings.naming} pcOctave={pcOctave} />
+        </div>
 
         <Card title="Sonido" delay={80}>
           <Toggle
@@ -140,7 +163,12 @@ export function SettingsScreen() {
           </div>
         </Card>
 
-        <Card title="Práctica en modo tiempo" delay={120}>
+          </>
+        )}
+
+        {view === 'practica' && (
+          <>
+        <Card title="Práctica con el pulso" delay={120}>
           <div className="grid gap-4 sm:grid-cols-2">
             <Toggle
               label="Exigencia"
@@ -202,7 +230,10 @@ export function SettingsScreen() {
             esconderlo; queda la luz de su antena para volver a mostrarlo.
           </p>
         </Card>
+          </>
+        )}
 
+        {view === 'pantalla' && (
         <Card title="Pantalla" delay={150}>
           {/* El tamaño del texto va en su propia fila: a 150 % sus cuatro botones no caben en media tarjeta */}
           <Toggle
@@ -241,21 +272,38 @@ export function SettingsScreen() {
             también pasa solo si tu sistema pide reducir el movimiento.
           </p>
         </Card>
+        )}
 
-        <ProfilesCard />
+        {view === 'perfiles' && <ProfilesCard />}
 
-        <Card title="Tocar sin teclado" delay={160} className="lg:col-span-2">
-          <p className="text-sm text-texto-2">
-            Puedes tocar con el ratón sobre el teclado de la pantalla, o con las teclas{' '}
-            <kbd className="font-datos text-texto">A S D F G H J K</kbd> de tu computadora; las negras están en{' '}
-            <kbd className="font-datos text-texto">W E T Y U</kbd>. Usa <kbd className="font-datos text-texto">Z</kbd> y{' '}
-            <kbd className="font-datos text-texto">X</kbd> para bajar o subir de octava. Octava actual:{' '}
-            <span className="font-datos text-primario">{noteName((pcOctave + 1) * 12, settings.naming)}</span>.
-          </p>
-        </Card>
-
-        <OfflineCard delay={200} />
+        {view === 'sin-internet' && (
+          <>
+            <OfflineCard delay={0} />
+            {/* Antes iba en el pie de cada página; ahora no hay pie para que todo quepa en la ventana */}
+            <Card title="Acerca de" delay={80}>
+              <p className="text-sm text-texto-2">
+                Data Piano · prototipo v{APP_VERSION} · gratis y en español. Sonido de piano: Salamander Grand Piano (CC-BY 3.0).
+              </p>
+            </Card>
+          </>
+        )}
       </div>
-    </div>
+        </FitBox>
+      </Tabs>
+    </Screen>
+  );
+}
+
+/** Cómo tocar con el ratón o con el teclado de la computadora. */
+function TypingCard({ naming, pcOctave }: { naming: Naming; pcOctave: number }) {
+  return (
+    <Card title="Tocar sin teclado" delay={160}>
+      <p className="text-sm text-texto-2">
+        Puedes tocar con el ratón sobre el teclado de la pantalla, o con las teclas <kbd className="font-datos text-texto">A S D F G H J K</kbd> de tu
+        computadora; las negras están en <kbd className="font-datos text-texto">W E T Y U</kbd>. Usa <kbd className="font-datos text-texto">Z</kbd> y{' '}
+        <kbd className="font-datos text-texto">X</kbd> para bajar o subir de octava. Octava actual:{' '}
+        <span className="font-datos text-primario">{noteName((pcOctave + 1) * 12, naming)}</span>.
+      </p>
+    </Card>
   );
 }

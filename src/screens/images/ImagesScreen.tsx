@@ -27,7 +27,8 @@ export function ImagesScreen() {
   }, []);
 
   return (
-    <div className="space-y-6">
+    // Página de revisión: muchas imágenes, se desplazan dentro de su panel
+    <div className="min-h-0 flex-1 space-y-6 overflow-y-auto pr-1">
       <header>
         <p className="etiqueta mb-2">Revisión</p>
         <h1 className="texto-neon font-titulo text-4xl font-bold">Imágenes de las lecciones</h1>

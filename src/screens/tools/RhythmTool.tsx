@@ -120,9 +120,9 @@ export function RhythmTool() {
   const stars = grade ? starsFor(grade.precision) : 0;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <Card title="Lee el ritmo">
-        <div className="mb-5 flex flex-wrap items-end gap-4">
+        <div className="mb-3 flex flex-wrap items-end gap-4">
           <Toggle
             label="Nivel"
             value={level}
@@ -178,7 +178,7 @@ export function RhythmTool() {
           ))}
         </div>
 
-        <div className="mt-4 min-h-16" aria-live="polite">
+        <div className="mt-2 min-h-10" aria-live="polite">
           {phase === 'count-in' && <p className="font-titulo text-xl text-tarde">Escucha el conteo: 1, 2, 3, 4…</p>}
           {phase === 'playing' && <p className="font-titulo text-xl text-acento">¡Toca!</p>}
           {grade && (
@@ -192,7 +192,7 @@ export function RhythmTool() {
           )}
         </div>
       </Card>
-      <LiveKeyboard />
+      <LiveKeyboard compact />
     </div>
   );
 }

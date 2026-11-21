@@ -20,7 +20,7 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
   if (entry === undefined) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (entry === null) {
     return (
-      <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Partituras' }} />
+      <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Canciones' }} />
     );
   }
 

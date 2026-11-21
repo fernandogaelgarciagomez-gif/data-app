@@ -120,7 +120,7 @@ export function EditorScreen() {
 
   if (missing) {
     return (
-      <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Partituras' }} />
+      <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Canciones' }} />
     );
   }
   if (!model) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;

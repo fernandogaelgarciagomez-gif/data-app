@@ -85,7 +85,7 @@ export function ReadingTool() {
   const staff = useMemo(() => ({ clave: clef, notas: [staffNote(target)] }), [clef, target]);
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <Card title="Encuentra la nota">
         <div className="mb-5 flex flex-wrap items-end gap-4">
           <Toggle
@@ -161,7 +161,7 @@ export function ReadingTool() {
           </div>
         )}
       </Card>
-      <LiveKeyboard />
+      <LiveKeyboard compact />
     </div>
   );
 }

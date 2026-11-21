@@ -134,7 +134,7 @@ export function ScalesTool() {
   const expected = listening !== null ? [notes[listening].midi] : result ? [] : [notes[run.index].midi];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <Card title="Escalas y arpegios">
         <div className="mb-5 flex flex-wrap items-end gap-4">
           <Toggle
@@ -235,7 +235,7 @@ export function ScalesTool() {
           )}
         </div>
       </Card>
-      <LiveKeyboard expected={expected} wrong={flash !== null ? [flash] : undefined} />
+      <LiveKeyboard compact expected={expected} wrong={flash !== null ? [flash] : undefined} />
     </div>
   );
 }

@@ -79,7 +79,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
     if (saved && key !== null) writeStored(key, JSON.stringify(saved));
   }, [saved, key]);
 
-  if (entry === null) return <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Partituras' }} />;
+  if (entry === null) return <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Canciones' }} />;
   if (entry === undefined || lesson === undefined || (lesson && !saved)) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (lesson === null || !saved) {
     return <Notice title="Esta partitura no tiene notas que practicar." back={{ to: back, label: 'Volver a la partitura' }} />;

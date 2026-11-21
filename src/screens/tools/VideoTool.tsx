@@ -302,7 +302,7 @@ export function VideoTool() {
               <div className="mt-5 flex flex-wrap items-end gap-3">
                 <TitleField value={title} placeholder={reading.name} onChange={setTitle} />
                 <Button onClick={save} disabled={saving}>
-                  {saving ? 'Guardando…' : 'Guardar en Tus partituras y practicar →'}
+                  {saving ? 'Guardando…' : 'Guardar en Mis canciones y practicar →'}
                 </Button>
               </div>
             </>

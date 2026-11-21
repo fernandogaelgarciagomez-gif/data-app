@@ -85,7 +85,7 @@ export function dailyTasks(input: { attempts: Attempt[]; lessons: LessonProgress
   const tasks: DailyTask[] = [];
 
   const tool = toolOfTheDay(completed, now);
-  if (tool) tasks.push({ kind: 'herramienta', key: `herramienta:${tool}`, tool, to: `/herramientas?vista=${tool}` });
+  if (tool) tasks.push({ kind: 'herramienta', key: `herramienta:${tool}`, tool, to: `/ejercicios?vista=${tool}` });
 
   const lesson = reviewLesson(lessons, now);
   if (lesson) tasks.push({ kind: 'leccion', key: `leccion:${lesson.lessonId}`, to: `/lecciones/${lesson.lessonId}`, ...lesson });

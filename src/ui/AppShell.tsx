@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useSettingsStore } from '../state/settingsStore';
-import { APP_VERSION } from '../version';
 import { ConnectionBadge } from './ConnectionBadge';
 import { ErrorBoundary } from './ErrorBoundary';
 import { KeyboardLostBanner } from './KeyboardLostBanner';
@@ -113,6 +112,24 @@ function SectionNav({ pathname }: { pathname: string }) {
   );
 }
 
+/** Engrane de Ajustes, a la derecha de la barra. */
+function SettingsLink() {
+  return (
+    <NavLink
+      to="/ajustes"
+      aria-label="Ajustes"
+      title="Ajustes"
+      className={({ isActive }) =>
+        `flex size-9 items-center justify-center rounded-md border text-lg transition hover:border-primario hover:text-texto hover:shadow-[0_0_14px_rgb(180_108_255/0.3)] ${
+          isActive ? 'border-primario bg-primario/15 text-texto' : 'border-linea bg-superficie/60 text-texto-2'
+        }`
+      }
+    >
+      <span aria-hidden="true">⚙</span>
+    </NavLink>
+  );
+}
+
 export function AppShell() {
   const { pathname } = useLocation();
   const section = pathname.split('/')[1] ?? '';
@@ -121,14 +138,12 @@ export function AppShell() {
   useEffect(() => {
     document.title = pageTitle(pathname);
   }, [pathname]);
-  // Una partitura o una lección abierta ocupa justo la pantalla: sin scroll de página ni pie.
-  const fitScreen = /^\/(partituras|lecciones)\/[^/]+/.test(pathname);
-
+  // Toda pantalla ocupa justo la ventana: nunca hay scroll de página. Lo que no cabe se desplaza dentro de su panel.
   return (
-    <div className={`relative flex flex-col ${fitScreen ? 'h-dvh' : 'min-h-screen'}`}>
+    <div className="relative flex h-dvh flex-col overflow-hidden">
       <SciFiBackground />
 
-      {/* Para quien navega con el teclado de la computadora: brinca las nueve pestañas. Solo se ve al recibir el foco. */}
+      {/* Para quien navega con el teclado de la computadora: brinca las pestañas. Solo se ve al recibir el foco. */}
       <button
         type="button"
         onClick={() => document.getElementById('contenido')?.focus()}
@@ -138,7 +153,7 @@ export function AppShell() {
         Saltar al contenido
       </button>
 
-      <header className="sticky top-0 z-30 border-b border-linea/70 bg-fondo/60 backdrop-blur-md">
+      <header className="relative z-30 shrink-0 border-b border-linea/70 bg-fondo/60 backdrop-blur-md">
         <div className="mx-auto flex max-w-[84rem] items-center gap-4 px-4 pt-3">
           <Link to="/" className="group flex items-center gap-2 pb-3" aria-label="Data Piano, inicio">
             <span className="relative flex size-7 items-center justify-center">
@@ -151,6 +166,7 @@ export function AppShell() {
           <div className="flex items-center gap-3 pb-3">
             <ProfileBadge />
             <ConnectionBadge />
+            <SettingsLink />
           </div>
         </div>
         {/* Línea de luz que recorre el borde inferior */}
@@ -174,7 +190,7 @@ export function AppShell() {
         key={section}
         id="contenido"
         tabIndex={-1}
-        className={`mx-auto w-full max-w-6xl flex-1 px-4 outline-none animate-entrar ${fitScreen ? 'flex min-h-0 flex-col py-4' : 'py-8'}`}
+        className="mx-auto flex min-h-0 w-full max-w-[84rem] flex-1 flex-col px-4 py-4 outline-none animate-entrar"
       >
         <ErrorBoundary resetKey={pathname}>
           <Outlet />
@@ -185,12 +201,6 @@ export function AppShell() {
       <UpdateBanner />
       <KeyboardLostBanner />
       <ProfilePicker />
-
-      {!fitScreen && (
-        <footer className="mx-auto w-full max-w-6xl px-4 pb-6 font-datos text-sm uppercase tracking-[0.1em] text-texto-2/60">
-          Data Piano · prototipo v{APP_VERSION} · gratis y en español · sonido de piano: Salamander Grand Piano (CC-BY 3.0)
-        </footer>
-      )}
     </div>
   );
 }

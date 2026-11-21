@@ -75,7 +75,7 @@ function Quiz({ mode, level, harmonic }: { mode: 'intervalos' | 'acordes'; level
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <p className="text-texto-2">
         {mode === 'acordes' ? 'Bit toca un acorde. ¿Cómo suena?' : `Bit toca dos notas ${harmonic ? 'juntas' : 'una después de otra'}. ¿Qué distancia hay?`}
       </p>
@@ -255,7 +255,7 @@ export function EarTool() {
         </div>
         {mode === 'melodias' ? <Echo /> : <Quiz key={`${mode}-${level}`} mode={mode} level={level} harmonic={harmonic} />}
       </Card>
-      {mode === 'melodias' && <LiveKeyboard />}
+      {mode === 'melodias' && <LiveKeyboard compact />}
     </div>
   );
 }

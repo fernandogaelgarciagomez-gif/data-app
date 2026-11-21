@@ -24,6 +24,7 @@ import { useMidiStore } from '../state/midiStore';
 import { useSettingsStore } from '../state/settingsStore';
 import { Button } from './Button';
 import { Card } from './Card';
+import { Tabs } from './Tabs';
 import { Toggle } from './Toggle';
 
 /** Por dónde suena el clic: por el teclado (batería del canal 10), por la laptop o por los dos. */
@@ -273,6 +274,7 @@ export function Metronome() {
   const startBpm = useRef(bpm);
   const beatClock = useRef<BeatClock>({ lastBeat: null, period: 60000 / bpm });
   const [runId, setRunId] = useState(0);
+  const [panel, setPanel] = useState<'sonido' | 'ritmo' | 'subida' | 'mudos'>('sonido');
 
   // El reloj lee el patrón y los compases mudos en cada pulso: los cambios se oyen sin reiniciar
   const live = useRef({ pattern, silent, trainer, perBar });
@@ -398,9 +400,11 @@ export function Metronome() {
   const barIsMuted = bar !== null && barMuted(bar, silent);
 
   return (
-    <div className="space-y-4">
+    // Dos columnas para caber en la ventana: tempo y pulso a la izquierda, los ajustes en pestañas a la derecha
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <div className="space-y-4">
       <Card>
-        <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="grid items-center gap-6 sm:grid-cols-2">
           <div className="flex flex-col items-center gap-3">
             <div className="flex items-baseline gap-2">
               <span className="texto-neon font-datos text-7xl tabular-nums">{bpm}</span>
@@ -459,8 +463,21 @@ export function Metronome() {
       </Card>
 
       <PulseCheck running={running} runId={runId} beatClock={beatClock} />
+      </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="space-y-3">
+      <Tabs
+        label="Ajustes del metrónomo"
+        selected={panel}
+        onSelect={setPanel}
+        tabs={[
+          { id: 'sonido', label: 'Sonido' },
+          { id: 'ritmo', label: 'Ritmo' },
+          { id: 'subida', label: 'Subida' },
+          { id: 'mudos', label: 'Mudos y tiempo' },
+        ]}
+      >
+        {panel === 'sonido' && (
         <Card title="Sonido">
           <div className="space-y-4">
             <ClickSoundPicker showLabel={false} />
@@ -486,7 +503,9 @@ export function Metronome() {
             </p>
           </div>
         </Card>
+        )}
 
+        {panel === 'ritmo' && (
         <Card title="Ritmo">
           <div className="space-y-4">
             <Toggle
@@ -503,7 +522,9 @@ export function Metronome() {
             </p>
           </div>
         </Card>
+        )}
 
+        {panel === 'subida' && (
         <Card title="Subida automática">
           <div className="space-y-3">
             <label className="flex items-center gap-2 text-sm">
@@ -538,10 +559,12 @@ export function Metronome() {
                 </span>
               </label>
             </div>
-            <p className="text-sm text-texto-2">Empieza en el tempo de arriba y se detiene al llegar a la meta.</p>
+            <p className="text-sm text-texto-2">Empieza en el tempo de la izquierda y se detiene al llegar a la meta.</p>
           </div>
         </Card>
+        )}
 
+        {panel === 'mudos' && (
         <Card title="Compases mudos y temporizador">
           <div className="space-y-3">
             <label className="flex items-center gap-2 text-sm">
@@ -570,9 +593,11 @@ export function Metronome() {
             />
           </div>
         </Card>
-      </div>
+        )}
+      </Tabs>
 
       <p className="text-sm text-texto-2">Atajos: Espacio inicia o detiene · ↑ ↓ cambian 1 BPM · con Mayús, 5 BPM.</p>
+      </div>
     </div>
   );
 }

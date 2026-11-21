@@ -106,7 +106,7 @@ describe('dailyTasks', () => {
       now: NOW,
     });
     expect(tasks.map((task) => [task.kind, task.to])).toEqual([
-      ['herramienta', '/herramientas?vista=lectura'],
+      ['herramienta', '/ejercicios?vista=lectura'],
       ['leccion', '/lecciones/u01-l03'],
       ['partitura', '/partituras/mias/3'],
     ]);

@@ -106,7 +106,7 @@ export const ACHIEVEMENTS: { id: AchievementId; titulo: string; condicion: strin
   { id: 'manos-juntas', titulo: 'Manos juntas', condicion: 'Completa la Unidad 4' },
   { id: 'semana-musical', titulo: 'Semana musical', condicion: 'Practica 7 días seguidos' },
   { id: 'perfecto', titulo: 'Perfecto', condicion: '100 % en cualquier pieza en modo tiempo' },
-  { id: 'oido-fino', titulo: 'Oído fino', condicion: '20 intervalos seguidos correctos en Herramientas → Oído' },
+  { id: 'oido-fino', titulo: 'Oído fino', condicion: '20 intervalos seguidos correctos en Ejercicios → Entrenar oído' },
   { id: 'compositor', titulo: 'Compositor', condicion: 'Exporta una composición propia' },
 ];
 
