@@ -67,6 +67,16 @@ Mínimo de 14 px en toda la interfaz (2026-11-02). Excepciones: los nombres dent
 | Transiciones | Barrido de línea de escaneo al cambiar de pantalla (se quita con Movimiento → Tranquilo) |
 | Pestañas de secciones | Si no caben, se desvanecen en la orilla donde hay más y la pestaña activa se desplaza a la vista |
 | Avisos | "No encontramos…" y "todavía tiene candado" van en una tarjeta centrada con un botón para volver |
+| Etiqueta de origen (Mis canciones) | Píldora con borde y fondo translúcido del color del origen: Video en cian (`--acento`), MP3 a piano en magenta, PDF en ámbar, MIDI en verde, MusicXML en morado y Grabación en rojo |
+| Panel lateral de la práctica | Tarjeta de 256 px a la izquierda; se pliega con « a una tira de 56 px con el botón principal y la nota que sigue escrita en vertical |
+
+## Sin scroll (2026-11-21)
+Ninguna pantalla tiene scroll de página (pedido de Fer). La app ocupa justo la ventana (`h-dvh`), sin pie de página, y cada pantalla usa:
+- **`Screen`** (`src/ui/Screen.tsx`): título en una franja delgada (etiqueta, título de 30 px, descripción y botones en la misma línea) y el contenido en lo que sobra.
+- **`FitBox`** (`src/ui/FitBox.tsx`): si el contenido no cabe, lo achica con `zoom` en pasos de 2.5 %, hasta 85 %; si ni así cabe, se desplaza dentro de la caja. No baja de 85 %: más abajo, la letra de 14 px quedaría por debajo de 12 px.
+- **Pestañas con `fill`** (`src/ui/Tabs.tsx`): el panel de la pestaña recibe el alto que sobra.
+- Las listas largas (la Biblioteca, Mis canciones, las unidades de Lecciones) se desplazan dentro de su panel.
+- El teclado virtual va siempre en su versión `compact`, que se ajusta al alto de la ventana.
 
 ## Sonido de interfaz
 Clics y confirmaciones cortos y sintéticos, a bajo volumen; desactivables en Ajustes → Sonido (`src/audio/ui.ts`). Un tono de 1760 Hz al usar botones, pestañas y enlaces, y dos tonos subiendo (1320 y 1980 Hz) en el botón principal. Suenan solo por la laptop, con su volumen. Los botones que tocan música por sí mismos (Escuchar, Probar sonido, Iniciar el metrónomo, Empezar en modo tiempo, los sonidos del metrónomo) llevan `data-sonido="no"` para no mezclarse con ella.
@@ -76,6 +86,7 @@ No en el prototipo; solo la opción "Papel" para la partitura (Ajustes → Panta
 
 ## Accesibilidad
 - Estados con color + forma.
+- Excepción a la letra mínima de 14 px: cuando una pantalla no cabe, `FitBox` la achica hasta 85 % (letra de unos 12 px) antes de desplazarla por dentro; con Ajustes → Pantalla → Tamaño del texto en 115 % o más, la letra sigue en 14 px o más.
 - Navegación completa con teclado de computadora; foco visible en cian.
 - "Reducir movimiento" respeta la preferencia del sistema; además, Ajustes → Pantalla → Movimiento → Tranquilo deja quietos el fondo, los barridos, los bordes que giran y a Bit aunque el sistema no lo pida.
 - Tamaño de texto ajustable (100–150 %) en Ajustes → Pantalla: cambia el tamaño base de la página, así que crece todo lo que está en `rem`; todo el texto de la app está en `rem` (también las pestañas y los datos chicos). La partitura y el pentagrama tienen su propio tamaño.

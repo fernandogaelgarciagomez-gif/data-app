@@ -61,7 +61,10 @@ test('ninguna pantalla tiene scroll de página', async ({ page }) => {
 });
 
 test('la práctica: el panel se pliega y se recuerda, y Tamaño agranda las notas que caen', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('data.ajustes', JSON.stringify({ state: { practiceView: 'cascade' }, version: 0 })));
+  await page.addInitScript(() => {
+    // Solo la primera vez: al recargar debe quedar lo que se eligió en la página
+    if (!localStorage.getItem('data.ajustes')) localStorage.setItem('data.ajustes', JSON.stringify({ state: { practiceView: 'cascade' }, version: 0 }));
+  });
   await page.goto('/partituras/oda-alegria-facil');
   const panel = page.getByRole('complementary', { name: 'Panel de práctica' });
   await expect(panel).toBeVisible();

@@ -40,7 +40,7 @@ B += [
         '',
         'Autor: Fernando Gael García Gómez',
         'Asesor: Mtro. Gustavo Arturo Martínez Ríos',
-        'Elaborado el 15 de noviembre de 2026',
+        'Elaborado el 15 de noviembre de 2026 · actualizado el 21 de noviembre',
     ]),
     ('toc',),
 
@@ -633,9 +633,56 @@ sesion('14.2 Documentación al día y regla de trabajo', [
 ], evidencia='Hoja con la regla de trabajo (docs/17-entorno-de-desarrollo.md).')
 asesor()
 
+dia('15. Lunes 16 de noviembre de 2026 · Mis canciones y pantalla de práctica')
+sesion('15.1 Pedido de Fer: canciones propias y notas más grandes', [
+    'Fer revisó la aplicación en su computadora y pidió tres cambios: un apartado propio para sus canciones, notas más grandes y legibles en la vista de notas que caen, y que no hubiera que bajar con el ratón para ver todo.',
+    'Se propuso: el apartado Mis canciones con tarjetas; un panel lateral con los controles de la práctica; las notas con un alto mínimo para que su nombre siempre quepa; y pantallas que quepan sin scroll.',
+    'Se programó en la laptop de ese día, con la documentación al día y una entrada nueva en esta bitácora.',
+], [
+    'Las notas cortas deben mostrar su nombre: un principiante se guía por el nombre, no solo por la columna.',
+], problemas=[
+    'Ese trabajo no se subió a GitHub en ese momento. Después la laptop se descompuso y se perdió; se rehízo el 21 de noviembre (abajo).',
+], evidencia='Captura de la pantalla de práctica que Fer guardó antes de que fallara la laptop.')
+asesor()
+
+dia('16. Sábado 21 de noviembre de 2026 · Laptop nueva y trabajo rehecho')
+sesion('16.1 Preparar la laptop nueva', [
+    'La laptop de trabajo se descompuso. En una laptop nueva se bajó el proyecto de GitHub y se comprobó que estaba igual que la última versión subida, del 15 de noviembre.',
+    'Se instalaron Node 24, pnpm y Python, y las dependencias del proyecto.',
+    'Se confirmó que el trabajo del 16 de noviembre no estaba en GitHub y se decidió rehacerlo con lo que Fer recordaba y con sus capturas.',
+], [
+    'Regla nueva: los cambios se suben a GitHub en una rama apenas cada parte funciona, para no volver a perder trabajo.',
+], evidencia='Captura del historial de GitHub con el último cambio del 15 de noviembre.')
+sesion('16.2 Pestañas nuevas y Mis canciones', [
+    'La barra pasó de 9 pestañas a 6: Inicio, Lecciones, Canciones, Ejercicios, Metrónomo y Progreso. Ajustes quedó en un engrane y Mi teclado en el indicador de conexión.',
+    'Herramientas se repartió: los ejercicios (leer notas, ritmo, oído, escalas, acordes y tocar libre) en Ejercicios, y Grabar, MP3 a piano y Video a partitura en Canciones.',
+    'Mis canciones quedó como apartado propio: una tarjeta por canción con su origen en color, fecha, tempo y mejor resultado; botones Tocar, Paso a paso, Corregir y Borrar; buscador y filtros.',
+    'Las direcciones viejas de la aplicación llevan a su nuevo lugar.',
+], [
+    'Cada cosa queda junto a lo que se hace con ella: lo que se practica en Ejercicios y lo que crea una canción en Canciones.',
+], evidencia='Captura de la barra con las seis pestañas y de Mis canciones.')
+sesion('16.3 Práctica con panel lateral y notas que caen', [
+    'Los controles de la práctica pasaron a un panel a la izquierda que se pliega; la partitura o las notas que caen ocupan todo el alto, con el teclado abajo.',
+    'A 1366 × 768 la vista de notas que caen pasó de unos 200 a 480 píxeles de alto.',
+    'Cada nota mide al menos 18 píxeles y su nombre llega a 14; en las teclas negras angostas el sostenido va en un segundo renglón.',
+    'Se agregó Tamaño − / + para agrandar las notas o la partitura.',
+    'Los modos se llaman A mi ritmo, Con el pulso y Solo ver, y la vista Cascada se llama Notas que caen.',
+], [
+    'Nombres que dicen qué pasa, para que un principiante entienda cada modo sin explicación.',
+], evidencia='Captura de una canción en Notas que caen con el panel lateral.')
+sesion('16.4 Ninguna pantalla con scroll', [
+    'Toda pantalla ocupa justo la ventana. Si algo no cabe, primero se achica un poco (hasta 85 %) y, si ni así, se desplaza dentro de su panel, nunca la página.',
+    'Lecciones muestra la lista de unidades a la izquierda y las lecciones de la elegida a la derecha. Progreso, Ajustes y el Metrónomo se partieron en pestañas.',
+    'Se midieron todas las pantallas y el primer paso de las 45 lecciones a 1366 × 768: ninguna tiene scroll de página.',
+    'Se actualizaron la documentación, los manuales (22 páginas el de usuario, con 14 capturas nuevas) y este guion. Quedan 539 pruebas unitarias y 83 de interfaz; se agregó una prueba de interfaz para las pestañas, Mis canciones, el panel y que no haya scroll.',
+], [
+    'No se achica más de 85 %: más abajo la letra quedaría demasiado pequeña.',
+], evidencia='Capturas de Inicio, Lecciones y el Metrónomo, cada una completa en una sola pantalla.')
+asesor()
+
 # ---------------------------------------------------------------- resumen
 B += [
-    ('h1', '15. Cifras del proyecto (para una hoja de resumen)'),
+    ('h1', '17. Cifras del proyecto (para una hoja de resumen)'),
     ('h2', 'Cómo crecieron las pruebas automáticas'),
     ('table', ['Fecha', 'Unitarias', 'Del servidor', 'De interfaz'], [
         ['29 de octubre, 7:50', '27', '—', '—'],
@@ -649,6 +696,7 @@ B += [
         ['13 de noviembre', '480', '15', '75'],
         ['14 de noviembre, 8:33', '513', '15', '77'],
         ['14 de noviembre, 9:10', '528', '15', '79'],
+        ['21 de noviembre', '539', '15', '83'],
     ], [3300, 2000, 2000, 2048]),
     ('h2', 'Contenido'),
     ('table', ['Indicador', 'Cantidad'], [
@@ -668,7 +716,7 @@ B += [
     ('step', '•\tEl reloj del metrónomo podía quedarse sonando después de detenerlo.'),
     ('p', 'Para comprobar que las pruebas detectan fallas, el código se rompió a propósito de 16 maneras, y dos de ellas obligaron a reforzar las pruebas.'),
 
-    ('h1', '16. Entradas que faltan por escribir'),
+    ('h1', '18. Entradas que faltan por escribir'),
     ('p', 'Estas actividades todavía no ocurren. Se escriben en el libro el día en que se hagan, con lo que de verdad pase.'),
     ('table', ['Actividad', 'Qué anotar', 'Evidencia'], [
         ['Registro del proyecto en el SIGPE', 'Fecha y número de registro.', 'Copia del FOREG.'],
@@ -708,7 +756,7 @@ def fecha(iso):
 
 
 # --- lecciones, partituras y capsulas
-B.append(('h1', '17. Todo el contenido: las 45 lecciones'))
+B.append(('h1', '19. Todo el contenido: las 45 lecciones'))
 B.append(('p', 'Cada lección tiene pasos de varios tipos: explicación de Bit, «Pruébalo» en el teclado, preguntas, lectura, ritmo, oído, ejercicios con partitura, la canción de la unidad y la cápsula de cultura.'))
 unidades = json.load(io.open(os.path.join(ROOT, 'public/contenido/unidades.json'), encoding='utf-8'))
 unidades = unidades if isinstance(unidades, list) else unidades['unidades']
@@ -730,7 +778,7 @@ for n, u in enumerate(unidades, 1):
         filas.append([num, d['titulo'], str(len(d['pasos'])), ', '.join('%d de %s' % (c, NOMBRE_TIPO.get(t, t)) for t, c in tipos.items())])
     B.append(('table', ['Lección', 'Título', 'Pasos', 'Tipos de paso'], filas, [1100, 2900, 900, 4448]))
 
-B.append(('h1', '18. Todo el contenido: las 72 partituras y las 11 cápsulas'))
+B.append(('h1', '20. Todo el contenido: las 72 partituras y las 11 cápsulas'))
 indice = json.load(io.open(os.path.join(ROOT, 'public/contenido/partituras/indice.json'), encoding='utf-8'))
 NOMBRE_PART = {'ejercicio': 'Ejercicio', 'ritmo': 'Ritmo', 'cancion': 'Canción'}
 filas = []
@@ -743,7 +791,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'public/contenido/capsulas/*.md')))
     B.append(('step', '•\t' + limpio(io.open(f, encoding='utf-8').readline().lstrip('# '))))
 
 # --- commits
-B.append(('h1', '19. Los %d cambios registrados en Git' % N_CAMBIOS))
+B.append(('h1', '21. Los %d cambios registrados en Git' % N_CAMBIOS))
 B.append(('p', 'Cada renglón es un cambio guardado en el historial, con su fecha, su hora y su tamaño. Sirve para comprobar las fechas de las entradas.'))
 log = subprocess.run(['git', '-C', ROOT, 'log', '--reverse', '--date=format:%Y-%m-%d %H:%M', '--format=@@%ad|%s', '--shortstat'],
                      capture_output=True, text=True, encoding='utf-8').stdout
@@ -759,7 +807,7 @@ for bloque in log.split('@@')[1:]:
 B.append(('table', ['Fecha y hora', 'Cambio', 'Archivos', 'Líneas'], filas, [1700, 5000, 1000, 1648]))
 
 # --- tareas por semana
-B.append(('h1', '20. Tareas terminadas, por semana del plan'))
+B.append(('h1', '22. Tareas terminadas, por semana del plan'))
 B.append(('p', 'Tomadas de la lista de tareas del proyecto. Cada una dice qué se hizo, cuándo y qué falta probar.'))
 bl = leer('docs/18-backlog.md')
 en = False
@@ -773,7 +821,7 @@ for l in bl:
         B.append(('step', '•\t' + limpio(l[6:])))
 
 # --- decisiones
-B.append(('h1', '21. Registro completo de decisiones'))
+B.append(('h1', '23. Registro completo de decisiones'))
 B.append(('p', 'Todas las decisiones del proyecto con su fecha y su motivo, como constan en el registro de decisiones. Los nombres en inglés son archivos o piezas del programa.'))
 por_fecha = {}
 for l in leer('docs/14-decisiones.md'):
@@ -787,7 +835,7 @@ for f in sorted(por_fecha):
     B.append(('table', ['Decisión', 'Motivo'], por_fecha[f], [5000, 4348]))
 
 # --- pruebas
-B.append(('h1', '22. Qué revisa cada grupo de pruebas'))
+B.append(('h1', '24. Qué revisa cada grupo de pruebas'))
 pr = leer('docs/10-pruebas.md')
 unit, e2e = [], []
 for l in pr:
@@ -800,8 +848,8 @@ B.append(('h2', 'Pruebas unitarias y del servidor (%d archivos)' % len(unit)))
 B.append(('table', ['Archivo', 'Qué prueba'], unit, [3200, 6148]))
 
 # --- pendientes
-B.append(('h1', '23. Pendientes del proyecto'))
-B.append(('p', 'Lo que la lista de tareas tiene sin terminar al 15 de noviembre de 2026. Cada uno se anota en la bitácora el día en que se haga.'))
+B.append(('h1', '25. Pendientes del proyecto'))
+B.append(('p', 'Lo que la lista de tareas tiene sin terminar al 21 de noviembre de 2026. Cada uno se anota en la bitácora el día en que se haga.'))
 for l in bl:
     if l.startswith('- [ ] '):
         B.append(('step', '•\t' + limpio(l[6:])))

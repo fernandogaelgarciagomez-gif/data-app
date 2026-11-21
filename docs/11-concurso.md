@@ -15,9 +15,9 @@ Datos tomados el 2026-11-14 de la convocatoria del XXIX CNPyPE 2027 y de la guí
 | Entregable | Requisito | Estado |
 |---|---|---|
 | Informe | 16 a 27 cuartillas, sin portada, Arial 11 a 1.5, títulos en negritas a la izquierda, número de registro y nombre del proyecto en el encabezado, APA 7. Impreso y engargolado con portada transparente y contraportada **amarilla** | `../Proyecto_final_Data.docx` adaptado el 2026-11-14 (26 páginas). Falta el número de registro en el encabezado |
-| Bitácora | Libro de actas foliado, escrita a mano, con evidencias pegadas, comentarios y firma de los asesores en cada hoja; portada con firma de vinculación y sello | Guion listo en `../bitacora/Guion_bitacora_Data.docx` (2026-11-15, versión completa de 89 páginas): 51 sesiones de trabajo en 12 capítulos por fecha, más anexos con las 45 lecciones, las 72 partituras, los cambios de Git, las tareas por semana, las decisiones y las pruebas, del 28 de octubre al 15 de noviembre, con lo que se hizo, las decisiones y sus motivos, los problemas y la evidencia para pegar, sacadas del historial de Git, del registro de decisiones y de la documentación. **[PENDIENTE]** comprar el libro de actas, foliarlo, pasarlo a mano, pegar evidencias y que el asesor comente y firme. El historial de Git no cuenta como bitácora |
-| Manual de usuario | Obligatorio. Portada, índice, introducción, requisitos previos, descripción general, guía de uso, mantenimiento, solución de problemas, glosario, apéndices y datos de contacto. Impreso, engargolado, cubiertas transparentes | `../manuales/Manual_de_usuario_Data.docx` (2026-11-14, 19 páginas, 12 capturas). Falta el número de registro, el correo de contacto, que Fer lo revise e imprimirlo |
-| Manual de instalación | Portada, índice, introducción, requisitos previos, procedimiento, configuración posterior, verificación, solución de problemas, mantenimiento, anexos y datos de contacto | `../manuales/Manual_de_instalacion_Data.docx` (2026-11-14, 13 páginas). Falta lo mismo que en el de usuario |
+| Bitácora | Libro de actas foliado, escrita a mano, con evidencias pegadas, comentarios y firma de los asesores en cada hoja; portada con firma de vinculación y sello | Guion listo en `../bitacora/Guion_bitacora_Data.docx` (2026-11-15, actualizado el 2026-11-21 con el 16 y el 21 de noviembre: 94 páginas): 51 sesiones de trabajo en 12 capítulos por fecha, más anexos con las 45 lecciones, las 72 partituras, los cambios de Git, las tareas por semana, las decisiones y las pruebas, del 28 de octubre al 15 de noviembre, con lo que se hizo, las decisiones y sus motivos, los problemas y la evidencia para pegar, sacadas del historial de Git, del registro de decisiones y de la documentación. **[PENDIENTE]** comprar el libro de actas, foliarlo, pasarlo a mano, pegar evidencias y que el asesor comente y firme. El historial de Git no cuenta como bitácora |
+| Manual de usuario | Obligatorio. Portada, índice, introducción, requisitos previos, descripción general, guía de uso, mantenimiento, solución de problemas, glosario, apéndices y datos de contacto. Impreso, engargolado, cubiertas transparentes | `../manuales/Manual_de_usuario_Data.docx` (2026-11-14; actualizado el 2026-11-21 con las pestañas nuevas, Mis canciones y el panel de práctica: 22 páginas, 14 capturas). Falta el número de registro, el correo de contacto, que Fer lo revise e imprimirlo |
+| Manual de instalación | Portada, índice, introducción, requisitos previos, procedimiento, configuración posterior, verificación, solución de problemas, mantenimiento, anexos y datos de contacto | `../manuales/Manual_de_instalacion_Data.docx` (2026-11-14, actualizado el 2026-11-21, 13 páginas). Falta lo mismo que en el de usuario |
 | Cartel | Tríptico de coroplast, foamboard o cartón corrugado, o lona con portabanner; máximo 120 cm de ancho, 100 cm de alto y 60 cm de fondo, sobre la mesa. Elementos abajo | `../cartel/Cartel_Data_Piano.pdf` (2026-11-14): 120 × 90 cm en tres paneles de 30, 60 y 30 cm, para tríptico o lona, con los 11 elementos y el texto del informe. Se regenera con `node cartel/generar.mjs` desde `../cartel/cartel.html`. Falta el número de registro, que Fer lo revise, actualizar los resultados cuando haya pruebas con principiantes e imprimirlo |
 | Formatos | FOREG, FOAPA (con identificación de madre, padre o tutor), FOCOMO y FOAS (con constancia de situación profesional del asesor), con firma del director y sello | **[PENDIENTE]** |
 | FOHE | Por las pruebas con principiantes: muestra de la guía de observación y, si hay menores, firma de sus padres o tutores | **[PENDIENTE]** |
@@ -37,7 +37,7 @@ Los archivos para el SIGPE se nombran con el número de registro: `_FOREG`, `_FO
 - Repositorio de código.
 
 
-## Guion de demo (versión 2, 2026-11-01)
+## Guion de demo (versión 3, 2026-11-21: nombres de las pestañas nuevas)
 Unos 6 minutos, pensado para el prototipo como está hoy. Se ajusta cuando se sepa cuánto tiempo da el concurso: si hay menos, se quitan los pasos 6 y 7; si hay más, se agrega el entrenamiento de oído.
 
 | # | Tiempo | Qué se dice | Qué se hace en la pantalla |
@@ -45,11 +45,11 @@ Unos 6 minutos, pensado para el prototipo como está hoy. Se ajusta cuando se se
 | 1 | 0:30 | "Aprender piano solo es difícil: un libro no te dice si tocaste bien, y las clases cuestan." | Inicio, con Bit saludando |
 | 2 | 0:20 | "Conecto mi teclado por USB, sin instalar nada." | Mi teclado: el indicador pasa a verde; tocar unas teclas y se encienden en el teclado de la pantalla |
 | 3 | 1:00 | "Las lecciones empiezan desde cero: ni siquiera hay que saber dónde está el Do." | Lección 1.1: explicación con Bit y su voz, la imagen del teclado, y el Pruébalo "toca todos los grupos de dos negras" |
-| 4 | 1:30 | "Ahora toco una canción. Data me escucha y califica cada nota: a tiempo, tarde o equivocada." | Partituras → Oda a la alegría → modo Tiempo, con conteo y metrónomo. Al final, resultados con estrellas, mapa de compases y Bit celebrando. Equivocarse a propósito en una nota para que se vea el rojo |
+| 4 | 1:30 | "Ahora toco una canción. Data me escucha y califica cada nota: a tiempo, tarde o equivocada." | Canciones → Oda a la alegría → modo Con el pulso, con conteo y metrónomo (o Vista → Notas que caen). Al final, resultados con estrellas, mapa de compases y Bit celebrando. Equivocarse a propósito en una nota para que se vea el rojo |
 | 5 | 0:30 | "Yo empecé desde cero con esta app." | Progreso: racha, minutos, logros y las mejoras de Bit |
-| 6 | 1:00 | "También acepta tus propias partituras y canciones." | Partituras → importar un MusicXML preparado y abrir ℹ Explicación. Si el servidor de PDF está desplegado, importar un PDF; si no, decirlo y seguir |
-| 7 | 1:00 | "Y si tienes una canción en MP3, te propone un arreglo para piano." | Herramientas → MP3 a piano con un audio preparado (propio o de dominio público); abrir el arreglo como partitura |
-| 8 | 0:30 | "Es gratis, en español, funciona sin internet y será de código abierto." | Ajustes → Sin internet en verde |
+| 6 | 1:00 | "También acepta tus propias partituras y canciones." | Canciones → Mis canciones → + Agregar canción con un MusicXML preparado y abrir ℹ Explicación. Si el servidor de PDF está desplegado, importar un PDF; si no, decirlo y seguir |
+| 7 | 1:00 | "Y si tienes una canción en MP3, te propone un arreglo para piano." | Canciones → MP3 a piano con un audio preparado (propio o de dominio público); abrir el arreglo como partitura |
+| 8 | 0:30 | "Es gratis, en español, funciona sin internet y será de código abierto." | ⚙ Ajustes → Sin internet en verde |
 
 ### Antes de la demo
 - [ ] Abrir la app con internet al menos una vez y revisar **Ajustes → Sin internet**: la app y el sonido de piano guardados.
@@ -69,7 +69,7 @@ Unos 6 minutos, pensado para el prototipo como está hoy. Se ajusta cuando se se
 | El teclado no conecta | Seguir con el teclado de la computadora (A S D F G H J K) y decirlo; el video de respaldo muestra el teclado real |
 | No hay internet | La app ya está guardada (PWA); si hace falta el servidor de PDF, `docker compose up` en la laptop |
 | La laptop va lenta | Ajustes → Pantalla → Movimiento → Tranquilo, y apagar a Bit mientras tocas |
-| MP3 a piano tarda | Tener el arreglo ya guardado en Tus partituras y abrirlo directo |
+| MP3 a piano tarda | Tener el arreglo ya guardado en Mis canciones y abrirlo directo |
 
 ## Póster (borrador, 2026-11-01)
 **El formato cambió (2026-11-14):** el concurso pide un cartel científico en tríptico o lona, de máximo 120 × 100 cm, con estos elementos: título y número de registro, introducción, planteamiento del problema y justificación, objetivos, hipótesis, marco teórico, tipo de investigación, resultados, análisis y discusión, conclusiones y referencias. Cada elemento que falte resta de 0.5 a 1 punto. El contenido de abajo es el borrador anterior, para un póster vertical de 60 × 90 cm con el estilo de la app (fondo oscuro, morado y magenta, ver `15-diseno-visual.md`); sirve para la parte visual, pero hay que reacomodarlo en esos elementos. Faltan el logotipo final y el número de registro.

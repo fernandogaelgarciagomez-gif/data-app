@@ -32,6 +32,7 @@ base('si el archivo de una pantalla ya no está en el servidor, avisa y el resto
 
 test('un respaldo que no sirve se rechaza diciendo por qué, en español', async ({ page }) => {
   await page.goto('/progreso');
+  await page.getByRole('tab', { name: 'Respaldo' }).click();
   const input = page.locator('input[type="file"]');
 
   await input.setInputFiles({ name: 'foto.json', mimeType: 'application/json', buffer: Buffer.from('esto no es un respaldo') });

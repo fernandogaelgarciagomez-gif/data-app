@@ -35,6 +35,7 @@ test('lección automática: el primer paso es nota por nota, termina al final de
 
   await step(page, 1);
   await expect(page.getByText('A mi ritmo · compases 1–4')).toBeVisible();
+  await expect(page.getByText('Toca: Mi4')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Siguiente ▶' })).toBeDisabled();
   // En espera basta con tocar las notas en orden; al terminar el compás 4 ya sale el resultado
   for (const [index, note] of inSection(notes, 0).entries()) await tapInWait(page, note.midi, index + 1);

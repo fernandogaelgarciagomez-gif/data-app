@@ -34,6 +34,7 @@ test('una nota del acompañamiento no aprueba un paso', async ({ page }) => {
 test('el respaldo lleva el progreso a otro navegador', async ({ page, browser }) => {
   await completeFirstLesson(page);
   await page.goto('/progreso');
+  await page.getByRole('tab', { name: 'Respaldo' }).click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exportar mi progreso' }).click()]);
   expect(download.suggestedFilename()).toMatch(/^data-progreso-.*\.json$/);
   const backup = await download.path();
@@ -45,6 +46,7 @@ test('el respaldo lleva el progreso a otro navegador', async ({ page, browser })
   await expect(otherPage.getByText('0 de 40 lecciones')).toBeVisible();
 
   await otherPage.goto('/progreso');
+  await otherPage.getByRole('tab', { name: 'Respaldo' }).click();
   await expect(otherPage.getByRole('button', { name: 'Importar progreso' })).toBeVisible();
   await otherPage.locator('input[type=file]').setInputFiles(backup);
   await expect(otherPage.getByText('Progreso importado.')).toBeVisible();
@@ -71,6 +73,7 @@ test('práctica de hoy: arma el repaso con lo que el alumno ya hizo y marca lo q
     sesiones: [],
   };
   await page.goto('/progreso');
+  await page.getByRole('tab', { name: 'Respaldo' }).click();
   await page.locator('input[type="file"]').setInputFiles({ name: 'respaldo.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
   await expect(page.getByText('Progreso importado.')).toBeVisible();
 
@@ -86,7 +89,7 @@ test('práctica de hoy: arma el repaso con lo que el alumno ya hizo y marca lo q
 
   // Abrir una tarea lleva a su pantalla y, al volver, queda marcada
   await tasks.nth(0).getByRole('link').click();
-  await expect(page).toHaveURL(/\/herramientas\?vista=lectura$/);
+  await expect(page).toHaveURL(/\/ejercicios\?vista=lectura$/);
   await page.getByRole('link', { name: 'Inicio', exact: true }).first().click();
   await expect(tasks.nth(0)).toContainText('Ya la abriste hoy.');
   await expect(tasks.nth(1)).not.toContainText('Ya la abriste hoy.');

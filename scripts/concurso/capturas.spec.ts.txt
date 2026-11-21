@@ -5,24 +5,47 @@ import { tap, test } from './support';
 // Copiar como e2e/_capturas.spec.ts, correr y borrar la copia (scripts/concurso/README.md).
 const DIR = 'manuales/capturas';
 
+// Una canción guardada en Mis canciones, para que la captura no salga vacía
+const SAMPLE = `<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="3.1"><work><work-title>Mi primera canción</work-title></work>
+<part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>
+<part id="P1"><measure number="1"><attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes>
+<note><pitch><step>C</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>
+<note><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>
+<note><pitch><step>E</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>
+<note><pitch><step>F</step><octave>4</octave></pitch><duration>1</duration><type>quarter</type></note>
+</measure></part></score-partwise>`;
+
 const SCREENS: [string, string][] = [
   ['01-inicio', '/'],
   ['02-lecciones', '/lecciones'],
   ['03-leccion', '/lecciones/u01-l01'],
   ['04-mi-teclado', '/conexion'],
   ['05-latencia', '/conexion?vista=latencia'],
-  ['06-tocar-libre', '/libre'],
-  ['07-partituras', '/partituras'],
+  ['06-tocar-libre', '/ejercicios?vista=libre'],
+  ['07-canciones', '/partituras'],
   ['08-partitura-abierta', '/partituras/oda-alegria-facil'],
   ['09-progreso', '/progreso'],
   ['10-metronomo', '/metronomo'],
-  ['11-herramientas', '/herramientas'],
+  ['11-ejercicios', '/ejercicios'],
   ['12-ajustes', '/ajustes'],
+  ['13-mis-canciones', '/partituras?vista=mias'],
+  ['14-notas-que-caen', '/partituras/barcarola-de-bit'],
 ];
 
 test('capturas para los manuales', async ({ page }) => {
   mkdirSync(DIR, { recursive: true });
+  // Importa la canción de ejemplo con el mismo campo de archivo de Mis canciones
+  await page.goto('/partituras?vista=mias');
+  await page.getByLabel('Elegir archivo de partitura').setInputFiles({ name: 'mi-primera-cancion.musicxml', mimeType: 'application/xml', buffer: Buffer.from(SAMPLE) });
+  await page.waitForURL(/\/partituras\/mias\//);
+
   for (const [name, path] of SCREENS) {
+    if (name === '14-notas-que-caen') await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('data.ajustes') ?? '{"state":{}}');
+      saved.state = { ...saved.state, practiceView: 'cascade' };
+      localStorage.setItem('data.ajustes', JSON.stringify(saved));
+    });
     await page.goto(path);
     await page.waitForTimeout(3500);
     if (name === '06-tocar-libre') {

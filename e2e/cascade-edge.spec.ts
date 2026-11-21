@@ -409,7 +409,7 @@ test.describe('partituras propias', () => {
     await page.goto('/partituras?vista=mias');
     await page.locator('input[type=file]').setInputFiles({ name: 'silencio.musicxml', mimeType: 'text/xml', buffer: Buffer.from(xml('<note><rest/><duration>4</duration><type>whole</type></note>')) });
     await expect(page.locator('.text-tarde')).toBeVisible();
-    await expect(page).toHaveURL(/\/partituras$/);
+    await expect(page).toHaveURL(/\/partituras\?vista=mias$/);
   });
 
   for (const view of ['score', 'cascade'] as const) {

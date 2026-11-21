@@ -430,6 +430,7 @@ export function ScorePractice({
         { label: 'A tiempo', value: live?.onTime ?? 0, className: 'text-ok' },
         { label: 'Tarde', value: live?.late ?? 0, className: 'text-tarde' },
         { label: 'Errores', value: (live?.wrong ?? 0) + (live?.extra ?? 0), className: 'text-error' },
+        ...(timed.lastPass ? [{ label: `Pasada ${timed.lastPass.count}`, value: `${Math.round(timed.lastPass.precision * 100)}%` }] : []),
       ]
     : mode === 'espera'
       ? [
@@ -580,7 +581,7 @@ export function ScorePractice({
                 {controls}
 
                 {counters.length > 0 && (
-                  <dl className="grid grid-cols-2 gap-x-3 gap-y-2 font-datos">
+                  <dl className="grid grid-cols-2 gap-x-6 gap-y-2 font-datos">
                     {counters.map((counter) => (
                       <div key={counter.label}>
                         <dt className="etiqueta whitespace-nowrap">{counter.label}</dt>
@@ -588,11 +589,6 @@ export function ScorePractice({
                       </div>
                     ))}
                   </dl>
-                )}
-                {timedMode && timed.lastPass && (
-                  <p className="font-datos text-sm text-texto-2">
-                    Pasada {timed.lastPass.count}: <span className="text-texto">{Math.round(timed.lastPass.precision * 100)} %</span>
-                  </p>
                 )}
 
                 <div className="flex items-center justify-between gap-2">
