@@ -8,7 +8,7 @@ const VIDEO = readFileSync(new URL('./fixtures/escala-cascada.webm', import.meta
 
 test('video a partitura: lee un video de notas que caen, encuentra el teclado y guarda la partitura', async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto('/herramientas?vista=video');
+  await page.goto('/partituras?vista=video');
   await page.locator('input[type="file"]').setInputFiles({ name: 'escala-cascada.webm', mimeType: 'video/webm', buffer: VIDEO });
   await page.getByRole('button', { name: 'Leer el video' }).click();
   await expect(page.getByRole('heading', { name: 'Lo que se leyó' })).toBeVisible({ timeout: 120_000 });
@@ -39,7 +39,7 @@ test('video a partitura: lee un video de notas que caen, encuentra el teclado y 
   await expect(title).toHaveValue('escala cascada');
   await title.fill('Mi escala que cae');
 
-  await page.getByRole('button', { name: 'Guardar en Tus partituras y practicar →' }).click();
+  await page.getByRole('button', { name: 'Guardar en Mis canciones y practicar →' }).click();
   await expect(page).toHaveURL(/\/partituras\/mias\/\d+$/);
   await expect(page.getByText(/Importada de un video/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Mi escala que cae' })).toBeVisible();

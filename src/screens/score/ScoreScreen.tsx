@@ -31,8 +31,8 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
       overlay={explaining ? <ExplanationPanel entry={entry} onClose={() => setExplaining(false)} /> : undefined}
       header={
         <header className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <Link to="/partituras" className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
-            ← Partituras
+          <Link to={imported ? '/partituras?vista=mias' : '/partituras'} className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
+            ← {imported ? 'Mis canciones' : 'Canciones'}
           </Link>
           <h1 className="texto-neon font-titulo text-2xl font-bold">{entry.titulo}</h1>
           <p className="text-sm text-texto-2">{subtitle}</p>
@@ -42,7 +42,7 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
               title="Por tramos, cada mano, despacio y luego a tiempo"
               className="inline-flex items-center rounded-md border border-linea bg-superficie/60 px-3 py-1.5 text-sm hover:border-primario hover:text-primario"
             >
-              🎓 Lección automática
+              🎓 Aprender paso a paso
             </Link>
             <Button variant="secondary" className="px-3! py-1.5!" onClick={() => setExplaining(!explaining)} aria-pressed={explaining}>
               ℹ Explicación

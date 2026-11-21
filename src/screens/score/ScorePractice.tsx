@@ -11,7 +11,7 @@ import { scoreSource, scoreUrl, type ScoreEntry } from '../../score/library';
 import { ScoreViewer, type CursorState, type ScoreViewerHandle } from '../../score/ScoreViewer';
 import { parseScore, type ParsedScore } from '../../score/timeline';
 import { useKeysStore } from '../../state/keysStore';
-import { useSettingsStore, type PracticeView } from '../../state/settingsStore';
+import { PRACTICE_ZOOM, useSettingsStore, type PracticeView } from '../../state/settingsStore';
 import { BeatLights } from '../../ui/BeatLights';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
@@ -30,8 +30,18 @@ const WRONG_FLASH_MS = 450;
 const HANDS_TEXT: Record<Hands, string> = { both: 'Ambas', right: 'Derecha', left: 'Izquierda' };
 const VIEWS: { value: PracticeView; text: string }[] = [
   { value: 'score', text: 'Partitura' },
-  { value: 'cascade', text: 'Cascada' },
+  { value: 'cascade', text: 'Notas que caen' },
 ];
+
+/** Cómo se llama cada modo para el alumno y qué hace (por dentro siguen siendo espera, tiempo y ver). */
+export const MODE_TEXT: Record<PracticeMode, { name: string; detail: string }> = {
+  espera: { name: 'A mi ritmo', detail: 'La partitura te espera: avanza cuando tocas la nota correcta.' },
+  tiempo: { name: 'Con el pulso', detail: 'Toca con el metrónomo: cada nota se califica a tiempo, tarde o equivocada.' },
+  ver: { name: 'Solo ver', detail: 'Mira y escucha sin calificar; avanza con las flechas.' },
+};
+
+/** La partitura se dibuja un poco más grande que el tamaño de OSMD: se lee mejor desde el banco del piano. */
+const SCORE_ZOOM = 1.2;
 
 function formatTime(ms: number): string {
   const seconds = Math.max(0, Math.round(ms / 1000));
@@ -66,7 +76,7 @@ function Picker<T extends string | number>({
   disabled?: boolean;
 }) {
   return (
-    <label className="flex items-center gap-2 text-sm">
+    <label className="flex items-center justify-between gap-2 text-sm">
       <span className="etiqueta">{label}</span>
       <select
         className="rounded-md border border-linea bg-superficie-2 px-2 py-1 text-texto disabled:opacity-50"
@@ -151,10 +161,13 @@ export function ScorePractice({
   const [pendingStart, setPendingStart] = useState(false);
   const viewer = useRef<ScoreViewerHandle>(null);
   const naming = useSettingsStore((state) => state.naming);
-  const miniBit = useSettingsStore((state) => state.miniBit);
   const paper = useSettingsStore((state) => state.paperScore);
   const view = useSettingsStore((state) => state.practiceView);
   const setView = useSettingsStore((state) => state.setPracticeView);
+  const zoom = useSettingsStore((state) => state.practiceZoom);
+  const setZoom = useSettingsStore((state) => state.setPracticeZoom);
+  const panelOpen = useSettingsStore((state) => state.practicePanel);
+  const setPanelOpen = useSettingsStore((state) => state.setPracticePanel);
   const level = useSettingsStore((state) => state.level);
   const keyboard = useRef<HTMLDivElement>(null);
   const cascade = view === 'cascade';
@@ -411,205 +424,271 @@ export function ScorePractice({
     );
   }
 
+  const modeText = MODE_TEXT[mode];
+  const counters: { label: string; value: ReactNode; className?: string }[] = timedMode
+    ? [
+        { label: 'A tiempo', value: live?.onTime ?? 0, className: 'text-ok' },
+        { label: 'Tarde', value: live?.late ?? 0, className: 'text-tarde' },
+        { label: 'Errores', value: (live?.wrong ?? 0) + (live?.extra ?? 0), className: 'text-error' },
+      ]
+    : mode === 'espera'
+      ? [
+          { label: 'Correctas', value: wait.correct, className: 'text-ok' },
+          { label: 'Errores', value: wait.errors, className: 'text-error' },
+          { label: 'Duración', value: <Elapsed wait={wait} /> },
+        ]
+      : [];
+
+  // Lo que se elige en Opciones: en espera, mano y tramo; en tiempo, también velocidad, repetir y metrónomo
+  const options =
+    mode === 'espera' && !lessonMode && score ? (
+      <>
+        {bothHands && (
+          <Picker
+            label="Manos"
+            value={hands}
+            options={(['both', 'right', 'left'] as Hands[]).map((value) => ({ value, text: HANDS_TEXT[value] }))}
+            onChange={(value) => {
+              setHands(value);
+              restart();
+            }}
+          />
+        )}
+        <Picker
+          label="Desde"
+          value={from}
+          options={measureOptions}
+          onChange={(value) => {
+            setFrom(value);
+            restart();
+          }}
+        />
+        <Picker
+          label="Hasta"
+          value={to}
+          options={measureOptions}
+          onChange={(value) => {
+            setTo(value);
+            restart();
+          }}
+        />
+      </>
+    ) : timedMode ? (
+      <>
+        {!lessonMode && (
+          <>
+            <Picker
+              label="Velocidad"
+              value={speed}
+              options={SPEEDS.map((value) => ({ value, text: `${value} %` }))}
+              onChange={setSpeed}
+              disabled={timed.running}
+            />
+            {bothHands && (
+              <Picker
+                label="Manos"
+                value={hands}
+                options={(['both', 'right', 'left'] as Hands[]).map((value) => ({ value, text: HANDS_TEXT[value] }))}
+                onChange={setHands}
+                disabled={timed.running}
+              />
+            )}
+            <Picker label="Desde" value={from} options={measureOptions} onChange={setFrom} disabled={timed.running} />
+            <Picker label="Hasta" value={to} options={measureOptions} onChange={setTo} disabled={timed.running} />
+            <Check label="Repetir" checked={repeat} onChange={setRepeat} disabled={timed.running} />
+            {repeat && <Check label="Subir sola" checked={autoSpeed} onChange={setAutoSpeed} disabled={timed.running} />}
+          </>
+        )}
+        <Check label="Metrónomo" checked={clickOn} onChange={setClickOn} disabled={timed.running} />
+      </>
+    ) : null;
+
+  const controls = timedMode ? (
+    <div className="space-y-2">
+      <Button onClick={timed.running ? timed.stop : () => void timed.start()} disabled={!score} className="w-full" data-sonido="no">
+        {timed.running ? '⏹ Detener' : '▶ Empezar'}
+      </Button>
+      <div className="flex h-8 items-center justify-center">
+        <BeatLights perBar={perBar} click={timed.click} countIn={timed.phase === 'count-in'} />
+      </div>
+    </div>
+  ) : (
+    <div className="grid grid-cols-3 gap-2">
+      <Button variant="secondary" onClick={restart} disabled={cursor.atStart && wait.startedAt === null} aria-label="Volver al inicio">
+        ⏮
+      </Button>
+      <Button variant="secondary" onClick={() => viewer.current?.previous()} disabled={cursor.atStart} aria-label="Nota anterior">
+        ◀
+      </Button>
+      <Button variant="secondary" onClick={() => viewer.current?.next()} disabled={cursor.atEnd} aria-label="Nota siguiente">
+        ▶
+      </Button>
+    </div>
+  );
+
   return (
-    // Todo cabe en la pantalla: la partitura toma el espacio libre y se desplaza por dentro siguiendo el cursor.
+    // Todo cabe en la ventana: el panel a la izquierda y la partitura o la cascada con el teclado en lo que sobra
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       {header}
 
-      <section className="tarjeta">
-        {/* El mini Bit va fijo en la esquina con su espacio apartado: si fuera parte de la fila, un aviso largo
-            lo mandaría a otra línea y toda la pantalla brincaría */}
-        <div className={`tarjeta-cuerpo space-y-3 px-4 py-3 ${miniBit ? 'sm:pr-24' : 'sm:pr-12'}`}>
-          <MiniBit className="absolute right-4 top-3" />
-          <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
-            {lockedMode ? (
-              <div>
-                <p className="etiqueta mb-1.5">Modo</p>
-                <p className="font-datos text-sm text-acento">
-                  {/* En espera no hay tempo que seguir: la partitura espera cada nota */}
-                  {lockedMode === 'espera' ? 'Espera' : `Tiempo · ${Math.round((tempo * speed) / 100)} BPM`}
-                  {span && ` · compases ${span.from === span.to ? span.from : `${span.from}–${span.to}`}`}
-                </p>
-              </div>
-            ) : (
-              <div className="w-72">
-                <Toggle
-                  label="Modo"
-                  value={mode}
-                  options={[
-                    { value: 'espera', text: 'Espera' },
-                    { value: 'tiempo', text: 'Tiempo' },
-                    { value: 'ver', text: 'Solo ver' },
-                  ]}
-                  onChange={(value) => {
-                    setMode(value);
-                    restart();
-                  }}
-                />
-              </div>
-            )}
-
-            <div className="pb-2">
-              <Picker label="Vista" value={view} options={VIEWS} onChange={setView} />
-            </div>
-
-            {timedMode ? (
-              <>
-                <Button onClick={timed.running ? timed.stop : () => void timed.start()} disabled={!score} className="min-w-32" data-sonido="no">
-                  {timed.running ? '⏹ Detener' : '▶ Empezar'}
-                </Button>
-                <div className="flex h-10 items-center">
-                  <BeatLights perBar={perBar} click={timed.click} countIn={timed.phase === 'count-in'} />
+      <div className="flex min-h-0 flex-1 gap-3 max-lg:flex-col">
+        {panelOpen ? (
+          <aside className="tarjeta shrink-0 lg:w-64" aria-label="Panel de práctica">
+            <div className="tarjeta-cuerpo flex h-full flex-col max-lg:max-h-56">
+              <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3">
+                <div className="flex items-center gap-2">
+                  <MiniBit size="size-14" />
+                  {/* El aviso se acomoda adentro y el panel no brinca según lo largo que sea */}
+                  <p className="min-h-10 min-w-0 flex-1 font-datos text-base leading-snug" aria-live="polite">
+                    {hint}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setPanelOpen(false)}
+                    className="self-start rounded px-1 text-texto-2 hover:text-texto max-lg:hidden"
+                    aria-label="Plegar el panel"
+                    title="Plegar el panel"
+                  >
+                    «
+                  </button>
                 </div>
-                <dl className="flex gap-5 font-datos">
+
+                {lockedMode ? (
                   <div>
-                    <dt className="etiqueta">A tiempo</dt>
-                    <dd className="text-xl text-ok">{live?.onTime ?? 0}</dd>
+                    <p className="etiqueta mb-1.5">Modo</p>
+                    <p className="font-datos text-sm text-acento">
+                      {/* En espera no hay tempo que seguir: la partitura espera cada nota */}
+                      {lockedMode === 'espera' ? MODE_TEXT.espera.name : `${MODE_TEXT.tiempo.name} · ${Math.round((tempo * speed) / 100)} BPM`}
+                      {span && ` · compases ${span.from === span.to ? span.from : `${span.from}–${span.to}`}`}
+                    </p>
                   </div>
-                  <div>
-                    <dt className="etiqueta">Tarde</dt>
-                    <dd className="text-xl text-tarde">{live?.late ?? 0}</dd>
+                ) : (
+                  <div className="space-y-2">
+                    <Toggle
+                      label="Modo"
+                      value={mode}
+                      options={(['espera', 'tiempo', 'ver'] as PracticeMode[]).map((value) => ({ value, text: MODE_TEXT[value].name }))}
+                      onChange={(value) => {
+                        setMode(value);
+                        restart();
+                      }}
+                    />
+                    <p className="text-sm text-texto-2">{modeText.detail}</p>
                   </div>
-                  <div>
-                    <dt className="etiqueta">Errores</dt>
-                    <dd className="text-xl text-error">{(live?.wrong ?? 0) + (live?.extra ?? 0)}</dd>
-                  </div>
-                  {timed.lastPass && (
-                    <div>
-                      <dt className="etiqueta">Pasada {timed.lastPass.count}</dt>
-                      <dd className="text-xl">{Math.round(timed.lastPass.precision * 100)}%</dd>
-                    </div>
-                  )}
-                </dl>
-              </>
-            ) : (
-              <>
-                <div className="flex gap-2">
-                  <Button variant="secondary" onClick={restart} disabled={cursor.atStart && wait.startedAt === null} aria-label="Volver al inicio">
-                    ⏮
-                  </Button>
-                  <Button variant="secondary" onClick={() => viewer.current?.previous()} disabled={cursor.atStart}>
-                    ◀
-                  </Button>
-                  <Button variant="secondary" onClick={() => viewer.current?.next()} disabled={cursor.atEnd}>
-                    ▶
-                  </Button>
-                </div>
-                {mode === 'espera' && (
-                  <dl className="flex gap-4 font-datos">
-                    <div>
-                      <dt className="etiqueta">Correctas</dt>
-                      <dd className="text-xl text-ok">{wait.correct}</dd>
-                    </div>
-                    <div>
-                      <dt className="etiqueta">Errores</dt>
-                      <dd className="text-xl text-error">{wait.errors}</dd>
-                    </div>
-                    <div>
-                      <dt className="etiqueta">Tiempo</dt>
-                      <dd className="text-xl">
-                        <Elapsed wait={wait} />
-                      </dd>
-                    </div>
+                )}
+
+                {controls}
+
+                {counters.length > 0 && (
+                  <dl className="grid grid-cols-2 gap-x-3 gap-y-2 font-datos">
+                    {counters.map((counter) => (
+                      <div key={counter.label}>
+                        <dt className="etiqueta whitespace-nowrap">{counter.label}</dt>
+                        <dd className={`text-xl ${counter.className ?? ''}`}>{counter.value}</dd>
+                      </div>
+                    ))}
                   </dl>
                 )}
-              </>
-            )}
+                {timedMode && timed.lastPass && (
+                  <p className="font-datos text-sm text-texto-2">
+                    Pasada {timed.lastPass.count}: <span className="text-texto">{Math.round(timed.lastPass.precision * 100)} %</span>
+                  </p>
+                )}
 
-            {/* Ancho base fijo: el texto se acomoda adentro y la fila no cambia según lo largo del aviso */}
-            <p className="min-h-6 flex-[1_1_6rem] text-right font-datos text-sm" aria-live="polite">
-              {hint}
-            </p>
-          </div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="etiqueta">Tamaño</span>
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      variant="secondary"
+                      className="px-3! py-1!"
+                      onClick={() => setZoom(zoom - PRACTICE_ZOOM.step)}
+                      disabled={zoom <= PRACTICE_ZOOM.min}
+                      aria-label="Notas más chicas"
+                    >
+                      −
+                    </Button>
+                    <span className="w-11 text-center font-datos text-sm">{Math.round(zoom * 100)} %</span>
+                    <Button
+                      variant="secondary"
+                      className="px-3! py-1!"
+                      onClick={() => setZoom(zoom + PRACTICE_ZOOM.step)}
+                      disabled={zoom >= PRACTICE_ZOOM.max}
+                      aria-label="Notas más grandes"
+                    >
+                      +
+                    </Button>
+                  </div>
+                </div>
 
-          {/* En espera también se elige la mano y el tramo; al cambiarlos se empieza de nuevo */}
-          {mode === 'espera' && !lessonMode && score && (
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-linea/60 pt-3">
-              {bothHands && (
-                <Picker
-                  label="Manos"
-                  value={hands}
-                  options={(['both', 'right', 'left'] as Hands[]).map((value) => ({ value, text: HANDS_TEXT[value] }))}
-                  onChange={(value) => {
-                    setHands(value);
-                    restart();
-                  }}
-                />
-              )}
-              <Picker
-                label="Desde"
-                value={from}
-                options={measureOptions}
-                onChange={(value) => {
-                  setFrom(value);
-                  restart();
-                }}
-              />
-              <Picker
-                label="Hasta"
-                value={to}
-                options={measureOptions}
-                onChange={(value) => {
-                  setTo(value);
-                  restart();
-                }}
-              />
+                <Picker label="Vista" value={view} options={VIEWS} onChange={setView} />
+
+                {options && (
+                  <details className="group">
+                    <summary className="etiqueta cursor-pointer list-none">
+                      <span className="inline-block transition group-open:rotate-90">▸</span> Opciones
+                    </summary>
+                    <div className="mt-3 space-y-2.5">{options}</div>
+                  </details>
+                )}
+              </div>
             </div>
-          )}
-
-          {timedMode && (
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-linea/60 pt-3">
-              {!lessonMode && (
+          </aside>
+        ) : (
+          // Plegado: una tira delgada con lo indispensable; el teclado y las notas se quedan con todo el ancho
+          <aside className="tarjeta shrink-0 lg:w-14" aria-label="Panel de práctica plegado">
+            <div className="tarjeta-cuerpo flex h-full flex-col items-center gap-3 py-3 max-lg:flex-row max-lg:px-3">
+              <button type="button" onClick={() => setPanelOpen(true)} className="rounded px-1 text-texto-2 hover:text-texto" aria-label="Abrir el panel" title="Abrir el panel">
+                »
+              </button>
+              {timedMode ? (
+                <Button
+                  onClick={timed.running ? timed.stop : () => void timed.start()}
+                  disabled={!score}
+                  className="px-2!"
+                  aria-label={timed.running ? 'Detener' : 'Empezar'}
+                  data-sonido="no"
+                >
+                  {timed.running ? '⏹' : '▶'}
+                </Button>
+              ) : (
                 <>
-                  <Picker
-                    label="Velocidad"
-                    value={speed}
-                    options={SPEEDS.map((value) => ({ value, text: `${value} %` }))}
-                    onChange={setSpeed}
-                    disabled={timed.running}
-                  />
-                  {bothHands && (
-                    <Picker
-                      label="Manos"
-                      value={hands}
-                      options={(['both', 'right', 'left'] as Hands[]).map((value) => ({ value, text: HANDS_TEXT[value] }))}
-                      onChange={setHands}
-                      disabled={timed.running}
-                    />
-                  )}
-                  <Picker label="Desde" value={from} options={measureOptions} onChange={setFrom} disabled={timed.running} />
-                  <Picker label="Hasta" value={to} options={measureOptions} onChange={setTo} disabled={timed.running} />
-                  <Check label="Repetir" checked={repeat} onChange={setRepeat} disabled={timed.running} />
-                  {repeat && <Check label="Subir sola" checked={autoSpeed} onChange={setAutoSpeed} disabled={timed.running} />}
+                  <Button variant="secondary" className="px-2!" onClick={restart} aria-label="Volver al inicio">
+                    ⏮
+                  </Button>
+                  <Button variant="secondary" className="px-2!" onClick={() => viewer.current?.next()} disabled={cursor.atEnd} aria-label="Nota siguiente">
+                    ▶
+                  </Button>
                 </>
               )}
-              <Check label="Metrónomo" checked={clickOn} onChange={setClickOn} disabled={timed.running} />
+              <p className="text-center font-datos text-sm text-acento [writing-mode:vertical-rl] max-lg:[writing-mode:initial]" aria-live="polite">
+                {expectedNames}
+              </p>
             </div>
-          )}
-        </div>
-      </section>
+          </aside>
+        )}
 
-      <section className="tarjeta min-h-32 flex-1">
-        <div className="tarjeta-cuerpo">
-          {/* En la cascada la partitura sigue montada: su cursor es el que lleva la práctica */}
-          <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''} ${cascade ? 'invisible' : ''}`} aria-hidden={cascade || undefined}>
-            <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} />
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <section className="tarjeta min-h-32 flex-1">
+            <div className="tarjeta-cuerpo">
+              {/* En la cascada la partitura sigue montada: su cursor es el que lleva la práctica */}
+              <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''} ${cascade ? 'invisible' : ''}`} aria-hidden={cascade || undefined}>
+                <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} zoom={SCORE_ZOOM * zoom} />
+              </div>
+
+              {cascade && score && (
+                <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={mode === 'ver' ? 'both' : activeHands} verdicts={verdicts} />
+              )}
+
+              {(results ?? overlay) && (
+                <div className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto bg-fondo/70 p-4 backdrop-blur-sm">{results ?? overlay}</div>
+              )}
+            </div>
+          </section>
+
+          <div ref={keyboard} className="shrink-0">
+            <LiveKeyboard compact beams={!cascade} expected={highlighted} wrong={wrongKey !== null ? [wrongKey] : []} />
           </div>
-
-          {cascade && score && (
-            <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={mode === 'ver' ? 'both' : activeHands} verdicts={verdicts} />
-          )}
-
-          {(results ?? overlay) && (
-            <div className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto bg-fondo/70 p-4 backdrop-blur-sm">
-              {results ?? overlay}
-            </div>
-          )}
         </div>
-      </section>
-
-      <div ref={keyboard}>
-        <LiveKeyboard compact beams={!cascade} expected={highlighted} wrong={wrongKey !== null ? [wrongKey] : []} />
       </div>
     </div>
   );

@@ -3,7 +3,20 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { parseScore, type ExpectedNote } from '../score/timeline';
 import { layoutKeys } from '../ui/VirtualKeyboard';
-import { blockState, cascadeBlocks, easeBeat, isOwnHand, labelFontSize, liveVerdicts, visibleBeats } from './cascade';
+import {
+  BLOCK_GAP_PX,
+  blockHeight,
+  blockState,
+  cascadeBlocks,
+  cascadePixelsPerBeat,
+  easeBeat,
+  isOwnHand,
+  labelFontSize,
+  labelLayout,
+  liveVerdicts,
+  MIN_BLOCK_PX,
+  visibleBeats,
+} from './cascade';
 import { gradePerformance } from './grader';
 
 const KEYS = layoutKeys(36, 96);
@@ -39,13 +52,13 @@ describe('cascadeBlocks', () => {
 });
 
 describe('labelFontSize', () => {
-  it('usa el tamaño completo si hay espacio', () => {
-    expect(labelFontSize('Do', 37, 40)).toBe(11);
+  it('usa el tamaño completo si hay espacio: hasta 14 px', () => {
+    expect(labelFontSize('Do', 37, 40)).toBe(14);
   });
 
   it('achica el nombre para que quepa', () => {
     const size = labelFontSize('Sol♯', 22, 40)!;
-    expect(size).toBeLessThan(11);
+    expect(size).toBeLessThan(14);
     expect(size * 4 * 0.62).toBeLessThanOrEqual(22);
   });
 
@@ -64,6 +77,51 @@ describe('labelFontSize', () => {
   it('la marca del resultado también cuenta', () => {
     expect(labelFontSize('Mi', 14, 40)).not.toBeNull();
     expect(labelFontSize('Mi ✓', 14, 40)).toBeNull();
+  });
+});
+
+describe('labelLayout', () => {
+  it('en un renglón cuando cabe', () => {
+    expect(labelLayout('Sol', 30, 40)).toMatchObject({ lines: ['Sol'] });
+  });
+
+  it('en una tecla negra angosta pone el sostenido abajo', () => {
+    const layout = labelLayout('Sol♯', 15, 40)!;
+    expect(layout.lines).toEqual(['Sol', '♯']);
+    expect(layout.size * 3 * 0.62).toBeLessThanOrEqual(15);
+  });
+
+  it('sin sostenido o sin alto para dos renglones, no hay nombre', () => {
+    expect(labelLayout('Sol', 8, 40)).toBeNull();
+    expect(labelLayout('Sol♯', 15, 12)).toBeNull();
+  });
+});
+
+describe('cascadePixelsPerBeat', () => {
+  it('dos compases a la vista cuando las notas son largas', () => {
+    expect(cascadePixelsPerBeat(400, 4, 1)).toBe(50);
+  });
+
+  it('se estira para que la nota más corta mida al menos lo mínimo', () => {
+    const perBeat = cascadePixelsPerBeat(200, 4, 0.5);
+    expect(blockHeight(0.5, perBeat)).toBeGreaterThanOrEqual(MIN_BLOCK_PX);
+    expect(0.5 * perBeat - BLOCK_GAP_PX).toBeGreaterThanOrEqual(MIN_BLOCK_PX);
+  });
+
+  it('el Tamaño agranda las notas, sin dejar menos de dos negras a la vista', () => {
+    expect(cascadePixelsPerBeat(400, 4, 1, 1.3)).toBeCloseTo(65);
+    expect(cascadePixelsPerBeat(100, 4, 0.25, 1.6)).toBe(50);
+  });
+
+  it('un adorno muy corto no estira toda la cascada', () => {
+    expect(cascadePixelsPerBeat(400, 4, 0.05)).toBe(cascadePixelsPerBeat(400, 4, 0.25));
+  });
+});
+
+describe('blockHeight', () => {
+  it('deja una separación entre notas seguidas y nunca baja del mínimo', () => {
+    expect(blockHeight(1, 60)).toBe(60 - BLOCK_GAP_PX);
+    expect(blockHeight(0.1, 60)).toBe(MIN_BLOCK_PX);
   });
 });
 

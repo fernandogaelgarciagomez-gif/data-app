@@ -10,7 +10,7 @@ test('importar un MusicXML y practicarlo en modo espera hasta el resultado', asy
   const notes = notesOf(SCORE_FILE).map((note) => note.midi);
   expect(notes).toHaveLength(30);
 
-  await page.goto('/partituras');
+  await page.goto('/partituras?vista=mias');
   await page.locator('input[type=file]').setInputFiles(SCORE_FILE);
   await expect(page).toHaveURL(/\/partituras\/mias\/\d+$/);
   await expect(page.locator('.vf-stavenote')).toHaveCount(30);
@@ -33,9 +33,9 @@ test('importar un MusicXML y practicarlo en modo espera hasta el resultado', asy
 });
 
 test('un archivo que no es partitura se rechaza con un mensaje', async ({ page }) => {
-  await page.goto('/partituras');
+  await page.goto('/partituras?vista=mias');
   await page.locator('input[type=file]').setInputFiles({ name: 'notas.musicxml', mimeType: 'text/xml', buffer: Buffer.from('esto no es una partitura') });
-  await expect(page).toHaveURL(/\/partituras$/);
+  await expect(page).toHaveURL(/\/partituras\?vista=mias$/);
   await expect(page.locator('.text-tarde')).toBeVisible();
 });
 
@@ -59,7 +59,7 @@ test.describe('leer un PDF con el servidor de partituras simulado', () => {
       return route.fulfill(json({ detail: 'ruta inesperada' }, 404));
     });
 
-    await page.goto('/partituras');
+    await page.goto('/partituras?vista=mias');
     await page.locator('input[type=file]').setInputFiles(PDF);
     await expect(page.getByRole('heading', { name: 'Leer un PDF' })).toBeVisible();
 
@@ -81,7 +81,7 @@ test.describe('leer un PDF con el servidor de partituras simulado', () => {
       return route.fulfill(json({ estado: 'error', progreso: 0, mensaje: 'Audiveris no pudo leer el PDF.' }));
     });
 
-    await page.goto('/partituras');
+    await page.goto('/partituras?vista=mias');
     await page.locator('input[type=file]').setInputFiles(PDF);
     await page.getByRole('button', { name: 'Leer partitura' }).click();
     await expect(page.getByText('Audiveris no pudo leer el PDF.')).toBeVisible();
@@ -91,7 +91,7 @@ test.describe('leer un PDF con el servidor de partituras simulado', () => {
   test('con el servidor apagado lo avisa y no deja empezar', async ({ page }) => {
     await page.route('http://omr.prueba/**', (route) => route.abort());
 
-    await page.goto('/partituras');
+    await page.goto('/partituras?vista=mias');
     await page.locator('input[type=file]').setInputFiles(PDF);
     await expect(page.getByText('El servidor de partituras no está disponible.')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Leer partitura' })).toBeDisabled();

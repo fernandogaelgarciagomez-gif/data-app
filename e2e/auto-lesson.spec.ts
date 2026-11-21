@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, notesOf, playAt, tap, test, waitForStart, type ScoreNote } from './support';
+import { expect, notesOf, openOptions, playAt, tap, test, waitForStart, type ScoreNote } from './support';
 
 // La Oda a la alegría (72 BPM, 8 compases, una mano): dos tramos de 4 compases (16 negras cada uno), 8 pasos
 const SCORE = 'public/contenido/partituras/oda-alegria-facil.musicxml';
@@ -28,13 +28,13 @@ async function playSection(page: Page, notes: ScoreNote[], offsetBeats: number, 
 test('lección automática: el primer paso es nota por nota, termina al final del tramo y se recuerda al volver', async ({ page }) => {
   const notes = notesOf(SCORE);
   await page.goto('/partituras/oda-alegria-facil');
-  await page.getByRole('link', { name: '🎓 Lección automática' }).click();
+  await page.getByRole('link', { name: '🎓 Aprender paso a paso' }).click();
   await expect(page.getByText('La dividí en 2 tramos')).toBeVisible();
   await expect(page.getByText('Tramo 1: compases 1–4')).toBeVisible();
   await page.getByRole('button', { name: 'Empezar ▶' }).click();
 
   await step(page, 1);
-  await expect(page.getByText('Espera · compases 1–4')).toBeVisible();
+  await expect(page.getByText('A mi ritmo · compases 1–4')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Siguiente ▶' })).toBeDisabled();
   // En espera basta con tocar las notas en orden; al terminar el compás 4 ya sale el resultado
   for (const [index, note] of inSection(notes, 0).entries()) await tapInWait(page, note.midi, index + 1);
@@ -45,7 +45,7 @@ test('lección automática: el primer paso es nota por nota, termina al final de
   await expect(page.getByText('✓ Superado')).toBeVisible();
   await page.getByRole('button', { name: 'Siguiente ▶' }).click();
   await step(page, 2);
-  await expect(page.getByText('Tiempo · 43 BPM · compases 1–4')).toBeVisible();
+  await expect(page.getByText('Con el pulso · 43 BPM · compases 1–4')).toBeVisible();
 
   // Al volver, ofrece seguir donde se quedó
   await page.reload();
@@ -68,7 +68,7 @@ test('lección automática: un tramo despacio con metrónomo aprueba, y el segun
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Saltar paso' }).click();
   await step(page, 5);
   await expect(page.getByText('Tramo 2 de 2')).toBeVisible();
-  await expect(page.getByText('Tiempo · 43 BPM · compases 5–8')).toBeVisible();
+  await expect(page.getByText('Con el pulso · 43 BPM · compases 5–8')).toBeVisible();
 
   await playSection(page, notes, SECTION_BEATS, 60);
   const panel = passed(page);
@@ -99,8 +99,9 @@ test('lección automática a dos manos: nota por nota con la mano izquierda solo
   await expect(passed(page).locator('dt', { hasText: 'Errores' }).locator('+ dd')).toHaveText('0');
 });
 
-test('en Partituras, el modo espera también deja elegir la mano y el tramo', async ({ page }) => {
+test('en Canciones, el modo A mi ritmo también deja elegir la mano y el tramo', async ({ page }) => {
   await page.goto('/partituras/martinillo');
+  await openOptions(page);
   await page.getByRole('combobox', { name: 'Manos' }).selectOption({ label: 'Izquierda' });
   await page.getByRole('combobox', { name: 'Desde' }).selectOption('3');
   await page.getByRole('combobox', { name: 'Hasta' }).selectOption('4');

@@ -23,7 +23,7 @@ function soundedNotes(page: Page, from = 0): Promise<number[]> {
 const INTERVAL_NAMES: Record<number, string> = { 1: 'segunda menor', 2: 'segunda mayor', 3: 'tercera menor', 4: 'tercera mayor', 5: 'cuarta justa', 7: 'quinta justa', 9: 'sexta mayor', 12: 'octava' };
 
 test('acordes: dice qué acorde forman las teclas presionadas y su inversión', async ({ page }) => {
-  await page.goto('/herramientas');
+  await page.goto('/ejercicios?vista=acordes');
   const detector = page.locator('[aria-live="polite"]').filter({ hasText: /Presiona varias teclas|—/ }).first();
   await expect(detector).toBeVisible();
 
@@ -47,7 +47,7 @@ test('acordes: dice qué acorde forman las teclas presionadas y su inversión', 
 });
 
 test('oído: Bit toca un intervalo, la respuesta correcta suma y la equivocada dice cuál era', async ({ page }) => {
-  await page.goto('/herramientas?vista=oido');
+  await page.goto('/ejercicios?vista=oido');
   const before = await page.evaluate(() => window.fakeMidi.sent.length);
   await page.getByRole('button', { name: '🔊 Escuchar' }).click();
   await expect.poll(async () => (await soundedNotes(page, before)).length).toBe(2);
@@ -68,7 +68,7 @@ test('oído: Bit toca un intervalo, la respuesta correcta suma y la equivocada d
 });
 
 test('lectura: cada acierto trae otra nota y una nota equivocada se avisa sin avanzar', async ({ page }) => {
-  await page.goto('/herramientas?vista=lectura');
+  await page.goto('/ejercicios?vista=lectura');
   await page.getByRole('button', { name: '▶ Empezar' }).click();
   const shown = page.locator('[data-nota]');
   const score = page.locator('p.etiqueta', { hasText: 'Aciertos' }).locator('+ p');
@@ -86,7 +86,7 @@ test('lectura: cada acierto trae otra nota y una nota equivocada se avisa sin av
 });
 
 test('componer: graba con el metrónomo, escribe la partitura, exporta el MusicXML y la guarda para practicar', async ({ page }) => {
-  await page.goto('/herramientas?vista=componer');
+  await page.goto('/partituras?vista=grabar');
   const beatMs = 60000 / 80; // tempo de inicio
   await page.getByRole('button', { name: '● Grabar' }).click();
   await expect(page.getByText(/Cuenta un compás/)).toBeVisible();
@@ -154,7 +154,7 @@ function scaleWav(): Buffer {
 
 test('MP3 a piano: convierte un audio de piano en una partitura y la guarda', async ({ page }) => {
   test.setTimeout(240_000);
-  await page.goto('/herramientas?vista=mp3');
+  await page.goto('/partituras?vista=mp3');
   await page.locator('input[type="file"]').setInputFiles({ name: 'escala.wav', mimeType: 'audio/wav', buffer: scaleWav() });
   await page.getByRole('button', { name: 'Piano solo' }).click();
   await page.getByRole('button', { name: 'Convertir' }).click();
@@ -166,7 +166,7 @@ test('MP3 a piano: convierte un audio de piano en una partitura y la guarda', as
 
   await expect(page.getByRole('textbox', { name: 'Nombre de la pieza' })).toHaveValue('escala');
   await page.getByRole('textbox', { name: 'Nombre de la pieza' }).fill('Escala del piano');
-  await page.getByRole('button', { name: 'Guardar en Tus partituras y practicar →' }).click();
+  await page.getByRole('button', { name: 'Guardar en Mis canciones y practicar →' }).click();
   await expect(page).toHaveURL(/\/partituras\/mias\/\d+$/);
   await expect(page.getByText(/Importada de MP3 a piano/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Escala del piano' })).toBeVisible();
@@ -174,7 +174,7 @@ test('MP3 a piano: convierte un audio de piano en una partitura y la guarda', as
 });
 
 test('escalas: marca la nota que sigue con su dedo, avisa la equivocada y al terminar dice si salió limpia', async ({ page }) => {
-  await page.goto('/herramientas?vista=escalas');
+  await page.goto('/ejercicios?vista=escalas');
   const list = page.getByRole('list', { name: 'Notas de Do mayor' });
   await expect(list).toHaveAttribute('data-sigue', '60');
   await expect(list.locator('[aria-current="step"]')).toHaveText(/1\s*Do/);
@@ -214,7 +214,7 @@ test('escalas: marca la nota que sigue con su dedo, avisa la equivocada y al ter
 });
 
 test('ritmo: cuenta un compás, califica cada golpe y distingue a tiempo, atrasado y sin tocar', async ({ page }) => {
-  await page.goto('/herramientas?vista=ritmo');
+  await page.goto('/ejercicios?vista=ritmo');
   const board = page.locator('[data-golpes]');
   const onsets = (await board.getAttribute('data-golpes'))!.split(' ').map(Number);
   const beatMs = Number(await board.getAttribute('data-pulso'));
