@@ -37,7 +37,7 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Coevaluación: la rúbrica de prototipo didáctico la pide y Data no la tiene. Decidir si se agrega o cómo se explica.
 - [ ] Factibilidad financiera: comparar el costo con el beneficio o precio potencial, como pide la guía.
 - [ ] Imprimir el informe engargolado, con portada transparente y contraportada amarilla.
-- [ ] Confirmar con el libro el año y la edición de Bardin. Se citó 1991 por la ficha de Akal, que no dice la edición.
+- [x] Referencias de 2023 en adelante, como pidió el asesor (2026-11-28): Bardin ya no se cita; el análisis de contenido se apoya en Hernández-Sampieri y Mendoza Torres (2023).
 - [ ] Llevarle al asesor la versión corregida y guardar sus comentarios como `revision/Proyecto_final_Data_revision_profesor_v2.docx`.
 - [x] ~~Decidir la fecha de la portada.~~ El formato del concurso no lleva portada (2026-11-14).
 - [ ] Completar la búsqueda formal de anterioridades y describir lo encontrado en el apartado 13. La guía pide cuatro portales: <https://eservicios.impi.gob.mx/seimpi/>, <https://siga.impi.gob.mx/>, <https://marcia.impi.gob.mx/marcas/search/quick> y <https://patents.google.com/>. Incluye la búsqueda fonética de "Data".
