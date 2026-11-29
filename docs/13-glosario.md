@@ -29,7 +29,7 @@
 | En línea / en espacio | Nota cruzada por una línea del pentagrama / nota entre dos líneas |
 | Línea adicional | Rayita corta para una nota que no cabe en el pentagrama, como el Do central |
 | Metrónomo | Aparato o función que marca el pulso con un clic |
-| Notas que caen (cascada) | Vista de la práctica en la que las notas caen sobre el teclado: la columna dice qué tecla y el largo cuánto dura. Hasta el 2026-11-20 se llamaba Cascada |
+| Notas que caen (cascada) | Vista de la práctica en la que las notas caen sobre el teclado: la columna dice qué tecla y el largo cuánto dura. Antes del 2026-11-21 se llamaba Cascada |
 | A mi ritmo | Modo de práctica en el que la partitura te espera: avanza cuando tocas la nota correcta (por dentro, modo espera) |
 | Con el pulso | Modo de práctica con metrónomo: cada nota se califica a tiempo, tarde o equivocada (por dentro, modo tiempo) |
 | Aprender paso a paso | La lección que la app arma sola para cualquier canción: por tramos, cada mano, lento y luego a tiempo (antes, Lección automática) |

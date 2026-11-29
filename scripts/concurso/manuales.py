@@ -32,7 +32,7 @@ usuario = [
 
     ('h1', '1. Introducción'),
     ('p', 'Data es una aplicación web en español para aprender piano desde cero con un teclado real conectado a la computadora por USB. La aplicación recibe cada tecla, la dibuja en la partitura y le dice al alumno si tocó la nota correcta y a tiempo. Las lecciones las guía Bit, un oso androide creado para el proyecto.'),
-    ('p', 'Este manual explica cómo usar la versión 0.8 del prototipo: conectar el teclado, tomar las lecciones, practicar partituras, importar partituras propias, usar el metrónomo y las herramientas, revisar el progreso y cambiar los ajustes. La instalación se explica aparte, en el Manual de instalación.'),
+    ('p', 'Este manual explica cómo usar la versión 0.8 del prototipo: conectar el teclado, tomar las lecciones, practicar partituras, importar partituras propias, usar el metrónomo y los ejercicios, revisar el progreso y cambiar los ajustes. La instalación se explica aparte, en el Manual de instalación.'),
     ('p', 'Está dirigido a principiantes que no leen partituras. No hace falta saber de música ni de computación: basta con seguir los pasos en orden.'),
 
     ('h1', '2. Requisitos previos'),
@@ -155,14 +155,13 @@ usuario = [
         ['«Esta pantalla tuvo un problema»', 'Presione Intentar otra vez o Recargar la página. La barra de pestañas sigue funcionando.'],
         ['«No queda espacio en este navegador para guardar»', 'Borre de Mis canciones las que ya no use e inténtelo otra vez.'],
         ['No se puede leer un PDF', 'La lectura de PDF necesita el servidor de partituras (ver el Manual de instalación).'],
-        ['La computadora va lenta', 'En Ajustes → Pantalla, ponga Movimiento en Tranquilo, y en Ajustes → Práctica y Bit esconda a Bit mientras tocas.'],
+        ['La computadora va lenta', 'En Ajustes → Pantalla, ponga Movimiento en Tranquilo, y en Ajustes → Práctica y Bit esconda a Bit mientras toca.'],
     ], [3900, 5448]),
 
     ('h1', '7. Glosario'),
     ('table', ['Término', 'Significado'], [
         ['BPM', 'Pulsos por minuto.'],
         ['Canal MIDI', 'Uno de los 16 «carriles» por los que viaja la información MIDI. En el PSR-E383, lo que se toca sale por el canal 1.'],
-        ['Notas que caen', 'Vista de la práctica en la que las notas caen sobre el teclado: la columna dice qué tecla y el largo cuánto dura.'],
         ['Compás', 'Grupo de tiempos entre dos barras.'],
         ['Digitación', 'Qué dedo toca cada nota.'],
         ['Do central', 'El Do que queda más o menos a la mitad del teclado. En Data es Do4.'],
@@ -170,6 +169,7 @@ usuario = [
         ['Metrónomo', 'Aparato o función que marca el pulso con un clic.'],
         ['MIDI', 'Protocolo con el que un teclado manda qué nota, cuándo y con qué fuerza.'],
         ['MusicXML', 'Formato estándar de partituras en texto.'],
+        ['Notas que caen', 'Vista de la práctica en la que las notas caen sobre el teclado: la columna dice qué tecla y el largo cuánto dura.'],
         ['Pentagrama', 'Las 5 líneas donde se escriben las notas.'],
         ['Transposición', 'Botón del teclado que sube o baja todas las notas.'],
         ['Web MIDI', 'Función del navegador para comunicarse con dispositivos MIDI.'],

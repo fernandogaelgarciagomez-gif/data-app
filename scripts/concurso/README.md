@@ -1,6 +1,6 @@
 # Documentos del concurso
 
-Programas para volver a generar los manuales y el guion de la bitácora. Necesitan Python 3.11 y, para el índice, Word.
+Programas para volver a generar los manuales y el guion de la bitácora. Necesitan Python 3.11, matplotlib para las gráficas de la bitácora (`pip install matplotlib`) y, para el índice, Word.
 
 Regla del proyecto: cada vez que se trabaja en él se actualizan la documentación, la bitácora, los manuales y el informe (`docs/17-entorno-de-desarrollo.md`, "Al volver a trabajar en el proyecto").
 
@@ -8,7 +8,8 @@ Regla del proyecto: cada vez que se trabaja en él se actualizan la documentaci�
 |---|---|
 | `manual_gen.py` | Arma un .docx a partir de una lista de bloques (títulos, párrafos, pasos, tablas, imágenes), con los estilos del informe |
 | `manuales.py` | El texto de los dos manuales. Genera `manuales/Manual_de_usuario_Data.docx` y `manuales/Manual_de_instalacion_Data.docx` |
-| `bitacora.py` | El guion de la bitácora: las entradas por fecha van escritas aquí; los anexos (lecciones, partituras, cambios de Git, tareas, decisiones, pruebas y pendientes) se leen del proyecto. Genera `bitacora/Guion_bitacora_Data.docx` |
+| `bitacora.py` | El guion de la bitácora: las entradas por fecha van escritas aquí; los anexos (lecciones, partituras, cambios de Git, tareas, decisiones, pruebas y pendientes) se leen del proyecto. Genera `bitacora/Guion_bitacora_Data.docx`. Las entradas van en primera persona y cada sesión lleva una sola hora fija (la del cambio en Git, o la hora en que empezó si no dejó cambio) |
+| `graficas_bitacora.py` | Dibuja las gráficas y los diagramas de la bitácora en `bitacora/graficas/` (línea de tiempo, arquitectura, pruebas, cambios por día, etc.). Lo llama `bitacora.py` |
 | `indice.ps1` | Abre un .docx en Word, actualiza el índice, dice cuántas páginas tiene y lo guarda |
 | `capturas.spec.ts.txt` | Prueba temporal de Playwright que toma las capturas de `manuales/capturas/` |
 
@@ -34,7 +35,7 @@ Si cambió lo que hace la app (una pestaña, un botón, un mensaje), se corrige 
 
 ## Guion de la bitácora
 
-1. Agrega al final de las entradas de `bitacora.py` una `sesion(...)` por cada sesión de trabajo nueva, con su fecha, lo que se hizo, las decisiones, los problemas y la evidencia. Solo lo que conste en Git, en `docs/14-decisiones.md` o en la documentación.
+1. Agrega al final de las entradas de `bitacora.py` un `relato(titulo, hora, párrafos, evidencia)` por cada sesión de trabajo nueva, contada como diario en primera persona, con una sola hora fija (nunca un intervalo), lo que se hizo, las decisiones, los problemas y la evidencia. Solo lo que conste en Git, en `docs/14-decisiones.md` o en la documentación.
 2. Genera el documento:
 
 ```bash
