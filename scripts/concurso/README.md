@@ -9,6 +9,7 @@ Regla del proyecto: cada vez que se trabaja en él se actualizan la documentaci�
 | `manual_gen.py` | Arma un .docx a partir de una lista de bloques (títulos, párrafos, pasos, tablas, imágenes), con los estilos del informe |
 | `manuales.py` | El texto de los dos manuales. Genera `manuales/Manual_de_usuario_Data.docx` y `manuales/Manual_de_instalacion_Data.docx` |
 | `bitacora.py` | El guion de la bitácora: las entradas por fecha van escritas aquí; los anexos (lecciones, partituras, cambios de Git, tareas, decisiones, pruebas y pendientes) se leen del proyecto. Genera `bitacora/Guion_bitacora_Data.docx`. Las entradas van en primera persona y cada sesión lleva una sola hora fija (la del cambio en Git, o la hora en que empezó si no dejó cambio) |
+| `bitacora_40.py` | Guion de unas 40 hojas a mano (unas 4,000 palabras): casi todo el guion largo sin repeticiones, un día por página, con gráficas y anexos para pegar (números, 45 lecciones, 72 partituras, pruebas). Genera `bitacora/Guion_bitacora_40hojas_Data.docx` |
 | `graficas_bitacora.py` | Dibuja las gráficas y los diagramas de la bitácora en `bitacora/graficas/` (línea de tiempo, arquitectura, pruebas, cambios por día, etc.). Lo llama `bitacora.py` |
 | `indice.ps1` | Abre un .docx en Word, actualiza el índice, dice cuántas páginas tiene y lo guarda |
 | `capturas.spec.ts.txt` | Prueba temporal de Playwright que toma las capturas de `manuales/capturas/` |
@@ -44,6 +45,12 @@ python -X utf8 scripts/concurso/bitacora.py scripts/concurso Proyecto_final_Data
 
 ```bash
 powershell -ExecutionPolicy Bypass -File scripts/concurso/indice.ps1 -doc "$PWD/bitacora/Guion_bitacora_Data.docx"
+```
+
+Versión de unas 40 hojas, la que se pasa al libro:
+
+```bash
+python -X utf8 scripts/concurso/bitacora_40.py scripts/concurso Proyecto_final_Data.docx bitacora/Guion_bitacora_40hojas_Data.docx bitacora/graficas
 ```
 
 El guion no es la bitácora: la bitácora del concurso se escribe a mano en el libro de actas, el mismo día de cada actividad, y la firma el asesor.
