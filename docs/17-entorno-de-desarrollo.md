@@ -3,7 +3,7 @@
 ## Equipo
 HP 15, AMD Ryzen, 8 GB RAM, Windows 11. Chrome y Brave actualizados. Yamaha PSR-E383 por cable USB A-B (conexión probada el 2026-10-28 y lo de las semanas 1 a 6 el 2026-10-31; ver `modulos/01-midi.md`).
 
-En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services) y no necesita nada más. La parte de **audio USB** del teclado marca error (código 10) sin el driver de Yamaha ("Yamaha Steinberg USB Driver"); Data no la usa. Solo haría falta para grabar el sonido del teclado en la laptop.
+En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services) y no necesita nada más. La parte de **audio USB** del teclado marca error (código 10) sin el driver de Yamaha ("Yamaha Steinberg USB Driver"); Data Piano no la usa. Solo haría falta para grabar el sonido del teclado en la laptop.
 
 ## Repositorios (GitHub, privado)
 Creado el 2026-11-02: <https://github.com/fernandogaelgarciagomez-gif/data-app>.

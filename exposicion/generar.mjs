@@ -35,4 +35,4 @@ if (previews) {
 
 await page.pdf({ path: join(here, 'Exposicion_Data_Piano.pdf'), width: '1280px', height: '720px', printBackground: true, preferCSSPageSize: true });
 await browser.close();
-console.log('Listo: exposicion/Exposicion_Data_Piano.pdf');
+console.warn('Listo: exposicion/Exposicion_Data_Piano.pdf');

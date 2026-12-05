@@ -86,7 +86,7 @@ export async function tap(page: Page, midi: number, { velocity = 80, channel = 1
   );
 }
 
-/** Toca varias teclas seguidas y comprueba que Data ya contó cada una. */
+/** Toca varias teclas seguidas y comprueba que Data Piano ya contó cada una. */
 export async function tapAll(page: Page, notes: number[]): Promise<void> {
   for (const midi of notes) await tap(page, midi);
 }

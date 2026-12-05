@@ -41,7 +41,7 @@ def asesor(texto=None):
 
 
 B += [
-    ('cover', 'GUION PARA LA BITÁCORA', 'Data: aplicación web para aprender piano desde cero con un teclado MIDI', [
+    ('cover', 'GUION PARA LA BITÁCORA', 'Data Piano: aplicación web para aprender piano desde cero con un teclado MIDI', [
         'Versión extendida · Todo el proyecto, día por día',
         'Este documento NO es la bitácora: es la guía para escribirla a mano en el libro de actas.',
         '',
@@ -69,12 +69,12 @@ figura('ciclo_de_trabajo', 'Lo que hago en cada sesión de trabajo. Se puede peg
 B += [
     ('h1', '2. Datos generales para las primeras hojas'),
     ('table', ['Dato', 'Información'], [
-        ['Proyecto', 'Data: aplicación web para aprender piano desde cero con un teclado MIDI. En la aplicación, el nombre es Data Piano.'],
+        ['Proyecto', 'Data Piano: aplicación web para aprender piano desde cero con un teclado MIDI. Registro SIGPE: 27-AD1596.'],
         ['Concurso', 'XXIX Concurso Nacional de Prototipos y Proyectos de Emprendimiento 2027, DGETI. Prototipo didáctico, categoría alumno.'],
         ['Autor', 'Fernando Gael García Gómez.'],
         ['Asesor', 'Mtro. Gustavo Arturo Martínez Ríos.'],
         ['Plantel', 'Centro de Bachillerato Tecnológico industrial y de servicios No. 82, Taxco de Alarcón, Guerrero.'],
-        ['Número de registro', '[N.º DE REGISTRO], cuando lo asigne el SIGPE.'],
+        ['Número de registro', '27-AD1596'],
         ['Equipo', 'Laptop HP 15 con AMD Ryzen, 8 GB de RAM y Windows 11. Teclado Yamaha PSR-E383 de 61 teclas con cable USB A-B.'],
         ['Herramientas', 'Node 24, pnpm, Git, Docker Desktop, Visual Studio Code, Python 3.11, MuseScore 4 y Playwright. React, TypeScript, Tone.js, OpenSheetMusicDisplay, VexFlow y Audiveris.'],
         ['Dedicación', '4 horas diarias.'],

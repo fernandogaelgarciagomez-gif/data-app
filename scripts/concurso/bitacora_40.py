@@ -72,7 +72,7 @@ B += [
         ['Autor', 'Fernando Gael García Gómez.'],
         ['Asesor', 'Mtro. Gustavo Arturo Martínez Ríos.'],
         ['Plantel', 'CBTis No. 82, Taxco de Alarcón, Guerrero.'],
-        ['Número de registro', '[N.º DE REGISTRO]'],
+        ['Número de registro', '27-AD1596'],
         ['Equipo', 'Laptop HP 15 (AMD Ryzen, 8 GB, Windows 11) y teclado Yamaha PSR-E383 de 61 teclas con cable USB A-B.'],
         ['Dedicación', '4 horas diarias.'],
         ['App publicada', 'https://data-app-mocha.vercel.app'],

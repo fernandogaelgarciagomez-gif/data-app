@@ -7,7 +7,7 @@ base, out_dir, img_dir = sys.argv[2], sys.argv[3], sys.argv[4]
 
 PORTADA = [
     'Prototipo didáctico · Versión 0.8',
-    'Número de registro: [N.º DE REGISTRO]',
+    'Número de registro: 27-AD1596',
     '',
     'Centro de Bachillerato Tecnológico industrial y de servicios No. 82',
     'Autor: Fernando Gael García Gómez',
@@ -15,7 +15,7 @@ PORTADA = [
     'Taxco de Alarcón, Guerrero, noviembre de 2026',
 ]
 CONTACTO = [
-    ('p', 'Para dudas sobre el uso o la instalación de Data:'),
+    ('p', 'Para dudas sobre el uso o la instalación de Data Piano:'),
     ('table', ['Dato', 'Información'], [
         ['Autor', 'Fernando Gael García Gómez'],
         ['Plantel', 'Centro de Bachillerato Tecnológico industrial y de servicios No. 82, Taxco de Alarcón, Guerrero'],
@@ -27,11 +27,11 @@ CONTACTO = [
 NAVEGADORES = 'Chrome, Edge o Brave'
 
 usuario = [
-    ('cover', 'MANUAL DE USUARIO', 'Data: aplicación web para aprender piano desde cero con un teclado MIDI', PORTADA),
+    ('cover', 'MANUAL DE USUARIO', 'Data Piano: aplicación web para aprender piano desde cero con un teclado MIDI', PORTADA),
     ('toc',),
 
     ('h1', '1. Introducción'),
-    ('p', 'Data es una aplicación web en español para aprender piano desde cero con un teclado real conectado a la computadora por USB. La aplicación recibe cada tecla, la dibuja en la partitura y le dice al alumno si tocó la nota correcta y a tiempo. Las lecciones las guía Bit, un oso androide creado para el proyecto.'),
+    ('p', 'Data Piano es una aplicación web en español para aprender piano desde cero con un teclado real conectado a la computadora por USB. La aplicación recibe cada tecla, la dibuja en la partitura y le dice al alumno si tocó la nota correcta y a tiempo. Las lecciones las guía Bit, un oso androide creado para el proyecto.'),
     ('p', 'Este manual explica cómo usar la versión 0.8 del prototipo: conectar el teclado, tomar las lecciones, practicar partituras, importar partituras propias, usar el metrónomo y los ejercicios, revisar el progreso y cambiar los ajustes. La instalación se explica aparte, en el Manual de instalación.'),
     ('p', 'Está dirigido a principiantes que no leen partituras. No hace falta saber de música ni de computación: basta con seguir los pasos en orden.'),
 
@@ -164,7 +164,7 @@ usuario = [
         ['Canal MIDI', 'Uno de los 16 «carriles» por los que viaja la información MIDI. En el PSR-E383, lo que se toca sale por el canal 1.'],
         ['Compás', 'Grupo de tiempos entre dos barras.'],
         ['Digitación', 'Qué dedo toca cada nota.'],
-        ['Do central', 'El Do que queda más o menos a la mitad del teclado. En Data es Do4.'],
+        ['Do central', 'El Do que queda más o menos a la mitad del teclado. En Data Piano es Do4.'],
         ['Latencia', 'Retraso entre tocar y que la aplicación lo registre o suene.'],
         ['Metrónomo', 'Aparato o función que marca el pulso con un clic.'],
         ['MIDI', 'Protocolo con el que un teclado manda qué nota, cuándo y con qué fuerza.'],
@@ -197,11 +197,11 @@ usuario = [
 ] + CONTACTO
 
 instalacion = [
-    ('cover', 'MANUAL DE INSTALACIÓN', 'Data: aplicación web para aprender piano desde cero con un teclado MIDI', PORTADA),
+    ('cover', 'MANUAL DE INSTALACIÓN', 'Data Piano: aplicación web para aprender piano desde cero con un teclado MIDI', PORTADA),
     ('toc',),
 
     ('h1', '1. Introducción'),
-    ('p', 'Este manual explica cómo dejar funcionando Data, versión 0.8 del prototipo. Data es una aplicación web: casi todo corre en el navegador, y solo la lectura de partituras en PDF usa un servidor aparte.'),
+    ('p', 'Este manual explica cómo dejar funcionando Data Piano, versión 0.8 del prototipo. Data Piano es una aplicación web: casi todo corre en el navegador, y solo la lectura de partituras en PDF usa un servidor aparte.'),
     ('p', 'Hay tres formas de usarla, de la más sencilla a la más completa:'),
     ('table', ['Forma', 'Para quién', 'Qué necesita'], [
         ['A. En línea', 'Cualquier alumno.', 'Solo un navegador. No se instala nada.'],
@@ -219,7 +219,7 @@ instalacion = [
         ['Para la forma B', 'Node 24, pnpm y una copia del código del proyecto.'],
         ['Para la forma C', 'Docker Desktop e internet la primera vez, para descargar y construir las imágenes.'],
     ], [2600, 6748]),
-    ('note', '**Audio USB del teclado.** En Windows 11, la parte de audio USB del teclado puede marcar un error (código 10) sin el controlador de Yamaha. Data no la usa: no hace falta corregirlo.'),
+    ('note', '**Audio USB del teclado.** En Windows 11, la parte de audio USB del teclado puede marcar un error (código 10) sin el controlador de Yamaha. Data Piano no la usa: no hace falta corregirlo.'),
 
     ('h1', '3. Procedimiento de instalación'),
     ('h2', '3.1 Forma A: en línea'),
@@ -227,7 +227,7 @@ instalacion = [
     ('step', '2.\tEscriba la dirección https://data-app-mocha.vercel.app y presione Enter.'),
     ('step', '3.\tEspere a que aparezca la pantalla de Inicio.'),
     ('p', 'La aplicación queda guardada en el navegador al abrirla con internet, así que después abre también sin conexión. El navegador permite además instalarla como programa desde su menú.'),
-    ('img', '01-inicio.png', 'Pantalla de Inicio de Data al abrirla en el navegador.'),
+    ('img', '01-inicio.png', 'Pantalla de Inicio de Data Piano al abrirla en el navegador.'),
     ('h2', '3.2 Forma B: desde el código'),
     ('step', '1.\tInstale Node 24.'),
     ('step', '2.\tInstale pnpm. En Windows, use este comando:'),

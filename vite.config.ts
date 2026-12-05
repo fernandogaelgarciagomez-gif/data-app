@@ -23,7 +23,7 @@ export default defineConfig({
       manifest: {
         name: 'Data Piano · Aprende piano',
         short_name: 'Data Piano',
-        description: 'Aprende piano desde cero con tu teclado. Gratis y en español.',
+        description: 'Aprende piano desde cero con tu teclado. De costo bajo o mínimo y en español.',
         lang: 'es-MX',
         start_url: '/',
         scope: '/',

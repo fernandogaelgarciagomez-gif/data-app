@@ -1,4 +1,4 @@
-# Servidor de partituras de Data
+# Servidor de partituras de Data Piano
 
 Lee partituras en PDF y las convierte en MusicXML con [Audiveris](https://github.com/Audiveris/audiveris) (OMR). La app lo usa solo si `VITE_SERVIDOR_URL` está configurada. La API está en `docs/06-modelo-de-datos.md`, "API del servidor".
 
@@ -47,7 +47,7 @@ O con `docker compose up`, que ya trae la URL de Audiveris 5.11.0; para otra ver
 
 ```yaml
 ---
-title: Data servidor
+title: Data Piano servidor
 sdk: docker
 app_port: 7860
 ---

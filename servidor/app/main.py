@@ -1,4 +1,4 @@
-"""Servidor de partituras de Data (docs/06-modelo-de-datos.md, "API del servidor").
+"""Servidor de partituras de Data Piano (docs/06-modelo-de-datos.md, "API del servidor").
 
 POST /omr recibe un PDF y lo pone en la cola; un solo trabajo pesado a la vez. La app consulta
 GET /estado/{id} hasta que esté listo y pide GET /resultado/{id}. Los archivos se borran después de una hora.
@@ -31,7 +31,7 @@ KEEP_SECONDS = 3600
 # Segundos estimados por página, solo para la barra de progreso
 SECONDS_PER_PAGE = 60
 
-app = FastAPI(title="Data · servidor de partituras", version="0.1.0")
+app = FastAPI(title="Data Piano · servidor de partituras", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173").split(",") if origin.strip()],

@@ -16,7 +16,7 @@ plt.rcParams.update({'font.family': 'Arial', 'font.size': 10, 'axes.edgecolor': 
 AZUL, NARANJA, AQUA, VIOLETA = '#2a78d6', '#eb6834', '#1baf7a', '#6250d6'
 TINTA, TINTA2, GRIS, FONDO = '#0b0b0b', '#52514e', '#d9d8d3', '#f3f2ef'
 CLARO = {AZUL: '#e3eefb', NARANJA: '#fde9e0', AQUA: '#ddf4ea', VIOLETA: '#e9e6fa', GRIS: FONDO}
-MES = {10: 'oct', 11: 'nov'}
+MES = {1: 'ene', 2: 'feb', 3: 'mar', 4: 'abr', 5: 'may', 6: 'jun', 7: 'jul', 8: 'ago', 9: 'sep', 10: 'oct', 11: 'nov', 12: 'dic'}
 
 
 def _guardar(fig, carpeta, nombre, salida):
