@@ -282,7 +282,7 @@ export function SettingsScreen() {
             {/* Antes iba en el pie de cada página; ahora no hay pie para que todo quepa en la ventana */}
             <Card title="Acerca de" delay={80}>
               <p className="text-sm text-texto-2">
-                Data Piano · prototipo v{APP_VERSION} · gratis y en español. Sonido de piano: Salamander Grand Piano (CC-BY 3.0).
+                Data Piano · prototipo v{APP_VERSION} · costo bajo o mínimo y en español. Sonido de piano: Salamander Grand Piano (CC-BY 3.0).
               </p>
             </Card>
           </>

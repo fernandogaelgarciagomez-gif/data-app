@@ -2,7 +2,7 @@
 
 > Orientación general, no asesoría legal.
 
-Regla: la teoría y la música antigua son libres; los textos, ejercicios y ediciones modernas no, aunque el proyecto sea gratuito. En México la protección dura la vida del autor + 100 años (Ley Federal del Derecho de Autor).
+Regla: la teoría y la música antigua son libres; los textos, ejercicios y ediciones modernas no, aunque el proyecto sea de costo bajo o mínimo. En México la protección dura la vida del autor + 100 años (Ley Federal del Derecho de Autor).
 
 | Material | ¿Uso tal cual? | Cómo lo usamos |
 |---|---|---|
@@ -28,4 +28,4 @@ Regla: la teoría y la música antigua son libres; los textos, ejercicios y edic
 - [x] Aviso de uso personal en Importar (tarjeta Tus partituras; desde el 2026-11-21, franja de Mis canciones) y en MP3 a piano (2026-10-31), y en Video a partitura (2026-11-05). El video se lee en la computadora del alumno y no se sube a ningún lado.
 
 ## Nota sobre AGPL
-Audiveris es AGPL-3.0. El servidor lo usa sin modificarlo, como un programa aparte que se llama por línea de comandos, así que basta con indicar qué versión se usa y dónde está su código (el repositorio de Audiveris); el código de Data no tiene que abrirse por eso. Si algún día se modifica Audiveris y se ofrece por internet, hay que publicar esas modificaciones. La licencia de Data sigue pendiente (`12-preguntas-abiertas.md`).
+Audiveris es AGPL-3.0. El servidor lo usa sin modificarlo, como un programa aparte que se llama por línea de comandos, así que basta con indicar qué versión se usa y dónde está su código (el repositorio de Audiveris); el código de Data Piano no tiene que abrirse por eso. Si algún día se modifica Audiveris y se ofrece por internet, hay que publicar esas modificaciones. La licencia de Data Piano sigue pendiente (`12-preguntas-abiertas.md`).

@@ -19,7 +19,7 @@ Laptop de Fer con Windows 11, Chrome, cable USB A-B. Página de prueba con Web M
 
 | Qué | Resultado |
 |---|---|
-| Windows | Lo detecta como "Digital Keyboard" (USB VID 0499 = Yamaha). La parte MIDI usa el driver de Microsoft (`USBMidi2`, Windows MIDI Services) y funciona. La parte de audio USB marca error (código 10) sin el driver de Yamaha; Data no la necesita |
+| Windows | Lo detecta como "Digital Keyboard" (USB VID 0499 = Yamaha). La parte MIDI usa el driver de Microsoft (`USBMidi2`, Windows MIDI Services) y funciona. La parte de audio USB marca error (código 10) sin el driver de Yamaha; Data Piano no la necesita |
 | Puertos en Chrome | Una entrada y una salida, las dos llamadas **"Digital Keyboard"**, estado `connected` |
 | Fabricante reportado | **"Microsoft Corporation"**, no "Yamaha" (lo pone el driver de Windows). No usar `manufacturer` para identificar el teclado |
 | Canal | 1 en todas las notas |

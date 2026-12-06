@@ -27,7 +27,7 @@ Bienvenida ─► Cuenta ─► Elegir perfil ─► Conexión ─► Inicio
 | Lección | Paso a paso con barra de progreso |
 | Práctica | Partitura (≈60 % alto), teclado virtual, barra de herramientas |
 | Resultados | Precisión, estrellas, mapa de compases, sugerencia |
-| Biblioteca | Pestañas: Incluidas, Importadas, Mis composiciones; búsqueda; botón Importar |
+| Biblioteca | Pestañas: Biblioteca (incluidas) y Mis canciones (importadas y grabadas); búsqueda; botón + Agregar canción |
 | Importar | Arrastrar archivo, elegir páginas, progreso |
 | Revisión | PDF vs. resultado, editor |
 | Herramientas | Tarjetas por herramienta |
@@ -77,7 +77,7 @@ Todavía no existen: Bienvenida, Cuenta, Perfil inicial (prueba de nivel) y Resu
 
 **Panel lateral** (2026-11-21, pedido de Fer): en pantallas de 1024 px o más, todo lo de la barra de controles pasó a un **panel a la izquierda** de unos 256 px: Bit con "Toca: …" en grande, el modo (**A mi ritmo**, **Con el pulso** o **Solo ver**, antes Espera, Tiempo y Solo ver) con una línea que dice qué hace, los botones (⏮ ◀ ▶, o ▶ Empezar con las luces del pulso), el marcador, **Tamaño − / +**, la **Vista** (Partitura o **Notas que caen**, antes Cascada) y **Opciones** plegadas (manos, desde, hasta, velocidad, repetir, subir sola y metrónomo). El panel se pliega con « a una tira delgada con lo indispensable, y se recuerda. La partitura o las notas que caen ocupan todo el alto con el teclado pegado abajo: a 1366×768 la cascada pasó de unos 200 px a 480 px de alto. La partitura se dibuja a 1.2 veces el tamaño de OSMD, y Tamaño la agranda o la achica (70 % a 160 %) sin volver a cargarla. Con el panel abierto las teclas son un poco más angostas; plegado, el teclado recupera el ancho. En ventanas de menos de 1024 px el panel queda arriba, con su propio scroll. Las lecciones y Aprender paso a paso usan la misma pantalla. La vista Cascada (2026-11-02, `modulos/03-practica.md`) ocupa el mismo lugar que la partitura y quita los haces de luz, para que las notas lleguen directo a las teclas; se comprobó a 1280×600, 900×640, 1366×768 y 1920×1080.
 
-Atajos planeados: Espacio = reproducir/pausar, R = reiniciar, ←/→ = compás anterior/siguiente, L = loop, M = metrónomo. **En el prototipo:** en modo tiempo, Espacio empieza o detiene y R vuelve a empezar; en espera y solo ver, ← y → mueven el cursor. L y M todavía no existen. En la pestaña Metrónomo: Espacio, ↑ y ↓.
+Atajos planeados: Espacio = reproducir/pausar, R = reiniciar, ←/→ = compás anterior/siguiente, L = loop, M = metrónomo. **En el prototipo:** en Con el pulso (modo tiempo), Espacio empieza o detiene y R vuelve a empezar; en A mi ritmo (modo espera) y Solo ver, ← y → mueven el cursor. L y M todavía no existen. En la pestaña Metrónomo: Espacio, ↑ y ↓.
 
 ## Estilo visual
 Sci-fi oscuro. Detalle completo en `15-diseno-visual.md`.

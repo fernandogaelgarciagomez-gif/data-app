@@ -20,7 +20,7 @@ test('importar un MusicXML y practicarlo en modo espera hasta el resultado', asy
   await expect(stat(page, 'Errores')).toHaveText('1');
   await expect(page.getByText(/Esa fue/)).toBeVisible();
 
-  // Cada nota espera a que Data la cuente, como una persona que toca y mira el cursor
+  // Cada nota espera a que Data Piano la cuente, como una persona que toca y mira el cursor
   for (const [index, midi] of notes.entries()) {
     await tap(page, midi);
     if (index < notes.length - 1) await expect(stat(page, 'Correctas').first()).toHaveText(String(index + 1));

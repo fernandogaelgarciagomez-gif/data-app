@@ -65,7 +65,7 @@ export function OfflineCard({ delay = 0 }: { delay?: number }) {
             <Row
               ok={status.kept}
               label="Tu progreso"
-              detail={status.kept ? 'protegido: el navegador no lo borra para liberar espacio' : 'guardado en este navegador, que podría borrarlo si al disco le falta espacio: instala Data o exporta un respaldo en Progreso'}
+              detail={status.kept ? 'protegido: el navegador no lo borra para liberar espacio' : 'guardado en este navegador, que podría borrarlo si al disco le falta espacio: instala Data Piano o exporta un respaldo en Progreso'}
             />
           </ul>
           <div className="mt-4 flex flex-wrap items-center gap-3">

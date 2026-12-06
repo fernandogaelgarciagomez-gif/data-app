@@ -61,7 +61,7 @@ export function HomeScreen() {
             <span className="texto-neon block font-titulo text-3xl font-bold tracking-[0.25em] sm:text-4xl">PIANO</span>
           </h1>
           <p className="font-titulo text-2xl text-texto">
-            Un maestro de piano gratuito que <span className="text-secundario">escucha</span> lo que tocas.
+            Un maestro de piano de costo bajo o mínimo que <span className="text-secundario">escucha</span> lo que tocas.
           </p>
           <p className="max-w-xl text-texto-2">
             Conecta tu teclado por USB y aprende desde cero: Data Piano reconoce cada tecla, la dibuja en la partitura y te dice si fue la nota

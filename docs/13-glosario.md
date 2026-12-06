@@ -5,7 +5,7 @@
 | MIDI | Protocolo con el que un teclado manda qué nota, cuándo y con qué fuerza |
 | Velocidad (MIDI) | Fuerza con que se presionó la tecla, 0–127 |
 | Canal MIDI | Uno de los 16 "carriles" por los que viaja la información MIDI. En el PSR-E383, lo que tocas sale por el canal 1 y el ritmo del acompañamiento por el 9 y el 10 |
-| Do central | El Do que queda más o menos a la mitad del teclado. En Data es **Do4**, nota MIDI 60. El manual de Yamaha lo llama **C3**: es la misma tecla con otra forma de numerar las octavas |
+| Do central | El Do que queda más o menos a la mitad del teclado. En Data Piano es **Do4**, nota MIDI 60. El manual de Yamaha lo llama **C3**: es la misma tecla con otra forma de numerar las octavas |
 | Acompañamiento automático (ACMP) | Función del teclado que toca batería, bajo y acordes siguiendo los acordes de tu mano izquierda. Con ACMP apagado, solo suena el ritmo (batería) |
 | Transposición (del teclado) | Botón del teclado que sube o baja todas las notas. Si está activado, la tecla del Do central ya no manda 60 |
 | Web MIDI | API del navegador para hablar con dispositivos MIDI |
@@ -29,7 +29,7 @@
 | En línea / en espacio | Nota cruzada por una línea del pentagrama / nota entre dos líneas |
 | Línea adicional | Rayita corta para una nota que no cabe en el pentagrama, como el Do central |
 | Metrónomo | Aparato o función que marca el pulso con un clic |
-| Notas que caen (cascada) | Vista de la práctica en la que las notas caen sobre el teclado: la columna dice qué tecla y el largo cuánto dura. Hasta el 2026-11-20 se llamaba Cascada |
+| Notas que caen (cascada) | Vista de la práctica en la que las notas caen sobre el teclado: la columna dice qué tecla y el largo cuánto dura. Antes del 2026-11-21 se llamaba Cascada |
 | A mi ritmo | Modo de práctica en el que la partitura te espera: avanza cuando tocas la nota correcta (por dentro, modo espera) |
 | Con el pulso | Modo de práctica con metrónomo: cada nota se califica a tiempo, tarde o equivocada (por dentro, modo tiempo) |
 | Aprender paso a paso | La lección que la app arma sola para cualquier canción: por tramos, cada mano, lento y luego a tiempo (antes, Lección automática) |

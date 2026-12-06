@@ -100,7 +100,7 @@ def build(base, dst, header_text, blocks, img_dir):
             media.append((name, os.path.join(img_dir, b[1])))
             rels += '<Relationship Id="%s" Type="%s" Target="media/%s"/>' % (rid, IMG_REL, name)
             cx = 5486400
-            body += image(rid, fig, cx, int(cx * 768 / 1366))
+            body += image(rid, fig, cx, int(cx / b[3]) if len(b) > 3 else int(cx * 768 / 1366))
             body += para('Figura %d. %s' % (fig, b[2]), '<w:spacing w:after="200"/>' + center, italic=True, size=10)
         else:
             raise ValueError(kind)

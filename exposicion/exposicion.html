@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Exposición Data Piano</title>
+<style>
+@font-face { font-family: 'SG'; font-weight: 400; src: url('../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-400-normal.woff2'); }
+@font-face { font-family: 'SG'; font-weight: 500; src: url('../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-500-normal.woff2'); }
+@font-face { font-family: 'SG'; font-weight: 700; src: url('../node_modules/@fontsource/space-grotesk/files/space-grotesk-latin-700-normal.woff2'); }
+@font-face { font-family: 'IN'; font-weight: 400; src: url('../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2'); }
+@font-face { font-family: 'IN'; font-weight: 700; src: url('../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2'); }
+@font-face { font-family: 'JB'; font-weight: 500; src: url('../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2'); }
+
+:root {
+  --fondo: #08050F; --sup: #110B1F; --sup2: #1A1130; --linea: #2D2150;
+  --texto: #F0EBFF; --texto2: #A197C9; --pri: #B46CFF; --sec: #FF4FD8; --cian: #42E8FF;
+  --ok: #3DFFA2; --tarde: #FFC23D; --error: #FF4D6D; --omit: #8579A3;
+  --iker: #42E8FF; --julio: #3DFFA2; --fernando: #B46CFF; --uriel: #FF4FD8; --yuksel: #FFC23D;
+}
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--fondo); }
+body { font-family: 'IN', sans-serif; color: var(--texto); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.slide {
+  width: 1280px; height: 720px; position: relative; overflow: hidden; page-break-after: always;
+  background:
+    radial-gradient(ellipse 700px 420px at 88% -8%, rgba(180,108,255,.22), transparent 70%),
+    radial-gradient(ellipse 600px 380px at -6% 108%, rgba(255,79,216,.14), transparent 70%),
+    var(--fondo);
+  padding: 34px 56px 0;
+}
+.slide::before { /* cuadrícula tenue */
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(45,33,80,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(45,33,80,.35) 1px, transparent 1px);
+  background-size: 48px 48px; mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.6) 100%);
+}
+.slide > * { position: relative; }
+
+/* Encabezado */
+.top { display: flex; align-items: center; justify-content: space-between; height: 34px; margin-bottom: 22px; }
+.tag { font-family: 'JB'; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--texto2); }
+.tag b { color: var(--pri); font-weight: 500; }
+.who { display: flex; align-items: center; gap: 10px; font-family: 'SG'; font-weight: 500; font-size: 15px; padding: 6px 14px 6px 8px; border: 1px solid var(--linea); border-radius: 999px; background: rgba(17,11,31,.8); }
+.who .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--fondo); }
+.who small { color: var(--texto2); font-weight: 400; font-size: 13px; }
+
+h1 { font-family: 'SG'; font-weight: 700; font-size: 46px; line-height: 1.08; letter-spacing: -.01em; }
+h2 { font-family: 'SG'; font-weight: 700; font-size: 40px; line-height: 1.1; margin-bottom: 8px; }
+h3 { font-family: 'SG'; font-weight: 700; font-size: 21px; margin-bottom: 6px; }
+.grad { background: linear-gradient(90deg, var(--pri), var(--sec)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: 20px; color: var(--texto2); line-height: 1.45; max-width: 1000px; }
+p, li { font-size: 18px; line-height: 1.45; }
+.muted { color: var(--texto2); }
+.mono { font-family: 'JB'; }
+code, .code { font-family: 'JB'; font-size: 15px; }
+
+.foot { position: absolute; left: 56px; right: 56px; bottom: 18px; display: flex; justify-content: space-between; font-family: 'JB'; font-size: 12px; color: #5d5285; letter-spacing: .12em; }
+
+/* Tarjetas */
+.card { background: linear-gradient(180deg, rgba(26,17,48,.92), rgba(17,11,31,.92)); border: 1px solid var(--linea); border-radius: 14px; padding: 20px 22px; position: relative; }
+.card.glow { border-color: rgba(180,108,255,.55); box-shadow: 0 0 0 1px rgba(180,108,255,.15), 0 0 40px rgba(180,108,255,.12); }
+.card .ic { font-size: 28px; margin-bottom: 8px; display: block; }
+.card p { font-size: 16.5px; color: var(--texto2); }
+.card p b, .card li b { color: var(--texto); }
+.grid { display: grid; gap: 18px; }
+.g2 { grid-template-columns: 1fr 1fr; } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+.num { font-family: 'SG'; font-weight: 700; font-size: 44px; line-height: 1; }
+
+.shot { border-radius: 12px; border: 1px solid rgba(180,108,255,.45); box-shadow: 0 18px 50px rgba(0,0,0,.6), 0 0 40px rgba(180,108,255,.15); display: block; width: 100%; }
+.cap { font-size: 13px; color: var(--texto2); margin-top: 8px; font-family: 'JB'; }
+
+ul.clean { list-style: none; }
+ul.clean li { padding-left: 26px; position: relative; margin-bottom: 10px; }
+ul.clean li::before { content: ''; position: absolute; left: 4px; top: 10px; width: 9px; height: 9px; border-radius: 2px; background: var(--pri); transform: rotate(45deg); box-shadow: 0 0 8px var(--pri); }
+ul.clean.sm li { font-size: 16.5px; margin-bottom: 7px; }
+
+.pill { display: inline-block; font-family: 'JB'; font-size: 13px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--linea); background: var(--sup2); color: var(--texto); margin: 0 4px 6px 0; }
+.kbd { display: inline-block; font-family: 'JB'; font-size: 14px; min-width: 26px; text-align: center; padding: 2px 7px; border-radius: 6px; background: var(--sup2); border: 1px solid #4a3a7a; border-bottom-width: 3px; margin: 0 2px; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 10px 14px; font-size: 16.5px; border-bottom: 1px solid var(--linea); }
+th { font-family: 'JB'; font-weight: 500; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--texto2); }
+
+/* Separador de sección */
+.section { display: flex; flex-direction: column; justify-content: center; padding-left: 110px; }
+.section .big { font-family: 'SG'; font-weight: 700; font-size: 150px; line-height: .9; opacity: .1; position: absolute; right: 70px; bottom: 40px; }
+.section .who-big { display: flex; align-items: center; gap: 20px; margin-bottom: 26px; }
+.section .who-big .dot { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-family: 'SG'; font-weight: 700; font-size: 30px; color: var(--fondo); }
+.section .who-big .n { font-family: 'SG'; font-size: 30px; font-weight: 700; }
+.section .who-big .r { font-family: 'JB'; font-size: 14px; letter-spacing: .14em; color: var(--texto2); text-transform: uppercase; }
+.section h1 { font-size: 64px; max-width: 900px; }
+.section .lead { margin-top: 18px; }
+
+/* Bit recortado de una captura */
+.bit { background-image: url('../cartel/img/inicio.png'); background-color:#1a1030; background-repeat: no-repeat; }
+
+/* Flujo con flechas */
+.flow { display: flex; align-items: stretch; gap: 0; }
+.flow .card { flex: 1; }
+.arrow { width: 44px; display: grid; place-items: center; color: var(--pri); font-size: 26px; flex: none; }
+
+.formula { font-family: 'JB'; font-size: 22px; background: #0d0819; border: 1px solid var(--linea); border-left: 4px solid var(--pri); padding: 14px 20px; border-radius: 10px; }
+.formula .k { color: var(--cian); } .formula .o { color: var(--sec); }
+
+.speaker { font-size: 16px; line-height: 1.5; }
+.speaker li { font-size: 16px; margin-bottom: 6px; }
+.say { border-left: 3px solid var(--pri); padding: 6px 0 6px 14px; color: var(--texto); font-style: italic; font-size: 16px; margin: 6px 0 10px; background: rgba(180,108,255,.06); }
+.qa b { color: var(--cian); }
+</style>
+</head>
+<body>
+
+<!-- 1 · PORTADA -->
+<section class="slide" style="padding: 0;">
+  <div style="position:absolute; inset:0; background: radial-gradient(ellipse 900px 600px at 70% 40%, rgba(180,108,255,.25), transparent 70%);"></div>
+  <div style="position:absolute; left: 64px; top: 46px; display:flex; align-items:center; gap:16px;">
+    <img src="../cartel/img/logo-cbtis82.png" style="height:64px; background:#fff; border-radius:10px; padding:5px;">
+    <div class="mono" style="font-size:13px; letter-spacing:.16em; color:var(--texto2); line-height:1.6;">CBTIS 82 · EXPOSICIÓN DE PROYECTO<br>PROTOTIPO DIDÁCTICO</div>
+  </div>
+  <div style="position:absolute; left:64px; top:190px; width:720px;">
+    <div class="mono" style="color:var(--cian); letter-spacing:.3em; font-size:15px; margin-bottom:14px;">// APP WEB PARA APRENDER PIANO</div>
+    <div style="font-family:'SG'; font-weight:700; font-size:120px; line-height:.88; letter-spacing:.02em;">DATA<br><span class="grad">PIANO</span></div>
+    <p style="font-size:24px; color:var(--texto2); margin-top:26px; max-width:620px;">Un maestro de piano de costo bajo o mínimo que <b style="color:var(--texto)">escucha lo que tocas</b>, lo escribe en la partitura y te dice si fue la nota correcta y a tiempo.</p>
+  </div>
+  <div class="bit" style="position:absolute; right:150px; top:150px; width:330px; height:330px; background-size: 1610px auto; background-position: -1009px -227px; border-radius: 50%; box-shadow: 0 0 120px rgba(180,108,255,.35) inset;"></div>
+  <div style="position:absolute; right:60px; bottom:56px; left:64px; display:flex; gap:12px; justify-content:flex-start;">
+    <div class="who"><span class="dot" style="background:var(--iker)">I</span>Iker</div>
+    <div class="who"><span class="dot" style="background:var(--julio)">J</span>Julio</div>
+    <div class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando</div>
+    <div class="who"><span class="dot" style="background:var(--uriel)">U</span>Uriel</div>
+    <div class="who"><span class="dot" style="background:var(--yuksel)">Y</span>Yuksel</div>
+    <div style="flex:1"></div>
+    <div class="mono" style="align-self:center; font-size:13px; color:var(--texto2);">data-app-mocha.vercel.app</div>
+  </div>
+</section>
+
+<!-- 2 · AGENDA -->
+<section class="slide">
+  <div class="top"><span class="tag"><b>00</b> · Agenda</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando <small>presenta al equipo</small></span></div>
+  <h2>¿Cómo vamos a exponer?</h2>
+  <p class="lead" style="margin-bottom:26px;">Vamos de lo más sencillo a lo más técnico: primero <b style="color:var(--texto)">qué es y cómo se usa</b>, después <b style="color:var(--texto)">cómo funciona por dentro</b>. Al final, demostración en vivo.</p>
+  <div class="grid" style="grid-template-columns: repeat(5,1fr); gap:14px;">
+    <div class="card" style="border-top:4px solid var(--fernando)"><div class="mono muted" style="font-size:12px">01 · ~2.5 MIN</div><h3 style="margin-top:6px">Fernando</h3><p>El problema, qué es Data Piano y qué se necesita para usarla.</p></div>
+    <div class="card" style="border-top:4px solid var(--iker)"><div class="mono muted" style="font-size:12px">02 · ~3 MIN</div><h3 style="margin-top:6px">Iker</h3><p>Recorrido por la app: las 6 pestañas, lecciones con Bit, canciones y progreso.</p></div>
+    <div class="card" style="border-top:4px solid var(--yuksel)"><div class="mono muted" style="font-size:12px">03 · ~3.5 MIN</div><h3 style="margin-top:6px">Yuksel</h3><p>Cómo la app <b>escucha</b> el teclado: arquitectura, MIDI y la partitura como datos.</p></div>
+    <div class="card" style="border-top:4px solid var(--uriel); border-image: linear-gradient(90deg, var(--uriel) 50%, var(--julio) 50%) 1;"><div class="mono muted" style="font-size:12px">04 · ~6 MIN</div><h3 style="margin-top:6px">Uriel y Julio</h3><p>Cómo la app <b>califica</b>: modos, ventanas de tiempo, estrellas, resultados y latencia.</p></div>
+    <div class="card" style="border-top:4px solid var(--fernando)"><div class="mono muted" style="font-size:12px">05 · ~3.5 MIN</div><h3 style="margin-top:6px">Fernando</h3><p>Funciones avanzadas: PDF, MP3 y video a partitura, sin internet y pruebas.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px; display:flex; align-items:center; gap:18px;">
+    <span style="font-size:30px">🎹</span>
+    <p style="font-size:17px;"><b>Demostración en vivo + preguntas (~3 min, todos).</b> Conectamos un teclado Yamaha PSR-E383 por USB y tocamos una lección y una canción frente al salón.</p>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>02</span></div>
+</section>
+
+<!-- ================= IKER ================= -->
+<section class="slide section">
+  <div class="who-big"><span class="dot" style="background:var(--fernando)">F</span><div><div class="n">Fernando</div><div class="r">Parte 1 · Introducción</div></div></div>
+  <h1>¿Qué problema <span class="grad">resolvemos</span>?</h1>
+  <p class="lead">El problema, la idea y lo que necesitas para empezar.</p>
+  <div class="big">01</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>01</b> · El problema</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando</span></div>
+  <h2>Aprender piano solo es <span class="grad">difícil</span></h2>
+  <p class="lead" style="margin-bottom:28px;">Mucha gente tiene un teclado en casa y no lo aprovecha. ¿Por qué?</p>
+  <div class="grid g4">
+    <div class="card"><span class="ic">📖</span><h3>Un libro no te corrige</h3><p>Puedes tocar mal durante semanas y <b>nadie te avisa</b>.</p></div>
+    <div class="card"><span class="ic">💸</span><h3>Las clases cuestan</h3><p>Un maestro particular es caro y <b>no hay en todas las comunidades</b>.</p></div>
+    <div class="card"><span class="ic">🌐</span><h3>Las apps son de pago</h3><p>Simply Piano, Flowkey o Skoove cobran suscripción y casi todas están <b>en inglés</b>.</p></div>
+    <div class="card"><span class="ic">🎵</span><h3>Solo canciones</h3><p>Enseñan a copiar canciones, pero <b>no la teoría</b>: no aprendes a leer música.</p></div>
+  </div>
+  <div class="card glow" style="margin-top:26px; text-align:center; padding:26px;">
+    <p style="font-size:24px; color:var(--texto); font-family:'SG'; font-weight:500;">Pregunta del proyecto: <span class="grad" style="font-weight:700">¿se puede tener un maestro de piano de costo bajo o mínimo, en español, que te escuche y te corrija?</span></p>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>04</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>01</b> · La solución</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando</span></div>
+  <div style="display:grid; grid-template-columns: 1.1fr .9fr; gap:36px; align-items:center;">
+    <div>
+      <h2>Esto es <span class="grad">Data Piano</span></h2>
+      <p class="lead" style="margin-bottom:22px;">Una página web que enseña piano <b style="color:var(--texto)">desde cero</b> con un teclado real conectado por USB.</p>
+      <ul class="clean">
+        <li><b>Te escucha:</b> detecta cada tecla que presionas al instante.</li>
+        <li><b>Te corrige:</b> verde si fue la nota correcta y a tiempo, amarillo si fue tarde, rojo si te equivocaste.</li>
+        <li><b>Te enseña teoría y práctica juntas:</b> cada concepto lo tocas en ese momento.</li>
+        <li><b>Costo bajo o mínimo, sin anuncios, en español</b> y funciona <b>sin internet</b>.</li>
+      </ul>
+    </div>
+    <div class="card glow" style="text-align:center; padding:24px;">
+      <div class="bit" style="width:200px; height:200px; margin:0 auto; background-size: 976px auto; background-position: -612px -137px; border-radius:50%; background-color:#1a1130;"></div>
+      <h3 style="margin-top:14px; font-size:26px;">Conoce a <span style="color:var(--cian)">Bit</span></h3>
+      <p>Un oso androide <b>original</b> (lo diseñamos nosotros). Es tu guía: te explica cada lección con voz, reacciona cuando tocas y <b>evoluciona</b> conforme avanzas.</p>
+    </div>
+  </div>
+  <div class="grid g4" style="margin-top:26px;">
+    <div class="card" style="text-align:center; padding:16px;"><div class="num" style="font-size:36px; color:var(--fernando)">45</div><p style="font-size:14.5px">lecciones desde cero</p></div>
+    <div class="card" style="text-align:center; padding:16px;"><div class="num" style="font-size:36px; color:var(--fernando)">72</div><p style="font-size:14.5px">partituras para practicar</p></div>
+    <div class="card" style="text-align:center; padding:16px;"><div class="num" style="font-size:36px; color:var(--fernando)">Mínimo</div><p style="font-size:14.5px">costo bajo o mínimo y sin anuncios</p></div>
+    <div class="card" style="text-align:center; padding:16px;"><div class="num" style="font-size:36px; color:var(--fernando)">100 %</div><p style="font-size:14.5px">en español y sin internet</p></div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>05</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>01</b> · ¿Qué necesito?</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando</span></div>
+  <h2>Para empezar solo necesitas <span class="grad">3 cosas</span></h2>
+  <div class="flow" style="margin-top:26px;">
+    <div class="card"><div class="num" style="color:var(--fernando)">1</div><h3 style="margin-top:10px">Un teclado con USB</h3><p>Cualquier teclado <b>USB-MIDI</b>. Nosotros probamos con un <b>Yamaha PSR-E383</b> (61 teclas). No se instalan drivers.</p></div>
+    <div class="arrow">➜</div>
+    <div class="card"><div class="num" style="color:var(--fernando)">2</div><h3 style="margin-top:10px">Un navegador</h3><p><b>Chrome, Edge o Brave</b> en computadora. Safari no tiene Web MIDI y en Firefox no se garantiza.</p></div>
+    <div class="arrow">➜</div>
+    <div class="card"><div class="num" style="color:var(--fernando)">3</div><h3 style="margin-top:10px">Abrir la página</h3><p class="mono" style="color:var(--cian); font-size:15px;">data-app-mocha.vercel.app</p><p>Se puede <b>instalar como programa</b> y usar sin internet.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px;">
+    <h3>¿Y si no tengo teclado? 🤔 También funciona.</h3>
+    <p style="margin-top:6px;">Puedes tocar con el <b>ratón</b> sobre el teclado de la pantalla o con el <b>teclado de la computadora</b>:</p>
+    <div style="margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:16px;">
+      <span class="muted">Blancas:</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span><span class="kbd">F</span><span class="kbd">G</span><span class="kbd">H</span><span class="kbd">J</span><span class="kbd">K</span>
+      <span class="muted" style="margin-left:18px;">Negras:</span><span class="kbd">W</span><span class="kbd">E</span><span class="kbd">T</span><span class="kbd">Y</span><span class="kbd">U</span>
+      <span class="muted" style="margin-left:18px;">Cambiar octava:</span><span class="kbd">Z</span><span class="kbd">X</span>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>06</span></div>
+</section>
+
+<!-- ================= JULIO ================= -->
+<section class="slide section">
+  <div class="who-big"><span class="dot" style="background:var(--iker)">I</span><div><div class="n">Iker</div><div class="r">Parte 2 · Cómo se usa</div></div></div>
+  <h1>Recorrido por la <span class="grad">app</span></h1>
+  <p class="lead">Las seis pestañas y lo que puedes hacer en cada una.</p>
+  <div class="big">02</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>02</b> · Mapa de la app</span><span class="who"><span class="dot" style="background:var(--iker)">I</span>Iker</span></div>
+  <div style="display:grid; grid-template-columns: .95fr 1.05fr; gap:30px; align-items:start;">
+    <div>
+      <h2>6 pestañas, <span class="grad">todo a un clic</span></h2>
+      <table style="margin-top:12px;">
+        <tr><td style="width:150px"><b>🏠 Inicio</b></td><td class="muted">La práctica de hoy y tu racha.</td></tr>
+        <tr><td><b>📚 Lecciones</b></td><td class="muted">La ruta del curso, paso a paso.</td></tr>
+        <tr><td><b>🎼 Canciones</b></td><td class="muted">Partituras para practicar y las tuyas.</td></tr>
+        <tr><td><b>🎯 Ejercicios</b></td><td class="muted">Oído, lectura, acordes, escalas.</td></tr>
+        <tr><td><b>⏱ Metrónomo</b></td><td class="muted">Para practicar con el pulso.</td></tr>
+        <tr><td><b>📈 Progreso</b></td><td class="muted">Estrellas, logros y estadísticas.</td></tr>
+      </table>
+      <p class="muted" style="font-size:15px; margin-top:12px;">⚙ Ajustes va en el engrane, y <b style="color:var(--texto)">Mi teclado</b> en el indicador verde de <span class="mono" style="color:var(--ok)">CONECTADO</span>.</p>
+    </div>
+    <div><img class="shot" src="../manuales/capturas/01-inicio.png"><div class="cap">Pantalla de Inicio</div></div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>08</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>02</b> · Lecciones</span><span class="who"><span class="dot" style="background:var(--iker)">I</span>Iker</span></div>
+  <div style="display:grid; grid-template-columns: 1fr 1.15fr; gap:30px; align-items:start;">
+    <div>
+      <h2>Un curso <span class="grad">completo</span></h2>
+      <div class="grid g3" style="gap:10px; margin:14px 0 18px;">
+        <div class="card" style="padding:14px; text-align:center;"><div class="num" style="font-size:36px; color:var(--iker)">10</div><p style="font-size:14px">unidades + 1 extra de acordes</p></div>
+        <div class="card" style="padding:14px; text-align:center;"><div class="num" style="font-size:36px; color:var(--iker)">45</div><p style="font-size:14px">lecciones</p></div>
+        <div class="card" style="padding:14px; text-align:center;"><div class="num" style="font-size:36px; color:var(--iker)">72</div><p style="font-size:14px">partituras</p></div>
+      </div>
+      <p style="font-size:17px; margin-bottom:10px;">Empieza desde <b>"¿dónde está el Do central?"</b>. Cada lección son pasos cortos:</p>
+      <ul class="clean sm">
+        <li><b>Explicación</b> de Bit (con voz).</li>
+        <li><b>Pruébalo:</b> tocas en tu teclado lo que acabas de aprender y la app revisa.</li>
+        <li><b>Ejercicios y canción</b> con partitura.</li>
+        <li><b>Cápsula de cultura</b> (Bach, el vals, el son y huapango…).</li>
+      </ul>
+      <p class="muted" style="font-size:15px; margin-top:8px;">Con 80 % o más se desbloquea la siguiente lección. 🔓</p>
+    </div>
+    <div><img class="shot" src="../manuales/capturas/03-leccion.png"><div class="cap">Lección 1.1 · Conoce tu teclado</div></div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>09</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>02</b> · Canciones y ejercicios</span><span class="who"><span class="dot" style="background:var(--iker)">I</span>Iker</span></div>
+  <div class="grid g2" style="gap:28px;">
+    <div>
+      <img class="shot" src="../manuales/capturas/13-mis-canciones.png">
+      <h3 style="margin-top:16px">🎼 Canciones</h3>
+      <p class="muted" style="font-size:16.5px;">Todas las partituras con <b style="color:var(--texto)">buscador y filtros</b>. En <b style="color:var(--texto)">Mis canciones</b> subes las tuyas (MusicXML, MIDI o PDF). Al abrir una, la puedes ver como partitura o como <b style="color:var(--texto)">notas que caen</b>.</p>
+    </div>
+    <div>
+      <img class="shot" src="../manuales/capturas/11-ejercicios.png">
+      <h3 style="margin-top:16px">🎯 Ejercicios</h3>
+      <p class="muted" style="font-size:16.5px;">Entrenamiento de <b style="color:var(--texto)">oído</b>, <b style="color:var(--texto)">lectura</b> a primera vista, <b style="color:var(--texto)">detector de acordes</b>, escalas con digitación, ritmo y <b style="color:var(--texto)">componer</b> (grabas y la app lo escribe en partitura).</p>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>02</b> · Metrónomo y progreso</span><span class="who"><span class="dot" style="background:var(--iker)">I</span>Iker</span></div>
+  <div style="display:grid; grid-template-columns: 1.15fr .85fr; gap:30px; align-items:start;">
+    <div><img class="shot" src="../manuales/capturas/09-progreso.png"><div class="cap">Pestaña Progreso</div></div>
+    <div>
+      <h2 style="font-size:36px">Tu avance <span class="grad">se guarda</span></h2>
+      <ul class="clean sm" style="margin-top:14px;">
+        <li><b>Estrellas</b> por lección: ★ 60 %, ★★ 80 %, ★★★ 95 %.</li>
+        <li><b>Racha</b> de días seguidos practicando 🔥.</li>
+        <li><b>Logros</b> y minutos de práctica.</li>
+        <li><b>Bit evoluciona:</b> estrena una mejora por cada unidad que terminas.</li>
+        <li><b>Perfiles:</b> varias personas en la misma computadora.</li>
+        <li>Todo se guarda <b>en tu navegador</b>, sin crear cuenta.</li>
+      </ul>
+      <div class="card" style="margin-top:14px; padding:16px;">
+        <h3 style="font-size:18px">⏱ Metrónomo</h3>
+        <p style="font-size:15.5px">Tempo, compás, acentos, <b>tap tempo</b> y suena por la laptop o por el teclado.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>11</span></div>
+</section>
+
+<!-- ================= FERNANDO ================= -->
+<section class="slide section">
+  <div class="who-big"><span class="dot" style="background:var(--yuksel)">Y</span><div><div class="n">Yuksel</div><div class="r">Parte 3 · Cómo funciona por dentro</div></div></div>
+  <h1>¿Cómo <span class="grad">escucha</span> la app el teclado?</h1>
+  <p class="lead">Arquitectura, el idioma MIDI y cómo una partitura se vuelve datos.</p>
+  <div class="big">03</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>03</b> · Arquitectura</span><span class="who"><span class="dot" style="background:var(--yuksel)">Y</span>Yuksel</span></div>
+  <h2>Casi todo corre <span class="grad">en el navegador</span></h2>
+  <p class="lead" style="margin-bottom:20px;">No hay que instalar nada: la página trae todo el programa. Solo leer un PDF necesita un servidor.</p>
+  <div style="display:grid; grid-template-columns: 200px 1fr 200px; gap:0; align-items:center;">
+    <div style="display:flex; flex-direction:column; gap:60px;">
+      <div class="card" style="border-color:var(--tarde); text-align:center;"><span class="ic">🎹</span><h3 style="font-size:18px">Teclado USB</h3><p style="font-size:14px">Yamaha PSR-E383</p></div>
+      <div class="card" style="text-align:center;"><span class="ic">🖱️</span><h3 style="font-size:18px">Ratón / teclado PC</h3><p style="font-size:14px">Sin teclado real</p></div>
+    </div>
+    <div style="position:relative; padding: 0 92px;">
+      <div class="mono" style="position:absolute; left:4px; top:40px; font-size:12px; color:var(--cian);">Web MIDI ➜<br>⟵ sonido</div>
+      <div class="mono" style="position:absolute; left:8px; bottom:56px; font-size:12px; color:var(--texto2);">teclas ➜</div>
+      <div class="mono" style="position:absolute; right:4px; top:40px; font-size:12px; color:var(--cian); text-align:right;">PDF ➜<br>⟵ MusicXML</div>
+      <div class="mono" style="position:absolute; right:6px; bottom:56px; font-size:12px; color:var(--texto2); text-align:right;">progreso ➜</div>
+      <div class="card glow" style="padding:18px;">
+        <div class="mono" style="font-size:13px; color:var(--pri); letter-spacing:.14em; margin-bottom:10px;">NAVEGADOR · REACT + TYPESCRIPT</div>
+        <div class="grid g2" style="gap:10px;">
+          <div class="card" style="padding:11px 14px;"><b style="font-size:15px">Lecciones y progreso</b><p style="font-size:13px">JSON + IndexedDB</p></div>
+          <div class="card" style="padding:11px 14px;"><b style="font-size:15px">Partitura</b><p style="font-size:13px">OSMD y VexFlow</p></div>
+          <div class="card" style="padding:11px 14px;"><b style="font-size:15px">Motor de calificación</b><p style="font-size:13px">código propio</p></div>
+          <div class="card" style="padding:11px 14px;"><b style="font-size:15px">Sonido y metrónomo</b><p style="font-size:13px">Tone.js</p></div>
+          <div class="card" style="padding:11px 14px;"><b style="font-size:15px">Bit 3D</b><p style="font-size:13px">three.js</p></div>
+          <div class="card" style="padding:11px 14px;"><b style="font-size:15px">MP3 a notas</b><p style="font-size:13px">Basic Pitch (IA)</p></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:60px;">
+      <div class="card" style="border-color:var(--pri); text-align:center;"><span class="ic">🖥️</span><h3 style="font-size:18px">Servidor de PDF</h3><p style="font-size:14px">Python + Audiveris (Docker)</p></div>
+      <div class="card" style="border-color:var(--ok); text-align:center;"><span class="ic">💾</span><h3 style="font-size:18px">Guardado local</h3><p style="font-size:14px">IndexedDB del navegador</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>13</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>03</b> · El idioma MIDI</span><span class="who"><span class="dot" style="background:var(--yuksel)">Y</span>Yuksel</span></div>
+  <h2>Cada tecla manda un mensaje de <span class="grad">3 números</span></h2>
+  <p class="lead" style="margin-bottom:22px;">MIDI es el "idioma" de los instrumentos electrónicos. No manda sonido: manda <b style="color:var(--texto)">datos</b>. El navegador los recibe con la <b style="color:var(--texto)">Web MIDI API</b>.</p>
+  <div style="display:grid; grid-template-columns: 1.05fr .95fr; gap:28px;">
+    <div>
+      <div class="flow" style="gap:8px;">
+        <div class="card glow" style="text-align:center; padding:18px 10px;"><div class="mono" style="font-size:30px; color:var(--pri)">0x90</div><p style="font-size:14px; margin-top:6px;"><b>¿Qué pasó?</b><br>nota encendida, canal 1</p></div>
+        <div class="card glow" style="text-align:center; padding:18px 10px;"><div class="mono" style="font-size:30px; color:var(--sec)">60</div><p style="font-size:14px; margin-top:6px;"><b>¿Qué tecla?</b><br>60 = Do central (Do4)</p></div>
+        <div class="card glow" style="text-align:center; padding:18px 10px;"><div class="mono" style="font-size:30px; color:var(--cian)">92</div><p style="font-size:14px; margin-top:6px;"><b>¿Qué tan fuerte?</b><br>velocidad de 0 a 127</p></div>
+      </div>
+      <p class="muted" style="font-size:15px; margin-top:12px;">Cada tecla sube de 1 en 1: Do#4 = 61, Re4 = 62… El PSR-E383 va del 36 (Do2) al 96 (Do7). Al soltar llega <span class="mono" style="color:var(--texto)">0x80</span>.</p>
+      <div style="position:relative; height:150px; width:576px; margin-top:18px;"><div style="position:absolute; left:0px; top:0; width:72px; height:150px; background:linear-gradient(180deg,#e9dcff,#b46cff); box-shadow:0 0 24px rgba(180,108,255,.7); border:1px solid #2d2150; border-radius:0 0 8px 8px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px; color:#1a1130;"><b class="mono" style="font-size:16px;">60</b><span style="font-size:11px;">Do4</span></div><div style="position:absolute; left:72px; top:0; width:72px; height:150px; background:#e8e3f7; border:1px solid #2d2150; border-radius:0 0 8px 8px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px; color:#1a1130;"><b class="mono" style="font-size:16px;">62</b><span style="font-size:11px;">Re4</span></div><div style="position:absolute; left:144px; top:0; width:72px; height:150px; background:#e8e3f7; border:1px solid #2d2150; border-radius:0 0 8px 8px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px; color:#1a1130;"><b class="mono" style="font-size:16px;">64</b><span style="font-size:11px;">Mi4</span></div><div style="position:absolute; left:216px; top:0; width:72px; height:150px; background:#e8e3f7; border:1px solid #2d2150; border-radius:0 0 8px 8px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px; color:#1a1130;"><b class="mono" style="font-size:16px;">65</b><span style="font-size:11px;">Fa4</span></div><div style="position:absolute; left:288px; top:0; width:72px; height:150px; background:#e8e3f7; border:1px solid #2d2150; border-radius:0 0 8px 8px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px; color:#1a1130;"><b class="mono" style="font-size:16px;">67</b><span style="font-size:11px;">Sol4</span></div><div style="position:absolute; left:360px; top:0; width:72px; height:150px; background:#e8e3f7; border:1px solid #2d2150; border-radius:0 0 8px 8px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px; color:#1a1130;"><b class="mono" style="font-size:16px;">69</b><span style="font-size:11px;">La4</span></div><div style="position:absolute; left:432px; top:0; width:72px; height:150px; background:#e8e3f7; border:1px solid #2d2150; border-radius:0 0 8px 8px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px; color:#1a1130;"><b class="mono" style="font-size:16px;">71</b><span style="font-size:11px;">Si4</span></div><div style="position:absolute; left:504px; top:0; width:72px; height:150px; background:#e8e3f7; border:1px solid #2d2150; border-radius:0 0 8px 8px; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; padding-bottom:8px; color:#1a1130;"><b class="mono" style="font-size:16px;">72</b><span style="font-size:11px;">Do5</span></div><div style="position:absolute; left:50px; top:0; width:44px; height:90px; background:#1a1130; border:1px solid #4a3a7a; border-radius:0 0 6px 6px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px;"><span class="mono" style="font-size:12px; color:#a197c9;">61</span></div><div style="position:absolute; left:122px; top:0; width:44px; height:90px; background:#1a1130; border:1px solid #4a3a7a; border-radius:0 0 6px 6px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px;"><span class="mono" style="font-size:12px; color:#a197c9;">63</span></div><div style="position:absolute; left:266px; top:0; width:44px; height:90px; background:#1a1130; border:1px solid #4a3a7a; border-radius:0 0 6px 6px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px;"><span class="mono" style="font-size:12px; color:#a197c9;">66</span></div><div style="position:absolute; left:338px; top:0; width:44px; height:90px; background:#1a1130; border:1px solid #4a3a7a; border-radius:0 0 6px 6px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px;"><span class="mono" style="font-size:12px; color:#a197c9;">68</span></div><div style="position:absolute; left:410px; top:0; width:44px; height:90px; background:#1a1130; border:1px solid #4a3a7a; border-radius:0 0 6px 6px; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px;"><span class="mono" style="font-size:12px; color:#a197c9;">70</span></div></div>
+    </div>
+    <div class="card">
+      <h3>Detalles que tuvimos que resolver</h3>
+      <ul class="clean sm" style="margin-top:10px;">
+        <li>El Yamaha manda "soltar" como <span class="mono">0x90</span> con <b>velocidad 0</b>: lo tratamos como nota apagada.</li>
+        <li>El acompañamiento automático sale por los <b>canales 9 y 10</b>: lo filtramos para no calificarlo como si lo tocaras tú.</li>
+        <li>Usamos la <b>marca de tiempo</b> del evento, en milisegundos, no el momento en que se dibuja la pantalla.</li>
+        <li>Si el teclado se <b>desconecta</b> a media sesión, la app avisa.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>14</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>03</b> · La partitura como datos</span><span class="who"><span class="dot" style="background:var(--yuksel)">Y</span>Yuksel</span></div>
+  <h2>Todo se convierte a <span class="grad">MusicXML</span></h2>
+  <p class="lead" style="margin-bottom:20px;">Una lección, un PDF, un MIDI o un MP3 terminan en el mismo formato. Así la práctica y la calificación funcionan <b style="color:var(--texto)">igual sin importar de dónde vino</b>.</p>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:26px; align-items:start;">
+    <div>
+      <div class="flow" style="gap:0;">
+        <div class="card" style="padding:14px; text-align:center;"><p style="font-size:15px; color:var(--texto)">Lección<br>PDF · MIDI<br>MP3 · Video</p></div>
+        <div class="arrow">➜</div>
+        <div class="card glow" style="padding:14px; text-align:center;"><p style="font-size:15px; color:var(--texto)"><b>MusicXML</b><br><span class="muted">partitura en texto</span></p></div>
+        <div class="arrow">➜</div>
+        <div class="card" style="padding:14px; text-align:center;"><p style="font-size:15px; color:var(--texto)"><b>Línea de tiempo</b><br><span class="muted">notas esperadas</span></p></div>
+      </div>
+      <ul class="clean sm" style="margin-top:20px;">
+        <li>La partitura se dibuja con <b>OpenSheetMusicDisplay</b> y un cursor que avanza.</li>
+        <li>Al mismo tiempo se genera una <b>lista de notas esperadas</b>: qué tecla, en qué tiempo, cuánto dura y con qué mano.</li>
+        <li>Esa lista es lo que el motor compara contra lo que tocas.</li>
+      </ul>
+    </div>
+    <div class="card" style="background:#0d0819; padding:18px 22px;">
+      <div class="mono muted" style="font-size:12px; margin-bottom:10px;">src/score/timeline.ts · una nota esperada</div>
+<pre class="code" style="font-size:15.5px; line-height:1.6; white-space:pre;"><span style="color:var(--sec)">type</span> <span style="color:var(--cian)">ExpectedNote</span> = {
+  id: <span style="color:var(--ok)">string</span>;
+  midi: <span style="color:var(--ok)">number</span>;       <span class="muted">// 60 = Do central</span>
+  startBeats: <span style="color:var(--ok)">number</span>; <span class="muted">// cuándo (en tiempos)</span>
+  durationBeats: <span style="color:var(--ok)">number</span>;
+  hand: <span style="color:var(--tarde)">'der'</span> | <span style="color:var(--tarde)">'izq'</span>;
+  finger?: <span style="color:var(--ok)">1..5</span>;     <span class="muted">// digitación</span>
+  measure: <span style="color:var(--ok)">number</span>;    <span class="muted">// compás</span>
+  chordId?: <span style="color:var(--ok)">string</span>;   <span class="muted">// notas juntas</span>
+};</pre>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>15</span></div>
+</section>
+
+<!-- ================= URIEL ================= -->
+<section class="slide section">
+  <div class="who-big"><span class="dot" style="background:var(--uriel)">U</span><span class="dot" style="background:var(--julio); margin-left:-34px; border:4px solid var(--fondo);">J</span><div><div class="n">Uriel y Julio</div><div class="r">Parte 4 · El motor de calificación</div></div></div>
+  <h1>¿Cómo sabe si tocaste <span class="grad">bien</span>?</h1>
+  <p class="lead"><b style="color:var(--uriel)">Uriel:</b> cómo se practica y cómo se mide cada nota. <b style="color:var(--julio)">Julio:</b> cómo se convierte en estrellas, cómo mejorar y la latencia.</p>
+  <div class="big">04</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>04</b> · Modos de práctica</span><span class="who"><span class="dot" style="background:var(--uriel)">U</span>Uriel</span></div>
+  <div style="display:grid; grid-template-columns: .9fr 1.1fr; gap:30px; align-items:start;">
+    <div>
+      <h2 style="font-size:36px">3 formas de <span class="grad">practicar</span></h2>
+      <div class="card" style="margin-top:14px; padding:14px 18px; border-left:4px solid var(--ok);"><h3 style="font-size:18px">🐢 A mi ritmo</h3><p style="font-size:15px">La partitura <b>te espera</b>: solo avanza cuando tocas la nota correcta. Para aprender las notas.</p></div>
+      <div class="card" style="margin-top:10px; padding:14px 18px; border-left:4px solid var(--pri);"><h3 style="font-size:18px">⏱ Con el pulso</h3><p style="font-size:15px">Avanza con el metrónomo y <b>califica el tiempo</b>. Como en una presentación.</p></div>
+      <div class="card" style="margin-top:10px; padding:14px 18px; border-left:4px solid var(--cian);"><h3 style="font-size:18px">👀 Solo ver</h3><p style="font-size:15px">La app toca sola para que <b>escuches</b> cómo debe sonar.</p></div>
+      <p class="muted" style="font-size:14.5px; margin-top:12px;">Extras: repetir un tramo (loop), bajar la velocidad 50–120 %, practicar una mano mientras la app toca la otra, y <b style="color:var(--texto)">lección automática</b> de cualquier partitura.</p>
+    </div>
+    <div><img class="shot" src="../manuales/capturas/14-notas-que-caen.png"><div class="cap">Vista de notas que caen, con el panel lateral de práctica</div></div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>17</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>04</b> · A mi ritmo por dentro</span><span class="who"><span class="dot" style="background:var(--uriel)">U</span>Uriel</span></div>
+  <h2>Modo A mi ritmo: la app <span class="grad">te espera</span></h2>
+  <p class="lead" style="margin-bottom:18px;">Es el modo para aprender las notas sin presión: no hay reloj, solo importa que toques la tecla correcta.</p>
+  <div style="display:grid; grid-template-columns: 1.1fr .9fr; gap:26px;">
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <div class="card" style="padding:13px 18px; display:flex; gap:16px; align-items:center;"><div class="num" style="font-size:30px; color:var(--uriel); width:26px;">1</div><p style="font-size:16px;"><b>La nota que sigue se ilumina</b> en el teclado de la pantalla y en la partitura.</p></div>
+      <div class="card" style="padding:13px 18px; display:flex; gap:16px; align-items:center; border-left:4px solid var(--ok);"><div class="num" style="font-size:30px; color:var(--uriel); width:26px;">2</div><p style="font-size:16px;"><b style="color:var(--ok)">¿Correcta?</b> Cuenta como acierto y la partitura <b>avanza</b> a la siguiente.</p></div>
+      <div class="card" style="padding:13px 18px; display:flex; gap:16px; align-items:center; border-left:4px solid var(--error);"><div class="num" style="font-size:30px; color:var(--uriel); width:26px;">3</div><p style="font-size:16px;"><b style="color:var(--error)">¿Otra tecla?</b> Parpadea en rojo y <b>no avanza</b>. Se cuenta un error, pero sin castigo de tiempo.</p></div>
+      <div class="card" style="padding:13px 18px; display:flex; gap:16px; align-items:center;"><div class="num" style="font-size:30px; color:var(--uriel); width:26px;">4</div><p style="font-size:16px;"><b>Acordes:</b> espera a que tengas <b>todas sus notas presionadas</b> al mismo tiempo.</p></div>
+    </div>
+    <div>
+      <div class="card glow" style="padding:18px 20px;">
+        <h3>💬 Una pista amable</h3>
+        <p style="margin-top:6px;">Si te equivocas, Bit no solo dice "mal": te dice qué tocaste y qué buscar.</p>
+        <div class="say" style="margin-top:12px; font-size:18px;">"Esa fue Re4. Busca Mi4."</div>
+      </div>
+      <div class="card" style="margin-top:14px; padding:18px 20px;">
+        <h3>¿Cómo se califica?</h3>
+        <div class="formula" style="font-size:15px; margin-top:10px; padding:12px 14px;"><span class="k">precisión</span> = correctas <span class="o">÷</span> (correctas <span class="o">+</span> errores)</div>
+        <p style="margin-top:10px; font-size:15.5px;">Ejemplo: 18 correctas y 2 errores → 18 ÷ 20 = <b style="color:var(--ok)">90 %</b> → <b style="color:var(--tarde)">★★</b>. Un acorde cuenta como una posición.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>04</b> · Ventanas de tiempo</span><span class="who"><span class="dot" style="background:var(--uriel)">U</span>Uriel</span></div>
+  <h2>Cada nota tiene un <span class="grad">momento exacto</span></h2>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap:28px; margin-top:12px;">
+    <div>
+      <p style="font-size:17px; margin-bottom:10px;">1. Con el tempo (BPM) calculamos cuándo <b>debería</b> sonar cada nota:</p>
+      <div class="formula" style="font-size:19px;"><span class="k">tEsperado</span> = inicio + tiempo × <span class="o">(60 000 ÷ BPM)</span></div>
+      <p style="font-size:17px; margin:16px 0 10px;">2. Cuando tocas, medimos la diferencia en milisegundos:</p>
+      <div class="formula" style="font-size:19px;"><span class="k">d</span> = tReal <span class="o">−</span> tEsperado <span class="o">−</span> latencia</div>
+      <p class="muted" style="font-size:15px; margin-top:14px;">Ejemplo: a 60 BPM cada tiempo dura 1000 ms. Si la nota iba en el tiempo 3, debe sonar en el ms 3000. Si la tocas en el 3080 → d = 80 ms → <b style="color:var(--ok)">a tiempo</b>.</p>
+    </div>
+    <div>
+      <p style="font-size:17px; margin-bottom:10px;">3. Según qué tan lejos quedó, la clasificamos (nivel principiante):</p>
+      <table>
+        <tr><th>Resultado</th><th>Regla</th><th>Se ve</th></tr>
+        <tr><td><b style="color:var(--ok)">A tiempo</b></td><td>|d| ≤ 100 ms</td><td style="color:var(--ok); font-size:20px">✓</td></tr>
+        <tr><td><b style="color:var(--tarde)">Fuera de tiempo</b></td><td>|d| ≤ 250 ms</td><td style="color:var(--tarde); font-size:20px">◷</td></tr>
+        <tr><td><b style="color:var(--error)">Equivocada</b></td><td>otra tecla en la ventana</td><td style="color:var(--error); font-size:20px">✗</td></tr>
+        <tr><td><b style="color:var(--omit)">Omitida</b></td><td>pasó sin tocarla</td><td style="color:var(--omit); font-size:20px">○</td></tr>
+      </table>
+      <p class="muted" style="font-size:14.5px; margin-top:10px;">En intermedio las ventanas son 70/150 ms y en avanzado 40/100 ms. Usamos <b style="color:var(--texto)">color y forma</b> para que se entienda aunque no distingas colores.</p>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>18</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>04</b> · Precisión y estrellas</span><span class="who"><span class="dot" style="background:var(--julio)">J</span>Julio</span></div>
+  <h2>De las notas a las <span class="grad">estrellas</span></h2>
+  <div class="formula" style="margin:16px 0 22px; font-size:21px;"><span class="k">precisión</span> = (a tiempo <span class="o">+</span> 0.5 × fuera de tiempo <span class="o">−</span> 0.25 × extras) <span class="o">÷</span> notas de la partitura</div>
+  <div style="display:grid; grid-template-columns: 1.15fr .85fr; gap:26px;">
+    <div class="card">
+      <h3>Ejemplo: una canción de 20 notas</h3>
+      <div style="display:flex; gap:10px; margin:12px 0 14px; flex-wrap:wrap;">
+        <span class="pill" style="border-color:var(--ok)">✓ 16 a tiempo</span><span class="pill" style="border-color:var(--tarde)">◷ 2 tarde</span><span class="pill" style="border-color:var(--error)">✗ 1 equivocada</span><span class="pill" style="border-color:var(--omit)">○ 1 omitida</span><span class="pill" style="border-color:var(--error)">+1 extra</span>
+      </div>
+      <div class="formula" style="font-size:19px;">(16 + 0.5×2 − 0.25×1) ÷ 20 = <span class="k">16.75 ÷ 20</span> = <span style="color:var(--ok)">83.75 %</span></div>
+      <p style="margin-top:14px; font-size:17px;">Resultado: <b style="color:var(--tarde)">★★</b> y <b style="color:var(--ok)">aprueba</b> la lección (≥ 80 %). 🎉</p>
+      <p class="muted" style="margin-top:14px; font-size:15.5px; border-top:1px solid var(--linea); padding-top:12px;"><b style="color:var(--texto)">Corrección amable:</b> si tocas una nota equivocada y la corriges a tiempo, la nota cuenta como correcta y la equivocada solo como extra (−0.25).</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Precisión</th><th>Estrellas</th></tr>
+        <tr><td>≥ 60 %</td><td style="color:var(--tarde); font-size:20px">★</td></tr>
+        <tr><td>≥ 80 % <span class="muted">(desbloquea)</span></td><td style="color:var(--tarde); font-size:20px">★★</td></tr>
+        <tr><td>≥ 95 %</td><td style="color:var(--tarde); font-size:20px">★★★</td></tr>
+      </table>
+      <ul class="clean sm" style="margin-top:16px;">
+        <li><b>Acordes:</b> cuentan si todas sus notas llegan con menos de 80 ms de diferencia.</li>
+        <li>Al final ves un <b>mapa de compases</b> con tus errores y la app sugiere practicar el tramo más débil.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>19</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>04</b> · Resultados y cómo mejorar</span><span class="who"><span class="dot" style="background:var(--julio)">J</span>Julio</span></div>
+  <h2>Después de tocar: <span class="grad">¿dónde fallé?</span></h2>
+  <p class="lead" style="margin-bottom:18px;">La app no solo da una calificación: te dice <b style="color:var(--texto)">en qué parte</b> te equivocaste y te da herramientas para corregirlo.</p>
+  <div style="display:grid; grid-template-columns: 1.1fr .9fr; gap:26px;">
+    <div>
+      <div class="card">
+        <h3>🗺️ Mapa de compases</h3>
+        <p style="margin-bottom:12px;">Cada compás se pinta según tus errores. Con un clic en uno, lo practicas en loop.</p>
+        <div style="display:grid; grid-template-columns: repeat(8, 1fr); gap:6px;">
+          <div style="height:54px; border-radius:8px; background:color-mix(in srgb, var(--ok) 22%, transparent); border:2px solid var(--ok); display:grid; place-items:center; font-family:JB; font-size:15px;">1</div><div style="height:54px; border-radius:8px; background:color-mix(in srgb, var(--ok) 22%, transparent); border:2px solid var(--ok); display:grid; place-items:center; font-family:JB; font-size:15px;">2</div><div style="height:54px; border-radius:8px; background:color-mix(in srgb, var(--tarde) 22%, transparent); border:2px solid var(--tarde); display:grid; place-items:center; font-family:JB; font-size:15px;">3</div><div style="height:54px; border-radius:8px; background:color-mix(in srgb, var(--ok) 22%, transparent); border:2px solid var(--ok); display:grid; place-items:center; font-family:JB; font-size:15px;">4</div><div style="height:54px; border-radius:8px; background:color-mix(in srgb, var(--error) 22%, transparent); border:2px solid var(--error); display:grid; place-items:center; font-family:JB; font-size:15px;">5</div><div style="height:54px; border-radius:8px; background:color-mix(in srgb, var(--error) 22%, transparent); border:2px solid var(--error); display:grid; place-items:center; font-family:JB; font-size:15px;">6</div><div style="height:54px; border-radius:8px; background:color-mix(in srgb, var(--tarde) 22%, transparent); border:2px solid var(--tarde); display:grid; place-items:center; font-family:JB; font-size:15px;">7</div><div style="height:54px; border-radius:8px; background:color-mix(in srgb, var(--ok) 22%, transparent); border:2px solid var(--ok); display:grid; place-items:center; font-family:JB; font-size:15px;">8</div>
+        </div>
+        <div style="display:flex; gap:16px; margin-top:10px; font-size:13px; color:var(--texto2);"><span><span style="color:var(--ok)">■</span> sin errores</span><span><span style="color:var(--tarde)">■</span> algunos</span><span><span style="color:var(--error)">■</span> muchos</span></div>
+      </div>
+      <div class="card glow" style="margin-top:14px; padding:16px 20px; display:flex; gap:14px; align-items:center;">
+        <span style="font-size:28px;">🤖</span>
+        <p style="font-size:16px; color:var(--texto);"><i>"Fallaste más en los compases 5–6. ¿Practicamos solo esos al 70 %?"</i></p>
+      </div>
+      <p class="muted" style="font-size:15px; margin-top:12px;">También te compara con tu <b style="color:var(--texto)">mejor intento</b> y puedes <b style="color:var(--texto)">escuchar tu pasada</b> junto a la partitura.</p>
+    </div>
+    <div class="card">
+      <h3>🛠️ Herramientas para mejorar</h3>
+      <ul class="clean sm" style="margin-top:12px;">
+        <li><b>Loop A–B:</b> eliges el compás de inicio y el de fin, y se repite.</li>
+        <li><b>Velocidad:</b> del 50 % al 120 % del tempo, de 5 en 5.</li>
+        <li><b>Subida automática:</b> si sacas 90 % o más en el loop, la velocidad sube 5 % sola.</li>
+        <li><b>Una mano:</b> practicas la derecha o la izquierda y la app toca la otra.</li>
+        <li><b>Conteo previo:</b> un compás de clics antes de empezar.</li>
+      </ul>
+      <p class="muted" style="font-size:15px; margin-top:8px;">Así se practica de verdad: <b style="color:var(--texto)">lento, por partes y luego a tiempo</b>.</p>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>04</b> · Latencia</span><span class="who"><span class="dot" style="background:var(--julio)">J</span>Julio</span></div>
+  <div style="display:grid; grid-template-columns: 1.05fr .95fr; gap:30px; align-items:start;">
+    <div>
+      <h2 style="font-size:36px">El retraso que <span class="grad">no se ve</span></h2>
+      <p class="lead" style="font-size:18px; margin:8px 0 16px;">Entre que presionas la tecla y que la computadora la registra pasan unos milisegundos (cable, sistema, bocinas). Si no lo corregimos, la app te diría "tarde" aunque tocaras perfecto.</p>
+      <h3>Calibración en <span style="color:var(--cian)">Mi teclado → Latencia</span></h3>
+      <div class="flow" style="gap:0; margin-top:10px;">
+        <div class="card" style="padding:12px; text-align:center;"><div class="num" style="font-size:30px; color:var(--julio)">12</div><p style="font-size:13.5px">clics a 90 BPM</p></div>
+        <div class="arrow">➜</div>
+        <div class="card" style="padding:12px; text-align:center;"><div class="num" style="font-size:30px; color:var(--julio)">8</div><p style="font-size:13.5px">toques tuyos (4 de calentamiento)</p></div>
+        <div class="arrow">➜</div>
+        <div class="card glow" style="padding:12px; text-align:center;"><div class="num" style="font-size:30px; color:var(--julio)">Med.</div><p style="font-size:13.5px">mediana de las diferencias</p></div>
+      </div>
+      <p class="muted" style="font-size:15px; margin-top:14px;"><b style="color:var(--texto)">¿Por qué mediana y no promedio?</b> Si un toque sale muy chueco, el promedio se arruina; la mediana no. Si los toques están muy dispersos (más de ±40 ms) la app pide repetir. Ese valor se le <b style="color:var(--texto)">resta a cada nota</b>.</p>
+    </div>
+    <div><img class="shot" src="../manuales/capturas/05-latencia.png"><div class="cap">Pantalla de calibración de latencia</div></div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>20</span></div>
+</section>
+
+<!-- ================= YUKSEL ================= -->
+<section class="slide section">
+  <div class="who-big"><span class="dot" style="background:var(--fernando)">F</span><div><div class="n">Fernando</div><div class="r">Parte 5 · Funciones avanzadas y calidad</div></div></div>
+  <h1>Más allá del <span class="grad">curso</span></h1>
+  <p class="lead">Practicar tus propias partituras, convertir audio y video, usarla sin internet y cómo comprobamos que funciona.</p>
+  <div class="big">05</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>05</b> · Importar partituras</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando</span></div>
+  <h2>Practica <span class="grad">tu propia</span> música</h2>
+  <p class="lead" style="margin-bottom:20px;">Cualquier partitura que subas se practica igual que una lección: cursor, calificación, notas que caen y loop.</p>
+  <table>
+    <tr><th>Formato</th><th>¿Cómo se convierte?</th><th>¿Dónde?</th><th>Precisión</th></tr>
+    <tr><td><b>MusicXML</b> (.musicxml, .mxl)</td><td class="muted">Se lee directo</td><td>Navegador</td><td style="color:var(--ok)">Exacta</td></tr>
+    <tr><td><b>MIDI</b> (.mid)</td><td class="muted">Se ajustan los ritmos (cuantizar) y se separan las manos</td><td>Navegador</td><td style="color:var(--ok)">Buena</td></tr>
+    <tr><td><b>PDF</b></td><td class="muted"><b style="color:var(--texto)">OMR</b>: Audiveris "lee" la imagen de la partitura y la convierte en MusicXML</td><td>Servidor Python (FastAPI)</td><td style="color:var(--tarde)">Alta en PDF limpio</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:20px;">
+    <div class="card"><h3>💡 Explicación automática</h3><p>La app analiza cualquier partitura y te dice en palabras su <b>tonalidad, compás, tempo, acordes, posición de la mano</b> y dificultad.</p></div>
+    <div class="card"><h3>✏️ Editor de corrección</h3><p>Si la conversión se equivocó, puedes <b>mover, alargar, borrar o agregar notas</b> y transponer, antes de practicar.</p></div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>22</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>05</b> · Audio y video a partitura</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando</span></div>
+  <h2>De una canción a <span class="grad">partitura</span> <span class="pill" style="vertical-align:middle; color:var(--tarde); border-color:var(--tarde)">EXPERIMENTAL</span></h2>
+  <div class="grid g2" style="gap:24px; margin-top:16px;">
+    <div class="card glow">
+      <h3>🎧 MP3 a piano</h3>
+      <ol style="margin:10px 0 0 20px;">
+        <li style="font-size:16px; margin-bottom:6px;"><b>Basic Pitch</b>, una red neuronal (inteligencia artificial) de Spotify, escucha el audio <b>dentro del navegador</b> y saca las notas.</li>
+        <li style="font-size:16px; margin-bottom:6px;">Detectamos el <b>tempo</b> y la <b>tonalidad</b> (algoritmo de perfiles de Krumhansl).</li>
+        <li style="font-size:16px; margin-bottom:6px;">Limpiamos notas muy cortas y elegimos la <b>melodía</b> y los <b>acordes</b>.</li>
+        <li style="font-size:16px;">Arreglo en <b>3 niveles</b>: básico, medio y completo.</li>
+      </ol>
+    </div>
+    <div class="card glow">
+      <h3>🎬 Video a partitura</h3>
+      <p style="margin-top:6px;">Para videos de <b>notas que caen</b> (tipo Synthesia). Visión por computadora, píxel por píxel:</p>
+      <ol style="margin:10px 0 0 20px;">
+        <li style="font-size:16px; margin-bottom:6px;"><b>Busca el teclado:</b> la mediana de 41 cuadros da una imagen "sin notas" y ahí encuentra las teclas negras en grupos de 2 y 3.</li>
+        <li style="font-size:16px; margin-bottom:6px;"><b>Nombra las teclas</b> por su lugar: el grupo de 2 negras es Do# y Re#.</li>
+        <li style="font-size:16px;"><b>Lee los bloques</b> 20 veces por segundo: dónde caen, cuánto miden y cuándo tocan el teclado.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="grid g2" style="gap:24px; margin-top:18px;">
+    <div class="card" style="padding:16px 20px;"><p style="font-size:15.5px;"><b>Límites honestos:</b> canciones de hasta 6 minutos; el resultado es un <b>arreglo aproximado</b> para practicar, que luego puedes corregir en el editor.</p></div>
+    <div class="card" style="padding:16px 20px;"><p style="font-size:15.5px;"><b>Solo archivos:</b> no descarga de YouTube ni TikTok, porque va contra sus reglas. Tú subes el MP4 o el MP3.</p></div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>23</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>05</b> · Sin internet</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando</span></div>
+  <h2>Funciona <span class="grad">sin internet</span></h2>
+  <p class="lead" style="margin-bottom:22px;">Pensado para escuelas y comunidades donde la conexión falla.</p>
+  <div class="grid g3">
+    <div class="card"><span class="ic">📲</span><h3>App instalable (PWA)</h3><p>Al abrirla con internet, un <b>service worker</b> guarda todo: el código, las 45 lecciones, las 72 partituras y el modelo de IA (~6.5 MB). Después abre sin conexión.</p></div>
+    <div class="card"><span class="ic">🎹</span><h3>Sonido de piano real</h3><p>Usa las muestras del piano <b>Salamander Grand</b>. En Ajustes → Sin internet se guardan las 30 muestras de una vez.</p></div>
+    <div class="card"><span class="ic">🐳</span><h3>Respaldo con Docker</h3><p>Con <span class="mono" style="color:var(--cian)">docker compose up</span> la laptop levanta la app y el servidor de PDF. Así funciona <b>todo</b> aunque la sede no tenga internet.</p></div>
+  </div>
+  <div class="card" style="margin-top:18px; display:flex; gap:18px; align-items:center;">
+    <span style="font-size:28px">🛡️</span>
+    <p>Tu progreso vive en <b>IndexedDB</b> (una base de datos dentro del navegador). La app pide que no se borre aunque falte espacio, y puedes <b>exportar e importar un respaldo</b>.</p>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>24</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>05</b> · Calidad y tecnología</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando</span></div>
+  <h2>¿Cómo sabemos que <span class="grad">funciona</span>?</h2>
+  <div class="grid g4" style="margin:18px 0 20px;">
+    <div class="card" style="text-align:center;"><div class="num" style="color:var(--ok)">539</div><p>pruebas unitarias automáticas (Vitest)</p></div>
+    <div class="card" style="text-align:center;"><div class="num" style="color:var(--ok)">72</div><p>partituras tocadas completas por un robot (Playwright)</p></div>
+    <div class="card" style="text-align:center;"><div class="num" style="color:var(--ok)">55</div><p>pruebas solo del detector de acordes</p></div>
+    <div class="card" style="text-align:center;"><div class="num" style="color:var(--ok)">✓</div><p>probado con el Yamaha PSR-E383 real</p></div>
+  </div>
+  <div class="grid g2" style="gap:22px;">
+    <div class="card">
+      <h3>🤖 Integración continua</h3>
+      <p>Cada vez que subimos código a GitHub, <b>GitHub Actions</b> revisa errores (oxlint), tipos (TypeScript), corre todas las pruebas y revisa que la documentación siga al código. Si algo falla, no se publica.</p>
+    </div>
+    <div class="card">
+      <h3>🧰 Tecnologías</h3>
+      <div style="margin-top:8px;">
+        <span class="pill">TypeScript</span><span class="pill">React 19</span><span class="pill">Vite</span><span class="pill">Tailwind</span><span class="pill">Zustand</span><span class="pill">Web MIDI</span><span class="pill">Tone.js</span><span class="pill">OSMD</span><span class="pill">VexFlow</span><span class="pill">three.js</span><span class="pill">Dexie</span><span class="pill">Basic Pitch</span><span class="pill">Python</span><span class="pill">FastAPI</span><span class="pill">Audiveris</span><span class="pill">Docker</span><span class="pill">Vercel</span>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>25</span></div>
+</section>
+
+<!-- ================= CIERRE ================= -->
+<section class="slide">
+  <div class="top"><span class="tag"><b>06</b> · Demostración en vivo</span><span class="who"><span class="dot" style="background:var(--pri)">★</span>Todo el equipo</span></div>
+  <h2>Ahora, <span class="grad">a tocar</span> 🎹</h2>
+  <p class="lead" style="margin-bottom:22px;">Conectamos el teclado por USB y lo hacemos frente al salón.</p>
+  <div class="grid" style="grid-template-columns: repeat(5,1fr); gap:12px;">
+    <div class="card" style="border-top:4px solid var(--yuksel)"><div class="num" style="font-size:30px; color:var(--yuksel)">1</div><h3 style="font-size:17px; margin-top:8px">Conectar</h3><p style="font-size:14.5px">Cable USB → aparece <b>CONECTADO</b> en verde.</p><p class="mono" style="font-size:12px; margin-top:8px; color:var(--yuksel)">YUKSEL</p></div>
+    <div class="card" style="border-top:4px solid var(--iker)"><div class="num" style="font-size:30px; color:var(--iker)">2</div><h3 style="font-size:17px; margin-top:8px">Lección 1.1</h3><p style="font-size:14.5px">Bit explica y hacemos un <b>Pruébalo</b>.</p><p class="mono" style="font-size:12px; margin-top:8px; color:var(--iker)">IKER</p></div>
+    <div class="card" style="border-top:4px solid var(--uriel)"><div class="num" style="font-size:30px; color:var(--uriel)">3</div><h3 style="font-size:17px; margin-top:8px">A mi ritmo</h3><p style="font-size:14.5px">Una canción en <b>notas que caen</b>; fallamos una a propósito para ver la pista.</p><p class="mono" style="font-size:12px; margin-top:8px; color:var(--uriel)">URIEL</p></div>
+    <div class="card" style="border-top:4px solid var(--julio)"><div class="num" style="font-size:30px; color:var(--julio)">4</div><h3 style="font-size:17px; margin-top:8px">Con el pulso</h3><p style="font-size:14.5px">La tocamos con metrónomo y vemos <b>precisión, estrellas y mapa</b>.</p><p class="mono" style="font-size:12px; margin-top:8px; color:var(--julio)">JULIO</p></div>
+    <div class="card" style="border-top:4px solid var(--fernando)"><div class="num" style="font-size:30px; color:var(--fernando)">5</div><h3 style="font-size:17px; margin-top:8px">Extra</h3><p style="font-size:14.5px"><b>Importar un MIDI</b> en vivo o el detector de acordes.</p><p class="mono" style="font-size:12px; margin-top:8px; color:var(--fernando)">FERNANDO</p></div>
+  </div>
+  <div class="card" style="margin-top:18px; padding:16px 20px;">
+    <p style="font-size:16px;"><b>Plan B:</b> si falla el cable o el teclado, tocamos con las teclas <span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span><span class="kbd">F</span>… de la laptop. Si no hay internet, la app ya está instalada o corre con Docker.</p>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>26</span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>06</b> · Conclusiones</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando <small>cierra</small></span></div>
+  <h2>Lo que <span class="grad">logramos</span></h2>
+  <div style="display:grid; grid-template-columns: 1.1fr .9fr; gap:28px; margin-top:14px;">
+    <ul class="clean">
+      <li>Una app que <b>escucha y corrige en tiempo real</b> con un teclado de verdad.</li>
+      <li>Un curso de <b>45 lecciones</b> en español, desde cero, con <b>teoría y práctica juntas</b>.</li>
+      <li>Acepta <b>material propio</b>: MusicXML, MIDI, PDF, MP3 y video.</li>
+      <li><b>Costo bajo o mínimo</b>, sin anuncios y <b>sin internet</b>.</li>
+      <li>Probada con <b>cientos de pruebas automáticas</b> y con el teclado real.</li>
+    </ul>
+    <div class="card">
+      <h3>Lo que sigue</h3>
+      <ul class="clean sm" style="margin-top:10px;">
+        <li>Pruebas con <b>principiantes reales</b> y revisión de un maestro de música.</li>
+        <li><b>Cuentas en línea</b> (Supabase) para guardar tu progreso en la nube.</li>
+        <li>Narración con voz propia de Bit y videos de manos.</li>
+        <li>Presentarla en el <b>Concurso Nacional de Prototipos (CNPyPE) 2027</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card glow" style="margin-top:22px; text-align:center; padding:20px;">
+    <p style="font-family:'SG'; font-size:26px; font-weight:500;">"Data Piano: un maestro de piano de costo bajo o mínimo <span class="grad" style="font-weight:700">que escucha lo que tocas</span>."</p>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>27</span></div>
+</section>
+
+<section class="slide" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding-top:0;">
+  <div class="bit" style="width:220px; height:220px; background-size: 1073px auto; background-position: -673px -151px; border-radius:50%; background-color:#1a1130; box-shadow: 0 0 80px rgba(180,108,255,.35);"></div>
+  <div style="font-family:'SG'; font-weight:700; font-size:84px; margin-top:26px;">¡<span class="grad">Gracias</span>!</div>
+  <p class="lead" style="margin-top:8px;">¿Preguntas? · Pruébala tú mismo en <span class="mono" style="color:var(--cian)">data-app-mocha.vercel.app</span></p>
+  <div style="display:flex; gap:12px; margin-top:34px;">
+    <div class="who"><span class="dot" style="background:var(--iker)">I</span>Iker</div>
+    <div class="who"><span class="dot" style="background:var(--julio)">J</span>Julio</div>
+    <div class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando</div>
+    <div class="who"><span class="dot" style="background:var(--uriel)">U</span>Uriel</div>
+    <div class="who"><span class="dot" style="background:var(--yuksel)">Y</span>Yuksel</div>
+  </div>
+  <div class="foot"><span>DATA PIANO · CBTIS 82</span><span>28</span></div>
+</section>
+
+<!-- ================= ANEXO: GUION ================= -->
+<section class="slide section">
+  <div class="who-big"><span class="dot" style="background:var(--texto2)">📝</span><div><div class="n">Anexo</div><div class="r">Solo para el equipo · no se proyecta</div></div></div>
+  <h1>Guion de cada <span class="grad">integrante</span></h1>
+  <p class="lead">Qué decir en cada diapositiva, frases clave y las preguntas que nos pueden hacer, con su respuesta.</p>
+  <div class="big">✎</div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>Guion</b> · Diapositivas 1 a 6 · Introducción</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando <small>· ~2.5 min</small></span></div>
+  <div class="grid g2" style="gap:24px;">
+    <div class="speaker"><h3>Diap. 1–2 · Apertura y agenda</h3>
+      <div class="say">"Buenos días. Somos Iker, Yuksel, Uriel, Julio y yo, Fernando. Les presentamos Data Piano, una app para aprender piano que escucha lo que tocas."</div>
+      <ul class="clean sm"><li>Lee la agenda rápido: quién habla de qué. Así el salón sabe qué esperar.</li></ul>
+      <h3>Diap. 4 · El problema</h3>
+      <ul class="clean sm"><li>Pregunta al salón: <b>"¿Quién tiene un teclado en casa y no sabe tocarlo?"</b> (que levanten la mano).</li><li>Una frase por tarjeta y termina leyendo la pregunta del proyecto.</li></ul></div>
+    <div class="speaker"><h3>Diap. 5 · La solución</h3>
+      <div class="say">"Es como tener un maestro que te escucha: tocas, y al instante te dice si fue la nota correcta y si fue a tiempo."</div>
+      <ul class="clean sm"><li>Presenta a Bit: es <b>original</b>, lo diseñamos nosotros.</li><li>Cuenta por qué empezó el proyecto (tu propio teclado en casa): la historia personal convence.</li></ul>
+      <h3>Diap. 6 · Qué necesito</h3>
+      <ul class="clean sm"><li>Muestra el teclado real y el cable USB.</li><li>Recalca: <b>sin teclado también funciona</b> con la computadora.</li></ul>
+      <div class="say">"Iker les va a enseñar cómo se usa."</div></div>
+  </div>
+  <div class="foot"><span>ANEXO · GUION</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>Guion</b> · Diapositivas 7 a 11 · Recorrido por la app</span><span class="who"><span class="dot" style="background:var(--iker)">I</span>Iker <small>· ~3 min</small></span></div>
+  <div class="grid g2" style="gap:24px;">
+    <div class="speaker"><h3>Diap. 8 · Mapa</h3>
+      <ul class="clean sm"><li>Recorre la tabla de arriba abajo, sin detenerte mucho.</li><li>Señala el indicador verde <b>CONECTADO</b>.</li></ul>
+      <h3>Diap. 9 · Lecciones</h3>
+      <div class="say">"El curso empieza de verdad desde cero: la primera lección te enseña dónde está el Do central."</div>
+      <ul class="clean sm"><li>Explica qué es un <b>Pruébalo</b>: la app te pide tocar algo y revisa si lo hiciste.</li><li>Menciona que se desbloquea con 80 %.</li></ul></div>
+    <div class="speaker"><h3>Diap. 10 · Canciones y ejercicios</h3>
+      <ul class="clean sm"><li>Di que puedes <b>subir tus propias canciones</b> (Fernando lo explica al final).</li><li>Del lado de ejercicios, destaca el <b>detector de acordes</b> y <b>componer</b>.</li></ul>
+      <h3>Diap. 11 · Progreso</h3>
+      <ul class="clean sm"><li>Compara con Duolingo: <b>racha, estrellas y logros</b> para que no lo dejes.</li><li>Bit cambia cada unidad que terminas.</li></ul>
+      <div class="say">"Eso es lo que ve el usuario. Yuksel les va a explicar qué pasa por dentro."</div></div>
+  </div>
+  <div class="foot"><span>ANEXO · GUION</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>Guion</b> · Diapositivas 12 a 15 · Cómo funciona por dentro</span><span class="who"><span class="dot" style="background:var(--yuksel)">Y</span>Yuksel <small>· ~3.5 min</small></span></div>
+  <div class="grid g2" style="gap:24px;">
+    <div class="speaker"><h3>Diap. 13 · Arquitectura</h3>
+      <div class="say">"Lo más importante: casi todo corre dentro del navegador. Por eso no hay que instalar nada y funciona sin internet."</div>
+      <ul class="clean sm"><li>Sigue las flechas: teclado → navegador → guardado. El servidor <b>solo</b> se usa para leer PDF.</li></ul>
+      <h3>Diap. 14 · MIDI</h3>
+      <ul class="clean sm"><li>Analogía: <b>MIDI no es audio, es como un mensaje de texto</b> que dice "presionaron la tecla 60 con fuerza 92".</li><li>Señala el teclado dibujado: cada tecla suma 1, el Do central es 60.</li><li>Cuenta los problemas reales que resolvimos (el Yamaha y los canales 9 y 10): demuestra dominio.</li></ul></div>
+    <div class="speaker"><h3>Diap. 15 · MusicXML</h3>
+      <ul class="clean sm"><li>Analogía: <b>MusicXML es la partitura escrita como texto</b> que la computadora entiende.</li><li>Clave: todo termina en el mismo formato, por eso un PDF o un MP3 se practican igual que una lección.</li><li>Del código, solo explica 3 campos: <b>midi</b> (qué tecla), <b>startBeats</b> (cuándo) y <b>hand</b> (qué mano).</li></ul>
+      <div class="say">"Ya sabemos qué nota esperamos y qué nota tocaste. Uriel y Julio les explican cómo decidimos si estuvo bien."</div></div>
+  </div>
+  <div class="foot"><span>ANEXO · GUION</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>Guion</b> · Diapositivas 16 a 19 · Calificación (1ª mitad)</span><span class="who"><span class="dot" style="background:var(--uriel)">U</span>Uriel <small>· ~3 min</small></span></div>
+  <div class="grid g2" style="gap:24px;">
+    <div class="speaker"><h3>Diap. 17 · Modos</h3>
+      <ul class="clean sm"><li>"A mi ritmo" es para aprender; "Con el pulso" es el examen; "Solo ver" es para escuchar.</li><li>Menciona la lección automática: la app arma la práctica de cualquier partitura.</li></ul>
+      <h3>Diap. 18 · A mi ritmo por dentro</h3>
+      <ul class="clean sm"><li>Recorre los 4 pasos como si estuvieras tocando.</li><li>Lee la pista en voz alta: <b>"Esa fue Re4. Busca Mi4."</b></li><li>Haz la cuenta: 18 ÷ 20 = 90 %.</li></ul></div>
+    <div class="speaker"><h3>Diap. 19 · Ventanas de tiempo</h3>
+      <div class="say">"100 milisegundos es una décima de segundo. Si tocas dentro de ese margen, para la app fue perfecto."</div>
+      <ul class="clean sm"><li>Explica el ejemplo de 60 BPM paso a paso, despacio.</li><li>Menciona que usamos <b>color y forma</b> (✓ ◷ ✗ ○) para que se entienda aunque alguien no distinga colores.</li></ul>
+      <div class="say">"Ya sabemos cómo se califica cada nota. Julio les explica cómo se vuelven estrellas."</div></div>
+  </div>
+  <div class="foot"><span>ANEXO · GUION</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>Guion</b> · Diapositivas 20 a 22 · Calificación (2ª mitad)</span><span class="who"><span class="dot" style="background:var(--julio)">J</span>Julio <small>· ~3 min</small></span></div>
+  <div class="grid g2" style="gap:24px;">
+    <div class="speaker"><h3>Diap. 20 · Estrellas</h3>
+      <ul class="clean sm"><li>Haz la cuenta del ejemplo <b>en voz alta</b>: 16 + 1 − 0.25 = 16.75; entre 20 = 83.75 %.</li><li>Las notas "extra" restan para que no se gane tocando todas las teclas.</li></ul>
+      <h3>Diap. 21 · Resultados</h3>
+      <ul class="clean sm"><li>Señala el mapa: los compases 5 y 6 en rojo son donde falló.</li><li>Lee la sugerencia de la app y explica que así practica un músico: <b>lento, por partes y luego a tiempo</b>.</li></ul></div>
+    <div class="speaker"><h3>Diap. 22 · Latencia</h3>
+      <ul class="clean sm"><li>Analogía: <b>como el retraso de una videollamada</b>, pero de milisegundos.</li><li>Explica por qué la <b>mediana</b>: un toque chueco no arruina el resultado.</li></ul>
+      <div class="say">"Fernando les va a mostrar lo más avanzado del proyecto."</div></div>
+  </div>
+  <div class="foot"><span>ANEXO · GUION</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>Guion</b> · Diapositivas 23 a 30 · Avanzado, demo y cierre</span><span class="who"><span class="dot" style="background:var(--fernando)">F</span>Fernando <small>· ~3.5 min + cierre</small></span></div>
+  <div class="grid g2" style="gap:24px;">
+    <div class="speaker"><h3>Diap. 24 · Importar</h3>
+      <ul class="clean sm"><li>Explica <b>OMR</b>: como el escáner que convierte una foto de texto en texto, pero con notas.</li><li>El PDF va a un servidor porque Audiveris es un programa en Java, pesado para el navegador.</li></ul>
+      <h3>Diap. 25 · Audio y video</h3>
+      <div class="say">"Le das una canción y una inteligencia artificial que corre en tu propia computadora saca las notas."</div>
+      <ul class="clean sm"><li>Di que son <b>experimentales</b>: ser honesto suma puntos.</li></ul></div>
+    <div class="speaker"><h3>Diap. 26–27 · Sin internet y calidad</h3>
+      <ul class="clean sm"><li>Conecta con el problema: escuelas y comunidades sin buena conexión.</li><li>Una <b>prueba unitaria</b> es un programa que revisa otro programa (ej.: "si toco 50 ms tarde, ¿dice a tiempo?").</li></ul>
+      <h3>Diap. 28 · Demo</h3>
+      <ul class="clean sm"><li>Tú coordinas: das la palabra a cada uno según su paso (Yuksel, Iker, Uriel, Julio) y cierras con el extra.</li></ul>
+      <h3>Diap. 29–30 · Cierre</h3>
+      <ul class="clean sm"><li>Lee la frase final y abre las preguntas: tú decides a quién le toca cada una.</li></ul></div>
+  </div>
+  <div class="foot"><span>ANEXO · GUION</span><span></span></div>
+</section>
+
+<section class="slide">
+  <div class="top"><span class="tag"><b>Guion</b> · Preguntas que nos pueden hacer</span><span class="who"><span class="dot" style="background:var(--pri)">?</span>Todo el equipo</span></div>
+  <div class="grid g2 qa" style="gap:14px 26px;">
+    <div><p style="font-size:15.5px"><b>¿En qué se diferencia de Simply Piano?</b> <span class="muted">(Fernando)</span><br>Es de costo bajo o mínimo, en español, enseña teoría además de canciones, funciona sin internet y acepta tus propias partituras.</p></div>
+    <div><p style="font-size:15.5px"><b>¿Funciona en el celular?</b> <span class="muted">(Iker)</span><br>Se puede abrir, pero está pensada para computadora con Chrome, Edge o Brave, que tienen Web MIDI. Safari (iPhone) no lo tiene.</p></div>
+    <div><p style="font-size:15.5px"><b>¿Cómo detecta la nota? ¿Usa el micrófono?</b> <span class="muted">(Yuksel)</span><br>No. El teclado manda datos MIDI por USB: qué tecla, cuándo y con qué fuerza. Es exacto y no le afecta el ruido del salón.</p></div>
+    <div><p style="font-size:15.5px"><b>¿Qué tan rápido responde?</b> <span class="muted">(Julio)</span><br>Nuestro objetivo es menos de 50 ms entre tecla y pantalla, y calibramos la latencia de cada equipo para corregirla.</p></div>
+    <div><p style="font-size:15.5px"><b>¿Por qué el PDF no siempre sale perfecto?</b> <span class="muted">(Fernando)</span><br>Leer una imagen de partitura (OMR) es difícil, sobre todo escaneada. Por eso hay un editor para corregir antes de practicar.</p></div>
+    <div><p style="font-size:15.5px"><b>¿Las canciones tienen derechos de autor?</b> <span class="muted">(Fernando)</span><br>Las lecciones y piezas son propias o de dominio público (Bach, Beethoven). Los libros solo se usaron como guía del orden de los temas.</p></div>
+    <div><p style="font-size:15.5px"><b>¿Dónde se guarda mi progreso?</b> <span class="muted">(Iker)</span><br>En tu navegador (IndexedDB), sin cuenta. Puedes exportar un respaldo. Las cuentas en línea están planeadas.</p></div>
+    <div><p style="font-size:15.5px"><b>¿Ya la probaron con alguien?</b> <span class="muted">(Uriel)</span><br>Con el Yamaha PSR-E383 y un usuario principiante del equipo. Lo siguiente son pruebas con más principiantes y un maestro.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px; padding:14px 18px;"><p style="font-size:15.5px;"><b>Consejos:</b> hablar al salón, no a la pantalla · usar las analogías · si no sabes una respuesta, Fernando se la pasa al compañero de ese tema · ensayar la demo con el teclado antes · cada quien cuida su tiempo.</p></div>
+  <div class="foot"><span>ANEXO · GUION</span><span>35</span></div>
+</section>
+
+
+<script>
+document.querySelectorAll('.slide').forEach((slide, i) => {
+  const n = slide.querySelector('.foot span:last-child');
+  if (n) n.textContent = String(i + 1).padStart(2, '0');
+});
+</script>
+</body>
+</html>
