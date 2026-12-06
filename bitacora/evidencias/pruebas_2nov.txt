@@ -1,0 +1,23 @@
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Running 13 tests using 2 workers
+
+  ok  2 e2e\keyboard.spec.ts:4:3 › con el teclado conectado › lo reconoce y escribe la nota que llega (5.7s)
+  ok  1 e2e\import.spec.ts:16:1 › importar un MusicXML y practicarlo en modo espera hasta el resultado (8.0s)
+  ok  3 e2e\keyboard.spec.ts:17:3 › con el teclado conectado › solo cuenta el canal 1: el ritmo del acompañamiento no es del alumno (2.4s)
+  ok  4 e2e\import.spec.ts:42:1 › un archivo que no es partitura se rechaza con un mensaje (699ms)
+  ok  5 e2e\keyboard.spec.ts:34:3 › con el teclado desconectado › pide conectarlo y lo detecta en cuanto llega (642ms)
+  ok  7 e2e\keyboard.spec.ts:45:3 › en un navegador sin Web MIDI › lo avisa y deja tocar con el teclado de la computadora (1.3s)
+  ok  6 e2e\import.spec.ts:54:3 › leer un PDF con el servidor de partituras simulado › manda las páginas, sigue el progreso y abre la revisión (4.5s)
+  ok  9 e2e\import.spec.ts:83:3 › leer un PDF con el servidor de partituras simulado › si el servidor falla al leer, dice por qué y deja reintentar (1.5s)
+  ok 10 e2e\import.spec.ts:98:3 › leer un PDF con el servidor de partituras simulado › con el servidor apagado lo avisa y no deja empezar (2.4s)
+  ok 11 e2e\offline.spec.ts:6:1 › una vez abierta con internet, funciona sin internet (29.6s)
+  ok  8 e2e\lesson.spec.ts:3:1 › de Inicio a terminar la lección 1.1, y el avance se queda guardado (38.9s)
+  ok 12 e2e\lesson.spec.ts:22:1 › una nota del acompañamiento no aprueba un paso (4.8s)
+  ok 13 e2e\lesson.spec.ts:34:1 › el respaldo lleva el progreso a otro navegador (25.9s)
+
+  13 passed (1.5m)

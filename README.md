@@ -56,7 +56,7 @@ Cada vez que se trabaja en el proyecto se actualizan la documentación, la bitá
 | `docs/` | Documentación completa del proyecto (empieza por `docs/README.md`) |
 | `manuales/` | Manual de usuario y manual de instalación para el concurso, con sus capturas |
 | `cartel/` | Cartel científico del concurso: `cartel.html`, sus imágenes y el PDF de impresión |
-| `bitacora/` | Guiones para escribir a mano la bitácora del concurso: el largo, por fechas, y el de unas 40 hojas |
+| `bitacora/` | Guiones para escribir a mano la bitácora del concurso: el largo, por fechas, y el de unas 40 hojas, más el PDF de evidencias para recortar y pegar |
 | `exposicion/` | Exposición para el salón (materia de Desarrollo web): `exposicion.html` y su PDF |
 | `scripts/concurso/` | Programas para volver a generar los manuales y el guion de la bitácora |
 | `servidor/` | Servidor de partituras (PDF → MusicXML) con FastAPI y Audiveris; ver `servidor/README.md` |

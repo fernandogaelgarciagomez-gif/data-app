@@ -10,6 +10,7 @@ Regla del proyecto: cada vez que se trabaja en él se actualizan la documentaci�
 | `manuales.py` | El texto de los dos manuales. Genera `manuales/Manual_de_usuario_Data.docx` y `manuales/Manual_de_instalacion_Data.docx` |
 | `bitacora.py` | El guion de la bitácora: las entradas por fecha van escritas aquí; los anexos (lecciones, partituras, cambios de Git, tareas, decisiones, pruebas y pendientes) se leen del proyecto. Genera `bitacora/Guion_bitacora_Data.docx`. Las entradas van en primera persona y cada sesión lleva una sola hora fija (la del cambio en Git, o la hora en que empezó si no dejó cambio) |
 | `bitacora_40.py` | Guion de unas 40 hojas a mano (unas 4,000 palabras): casi todo el guion largo sin repeticiones, un día por página, con gráficas y anexos para pegar (números, 45 lecciones, 72 partituras, pruebas). Genera `bitacora/Guion_bitacora_40hojas_Data.docx` |
+| `evidencias.py` y `evidencias_pdf.mjs` | Hojas de evidencias para recortar y pegar en la bitácora (libro florete, forma francesa): capturas de la app de la versión de cada día (reconstruida con Git), gráficas, tablas y textos, en el orden del guion. Generan `bitacora/evidencias/evidencias.html` y `bitacora/Evidencias_para_pegar_Data_Piano.pdf` |
 | `graficas_bitacora.py` | Dibuja las gráficas y los diagramas de la bitácora en `bitacora/graficas/` (línea de tiempo, arquitectura, pruebas, cambios por día, etc.). Lo llama `bitacora.py` |
 | `indice.ps1` | Abre un .docx en Word, actualiza el índice, dice cuántas páginas tiene y lo guarda |
 | `capturas.spec.ts.txt` | Prueba temporal de Playwright que toma las capturas de `manuales/capturas/` |
@@ -54,6 +55,18 @@ python -X utf8 scripts/concurso/bitacora_40.py scripts/concurso Proyecto_final_D
 ```
 
 El guion no es la bitácora: la bitácora del concurso se escribe a mano en el libro de actas, el mismo día de cada actividad, y la firma el asesor.
+
+## Evidencias para pegar
+
+```bash
+python -X utf8 scripts/concurso/evidencias.py
+```
+
+```bash
+node scripts/concurso/evidencias_pdf.mjs
+```
+
+Las capturas de `bitacora/evidencias/` se tomaron el 2026-12-05 de la versión de cada día (un worktree de Git en el commit de cada entrada, con Playwright a 1366 × 768). Las fotos reales (teclado, prueba, boceto de Bit, FOREG, stand) no se generan: van en la última hoja como lista.
 
 ## Cartel
 
