@@ -1,6 +1,6 @@
 // Lección automática para cualquier partitura (docs/modulos/03-practica.md, "Lección automática"):
-// la pieza se parte en tramos; cada tramo se practica con cada mano, primero nota por nota (modo espera) y luego
-// despacio con el metrónomo, y después con las dos manos juntas;
+// la pieza se parte en tramos; cada tramo se practica con cada mano y después con las dos juntas, siempre primero nota
+// por nota (modo espera) y luego con el metrónomo, subiendo una escalera de velocidades que depende del tempo de la pieza;
 // los tramos se van uniendo de dos en dos y al final se toca toda la pieza, primero lento y luego a tiempo.
 import type { ParsedScore } from '../score/timeline';
 import { handsIn, planRun, type Hands } from './session';
@@ -23,8 +23,11 @@ export type AutoStep = {
   hands: Hands;
   /** Espera: la partitura espera cada nota. Tiempo: con el metrónomo, a la velocidad del paso. */
   mode: AutoStepMode;
-  /** Velocidad en % del tempo de la partitura (uno de los valores de SPEEDS; 100 en los pasos de espera). */
-  speed: number;
+  /**
+   * Con el metrónomo: las velocidades del paso, en pulsos por minuto, de la más lenta a la más rápida. Se sube al lograr
+   * cada una y el paso se supera con la última. Vacía en los pasos de espera.
+   */
+  ladder: number[];
   /** Precisión mínima (%) para pasar al siguiente paso. */
   minimo: number;
 };
@@ -36,10 +39,14 @@ export const MAX_SECTION_MEASURES = 4;
 /** …y, si tiene al menos dos compases, no más de estos momentos con notas (en piezas con muchas notas, tramos más cortos). */
 export const MAX_SECTION_ONSETS = 16;
 
-export const SLOW_SPEED = 60;
-export const TOGETHER_SPEED = 70;
-export const ONE_HAND_SECOND_SPEED = 85;
+/** Hasta dónde sube cada mano sola, en % del tempo: lo demás se gana con las manos juntas. */
+export const HAND_TOP_SPEED = 70;
 export const JOIN_SPEED = 80;
+/** La escalera empieza aquí, aunque la pieza sea lenta: más despacio cuesta seguir el pulso. */
+const LADDER_START = 40;
+/** Subidas como máximo: la escalera completa tiene hasta cinco velocidades. */
+const MAX_RAISES = 4;
+const HAND_MAX_RAISES = 2;
 
 const SLOW_MINIMUM = 75;
 const MINIMUM = 80;
@@ -99,8 +106,33 @@ export function splitSections(score: ParsedScore): AutoSection[] {
 const HAND_NAME = { right: 'derecha', left: 'izquierda' } as const;
 const OTHER = { right: 'left', left: 'right' } as const;
 
-/** Arma los pasos de la lección automática de una partitura. */
-export function buildAutoLesson(score: ParsedScore): AutoLesson {
+const roundTo = (value: number, step: number) => Math.round(value / step) * step;
+
+/**
+ * Velocidades para preparar una pieza, de la primera a su tempo: 60 BPM → 40, 50, 60; 120 BPM → 50, 70, 85, 105, 120.
+ * Con `hand`, la escalera corta de una mano sola, hasta el 70 % del tempo.
+ */
+export function speedLadder(tempo: number, hand = false): number[] {
+  const top = hand ? roundTo(tempo * (HAND_TOP_SPEED / 100), 5) : tempo;
+  const start = Math.max(LADDER_START, roundTo(tempo * 0.42, 10));
+  // Pieza lenta: una mano no necesita escalera; las dos empiezan al 70 %
+  if (start >= top) return hand ? [Math.max(1, top)] : [...new Set([Math.max(1, Math.round(tempo * 0.7)), tempo])];
+  const raises = Math.min(hand ? HAND_MAX_RAISES : MAX_RAISES, Math.ceil((top - start) / (hand ? 15 : 10)));
+  const middle = Array.from({ length: raises - 1 }, (_, i) => roundTo(start + ((top - start) * (i + 1)) / raises, 5));
+  return [...new Set([start, ...middle, top])];
+}
+
+/** "40, 50 y 60" */
+function listText(speeds: number[]): string {
+  const values = speeds.map(Math.round);
+  return values.length === 1 ? String(values[0]) : `${values.slice(0, -1).join(', ')} y ${values[values.length - 1]}`;
+}
+
+/** Arma los pasos de la lección automática de una partitura, con su tempo en negras por minuto. */
+export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
+  const handLadder = speedLadder(tempo, true);
+  const fullLadder = speedLadder(tempo);
+  const joinTempo = Math.max(1, Math.round((tempo * JOIN_SPEED) / 100));
   const sections = splitSections(score);
   const steps: AutoStep[] = [];
   const total = sections.length;
@@ -124,71 +156,49 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
             to,
             hands: hand,
             mode: 'espera',
-            speed: 100,
+            ladder: [],
             minimo: MINIMUM,
           },
           {
             kind: 'mano',
             label,
             title: `Mano ${HAND_NAME[hand]}, despacio`,
-            detail: `Toca ${where} solo con la mano ${HAND_NAME[hand]}, al ${SLOW_SPEED} %. La mano ${HAND_NAME[OTHER[hand]]} la toca la app.`,
+            detail: `Toca ${where} solo con la mano ${HAND_NAME[hand]}, con el metrónomo a ${listText(handLadder)} BPM. La mano ${HAND_NAME[OTHER[hand]]} la toca la app.`,
             from,
             to,
             hands: hand,
             mode: 'tiempo',
-            speed: SLOW_SPEED,
+            ladder: handLadder,
             minimo: SLOW_MINIMUM,
           },
         );
       }
-      steps.push({
-        kind: 'tramo',
-        label,
-        title: 'Las dos manos juntas',
-        detail: `Ahora junta las manos en ${where}, al ${TOGETHER_SPEED} %.`,
-        from,
-        to,
-        hands: 'both',
-        mode: 'tiempo',
-        speed: TOGETHER_SPEED,
-        minimo: MINIMUM,
-      });
-    } else if (hands.size === 1) {
+    }
+    if (hands.size > 0) {
+      const together = hands.size === 2;
       steps.push(
         {
           kind: 'tramo',
           label,
-          title: 'Nota por nota',
-          detail: `Toca ${where}. La partitura te espera en cada nota: no hay prisa.`,
+          title: together ? 'Las dos manos, nota por nota' : 'Nota por nota',
+          detail: `${together ? 'Ahora junta las manos en' : 'Toca'} ${where}. La partitura te espera en cada nota: no hay prisa.`,
           from,
           to,
           hands: 'both',
           mode: 'espera',
-          speed: 100,
+          ladder: [],
           minimo: MINIMUM,
         },
         {
           kind: 'tramo',
           label,
-          title: 'Despacio',
-          detail: `Ahora con el metrónomo: toca ${where} al ${SLOW_SPEED} %.`,
+          title: together ? 'Las dos manos, cada vez más rápido' : 'Cada vez más rápido',
+          detail: `Toca ${where} con el metrónomo a ${listText(fullLadder)} BPM. Al lograr una velocidad, sube a la siguiente.`,
           from,
           to,
           hands: 'both',
           mode: 'tiempo',
-          speed: SLOW_SPEED,
-          minimo: SLOW_MINIMUM,
-        },
-        {
-          kind: 'tramo',
-          label,
-          title: 'Un poco más rápido',
-          detail: `Otra vez ${where}, ahora al ${ONE_HAND_SECOND_SPEED} %.`,
-          from,
-          to,
-          hands: 'both',
-          mode: 'tiempo',
-          speed: ONE_HAND_SECOND_SPEED,
+          ladder: fullLadder,
           minimo: MINIMUM,
         },
       );
@@ -201,12 +211,12 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
         kind: 'unir',
         label: 'Unir tramos',
         title: `Tramos ${index} y ${index + 1} seguidos`,
-        detail: `Toca ${measuresText(start, to)} sin detenerte, al ${JOIN_SPEED} %.`,
+        detail: `Toca ${measuresText(start, to)} sin detenerte, a ${joinTempo} BPM.`,
         from: start,
         to,
         hands: 'both',
         mode: 'tiempo',
-        speed: JOIN_SPEED,
+        ladder: [joinTempo],
         minimo: MINIMUM,
       });
     }
@@ -220,12 +230,12 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
       kind: 'completa',
       label: 'Toda la pieza',
       title: 'De principio a fin, sin prisa',
-      detail: `Toca toda la pieza al ${JOIN_SPEED} %.`,
+      detail: `Toca toda la pieza a ${joinTempo} BPM.`,
       from: first,
       to: last,
       hands: 'both',
       mode: 'tiempo',
-      speed: JOIN_SPEED,
+      ladder: [joinTempo],
       minimo: MINIMUM,
     });
   }
@@ -238,13 +248,55 @@ export function buildAutoLesson(score: ParsedScore): AutoLesson {
     to: last,
     hands: 'both',
     mode: 'tiempo',
-    speed: 100,
+    ladder: [tempo],
     minimo: MINIMUM,
   });
   return { sections, steps };
 }
 
-/** Huella de los pasos: si la partitura cambia (por ejemplo, al corregirla), el avance guardado ya no sirve. */
+/** Huella de los pasos: si la partitura cambia (por ejemplo, al corregirla), el avance guardado ya no sirve tal cual. */
 export function lessonSignature(lesson: AutoLesson): string {
-  return lesson.steps.map((step) => `${step.from}-${step.to}-${step.hands}-${step.mode}-${step.speed}`).join('|');
+  return lesson.steps.map(stepSignature).join('|');
+}
+
+const stepSignature = (step: AutoStep) => `${step.from}-${step.to}-${step.hands}-${step.mode}-${step.mode === 'espera' ? 100 : step.ladder.join('/')}`;
+
+/**
+ * Pasa el avance guardado con otra huella a los pasos de ahora: no se pierde lo que sigue siendo lo mismo. Cuenta como
+ * el mismo paso si son los mismos compases, manos y modo; con el metrónomo y las dos manos, además la misma velocidad
+ * (las huellas anteriores a la escalera la guardaban en % del tempo).
+ */
+export function carryResults<T>(lesson: AutoLesson, tempo: number, oldSignature: string, oldResults: Record<number, T>): Record<number, T> {
+  const old = new Map<string, T>();
+  oldSignature.split('|').forEach((part, index) => {
+    const match = /^(\d+-\d+)-(both|right|left)-(espera|tiempo)-([\d/.]+)$/.exec(part);
+    if (!match || !(index in oldResults)) return;
+    const [, span, hands, mode, speed] = match;
+    const percent = speed.includes('/') ? null : Number(speed);
+    old.set(hands !== 'both' || mode === 'espera' ? `${span}-${hands}-${mode}` : part, oldResults[index]);
+    if (hands === 'both' && mode === 'tiempo' && percent !== null) old.set(`${span}-both-tiempo-${Math.round((tempo * percent) / 100)}`, oldResults[index]);
+  });
+  const carried: Record<number, T> = {};
+  lesson.steps.forEach((step, index) => {
+    const base = `${step.from}-${step.to}-${step.hands}-${step.mode}`;
+    const result = old.get(step.hands !== 'both' || step.mode === 'espera' ? base : stepSignature(step));
+    if (result !== undefined) carried[index] = result;
+  });
+  return carried;
+}
+
+// ---------- La escalera de velocidades ----------
+
+/** Después de estos intentos fallidos en la misma velocidad, se baja una. */
+export const FAILS_TO_DROP = 2;
+
+export type LadderState = { rung: number; fails: number };
+/** up: sube · down: baja · again: otra vez la misma · done: logró la última velocidad. */
+export type LadderMove = { move: 'up' | 'down' | 'again' | 'done'; state: LadderState };
+
+export function climb(state: LadderState, rungs: number, passed: boolean): LadderMove {
+  if (passed) return state.rung >= rungs - 1 ? { move: 'done', state: { rung: state.rung, fails: 0 } } : { move: 'up', state: { rung: state.rung + 1, fails: 0 } };
+  const fails = state.fails + 1;
+  if (fails >= FAILS_TO_DROP && state.rung > 0) return { move: 'down', state: { rung: state.rung - 1, fails: 0 } };
+  return { move: 'again', state: { rung: state.rung, fails } };
 }

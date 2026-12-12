@@ -120,10 +120,15 @@ const DRUM_NOTE_ON = 0x99;
 /** Espera el conteo y devuelve cuándo cae el tiempo 0, a partir de los clics que el metrónomo le manda al teclado. */
 export async function waitForStart(page: Page, beatMs = BEAT_MS, countInBeats = COUNT_IN_BEATS): Promise<number> {
   await expect(page.getByText(/Prepárate/)).toBeVisible();
-  const handle = await page.waitForFunction((status) => {
-    const clicks = window.fakeMidi.sent.filter(({ bytes }) => bytes[0] === status);
-    return clicks.length >= 2 ? clicks.map(({ at }) => at!) : null;
-  }, DRUM_NOTE_ON);
+  // Con varias pasadas seguidas, el conteo de esta empieza después de una pausa larga entre clics
+  const handle = await page.waitForFunction(
+    ([status, beat]) => {
+      const clicks = window.fakeMidi.sent.filter(({ bytes }) => bytes[0] === status).map(({ at }) => at!);
+      const first = clicks.findLastIndex((at, index) => index === 0 || at - clicks[index - 1] > beat * 1.5);
+      return first >= 0 && clicks.length - first >= 2 && clicks[clicks.length - 1] > performance.now() - beat * 2 ? clicks.slice(first) : null;
+    },
+    [DRUM_NOTE_ON, beatMs],
+  );
   const [first, second] = (await handle.jsonValue())!;
   expect(second - first).toBeCloseTo(beatMs, 0);
   return first + countInBeats * beatMs;

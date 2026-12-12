@@ -129,9 +129,11 @@ type ScorePracticeProps = {
   overlay?: ReactNode;
   /**
    * Modo exposición: siempre con las notas que caen, sin las opciones del panel y sin el panel de resultados (los
-   * muestra quien lo usa, en `overlay`). En modo tiempo empieza solo.
+   * muestra quien lo usa, en `overlay`).
    */
   expo?: boolean;
+  /** En modo tiempo, empieza solo en cuanto la partitura está lista (la exposición y la escalera de velocidades). */
+  autoStart?: boolean;
 };
 
 /** Partitura con cursor, teclado y práctica en modo espera, tiempo o "solo ver". Se usa en Partituras y en las lecciones. */
@@ -149,6 +151,7 @@ export function ScorePractice({
   onResult,
   overlay,
   expo = false,
+  autoStart = false,
 }: ScorePracticeProps) {
   const lessonMode = onResult !== undefined;
   const isSong = cancion ?? entry.tipo === 'cancion';
@@ -251,13 +254,12 @@ export function ScorePractice({
     void timed.start();
   }, [pendingStart, timed]);
 
-  // En la exposición nadie tiene que buscar el botón: el conteo empieza en cuanto la partitura está lista
   const autoStarted = useRef(false);
   useEffect(() => {
-    if (!expo || lockedMode !== 'tiempo' || !score || autoStarted.current) return;
+    if (!autoStart || lockedMode !== 'tiempo' || !score || autoStarted.current) return;
     autoStarted.current = true;
     setPendingStart(true);
-  }, [expo, lockedMode, score]);
+  }, [autoStart, lockedMode, score]);
 
   const practiceSpan = (spanFrom: number, spanTo: number, spanSpeed?: number) => {
     setFrom(spanFrom);
@@ -376,7 +378,7 @@ export function ScorePractice({
       </>
     );
   } else if (timedMode && !timed.running && !timedResult) {
-    hint = <span className="text-texto-2">{pianoStart ? 'Para empezar: la tecla más grave del piano, o Espacio' : 'Espacio para empezar'}</span>;
+    hint = <span className="text-texto-2">Espacio para empezar</span>;
   }
 
   const live = timed.live?.counts;
@@ -530,6 +532,7 @@ export function ScorePractice({
       <Button onClick={timed.running ? timed.stop : () => void timed.start()} disabled={!score} className="w-full" data-sonido="no">
         {timed.running ? '⏹ Detener' : '▶ Empezar'}
       </Button>
+      {pianoStart && !timed.running && <p className="text-center text-sm text-texto-2">o toca la tecla más grave del piano</p>}
       <div className="flex h-8 items-center justify-center">
         <BeatLights perBar={perBar} click={timed.click} countIn={timed.phase === 'count-in'} />
       </div>

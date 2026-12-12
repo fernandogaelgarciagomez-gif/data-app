@@ -53,11 +53,11 @@ export function useAutoAdvance(solved: number, seconds: number, onAdvance: () =>
 }
 
 /** Al centro del pie de la lección: la cuenta atrás con su botón para quedarse, o qué hace cada tecla. */
-export function AdvanceNotice({ countdown, help }: { countdown: Countdown; help: string }) {
+export function AdvanceNotice({ countdown, help, action = 'Sigue' }: { countdown: Countdown; help: string; action?: string }) {
   if (countdown.left === null) return <p className="min-w-0 flex-1 text-center text-sm text-texto-2 max-md:hidden">{help}</p>;
   return (
     <p className="flex min-w-0 flex-1 items-center justify-center gap-3 text-sm">
-      <span className="font-datos text-acento">Sigue en {countdown.left}…</span>
+      <span className="font-datos text-acento">{action} en {countdown.left}…</span>
       <button type="button" onClick={countdown.cancel} className="text-texto-2 underline-offset-2 hover:text-texto hover:underline">
         Quedarme aquí
       </button>

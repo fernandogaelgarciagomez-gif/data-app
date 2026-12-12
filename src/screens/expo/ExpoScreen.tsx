@@ -214,6 +214,7 @@ export function ExpoScreen() {
           span={activity.span}
           speed={activity.speed}
           expo
+          autoStart
           onResult={finish}
           overlay={outcome && <ExpoResult outcome={outcome} onRetry={play} onOther={toMenu} onNext={nextPerson} />}
         />
