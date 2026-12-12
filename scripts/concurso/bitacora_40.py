@@ -49,7 +49,7 @@ B += [
         '',
         'Autor: Fernando Gael García Gómez',
         'Asesor: Mtro. Gustavo Arturo Martínez Ríos',
-        'Elaborado el 3 de diciembre de 2026',
+        'Elaborado el 3 de diciembre de 2026 · actualizado el 12 de diciembre',
     ]),
 
     ('h1', 'Cómo usar este guion'),
@@ -74,7 +74,6 @@ B += [
         ['Plantel', 'CBTis No. 82, Taxco de Alarcón, Guerrero.'],
         ['Número de registro', '27-AD1596'],
         ['Equipo', 'Laptop HP 15 (AMD Ryzen, 8 GB, Windows 11) y teclado Yamaha PSR-E383 de 61 teclas con cable USB A-B.'],
-        ['Dedicación', '4 horas diarias.'],
         ['App publicada', 'https://data-app-mocha.vercel.app'],
     ], [2600, 6748]),
 ]
@@ -299,13 +298,69 @@ sesion('Fuentes de los últimos tres años', '16:58',
     'la lista nueva de referencias.')
 asesor()
 
+# ---------------------------------------------------------------- 3 dic
+dia('Jueves 3 de diciembre de 2026 · Preparar la exposición')
+sesion('La exposición para el salón', '15:12',
+    'En la materia me tocaba exponer mi proyecto con mi equipo, así que hice la presentación: por qué hice la app, cómo funciona, las lecciones, las canciones, el metrónomo y una demostración en vivo. Repartí los temas entre los cinco integrantes y le escribí a cada uno su guion, para que todos supieran qué decir. Yo me quedé con la demostración, porque soy el que conoce la app con el teclado.',
+    'la portada de la exposición.')
+sesion('Una bitácora que sí se pueda escribir', '16:10',
+    'El guion largo de la bitácora tenía 95 páginas y pasarlo a mano no era realista. Hice esta versión de unas 40 hojas: un día por página, sin repeticiones, y con los anexos aparte para imprimir y pegar. Así puedo escribirla con calma y que se vea ordenada.')
+asesor()
+
+# ---------------------------------------------------------------- 5 dic
+dia('Sábado 5 de diciembre de 2026 · Ya estoy registrado')
+sesion('Registro en el SIGPE', '7:10',
+    'Ya tengo el número de registro del concurso en el SIGPE: 27-AD1596. Lo puse en el encabezado del informe y en la primera hoja de esta bitácora. Aproveché para revisar que en todos lados dijera lo mismo: el nombre es Data Piano y no Data, y la app tiene un costo bajo o mínimo, no «gratis», como me pidió el asesor. Lo cambié en la app, el informe, los manuales, el cartel y la exposición. En el informe dejé solo mi nombre como autor, puse al día el cronograma y las cifras de pruebas y corregí el formato APA de las referencias. Lo más difícil fue que todo cupiera en las 27 páginas, que es el máximo.',
+    'copia del FOREG con el registro 27-AD1596.')
+asesor()
+
+# ---------------------------------------------------------------- 6 dic
+dia('Domingo 6 de diciembre de 2026 · Evidencias y ensayo de la demo')
+sesion('Las evidencias para pegar', '9:54',
+    'Para que la bitácora tuviera pruebas de cada día, saqué capturas de la app tal como era en cada fecha. Con Git puedo regresar el código a cualquier día, así que abrí cada versión y le tomé foto. Por eso las primeras capturas todavía dicen «Data». Las acomodé en hojas para recortar y pegar, del tamaño del libro.')
+sesion('Preparar la demostración', '10:45',
+    'No quería que la demostración dependiera del internet de la escuela. Preparé un comando que sirve la app desde mi laptop y una canción sacada de un video de notas que caen, que importé antes porque leerla tarda unos diez minutos. Ensayé los cuatro pasos: conectar el teclado, enseñar Video a partitura, tocarla a mi ritmo y luego con el pulso. Mi plan B, si fallaba el cable, era tocar con el teclado de la laptop. También pasé la exposición a PowerPoint, para poder abrirla en la computadora del salón.',
+    'la lista de los cuatro pasos de la demo.')
+asesor()
+
+# ---------------------------------------------------------------- 7 dic
+dia('Lunes 7 de diciembre de 2026 · Otra vez con el teclado de verdad')
+sesion('Probar lo nuevo con el PSR-E383', 'hora: ____',
+    'Desde el 31 de octubre no había probado con mi teclado lo que agregué después. Hoy conecté el PSR-E383 y lo probé: las herramientas, Componer, Bit en 3D, las notas que caen, la lección automática, Mis canciones, las pestañas nuevas y el aviso cuando se desconecta el teclado. [Escribe aquí qué funcionó y qué falló.] Era importante hacerlo antes de exponer, porque en el salón iba a usar el teclado real. Todavía me falta cronometrar la detección y medir la latencia.',
+    'una foto de la prueba con el teclado.')
+asesor()
+
+# ---------------------------------------------------------------- 8 dic
+dia('Martes 8 de diciembre de 2026 · La primera exposición en mi salón')
+sesion('Presentar el prototipo', 'hora de la clase',
+    'Hoy presenté Data Piano en mi salón, el 5D, para la materia. Expuse junto a mi equipo de la materia, mis compañeros Uriel, Yuksel, Iker y Julio, y en una hora y media explicamos todo: por qué hice la app, cómo funciona con el teclado, las lecciones, las canciones y el metrónomo. Todo el salón mostró interés y el profesor también. Lo único que falló fueron algunos detalles del internet del salón, pero no detuvieron la demostración. Me sirvió para ver que la app se entiende cuando se la explico a otros.',
+    'una foto de la exposición.')
+sesion('Cinco compañeros la usaron', 'hora de la clase',
+    'Lo que más me importaba era ver a otras personas usarla. Cinco compañeros la probaron con diferentes lecciones de la Unidad 1 y las cinco las aprobaron. Fue la primera vez que alguien que no soy yo usa la app de principio a fin, y funcionó. Todavía me falta medir con calma cuánto tardan, su precisión y dónde se atoran, como lo pide el plan de pruebas.',
+    'la lista de quién probó qué lección y una foto de un compañero tocando.')
+asesor()
+
+# ---------------------------------------------------------------- 12 dic
+dia('Sábado 12 de diciembre de 2026 · Preparar el puesto')
+sesion('Que Bit no se quede callado', '7:59',
+    'El lunes es la fase local y en la exposición del salón noté que la voz de Bit no se oía sin internet. Encontré que la app tomaba cualquier voz en español, aunque viviera en internet, y que no esperaba a que el navegador terminara de cargarlas. Ahora usa primero las voces instaladas en la laptop, prueba otra si una falla y avisa si ninguna habla. También puse un botón en Ajustes para probar la voz.',
+    'captura de Ajustes con la voz probada.')
+sesion('Modo exposición', '8:05',
+    'Voy a estar en la entrada con alumnos de todos los semestres y las lecciones no están pensadas para alguien que se queda un minuto. Hice un modo exposición con tres niveles (Principiante, Intermedio y Difícil) y tres actividades en cada uno. Vuelve solo al inicio si nadie toca, no cambia mi progreso y cuenta cuántas personas tocaron, sin nombres. Ese conteo no demuestra que alguien aprendió; solo dice cuánta gente lo usó.',
+    'captura del menú con los tres niveles.')
+sesion('Sin soltar el piano', '8:19',
+    'Practicando me di cuenta de que tenía que quitar las manos del teclado en cada paso para presionar Siguiente. Ahora la lección avanza sola cuando Bit termina de hablar o cuando supero el paso. La tecla más aguda avanza, la más grave repite y las preguntas se contestan tocando la tecla de cada opción.',
+    None)
+sesion('Subir de velocidad poco a poco', '8:25',
+    'Al practicar una canción sentí muy brusco pasar de una mano a las dos con metrónomo. En Aprender paso a paso las dos manos ahora se juntan primero nota por nota y luego suben una escalera hasta la velocidad de la canción: si va a 60, son 40, 50 y 60. Si lo logro sube sola y si fallo dos veces baja una. Con esto las pruebas unitarias llegaron a 577 y las de interfaz a 92. Me falta ensayarlo todo con mi teclado y sin internet antes del lunes.',
+    'captura de la escalera de velocidades.')
+asesor()
+
 B += [
     ('h1', 'Lo que falta (escríbelo el día que pase)'),
     ('table', ['Actividad', 'Qué anotar', 'Pega'], [
-        ['Registro en el SIGPE', 'Fecha y número de registro.', 'Copia del FOREG.'],
-        ['Prueba con el PSR-E383 de lo agregado después del 29 de octubre', 'Qué funcionó y qué no.', 'Fotos de la prueba.'],
         ['Medir la latencia y la detección', 'Cómo lo medí y los valores contra las metas de 50 ms y 2 s.', 'Tabla con las mediciones.'],
-        ['Pruebas con 3 a 5 principiantes', 'Cuánto tardaron en la Unidad 1, su precisión en la Unidad 2 y dónde se atoraron.', 'Guía de observación y fotos con permiso.'],
+        ['Pruebas con 3 a 5 principiantes (la primera fue el 8 de diciembre con 5 compañeros)', 'Cuánto tardaron en la Unidad 1, su precisión en la Unidad 2 y dónde se atoraron.', 'Guía de observación y fotos con permiso.'],
         ['Revisión del maestro de música', 'Qué corrigió y en cuántos intentos coincidió con la app.', 'Notas del maestro.'],
         ['Búsqueda en el IMPI y Google Patents', 'Qué busqué y qué encontré.', 'Capturas.'],
         ['Fase local', 'Fecha, cómo salió y qué dijo el jurado.', 'Foto del stand.'],
@@ -317,6 +372,7 @@ PRUEBAS = [
     ['29 de octubre, 7:50', '27', '—', '—'], ['29 de octubre, 9:06', '102', '—', '—'], ['1 de noviembre, 11:05', '277', '—', '—'],
     ['4 de noviembre, 13:48', '304', '7', '60'], ['8 de noviembre, 10:00', '448', '15', '71'], ['14 de noviembre, 7:44', '480', '15', '75'],
     ['14 de noviembre, 9:10', '528', '15', '79'], ['21 de noviembre, 13:42', '539', '15', '83'],
+    ['12 de diciembre', '577', '15', '92'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),

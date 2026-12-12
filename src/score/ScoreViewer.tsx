@@ -1,6 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
 import { continuesTie, osmdPitchToMidi } from './osmdNotes';
+import { fetchContent } from '../fetchContent';
 import { userMessage } from '../errors';
 
 // Tinta sobre la tarjeta oscura y sobre papel (Ajustes → Pantalla → Partitura)
@@ -144,8 +145,14 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
     });
     osmd.current = display;
 
-    display
-      .load(source)
+    // La dirección se pide aquí y no en OSMD, que abandona a los 5 segundos: con internet lento la partitura no abría
+    const isAddress = /^(\/|https?:)/.test(source);
+    const content = isAddress ? fetchContent(source).then((response) => {
+      if (!response.ok) throw new Error(`La partitura respondió ${response.status}`);
+      return response.text();
+    }) : Promise.resolve(source);
+    content
+      .then((xml) => (cancelled ? undefined : display.load(xml)))
       .then(() => {
         if (cancelled) return;
         display.Zoom = zoomRef.current;

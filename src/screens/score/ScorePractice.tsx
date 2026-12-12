@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { fetchContent } from '../../fetchContent';
 import { midiBus } from '../../midi/bus';
 import { noteName } from '../../music/notes';
 import { liveVerdicts } from '../../practice/cascade';
@@ -16,6 +17,7 @@ import { BeatLights } from '../../ui/BeatLights';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Toggle } from '../../ui/Toggle';
+import { usePianoControl } from '../../ui/usePianoControl';
 import { bitReact } from '../../ui/bit3d/reactions';
 import { MiniBit } from '../../ui/MiniBit';
 import { Cascade } from './Cascade';
@@ -125,6 +127,13 @@ type ScorePracticeProps = {
   onResult?: (outcome: PracticeOutcome) => void;
   /** Panel encima de la partitura (la explicación automática), si no hay resultados que mostrar. */
   overlay?: ReactNode;
+  /**
+   * Modo exposición: siempre con las notas que caen, sin las opciones del panel y sin el panel de resultados (los
+   * muestra quien lo usa, en `overlay`).
+   */
+  expo?: boolean;
+  /** En modo tiempo, empieza solo en cuanto la partitura está lista (la exposición y la escalera de velocidades). */
+  autoStart?: boolean;
 };
 
 /** Partitura con cursor, teclado y práctica en modo espera, tiempo o "solo ver". Se usa en Partituras y en las lecciones. */
@@ -141,6 +150,8 @@ export function ScorePractice({
   cancion,
   onResult,
   overlay,
+  expo = false,
+  autoStart = false,
 }: ScorePracticeProps) {
   const lessonMode = onResult !== undefined;
   const isSong = cancion ?? entry.tipo === 'cancion';
@@ -166,11 +177,11 @@ export function ScorePractice({
   const setView = useSettingsStore((state) => state.setPracticeView);
   const zoom = useSettingsStore((state) => state.practiceZoom);
   const setZoom = useSettingsStore((state) => state.setPracticeZoom);
-  const panelOpen = useSettingsStore((state) => state.practicePanel);
+  const panelOpen = useSettingsStore((state) => state.practicePanel) || expo;
   const setPanelOpen = useSettingsStore((state) => state.setPracticePanel);
   const level = useSettingsStore((state) => state.level);
   const keyboard = useRef<HTMLDivElement>(null);
-  const cascade = view === 'cascade';
+  const cascade = expo || view === 'cascade';
 
   // En una partitura de una sola mano, la mano elegida no aplica (ver planRun)
   const activeHands: Hands = score && handsIn(score.notes).size > 1 ? hands : 'both';
@@ -214,7 +225,7 @@ export function ScorePractice({
   // La línea de tiempo (notas, compases, compás) para el modo tiempo
   useEffect(() => {
     let cancelled = false;
-    (entry.xml !== undefined ? Promise.resolve(entry.xml) : fetch(scoreUrl(entry)).then((response) => response.text()))
+    (entry.xml !== undefined ? Promise.resolve(entry.xml) : fetchContent(scoreUrl(entry)).then((response) => response.text()))
       .then((xml) => {
         if (cancelled) return;
         const parsed = parseScore(xml);
@@ -242,6 +253,13 @@ export function ScorePractice({
     setPendingStart(false);
     void timed.start();
   }, [pendingStart, timed]);
+
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (!autoStart || lockedMode !== 'tiempo' || !score || autoStarted.current) return;
+    autoStarted.current = true;
+    setPendingStart(true);
+  }, [autoStart, lockedMode, score]);
 
   const practiceSpan = (spanFrom: number, spanTo: number, spanSpeed?: number) => {
     setFrom(spanFrom);
@@ -328,6 +346,11 @@ export function ScorePractice({
 
   const timedMode = mode === 'tiempo';
   const timedResult = timedMode ? timed.result : null;
+
+  // En las lecciones, la tecla más grave empieza o repite: solo cuando no hay nada que tocar
+  const autoAdvance = useSettingsStore((state) => state.autoAdvance);
+  const pianoStart = lessonMode && !expo && autoAdvance;
+  usePianoControl(pianoStart && score !== null && (timedMode ? !timed.running : waitScore !== null), { onLowest: timedMode ? () => void timed.start() : restart });
 
   const meter = score ? meterFrom(score.timeSignature.beats, score.timeSignature.beatType) : '4/4';
   const perBar = clicksPerBar(meter);
@@ -509,6 +532,7 @@ export function ScorePractice({
       <Button onClick={timed.running ? timed.stop : () => void timed.start()} disabled={!score} className="w-full" data-sonido="no">
         {timed.running ? '⏹ Detener' : '▶ Empezar'}
       </Button>
+      {pianoStart && !timed.running && <p className="text-center text-sm text-texto-2">o toca la tecla más grave del piano</p>}
       <div className="flex h-8 items-center justify-center">
         <BeatLights perBar={perBar} click={timed.click} countIn={timed.phase === 'count-in'} />
       </div>
@@ -527,6 +551,8 @@ export function ScorePractice({
     </div>
   );
 
+  const panel = expo ? overlay : (results ?? overlay);
+
   return (
     // Todo cabe en la ventana: el panel a la izquierda y la partitura o la cascada con el teclado en lo que sobra
     <div className="flex min-h-0 flex-1 flex-col gap-3">
@@ -543,15 +569,17 @@ export function ScorePractice({
                   <p className="min-h-10 min-w-0 flex-1 font-datos text-base leading-snug" aria-live="polite">
                     {hint}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setPanelOpen(false)}
-                    className="self-start rounded px-1 text-texto-2 hover:text-texto max-lg:hidden"
-                    aria-label="Plegar el panel"
-                    title="Plegar el panel"
-                  >
-                    «
-                  </button>
+                  {!expo && (
+                    <button
+                      type="button"
+                      onClick={() => setPanelOpen(false)}
+                      className="self-start rounded px-1 text-texto-2 hover:text-texto max-lg:hidden"
+                      aria-label="Plegar el panel"
+                      title="Plegar el panel"
+                    >
+                      «
+                    </button>
+                  )}
                 </div>
 
                 {lockedMode ? (
@@ -578,7 +606,12 @@ export function ScorePractice({
                   </div>
                 )}
 
-                {controls}
+                {!expo && controls}
+                {expo && timedMode && (
+                  <div className="flex h-8 items-center justify-center">
+                    <BeatLights perBar={perBar} click={timed.click} countIn={timed.phase === 'count-in'} />
+                  </div>
+                )}
 
                 {counters.length > 0 && (
                   <dl className="grid grid-cols-2 gap-x-6 gap-y-2 font-datos">
@@ -591,7 +624,7 @@ export function ScorePractice({
                   </dl>
                 )}
 
-                <div className="flex items-center justify-between gap-2">
+                {!expo && <div className="flex items-center justify-between gap-2">
                   <span className="etiqueta">Tamaño</span>
                   <div className="flex items-center gap-1.5">
                     <Button
@@ -614,11 +647,11 @@ export function ScorePractice({
                       +
                     </Button>
                   </div>
-                </div>
+                </div>}
 
-                <Picker label="Vista" value={view} options={VIEWS} onChange={setView} />
+                {!expo && <Picker label="Vista" value={view} options={VIEWS} onChange={setView} />}
 
-                {options && (
+                {options && !expo && (
                   <details className="group">
                     <summary className="etiqueta cursor-pointer list-none">
                       <span className="inline-block transition group-open:rotate-90">▸</span> Opciones
@@ -675,8 +708,8 @@ export function ScorePractice({
                 <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={mode === 'ver' ? 'both' : activeHands} verdicts={verdicts} />
               )}
 
-              {(results ?? overlay) && (
-                <div className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto bg-fondo/70 p-4 backdrop-blur-sm">{results ?? overlay}</div>
+              {panel && (
+                <div className="absolute inset-0 z-10 flex items-start justify-center overflow-y-auto bg-fondo/70 p-4 backdrop-blur-sm">{panel}</div>
               )}
             </div>
           </section>

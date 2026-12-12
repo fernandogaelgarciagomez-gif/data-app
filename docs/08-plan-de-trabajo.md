@@ -32,6 +32,7 @@ En todas las unidades falta la prueba de Fer en el teclado y la revisión del ma
 ## Cronograma con fechas (2026-11-10)
 El asesor pidió el cronograma por fechas. Las 8 semanas van del 29 de octubre al 23 de diciembre de 2026. Lo hecho va del 28 de octubre al 3 de diciembre, según el historial de Git. Lo planeado está en `18-backlog.md`, sección "Lo que falta, por fechas", y en la Tabla 1 de `Proyecto_final_Data.docx`. El 2026-11-14 las fechas planeadas se reacomodaron con las del concurso: lo que pide la fase local (pruebas con principiantes, bitácora, manuales y cartel) queda antes del 30 de noviembre.
 El 2026-12-05 la Tabla 1 se puso al día: registro, manuales, cartel, bitácora, interfaz nueva, referencias y exposición quedan como hechos (14 de noviembre al 3 de diciembre), y las pruebas con principiantes, la revisión del maestro y la fase local pasan al 14 de diciembre.
+El 2026-12-12 se agregó la fila del 7 y 8 de diciembre (prueba con el PSR-E383 de lo agregado después del 29 de octubre, exposición en el salón y primer uso con cinco compañeros, hecho), y medir la detección y la latencia, las cuentas y el servidor de PDF publicado pasaron al 15–18 de diciembre.
 
 ## Ritmo de trabajo
 Fer dedica 3–4 h diarias (≈ 21–28 h/semana). El plan necesita ~20 h/semana, así que queda margen; la semana 8 sirve de colchón y pruebas con personas.

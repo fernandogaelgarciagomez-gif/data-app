@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FitBox } from '../../ui/FitBox';
 import { Link, useNavigate, useParams } from 'react-router';
 import { stopNarration } from '../../audio/narration';
@@ -8,11 +8,13 @@ import { completeLesson, toastError, useProgressStore } from '../../progress/pro
 import { BIT_UPGRADES, completedUnits, isLessonOpen, lessonAfter, lessonStars } from '../../progress/rules';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 import { useSettingsStore } from '../../state/settingsStore';
+import { AdvanceNotice, useAutoAdvance } from '../../ui/AutoAdvance';
 import { Bit3D } from '../../ui/Bit3D';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { MiniBit } from '../../ui/MiniBit';
 import { Notice } from '../../ui/Notice';
+import { usePianoControl } from '../../ui/usePianoControl';
 import { resultIntro, Stars } from '../score/ResultsPanel';
 import { ScorePractice } from '../score/ScorePractice';
 import { CapsuleStep, EarStep, ExplanationStep, PruebaloStep, QuizStep, ReadingStep } from './Steps';
@@ -21,6 +23,11 @@ const HANDS: Record<string, Hands> = { der: 'right', izq: 'left', ambas: 'both' 
 
 const isScoreStep = (step: Step): step is Extract<Step, { tipo: 'ejercicio' | 'cancion' | 'ritmo' }> =>
   step.tipo === 'ejercicio' || step.tipo === 'cancion' || step.tipo === 'ritmo';
+
+/** Segundos antes de seguir solo: tras un ejercicio da tiempo de ver el resultado, y con metrónomo de fondo, de sentirlo. */
+const ADVANCE_S = 3;
+const ADVANCE_RESULT_S = 6;
+const ADVANCE_METRONOME_S = 10;
 
 type StepResult = { stars?: number; precision?: number };
 
@@ -44,6 +51,10 @@ export function LessonScreen() {
   const [units, setUnits] = useState<Unit[]>([]);
   const [library, setLibrary] = useState<ScoreEntry[]>([]);
   const [index, setIndex] = useState(0);
+  /** Cambia cada vez que se abre un paso, también al repetir el mismo: lo arma de nuevo. */
+  const [visit, setVisit] = useState(0);
+  /** Cuántas veces se resolvió el paso en esta visita; con 0 no se avanza solo (por ejemplo, al regresar a uno ya hecho). */
+  const [solved, setSolved] = useState(0);
   const [results, setResults] = useState<Record<number, StepResult>>({});
   const [finished, setFinished] = useState<Finished | null>(null);
   const progress = useProgressStore();
@@ -53,6 +64,8 @@ export function LessonScreen() {
   useEffect(() => {
     setLesson(undefined);
     setIndex(0);
+    setVisit((count) => count + 1);
+    setSolved(0);
     setResults({});
     setFinished(null);
     loadLesson(id).then(setLesson, () => setLesson(null));
@@ -66,6 +79,55 @@ export function LessonScreen() {
     () => new Set(Object.values(progress.lessons).filter((item) => item.completada).map((item) => item.leccionId)),
     [progress.lessons],
   );
+
+  // Todo lo del avance va antes de los `return`: son hooks
+  const step = lesson?.pasos[index];
+  const done = index in results;
+  const last = lesson ? index === lesson.pasos.length - 1 : false;
+  const nextId = lesson ? lessonAfter(lesson.id, units) : null;
+  const autoAdvance = useSettingsStore((state) => state.autoAdvance);
+  const goTo = (next: number) => {
+    setIndex(next);
+    setVisit((count) => count + 1);
+    setSolved(0);
+  };
+  // Mientras se guarda, otra tecla o clic no vuelve a contar la lección
+  const finishing = useRef(false);
+  async function finish() {
+    if (!lesson || finishing.current) return;
+    finishing.current = true;
+    const graded = Object.values(results).filter((result) => result.stars !== undefined);
+    const stars = lessonStars(graded.map((result) => result.stars!));
+    const precision = graded.length ? graded.reduce((sum, result) => sum + (result.precision ?? 0), 0) / graded.length : 1;
+    const unitsBefore = completedUnits(units, completed);
+    // Si no se pudo guardar, el alumno ve su resultado de todos modos y un aviso de que no quedó guardado
+    await completeLesson(lesson.id, stars, precision).catch(toastError('No se pudo guardar tu avance de esta lección.'));
+    const unitsAfter = completedUnits(units, new Set([...completed, lesson.id]));
+    const newUnit = unitsAfter.find((unit) => !unitsBefore.includes(unit));
+    setFinished({
+      stars,
+      precision,
+      upgrade: newUnit ? BIT_UPGRADES[newUnit - 1] : undefined,
+      unit: newUnit,
+      levelBefore: unitsBefore.length,
+      levelAfter: unitsAfter.length,
+    });
+    finishing.current = false;
+  }
+  const advance = () => {
+    if (!done || finished) return;
+    if (last) void finish();
+    else goTo(index + 1);
+  };
+  const readOnly = step?.tipo === 'explicacion' || step?.tipo === 'capsula';
+  const seconds = step && isScoreStep(step) ? ADVANCE_RESULT_S : step?.tipo === 'explicacion' && step.metronomo ? ADVANCE_METRONOME_S : ADVANCE_S;
+  const countdown = useAutoAdvance(autoAdvance && !finished ? solved : 0, seconds, advance);
+  // Con una partitura en pantalla, la tecla aguda solo avanza mientras se ve el resultado: antes puede ser una nota
+  const canSkip = finished ? nextId !== null : done && (!step || !isScoreStep(step) || countdown.left !== null);
+  usePianoControl(autoAdvance && canSkip, {
+    onHighest: () => (finished ? navigate(`/lecciones/${nextId}`) : advance()),
+    onLowest: () => !finished && readOnly && goTo(index),
+  });
 
   if (lesson === undefined || !progress.ready || units.length === 0) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (lesson === null) {
@@ -84,29 +146,15 @@ export function LessonScreen() {
     );
   }
 
-  const step = lesson.pasos[index];
-  const done = index in results;
-  const last = index === lesson.pasos.length - 1;
-  const markDone = (result: StepResult = {}) => setResults((current) => (index in current && !result.stars ? current : { ...current, [index]: result }));
-  const nextId = lessonAfter(lesson.id, units);
+  if (!step) return null;
 
-  const finish = async () => {
-    const graded = Object.values(results).filter((result) => result.stars !== undefined);
-    const stars = lessonStars(graded.map((result) => result.stars!));
-    const precision = graded.length ? graded.reduce((sum, result) => sum + (result.precision ?? 0), 0) / graded.length : 1;
-    const unitsBefore = completedUnits(units, completed);
-    // Si no se pudo guardar, el alumno ve su resultado de todos modos y un aviso de que no quedó guardado
-    await completeLesson(lesson.id, stars, precision).catch(toastError('No se pudo guardar tu avance de esta lección.'));
-    const unitsAfter = completedUnits(units, new Set([...completed, lesson.id]));
-    const newUnit = unitsAfter.find((unit) => !unitsBefore.includes(unit));
-    setFinished({
-      stars,
-      precision,
-      upgrade: newUnit ? BIT_UPGRADES[newUnit - 1] : undefined,
-      unit: newUnit,
-      levelBefore: unitsBefore.length,
-      levelAfter: unitsAfter.length,
-    });
+  const markSolved = () => setSolved((count) => count + 1);
+  const markDone = (result: StepResult = {}) => {
+    setResults((current) => (index in current && !result.stars ? current : { ...current, [index]: result }));
+  };
+  const solve = (result?: StepResult) => {
+    markDone(result);
+    markSolved();
   };
 
   const header = (
@@ -138,7 +186,7 @@ export function LessonScreen() {
               type="button"
               aria-label={`Paso ${i + 1}`}
               disabled={!(i in results) && i !== index}
-              onClick={() => setIndex(i)}
+              onClick={() => goTo(i)}
               className={`flex-1 rounded-full transition ${i === index ? 'bg-acento shadow-[0_0_8px_var(--color-acento)]' : i in results ? 'bg-primario' : 'bg-linea'}`}
             />
           ))}
@@ -169,7 +217,7 @@ export function LessonScreen() {
               <Button
                 variant="secondary"
                 onClick={() => {
-                  setIndex(0);
+                  goTo(0);
                   setResults({});
                   setFinished(null);
                 }}
@@ -188,15 +236,16 @@ export function LessonScreen() {
 
   const footer = (
     <div className="flex items-center justify-between gap-3">
-      <Button variant="secondary" onClick={() => setIndex(index - 1)} disabled={index === 0}>
+      <Button variant="secondary" onClick={() => goTo(index - 1)} disabled={index === 0}>
         ◀ Anterior
       </Button>
+      {autoAdvance && <AdvanceNotice countdown={countdown} help={done ? (readOnly ? 'En el piano: la tecla más grave repite y la más aguda avanza.' : 'En el piano: la tecla más aguda avanza.') : ''} />}
       {last ? (
-        <Button onClick={() => void finish()} disabled={!done}>
+        <Button onClick={advance} disabled={!done}>
           Terminar lección ✓
         </Button>
       ) : (
-        <Button onClick={() => setIndex(index + 1)} disabled={!done}>
+        <Button onClick={advance} disabled={!done}>
           Siguiente ▶
         </Button>
       )}
@@ -210,7 +259,7 @@ export function LessonScreen() {
         {header}
         {entry ? (
           <ScorePractice
-            key={`${lesson.id}-${index}`}
+            key={`${lesson.id}-${visit}`}
             entry={entry}
             tempo={step.tempo}
             lockedMode={step.tipo === 'ritmo' ? 'tiempo' : step.modo}
@@ -218,7 +267,7 @@ export function LessonScreen() {
             minimo={step.minimo ?? 80}
             leccionId={lesson.id}
             cancion={step.tipo === 'cancion'}
-            onResult={(outcome) => outcome.passed && markDone({ stars: outcome.stars, precision: outcome.precision })}
+            onResult={(outcome) => outcome.passed && solve({ stars: outcome.stars, precision: outcome.precision })}
             header={
               <p className="text-sm text-texto-2">
                 <span className="etiqueta mr-2">{step.tipo === 'cancion' ? 'Canción' : step.tipo === 'ritmo' ? 'Ritmo' : 'Ejercicio'}</span>
@@ -243,13 +292,13 @@ export function LessonScreen() {
           {step.tipo !== 'explicacion' && <MiniBit size="size-20" className="absolute right-6 top-3 z-10" />}
           {/* El paso se achica un poco para caber; si ni así cabe, se desplaza dentro de la tarjeta, nunca la página */}
           <FitBox>
-          <div key={index} className={`mx-auto animate-entrar px-6 py-5 ${step.tipo === 'explicacion' && step.imagen ? 'max-w-5xl' : 'max-w-3xl'}`}>
-            {step.tipo === 'explicacion' && <ExplanationStep step={step} done={done} onComplete={markDone} />}
-            {step.tipo === 'pruebalo' && <PruebaloStep step={step} done={done} onComplete={markDone} />}
-            {step.tipo === 'quiz' && <QuizStep step={step} done={done} onComplete={markDone} />}
-            {step.tipo === 'lectura' && <ReadingStep step={step} done={done} onComplete={markDone} />}
-            {step.tipo === 'capsula' && <CapsuleStep step={step} done={done} onComplete={markDone} />}
-            {step.tipo === 'oido' && <EarStep step={step} done={done} onComplete={markDone} />}
+          <div key={visit} className={`mx-auto animate-entrar px-6 py-5 ${step.tipo === 'explicacion' && step.imagen ? 'max-w-5xl' : 'max-w-3xl'}`}>
+            {step.tipo === 'explicacion' && <ExplanationStep step={step} done={done} onComplete={markDone} onReady={markSolved} />}
+            {step.tipo === 'pruebalo' && <PruebaloStep step={step} done={done} onComplete={solve} />}
+            {step.tipo === 'quiz' && <QuizStep step={step} done={done} onComplete={solve} />}
+            {step.tipo === 'lectura' && <ReadingStep step={step} done={done} onComplete={solve} />}
+            {step.tipo === 'capsula' && <CapsuleStep step={step} done={done} onComplete={markDone} onReady={markSolved} />}
+            {step.tipo === 'oido' && <EarStep step={step} done={done} onComplete={solve} />}
           </div>
           </FitBox>
         </div>

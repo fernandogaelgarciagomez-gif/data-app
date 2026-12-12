@@ -53,3 +53,14 @@ test('con el teclado de la computadora, lo primero es Saltar al contenido, que b
   await page.keyboard.press('Enter');
   await expect(page.locator('main#contenido')).toBeFocused();
 });
+
+test('con internet lento la partitura tarda, pero abre', async ({ page }) => {
+  // OSMD abandonaba a los 5 segundos: la partitura se pide aparte, sin ese límite
+  await page.route('**/partituras/oda-alegria-facil.musicxml', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 8000));
+    await route.continue().catch(() => undefined);
+  });
+  await page.goto('/partituras/oda-alegria-facil');
+  await expect(page.getByText('Toca:')).toBeVisible({ timeout: 40_000 });
+  await expect(page.getByText('No se pudo abrir la partitura.')).toHaveCount(0);
+});

@@ -13,6 +13,7 @@ import {
   importProgress,
   initProgress,
   recordAttempt,
+  setGuestMode,
   setUnits,
   toastError,
   trackNote,
@@ -138,5 +139,22 @@ describe('progreso en IndexedDB', () => {
     toastError('No se pudo guardar.')(new TypeError('Failed to fetch'));
     expect(useProgressStore.getState().toasts.map((toast) => toast.text).slice(-2)).toEqual(['El archivo pesa más de 10 MB.', 'No se pudo guardar.']);
     vi.restoreAllMocks();
+  });
+});
+
+describe('modo exposición', () => {
+  it('lo que toca una visita no cambia el perfil: ni intentos, ni minutos, ni logros; al salir se vuelve a guardar', async () => {
+    const before = JSON.stringify(JSON.parse(await exportProgress()));
+    setGuestMode(true);
+    trackNote(1000);
+    trackNote(31_000);
+    flushActivity();
+    expect(await recordAttempt(attempt())).toBeUndefined();
+    expect(JSON.stringify(JSON.parse(await exportProgress()))).toBe(before);
+    expect(useProgressStore.getState().notesPlayed).toBe(false);
+
+    setGuestMode(false);
+    await recordAttempt(attempt());
+    expect(await db.intentos.count()).toBe(1);
   });
 });

@@ -12,6 +12,7 @@ export const SECTIONS = [
 const OTHER_SECTIONS = [
   { to: '/ajustes', label: 'Ajustes' },
   { to: '/conexion', label: 'Mi teclado' },
+  { to: '/exposicion', label: 'Exposición' },
 ];
 
 /** Las vistas de Herramientas y Tocar libre, que antes eran pestañas, y dónde quedaron ahora. */

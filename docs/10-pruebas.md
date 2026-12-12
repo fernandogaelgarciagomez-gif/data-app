@@ -3,7 +3,7 @@
 ## Estado (13 de noviembre de 2026)
 `pnpm verificar` (2026-11-13) es el comando de antes de subir cambios: corre el lint (`pnpm lint`, oxlint), los tipos (`pnpm tipos`), las pruebas unitarias y la revisión de la documentación (`pnpm docs:revisar`), y se detiene en lo primero que falle. GitHub Actions lo repite en cada push y pull request, junto con las pruebas del servidor (`.github/workflows/ci.yml`); el detalle está en `17-entorno-de-desarrollo.md`, "Calidad del código".
 
-`pnpm test` corre **539 pruebas unitarias** en 42 archivos. Desde el 2026-11-10 corren sin navegador simulado, salvo los 18 archivos que lo piden con `// @vitest-environment jsdom` en la primera línea; una prueba nueva que use `document`, `DOMParser` o IndexedDB necesita esa línea. En la última corrida completa (2026-11-14) pasaron las 528:
+`pnpm test` corre **577 pruebas unitarias** en 46 archivos. Desde el 2026-11-10 corren sin navegador simulado, salvo los 21 archivos que lo piden con `// @vitest-environment jsdom` en la primera línea; una prueba nueva que use `document`, `DOMParser` o IndexedDB necesita esa línea. En la última corrida completa (2026-11-14) pasaron las 528:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -57,7 +57,7 @@ El servidor tiene sus propias pruebas con pytest (`servidor/tests/`, 15 pruebas 
 
 **Respaldo con Docker probado (2026-11-02):** con el contenedor de la app apagado, Brave abre las lecciones y dibuja la partitura desde el service worker; de un PDF elegido en la app llega al editor con las notas correctas (en el navegador integrado de Claude, donde el service worker no se registra); y Audiveris lee un PDF en un contenedor sin red. No se probó la laptop completa sin wifi ni el sonido de piano sin internet.
 
-Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 83 pruebas de interfaz con Playwright (abajo). En la corrida completa del 2026-11-14 pasaron las 79. Pendientes: integración con grabaciones reales y pruebas con personas.
+Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 92 pruebas de interfaz con Playwright (abajo). En la corrida completa del 2026-11-14 pasaron las 79. Pendientes: integración con grabaciones reales y pruebas con personas.
 
 ## Documentación (`pnpm docs:revisar`, 2026-11-13)
 `scripts/docs/revisar.mjs` revisa los documentos de `docs/` y los README contra el proyecto: que exista cada archivo o carpeta que nombran entre comillas invertidas, que exista cada comando de pnpm, que el índice de `docs/README.md` los nombre a todos y que las cifras sean las de hoy (lecciones, partituras, cápsulas e imágenes, contadas en `public/contenido/`; pruebas de interfaz, listadas con Playwright; pruebas del servidor; archivos con jsdom; versión). Las pruebas unitarias las cuenta del resultado que deja `pnpm verificar` en `.vitest/resultado.json`; sin ese archivo, avisa y no revisa esa cifra. En `08-plan-de-trabajo.md`, `14-decisiones.md` y `18-backlog.md` no revisa rutas ni cifras, porque cuentan lo que pasó en su fecha. No revisa lo que no es un número o una ruta: que una explicación siga siendo cierta se revisa leyendo.
@@ -119,7 +119,9 @@ Estas pruebas tampoco sustituyen la prueba con el PSR-E383, porque el teclado es
 - 3–5 principiantes (amigos, familia, compañeros) hacen la Unidad 1–2 sin ayuda.
 - Se mide: tiempo, dónde se atoran, qué no entienden.
 - Probadores: compañeros de la universidad, amigos y familia de Fer; alumnos del maestro de música.
+- **Versión para la fase local (2026-12-12):** 577 unitarias en verde. De interfaz, 91 de 92 en la corrida completa; la que falló destapó que en el modo exposición el resultado podía desaparecer apenas salía, se corrigió y las tres de ese modo pasaron (la corrida completa no se repitió después). Antes de eso, otra corrida mostró que una partitura no abría si el servidor tardaba más de 5 segundos; ya se espera y se vuelve a pedir (`e2e/errors.spec.ts`). Con `iniciar_demo.ps1` y la red cortada en Chrome abrieron el modo exposición, una lección, una canción, Aprender paso a paso y Ajustes, y Bit habló con una voz instalada. *Falta repetirlo con el PSR-E383 y el wifi apagado de verdad.*
+- **Primer uso con otras personas (2026-12-08):** en la exposición del salón (5D), cinco compañeros usaron la app, cada uno con una lección distinta de la Unidad 1, y las cinco se aprobaron. Fue informal: no se cronometró ni se usó la guía de observación, así que no cuenta para H1; las pruebas formales siguen el 14 de diciembre.
 
 ## Equipos de prueba
-- Yamaha PSR-E383 (principal). Primera prueba de conexión hecha el 2026-10-28 con una página sencilla que muestra cada evento y un resumen por canal; resultados en `modulos/01-midi.md`. El 2026-10-31 Fer probó con el PSR-E383 lo de las semanas 1 a 6 y funciona; falta probar con el teclado lo de las semanas 7 y 8 (herramientas, Componer, Bit 3D y el pulido visual), y todavía no se midieron las metas en números (detección < 2 s, latencia < 50 ms, desfase del metrónomo).
+- Yamaha PSR-E383 (principal). Primera prueba de conexión hecha el 2026-10-28 con una página sencilla que muestra cada evento y un resumen por canal; resultados en `modulos/01-midi.md`. El 2026-10-31 Fer probó con el PSR-E383 lo de las semanas 1 a 6 y funciona; el 2026-12-07 probó con el teclado lo agregado después (herramientas, Componer, Bit 3D, pulido visual, cascada, lección automática, Mis canciones y pestañas nuevas). Todavía no se midieron las metas en números (detección < 2 s, latencia < 50 ms, desfase del metrónomo).
 - Si se consigue otro teclado MIDI prestado, probar compatibilidad; si no, usar un teclado MIDI virtual en la PC (por ejemplo VMPK + loopMIDI).

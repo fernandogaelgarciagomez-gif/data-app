@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { fetchContent } from '../../fetchContent';
 import { explainScore, type Explanation } from '../../import/explain';
 import { scoreUrl, type ScoreEntry } from '../../score/library';
 import { parseScore } from '../../score/timeline';
@@ -14,7 +15,7 @@ export function ExplanationPanel({ entry, onClose }: { entry: ScoreEntry; onClos
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    (entry.xml !== undefined ? Promise.resolve(entry.xml) : fetch(scoreUrl(entry)).then((response) => response.text()))
+    (entry.xml !== undefined ? Promise.resolve(entry.xml) : fetchContent(scoreUrl(entry)).then((response) => response.text()))
       .then((xml) => setExplanation(explainScore(xml, parseScore(xml), naming, entry.tempo)))
       .catch(() => setError(true));
   }, [entry, naming]);

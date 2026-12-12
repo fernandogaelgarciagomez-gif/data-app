@@ -44,6 +44,8 @@ type SettingsState = {
   latencyMs: number;
   /** Bit lee en voz alta las explicaciones de las lecciones. */
   narration: boolean;
+  /** Las lecciones avanzan solas y se manejan con las teclas de los extremos del piano, sin soltar el teclado. */
+  autoAdvance: boolean;
   /** Mini Bit en la esquina mientras tocas (lecciones, partituras y tocar libre). */
   miniBit: boolean;
   /** Tamaño del texto de toda la app, en % (docs/15-diseno-visual.md: 100–150). */
@@ -70,6 +72,7 @@ type SettingsState = {
   setCountInBars: (bars: number) => void;
   setLatencyMs: (ms: number) => void;
   setNarration: (on: boolean) => void;
+  setAutoAdvance: (on: boolean) => void;
   setMiniBit: (on: boolean) => void;
   setTextScale: (scale: TextScale) => void;
   setPaperScore: (on: boolean) => void;
@@ -117,6 +120,7 @@ export const useSettingsStore = create<SettingsState>()(
       countInBars: 1,
       latencyMs: 0,
       narration: true,
+      autoAdvance: true,
       miniBit: true,
       textScale: 100,
       paperScore: false,
@@ -135,6 +139,7 @@ export const useSettingsStore = create<SettingsState>()(
       setCountInBars: (countInBars) => set({ countInBars }),
       setLatencyMs: (latencyMs) => set({ latencyMs }),
       setNarration: (narration) => set({ narration }),
+      setAutoAdvance: (autoAdvance) => set({ autoAdvance }),
       setMiniBit: (miniBit) => set({ miniBit }),
       setTextScale: (textScale) => set({ textScale }),
       setPaperScore: (paperScore) => set({ paperScore }),

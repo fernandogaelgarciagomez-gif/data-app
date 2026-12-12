@@ -52,13 +52,15 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [x] Actualizar `Proyecto_final_Data.docx` con el avance real (2026-10-31): avance al 31 de octubre, resultados, conclusiones, estado de los objetivos, bibliotecas, metodología y canciones del Anexo A. Segunda actualización (2026-11-01): avance al 1 de noviembre (semanas 7 y 8), 277 pruebas, 45 lecciones, 72 partituras, 11 cápsulas, 69 imágenes, bibliotecas, riesgos, resultados y conclusiones; deja claro que con el teclado solo se probaron las semanas 1 a 6. Faltan los datos del equipo, los logotipos y actualizar la tabla de contenido al abrirlo en Word (clic derecho → Actualizar campos).
 
 ### Lo que falta, por fechas
-Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fecha de la fase local, las mismas de la Tabla 1 del documento. Las 8 semanas van del 29 de octubre al 23 de diciembre. Cada tarea tiene su detalle en este backlog o en el archivo que se indica.
+Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fecha de la fase local y el 2026-12-12 con lo hecho el 7 y el 8 de diciembre, las mismas de la Tabla 1 del documento. Las 8 semanas van del 29 de octubre al 23 de diciembre. Cada tarea tiene su detalle en este backlog o en el archivo que se indica.
 
 | Fechas (2026) | Qué falta |
 |---|---|
 | 10–14 de noviembre | Cerrar las correcciones de la revisión 1 y adaptar el informe al formato del concurso (hecho el 2026-11-14); llevarle al asesor la versión corregida |
-| 7–11 de diciembre | Probar con el PSR-E383 lo agregado después del 29 de octubre: herramientas, MP3 a piano, Componer, uso sin internet, Bit 3D, pulido visual, cascada, lección automática, modo espera con tramo y mano, Tocar libre con ritmo y video a partitura. Medir la detección (< 2 s), la latencia (< 50 ms) y el desfase del metrónomo. Prueba con ACMP encendido (`12-preguntas-abiertas.md`). Ajustar los límites de fuerza. Probar el respaldo con el wifi apagado y el sonido de piano sin internet (`10-pruebas.md`) |
-| 7–11 de diciembre | Cuentas con Supabase (necesita el proyecto y las llaves de Fer). Subir el servidor de PDF a Hugging Face (necesita la cuenta de Fer). Volver a medir los 4 PDF con Audiveris real, con la corrección del tresillo, y probar PDF de MuseScore y escaneados |
+| 7 de diciembre | ✅ Hecho: Fer probó con el PSR-E383 lo agregado después del 29 de octubre (herramientas, Componer, Bit 3D, cascada, lección automática, Mis canciones, pestañas nuevas y aviso de desconexión) |
+| 8 de diciembre | ✅ Hecho: exposición en el salón (5D, hora y media); cinco compañeros usaron la app y aprobaron lecciones de la Unidad 1. Prueba informal: sin cronometrar ni guía de observación |
+| 15–18 de diciembre | Medir la detección (< 2 s), la latencia (< 50 ms) y el desfase del metrónomo. Prueba con ACMP encendido (`12-preguntas-abiertas.md`). Ajustar los límites de fuerza. Probar el respaldo con el wifi apagado y el sonido de piano sin internet (`10-pruebas.md`) |
+| 15–18 de diciembre | Cuentas con Supabase (necesita el proyecto y las llaves de Fer). Subir el servidor de PDF a Hugging Face (necesita la cuenta de Fer). Volver a medir los 4 PDF con Audiveris real, con la corrección del tresillo, y probar PDF de MuseScore y escaneados |
 | 14 de diciembre | Pruebas con 3 a 5 principiantes (H1), con FOHE, y revisión del maestro de música, canciones por verificar y comparar la calificación automática con la suya (H2) |
 | 14 de diciembre | Fase local del concurso: ensayo de la demo, informe impreso, cartel, bitácora y manuales |
 | 15–18 de diciembre | Separación de voz con Demucs. Los 4 videos de manos. Fer prueba las 45 lecciones y revisa las 72 partituras. Pendientes de video a partitura: fondo de video en movimiento, notas repetidas en videos de solo teclas, 6/8 y una medición a ciegas (`modulos/13-video-a-partitura.md`) |
@@ -164,8 +166,8 @@ Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fe
 - [x] Aviso cuando una pantalla falla al dibujarse, en lugar de la página en blanco (2026-11-13, `src/ui/ErrorBoundary.tsx`, 9 pruebas y `e2e/errors.spec.ts`). Si lo que falló fue descargar el archivo de la pantalla, solo ofrece recargar.
 - [x] Progreso más protegido (2026-11-13): el respaldo se revisa antes de importarlo, con mensajes claros, y la app pide al navegador que no borre lo guardado; Ajustes → Sin internet dice si ya está protegido. *Falta ver en Chrome con la app instalada que diga "protegido".*
 - [x] Escalas y arpegios con digitación (2026-11-14, `modulos/08-herramientas.md`): 12 mayores, 7 menores y 9 arpegios, cada mano, nota por nota. *Falta que el maestro revise la digitación y probarlo con el PSR-E383.*
-- [x] Lectura de ritmo, el "Lee el compás" pendiente (2026-11-14, `modulos/08-herramientas.md`): dos compases en tres niveles, con conteo y cada golpe calificado. *Falta probarlo con el PSR-E383.*
-- [x] Escuchar tu pasada en el resultado del modo tiempo, junto a cómo va la partitura (2026-11-14, `modulos/03-practica.md`). *Falta probarlo con el PSR-E383.*
+- [x] Lectura de ritmo, el "Lee el compás" pendiente (2026-11-14, `modulos/08-herramientas.md`): dos compases en tres niveles, con conteo y cada golpe calificado. *Probado con el PSR-E383 el 2026-12-07.*
+- [x] Escuchar tu pasada en el resultado del modo tiempo, junto a cómo va la partitura (2026-11-14, `modulos/03-practica.md`). *Probado con el PSR-E383 el 2026-12-07.*
 - [x] Calentamientos de lectura y de oído en 18 lecciones (2026-11-14, `modulos/05-lecciones.md`): de 6 pasos de lectura y 2 de oído a 18 y 9. *Borrador: falta la revisión del maestro y que Fer los pruebe.*
 - [x] Práctica de hoy en Inicio (2026-11-14, `modulos/09-progreso.md`): hasta tres repasos cortos hechos con el progreso del alumno. *Falta verla con alumnos y con el PSR-E383.*
 - [x] Escalas: 7 menores armónicas y práctica con metrónomo; Ritmo: corcheas con barra (2026-11-14, `modulos/08-herramientas.md`).
@@ -185,5 +187,14 @@ Rama `feat/flujo-de-usuario`. Se hizo primero el 2026-11-16 en la laptop anterio
 - [x] Mis canciones como apartado propio: tarjetas con origen en color, fecha, tempo y mejor resultado; Tocar, Paso a paso, Corregir y Borrar; buscador, filtros y soltar el archivo en cualquier parte.
 - [x] Práctica con panel lateral plegable, modos A mi ritmo, Con el pulso y Solo ver, vista Notas que caen a todo el alto, notas de al menos 18 px con su nombre de hasta 14 px y Tamaño − / +.
 - [x] Ninguna pantalla con scroll de página (`Screen`, `FitBox` y pestañas): medido a 1366×768 en todas las pantallas y en el primer paso de las 45 lecciones.
-- [ ] Probar con el PSR-E383 el panel lateral, las notas que caen más grandes y Mis canciones con canciones reales de Fer.
+- [x] Probar con el PSR-E383 el panel lateral, las notas que caen más grandes y Mis canciones (2026-12-07).
 - [ ] Revisar a 1280×600 y con el texto al 130 % y al 150 % que nada importante quede desplazado dentro de su panel.
+
+## Antes de la fase local (2026-12-12)
+Rama `feat/modo-exposicion`.
+- [x] Voz de Bit sin internet y botón para probarla (`modulos/11-mascota-y-narracion.md`).
+- [x] Modo exposición: tres niveles con tres actividades (`modulos/14-modo-exposicion.md`).
+- [x] Avance automático de las lecciones y control desde el piano (`modulos/05-lecciones.md`).
+- [x] Escalera de velocidades en Aprender paso a paso (`modulos/03-practica.md`).
+- [x] El script de la demo vuelve a compilar si cambió el código, para no mostrar una versión vieja.
+- [ ] Ensayar las cuatro cosas con el PSR-E383 y el wifi apagado, y borrar el registro del puesto al terminar el ensayo.

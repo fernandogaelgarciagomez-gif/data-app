@@ -26,3 +26,5 @@ Thumbs.db
 
 # Caché de TypeScript
 *.tsbuildinfo
+exposicion/.vistas/
+exposicion/demo/*.mp4

@@ -133,6 +133,8 @@ function SettingsLink() {
 export function AppShell() {
   const { pathname } = useLocation();
   const section = pathname.split('/')[1] ?? '';
+  // Modo exposición: sin pestañas, para que una visita no se salga a otra pantalla
+  const kiosk = section === 'exposicion';
   useScreenSettings();
   // El título de la pestaña del navegador dice en qué sección estás: se ve en el historial y lo anuncian los lectores de pantalla
   useEffect(() => {
@@ -153,7 +155,7 @@ export function AppShell() {
         Saltar al contenido
       </button>
 
-      <header className="relative z-30 shrink-0 border-b border-linea/70 bg-fondo/60 backdrop-blur-md">
+      {!kiosk && <header className="relative z-30 shrink-0 border-b border-linea/70 bg-fondo/60 backdrop-blur-md">
         <div className="mx-auto flex max-w-[84rem] items-center gap-4 px-4 pt-3">
           <Link to="/" className="group flex items-center gap-2 pb-3" aria-label="Data Piano, inicio">
             <span className="relative flex size-7 items-center justify-center">
@@ -176,7 +178,7 @@ export function AppShell() {
             style={{ animation: 'barrido-horizontal 5s linear infinite' }}
           />
         </div>
-      </header>
+      </header>}
 
       {/* Barrido de escaneo al cambiar de sección */}
       <div
@@ -200,7 +202,7 @@ export function AppShell() {
       <Toasts />
       <UpdateBanner />
       <KeyboardLostBanner />
-      <ProfilePicker />
+      {!kiosk && <ProfilePicker />}
     </div>
   );
 }

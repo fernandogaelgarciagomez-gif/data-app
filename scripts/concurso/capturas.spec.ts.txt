@@ -31,9 +31,14 @@ const SCREENS: [string, string][] = [
   ['12-ajustes', '/ajustes'],
   ['13-mis-canciones', '/partituras?vista=mias'],
   ['14-notas-que-caen', '/partituras/barcarola-de-bit'],
+  ['15-modo-exposicion', '/exposicion'],
+  ['16-escalera', '/partituras/oda-alegria-facil/leccion'],
+  ['17-practica-y-bit', '/ajustes?vista=practica'],
 ];
 
 test('capturas para los manuales', async ({ page }) => {
+  // Como la ve un alumno nuevo: con el avance automático encendido (las pruebas lo apagan)
+  await page.addInitScript(() => localStorage.setItem('data.ajustes', JSON.stringify({ ...JSON.parse(localStorage.getItem('data.ajustes') ?? '{"version":0}'), state: { ...JSON.parse(localStorage.getItem('data.ajustes') ?? '{"state":{}}').state, autoAdvance: true } })));
   mkdirSync(DIR, { recursive: true });
   // Importa la canción de ejemplo con el mismo campo de archivo de Mis canciones
   await page.goto('/partituras?vista=mias');
@@ -47,10 +52,15 @@ test('capturas para los manuales', async ({ page }) => {
       localStorage.setItem('data.ajustes', JSON.stringify(saved));
     });
     await page.goto(path);
-    await page.waitForTimeout(3500);
+    await page.waitForTimeout(name === '01-inicio' ? 9000 : 3500);
     if (name === '06-tocar-libre') {
       for (const midi of [60, 62, 64, 65, 67]) await tap(page, midi);
       await page.waitForTimeout(800);
+    }
+    if (name === '16-escalera') {
+      await page.getByRole('button', { name: 'Empezar ▶' }).click();
+      await page.getByRole('button', { name: 'Saltar paso' }).click();
+      await page.waitForTimeout(2500);
     }
     await page.screenshot({ path: `${DIR}/${name}.png` });
   }

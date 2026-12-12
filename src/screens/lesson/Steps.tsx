@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { startClock, stopClock } from '../../audio/clock';
 import { playNote } from '../../audio/output';
 import { unlockAudio } from '../../audio/piano';
-import { narrate, stopNarration } from '../../audio/narration';
+import { narrate, readingMs, stopNarration } from '../../audio/narration';
 import { loadText, type Step } from '../../lessons/content';
 import {
   createPruebalo,
@@ -31,25 +31,66 @@ import { Button } from '../../ui/Button';
 import { LessonImage } from '../../lessons/images';
 import { Markdown } from '../../ui/Markdown';
 import { useBitLevel } from '../../ui/useBitLevel';
+import { usePianoControl } from '../../ui/usePianoControl';
 
 type StepProps<T extends Step['tipo']> = { step: Extract<Step, { tipo: T }>; done: boolean; onComplete: () => void };
+/** Los pasos que solo se leen o escuchan avisan aparte cuándo se puede avanzar: al terminar la voz o el tiempo de leer. */
+type ReadyProps = { onReady: () => void };
+
+/** Notas con las que se contesta desde el piano: Do central es la primera opción, Re la segunda… */
+const ANSWER_KEYS = [60, 62, 64, 65, 67, 69, 71];
+
+/** Contestar sin soltar el piano. Llama a `choose` con el número de la opción. */
+function usePianoAnswer(active: boolean, options: number, choose: (index: number) => void): boolean {
+  const enabled = useSettingsStore((state) => state.autoAdvance);
+  const answer = useEffectEvent(choose);
+  useEffect(() => {
+    if (!active || !enabled) return;
+    return midiBus.on('noteOn', ({ midi }) => {
+      const index = ANSWER_KEYS.indexOf(midi);
+      if (index >= 0 && index < options) answer(index);
+    });
+  }, [active, enabled, options]);
+  return enabled;
+}
+
+/** La tecla que contesta cada opción. */
+function AnswerKey({ index }: { index: number }) {
+  const naming = useSettingsStore((state) => state.naming);
+  return (
+    <span className="mr-3 inline-block min-w-11 rounded border border-acento/50 px-1.5 py-0.5 text-center font-datos text-sm text-acento" aria-hidden="true">
+      {noteName(ANSWER_KEYS[index], naming)}
+    </span>
+  );
+}
 
 function Done({ text = '¡Eso es!' }: { text?: string }) {
   return <p className="font-titulo text-lg text-ok drop-shadow-[0_0_8px_var(--color-ok)]">✓ {text}</p>;
 }
 
-export function ExplanationStep({ step, onComplete }: StepProps<'explicacion'>) {
+export function ExplanationStep({ step, onComplete, onReady }: StepProps<'explicacion'> & ReadyProps) {
   const narration = useSettingsStore((state) => state.narration);
   const level = useBitLevel();
 
   // Se narra una vez al llegar al paso: encender o apagar la voz a medio paso no lo repite
+  const ready = useEffectEvent(onReady);
+  const timer = useRef(0);
   const arrive = useEffectEvent(() => {
     onComplete();
-    if (narration) narrate(step.texto);
+    const arrivedAt = performance.now();
+    const afterReading = () => {
+      timer.current = window.setTimeout(() => ready(), Math.max(0, readingMs(step.texto) - (performance.now() - arrivedAt)));
+    };
+    // Si no hubo voz (apagada o sin voces instaladas), se espera lo que toma leerlo
+    if (narration) narrate(step.texto, (spoken) => (spoken ? ready() : afterReading()));
+    else afterReading();
   });
   useEffect(() => {
     arrive();
-    return stopNarration;
+    return () => {
+      window.clearTimeout(timer.current);
+      stopNarration();
+    };
   }, [step]);
 
   // Algunas explicaciones suenan con el metrónomo de fondo
@@ -68,7 +109,7 @@ export function ExplanationStep({ step, onComplete }: StepProps<'explicacion'>) 
         <div className="space-y-5">
           <Markdown text={step.texto} className="text-xl leading-relaxed" />
           <div className="flex flex-wrap items-center gap-3 text-sm text-texto-2">
-            <Button variant="secondary" onClick={() => narrate(step.texto)} data-sonido="no">
+            <Button variant="secondary" onClick={() => narrate(step.texto, onReady)} data-sonido="no">
               🔊 Escuchar
             </Button>
             {step.metronomo && <span className="font-datos text-acento">Metrónomo a {step.metronomo} BPM</span>}
@@ -152,6 +193,8 @@ export function QuizStep({ step, done, onComplete }: StepProps<'quiz'>) {
     }
   };
 
+  const fromPiano = usePianoAnswer(!right, step.opciones.length, (index) => !wrong.includes(index) && answer(index));
+
   return (
     <div className="space-y-5">
       <p className="etiqueta">Pregunta{step.repaso ? ' · repaso' : ''}</p>
@@ -174,6 +217,7 @@ export function QuizStep({ step, done, onComplete }: StepProps<'quiz'>) {
                     : 'border-linea bg-superficie/60 hover:border-primario hover:text-primario'
               }`}
             >
+              {fromPiano && <AnswerKey index={i} />}
               {option}
             </button>
           );
@@ -181,6 +225,7 @@ export function QuizStep({ step, done, onComplete }: StepProps<'quiz'>) {
       </div>
       <div className="min-h-8" aria-live="polite">
         {right ? <Done text="¡Correcto!" /> : wrong.length > 0 && <p className="text-tarde">Casi. Intenta otra vez.</p>}
+        {fromPiano && !right && wrong.length === 0 && <p className="text-sm text-texto-2">Contesta con el ratón o con esa tecla del piano.</p>}
       </div>
     </div>
   );
@@ -255,13 +300,19 @@ export function ReadingStep({ step, done, onComplete }: StepProps<'lectura'>) {
   );
 }
 
-export function CapsuleStep({ step, onComplete }: StepProps<'capsula'>) {
+export function CapsuleStep({ step, onComplete, onReady }: StepProps<'capsula'> & ReadyProps) {
   const [text, setText] = useState<string | null>(null);
   const complete = useEffectEvent(onComplete);
   useEffect(() => {
     complete();
     loadText(step.markdown).then(setText, () => setText('No se pudo cargar la cápsula.'));
   }, [step]);
+  const ready = useEffectEvent(onReady);
+  useEffect(() => {
+    if (text === null) return;
+    const timer = window.setTimeout(() => ready(), readingMs(text));
+    return () => window.clearTimeout(timer);
+  }, [text]);
   return (
     <div className="space-y-4">
       <p className="etiqueta">Cápsula de cultura</p>
@@ -321,6 +372,10 @@ export function EarStep({ step, done, onComplete }: StepProps<'oido'>) {
     playInterval(first.root, first.top);
   };
 
+  const listen = () => playInterval(round.root, round.top);
+  const fromPiano = usePianoAnswer(!finished, step.opciones.length, (index) => choose(step.opciones[index]));
+  usePianoControl(fromPiano && !answer && !(finished && passed), { onLowest: finished ? restart : listen });
+
   return (
     <div className="space-y-5">
       <p className="etiqueta">{step.titulo ?? 'Entrenamiento de oído'}{step.repaso ? ' · repaso' : ''}</p>
@@ -328,7 +383,7 @@ export function EarStep({ step, done, onComplete }: StepProps<'oido'>) {
         Escucha dos notas y elige la distancia entre ellas. Necesitas {goal} de {step.rondas}.
       </p>
       <div className="flex flex-wrap items-center gap-3">
-        <Button onClick={() => playInterval(round.root, round.top)} disabled={finished} data-sonido="no">
+        <Button onClick={listen} disabled={finished} data-sonido="no">
           🔊 {count === 0 && !answer ? 'Escuchar' : 'Otra vez'}
         </Button>
         <span className="font-datos text-sm">
@@ -336,7 +391,7 @@ export function EarStep({ step, done, onComplete }: StepProps<'oido'>) {
         </span>
       </div>
       <div className="grid gap-2 sm:grid-cols-2">
-        {step.opciones.map((code) => {
+        {step.opciones.map((code, i) => {
           const state = answer === null ? 'idle' : code === round.code ? 'right' : code === answer ? 'wrong' : 'idle';
           return (
             <button
@@ -352,6 +407,7 @@ export function EarStep({ step, done, onComplete }: StepProps<'oido'>) {
                     : 'border-linea bg-superficie/60 hover:border-primario hover:text-primario'
               }`}
             >
+              {fromPiano && <AnswerKey index={i} />}
               {INTERVALS[code]?.name ?? code}
             </button>
           );

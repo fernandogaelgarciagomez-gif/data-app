@@ -72,6 +72,9 @@ export function HomeScreen() {
             <ButtonLink to="/conexion" variant="secondary">
               Probar mi teclado
             </ButtonLink>
+            <ButtonLink to="/exposicion" variant="secondary">
+              Modo exposición
+            </ButtonLink>
             <div className="flex h-8 items-end gap-1" aria-hidden="true">
               {EQ_BARS.map((peak, i) => (
                 <span
