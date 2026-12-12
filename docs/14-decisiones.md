@@ -234,3 +234,4 @@
 | 2026-12-12 | La partitura se pide con `fetchContent` y OSMD solo la dibuja | OSMD abandona a los 5 segundos: con internet lento decía "No se pudo abrir la partitura" |
 | 2026-12-12 | El modo exposición se abre en tres minilecciones; los niveles quedan en su propio apartado | Pedido de Fer: es un prototipo didáctico, así que lo primero que ve la visita debe enseñar algo |
 | 2026-12-12 | En las piezas conocidas se toca solo la melodía y Bit acompaña. Las incluidas son de dominio público; las modernas solo salen si Fer las tiene en Mis canciones, en su computadora | Es lo que más sorprende sin exigir técnica. Una melodía reciente está protegida aunque el fragmento sea corto |
+| 2026-12-12 | En las minilecciones nada detiene el avance automático | Fer la probó y no avanzó después de tocar un Do: tocar en la pantalla cancelaba la cuenta, como en las lecciones |

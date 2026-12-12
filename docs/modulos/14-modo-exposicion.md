@@ -10,7 +10,7 @@ Para quien pasa por el puesto y nunca ha visto la app (idea de Fer, 2026-12-12, 
 5. **Si nadie toca durante 45 segundos**, vuelve solo al menú; los últimos 10 lo avisa. La cuenta empieza de cero al salir el resultado, para que dé tiempo de verlo.
 
 ### Aprende algo
-Es lo que muestra que el prototipo es didáctico: una idea, se toca y la app responde. Usa los mismos pasos que las lecciones (`05-lecciones.md`), siempre con avance automático, y al final dice qué se aprendió en lugar de dar estrellas.
+Es lo que muestra que el prototipo es didáctico: una idea, se toca y la app responde. Usa los mismos pasos que las lecciones (`05-lecciones.md`), siempre con avance automático, y al final dice qué se aprendió en lugar de dar estrellas. Dos segundos después de resolver un paso sigue el otro, sin importar si se tocó con el piano, la pantalla o el teclado de la computadora; a diferencia de las lecciones, aquí nada detiene ni reinicia la cuenta.
 
 | Minilección | Qué se aprende | Cómo termina |
 |---|---|---|

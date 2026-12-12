@@ -8,10 +8,10 @@ import { usePianoControl } from './usePianoControl';
 const advance = vi.fn();
 const repeat = vi.fn();
 
-function Example({ solved, active = true }: { solved: number; active?: boolean }) {
-  const countdown = useAutoAdvance(solved, 3, advance);
+function Example({ solved, active = true, always = false }: { solved: number; active?: boolean; always?: boolean }) {
+  const countdown = useAutoAdvance(solved, 3, advance, always);
   usePianoControl(active, { onHighest: advance, onLowest: repeat });
-  return <AdvanceNotice countdown={countdown} help="ayuda" />;
+  return <AdvanceNotice always={always} countdown={countdown} help="ayuda" />;
 }
 const note = (midi: number) => act(() => emitNote({ type: 'on', midi, velocity: 80, t: 0, source: 'midi' }));
 const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
@@ -58,6 +58,17 @@ describe('avance automático', () => {
     wait(10_000);
     expect(advance).not.toHaveBeenCalled();
     expect(screen.getByText('ayuda')).toBeTruthy();
+  });
+
+  it('en el modo exposición nada la detiene ni la reinicia', () => {
+    render(<Example solved={1} always />);
+    expect(screen.queryByRole('button', { name: 'Quedarme aquí' })).toBeNull();
+    wait(2500);
+    note(60);
+    fireEvent.pointerDown(document.body);
+    fireEvent.keyDown(document.body, { key: 'a' });
+    wait(600);
+    expect(advance).toHaveBeenCalledTimes(1);
   });
 
   it('la tecla más grave repite y detiene la cuenta; la más aguda avanza al momento', () => {
