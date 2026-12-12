@@ -340,6 +340,22 @@ sesion('Cinco compañeros la usaron', 'hora de la clase',
     'la lista de quién probó qué lección y una foto de un compañero tocando.')
 asesor()
 
+# ---------------------------------------------------------------- 12 dic
+dia('Sábado 12 de diciembre de 2026 · Preparar el puesto')
+sesion('Que Bit no se quede callado', '7:59',
+    'El lunes es la fase local y en la exposición del salón noté que la voz de Bit no se oía sin internet. Encontré que la app tomaba cualquier voz en español, aunque viviera en internet, y que no esperaba a que el navegador terminara de cargarlas. Ahora usa primero las voces instaladas en la laptop, prueba otra si una falla y avisa si ninguna habla. También puse un botón en Ajustes para probar la voz.',
+    'captura de Ajustes con la voz probada.')
+sesion('Modo exposición', '8:05',
+    'Voy a estar en la entrada con alumnos de todos los semestres y las lecciones no están pensadas para alguien que se queda un minuto. Hice un modo exposición con tres niveles (Principiante, Intermedio y Difícil) y tres actividades en cada uno. Vuelve solo al inicio si nadie toca, no cambia mi progreso y cuenta cuántas personas tocaron, sin nombres. Ese conteo no demuestra que alguien aprendió; solo dice cuánta gente lo usó.',
+    'captura del menú con los tres niveles.')
+sesion('Sin soltar el piano', '8:19',
+    'Practicando me di cuenta de que tenía que quitar las manos del teclado en cada paso para presionar Siguiente. Ahora la lección avanza sola cuando Bit termina de hablar o cuando supero el paso. La tecla más aguda avanza, la más grave repite y las preguntas se contestan tocando la tecla de cada opción.',
+    None)
+sesion('Subir de velocidad poco a poco', '8:25',
+    'Al practicar una canción sentí muy brusco pasar de una mano a las dos con metrónomo. En Aprender paso a paso las dos manos ahora se juntan primero nota por nota y luego suben una escalera hasta la velocidad de la canción: si va a 60, son 40, 50 y 60. Si lo logro sube sola y si fallo dos veces baja una. Con esto las pruebas unitarias llegaron a 577 y las de interfaz a 92. Me falta ensayarlo todo con mi teclado y sin internet antes del lunes.',
+    'captura de la escalera de velocidades.')
+asesor()
+
 B += [
     ('h1', 'Lo que falta (escríbelo el día que pase)'),
     ('table', ['Actividad', 'Qué anotar', 'Pega'], [
@@ -356,6 +372,7 @@ PRUEBAS = [
     ['29 de octubre, 7:50', '27', '—', '—'], ['29 de octubre, 9:06', '102', '—', '—'], ['1 de noviembre, 11:05', '277', '—', '—'],
     ['4 de noviembre, 13:48', '304', '7', '60'], ['8 de noviembre, 10:00', '448', '15', '71'], ['14 de noviembre, 7:44', '480', '15', '75'],
     ['14 de noviembre, 9:10', '528', '15', '79'], ['21 de noviembre, 13:42', '539', '15', '83'],
+    ['12 de diciembre', '577', '15', '92'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),

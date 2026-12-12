@@ -189,3 +189,12 @@ Rama `feat/flujo-de-usuario`. Se hizo primero el 2026-11-16 en la laptop anterio
 - [x] Ninguna pantalla con scroll de página (`Screen`, `FitBox` y pestañas): medido a 1366×768 en todas las pantallas y en el primer paso de las 45 lecciones.
 - [x] Probar con el PSR-E383 el panel lateral, las notas que caen más grandes y Mis canciones (2026-12-07).
 - [ ] Revisar a 1280×600 y con el texto al 130 % y al 150 % que nada importante quede desplazado dentro de su panel.
+
+## Antes de la fase local (2026-12-12)
+Rama `feat/modo-exposicion`.
+- [x] Voz de Bit sin internet y botón para probarla (`modulos/11-mascota-y-narracion.md`).
+- [x] Modo exposición: tres niveles con tres actividades (`modulos/14-modo-exposicion.md`).
+- [x] Avance automático de las lecciones y control desde el piano (`modulos/05-lecciones.md`).
+- [x] Escalera de velocidades en Aprender paso a paso (`modulos/03-practica.md`).
+- [x] El script de la demo vuelve a compilar si cambió el código, para no mostrar una versión vieja.
+- [ ] Ensayar las cuatro cosas con el PSR-E383 y el wifi apagado, y borrar el registro del puesto al terminar el ensayo.

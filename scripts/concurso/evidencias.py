@@ -210,6 +210,11 @@ D = [
         texto(demo_html, MED, '6 dic', 'Preparar la demostración (10:45)', 'Los cuatro pasos de la demo', 'exposicion/demo/README.md'),
         texto(expo_html, GRANDE, '8 dic', 'Presentar el prototipo y Cinco compañeros la usaron', 'La exposición y la primera prueba con otras personas'),
     ]),
+    ('Sábado 12 de diciembre', [
+        img(E / '1212_voz.jpg', CH, '12 dic', 'Que Bit no se quede callado (7:59)', 'Ajustes → Práctica y Bit, con el botón Probar la voz', 'versión del 12 dic'),
+        img(E / '1212_modo_exposicion.jpg', CH, '12 dic', 'Modo exposición (8:05)', 'Los tres niveles para las visitas del puesto', 'versión del 12 dic'),
+        img(E / '1212_escalera.jpg', CH, '12 dic', 'Subir de velocidad poco a poco (8:25)', 'La escalera de 40 a 72 BPM en la Oda a la alegría', 'versión del 12 dic'),
+    ]),
     ('Anexos, al final del libro', [
         img(GR / 'tipos_de_paso.png', MED, 'Anexo', 'Figura 9', 'De qué tipos de paso están hechas las 45 lecciones'),
     ]),
@@ -287,7 +292,7 @@ body {{ font-family: Arial, Helvetica, sans-serif; color: #1d1530; margin: 0; -w
   <h1>EVIDENCIAS PARA PEGAR · DATA PIANO</h1>
   <p><b>Registro SIGPE 27-AD1596</b> · Autor: Fernando Gael García Gómez · Acompaña al guion de la bitácora de unas 40 hojas.</p>
   <p>Recorta por la línea punteada y pega cada tarjeta en el día que dice su pie, en el mismo orden que el guion. Están medidas para el libro florete de forma francesa: las pequeñas miden 6 cm de ancho y las medianas de 9 a 11 cm.</p>
-  <p>Las capturas de la app son de la <b>versión de cada día</b>: se reconstruyó con el historial de Git (el código entre paréntesis es el commit) y se tomaron el 5 de diciembre de 2026, sin teclado físico, tocando con el teclado de la computadora. Por eso los primeros días todavía dicen «Data» y «gratuito»: así era la app entonces.</p>
+  <p>Las capturas de la app son de la <b>versión de cada día</b>: se reconstruyó con el historial de Git (el código entre paréntesis es el commit) y se tomaron el 5 de diciembre de 2026 (las del 12 de diciembre, ese mismo día), sin teclado físico, tocando con el teclado de la computadora. Por eso los primeros días todavía dicen «Data» y «gratuito»: así era la app entonces.</p>
 </div>
 {cuerpo}
 <div class="final">

@@ -51,7 +51,13 @@ Unos 6 minutos, pensado para el prototipo como está hoy. Se ajusta cuando se se
 | 7 | 1:00 | "Y si tienes una canción en MP3, te propone un arreglo para piano." | Canciones → MP3 a piano con un audio preparado (propio o de dominio público); abrir el arreglo como partitura |
 | 8 | 0:30 | "Es de costo bajo o mínimo, en español, funciona sin internet y será de código abierto." | ⚙ Ajustes → Sin internet en verde |
 
+### En la entrada: modo exposición
+Para los alumnos que pasan por el puesto. **Inicio → Modo exposición → Pantalla completa**. Cada persona elige su nivel (Principiante, Intermedio o Difícil) y una de tres actividades de un minuto. Al terminar, **Siguiente persona** o la tecla más aguda del piano; si alguien se va a la mitad, la pantalla vuelve sola a los 45 segundos. No toca el progreso de Fer. El detalle está en `modulos/14-modo-exposicion.md`.
+
 ### Antes de la demo
+- [ ] **Ajustes → Práctica y Bit → Probar la voz** con el wifi apagado: debe decir "Funciona sin internet".
+- [ ] Ensayar el modo exposición con el PSR-E383 y después **Registro del puesto → Borrar registro**, para empezar el lunes en cero.
+- [ ] Respaldar las canciones propias: **Progreso → Respaldo → Exportar mi progreso** (incluye Mis canciones).
 - [ ] Abrir la app con internet al menos una vez y revisar **Ajustes → Sin internet**: la app y el sonido de piano guardados.
 - [ ] Si se va a usar el respaldo: abrir Docker con `docker/abrir-docker.ps1`, correr `docker compose up -d` y probar con el wifi apagado. Las imágenes ya están construidas en esta laptop (2026-11-02); en otra computadora hay que construirlas antes, con internet. Sin esto, el plan B de "No hay internet" no sirve para leer PDF.
 - [ ] Para la demo de PDF, llevar uno limpio y, mientras no se vuelva a medir la corrección del tresillo con Audiveris real, sin digitación: Audiveris toma el dedo 3 como tresillo (`10-pruebas.md`).

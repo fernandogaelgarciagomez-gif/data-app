@@ -1,4 +1,4 @@
-// Modo exposición (docs/modulos/12-modo-exposicion.md): para quien pasa por el puesto y nunca ha visto la app. Elige una de nueve
+// Modo exposición (docs/modulos/14-modo-exposicion.md): para quien pasa por el puesto y nunca ha visto la app. Elige una de nueve
 // actividades, toca, ve su resultado y la pantalla queda lista para la siguiente persona. No guarda nada en el perfil.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
@@ -102,7 +102,7 @@ export function ExpoScreen() {
   }, [phase, play]);
 
   usePianoControl(outcome !== null, { onHighest: nextPerson, onLowest: play });
-  const idleLeft = useIdle(phase !== 'menu', IDLE_S, nextPerson);
+  const idleLeft = useIdle(phase === 'menu' ? null : outcome ? 'result' : phase, IDLE_S, nextPerson);
 
   const level = EXPO_LEVELS.find((item) => item.id === activity.level)!;
   const name = `${level.title} ${activity.number}`;

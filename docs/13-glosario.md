@@ -32,7 +32,7 @@
 | Notas que caen (cascada) | Vista de la práctica en la que las notas caen sobre el teclado: la columna dice qué tecla y el largo cuánto dura. Antes del 2026-11-21 se llamaba Cascada |
 | A mi ritmo | Modo de práctica en el que la partitura te espera: avanza cuando tocas la nota correcta (por dentro, modo espera) |
 | Con el pulso | Modo de práctica con metrónomo: cada nota se califica a tiempo, tarde o equivocada (por dentro, modo tiempo) |
-| Aprender paso a paso | La lección que la app arma sola para cualquier canción: por tramos, cada mano, lento y luego a tiempo (antes, Lección automática) |
+| Aprender paso a paso | La lección que la app arma sola para cualquier canción: por tramos, cada mano, nota por nota y luego subiendo de velocidad hasta el tempo de la canción (antes, Lección automática) |
 | Mis canciones | Las canciones que agregaste tú: importadas, convertidas de MP3 o video, o grabadas |
 | Tiempo | Cada golpe del pulso |
 | Redonda, blanca, negra | Figuras que duran 4, 2 y 1 tiempos |

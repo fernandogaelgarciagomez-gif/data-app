@@ -226,3 +226,9 @@
 | 2026-12-05 | En el informe del concurso solo aparece Fernando como autor. Los otros cuatro nombres son del equipo de la materia de Desarrollo web, no del prototipo | Fer concursa solo |
 | 2026-12-05 | El historial de Git sí es la bitácora del proyecto; el libro de actas del concurso se escribe a mano a partir de él | Decisión de Fer; el informe (8.1) ya lo decía |
 | 2026-12-05 | Las pruebas con principiantes (H1), la revisión del maestro (H2) y la fase local son el 14 de diciembre de 2026 | Decisión de Fer; la Tabla 1 del informe se reacomodó igual |
+| 2026-12-12 | Bit habla primero con las voces instaladas en la computadora; las de internet solo si hay conexión y no queda otra | En la exposición no se oyó sin conexión. Las grabaciones con Piper siguen pendientes |
+| 2026-12-12 | Aprender paso a paso sube una escalera de velocidades hasta el tempo de la pieza: completa con las dos manos y corta (hasta el 70 %) con cada una. Antes de la escalera, las dos manos se juntan nota por nota. Reemplaza los pasos al 60, 70 y 85 % | Idea de Fer. De cada mano al 60 % se pasaba a las dos al 70 %, sin haberlas juntado despacio |
+| 2026-12-12 | Las lecciones avanzan solas y se manejan con las teclas de los extremos del piano, solo cuando no hay nada que tocar. Encendido por defecto, se apaga en Ajustes | Pedido de Fer: las manos están en el teclado |
+| 2026-12-12 | El modo exposición no guarda nada en el perfil y lleva aparte un registro sin nombres | Lo van a usar visitas; su avance no debe mezclarse con el del alumno ni tomarse como prueba de H1 |
+| 2026-12-12 | Si un archivo del contenido no responde en 6 segundos, la app lo pide otra vez (`src/fetchContent.ts`) | En las pruebas, una petición sin respuesta dejaba la pantalla en "Cargando…" para siempre |
+| 2026-12-12 | La partitura se pide con `fetchContent` y OSMD solo la dibuja | OSMD abandona a los 5 segundos: con internet lento decía "No se pudo abrir la partitura" |

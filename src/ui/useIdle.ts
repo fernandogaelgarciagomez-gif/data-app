@@ -5,16 +5,17 @@ const WARNING_S = 10;
 
 /**
  * Llama a `onIdle` si nadie toca el piano, el ratón ni el teclado durante `seconds`. Devuelve los segundos que faltan
- * cuando quedan 10 o menos, para avisarlo en pantalla, y null mientras no haga falta.
+ * cuando quedan 10 o menos, para avisarlo en pantalla, y null mientras no haga falta. `stage` es lo que se está viendo
+ * (null: no contar); cuando cambia, la cuenta empieza de cero para que dé tiempo de verlo.
  */
-export function useIdle(active: boolean, seconds: number, onIdle: () => void): number | null {
+export function useIdle(stage: string | null, seconds: number, onIdle: () => void): number | null {
   const [left, setLeft] = useState<number | null>(null);
   const latest = useRef(onIdle);
   latest.current = onIdle;
 
   useEffect(() => {
     setLeft(null);
-    if (!active) return;
+    if (stage === null) return;
     let last = performance.now();
     const touch = () => {
       last = performance.now();
@@ -35,7 +36,7 @@ export function useIdle(active: boolean, seconds: number, onIdle: () => void): n
       offNote();
       for (const name of events) window.removeEventListener(name, touch);
     };
-  }, [active, seconds]);
+  }, [stage, seconds]);
 
   return left;
 }

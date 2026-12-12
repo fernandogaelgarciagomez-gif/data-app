@@ -90,11 +90,12 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 
 | Clave | Contenido |
 |---|---|
-| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output, sound, pattern, trainer, silent, timerMin, pulseCheck, pulseGrid}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`), mini Bit (`miniBit`), tamaño de texto (`textScale`: 100, 115, 130 o 150), partitura en papel (`paperScore`), vista de la práctica (`practiceView`: `score` o `cascade`), movimiento (`motion`: `full` o `calm`) y sonidos de interfaz (`uiSounds`). Un campo que falta en lo guardado toma su valor por defecto |
+| `data.ajustes` | nomenclatura, teclas (61/88), etiquetas, salida de sonido, volumen, metrónomo `{bpm, meter, subdivision, volume, output, sound, pattern, trainer, silent, timerMin, pulseCheck, pulseGrid}`, exigencia (`level`), compases de conteo (`countInBars`), latencia calibrada (`latencyMs`), narración (`narration`), avance automático (`autoAdvance`), mini Bit (`miniBit`), tamaño de texto (`textScale`: 100, 115, 130 o 150), partitura en papel (`paperScore`), vista de la práctica (`practiceView`: `score` o `cascade`), movimiento (`motion`: `full` o `calm`) y sonidos de interfaz (`uiSounds`). Un campo que falta en lo guardado toma su valor por defecto |
 | `data.perfil` | id del perfil activo |
 | `data.midi.entrada` | último teclado MIDI elegido |
 | `data.lectura.mejor.{clave}.{nivel}` | récord de Encuentra la nota en Ejercicios → Leer notas |
-| `data:leccion-auto:{perfil}:{partitura}` | avance de la lección automática: paso actual y resultados; se descarta solo si la partitura cambia |
+| `data:leccion-auto:{perfil}:{partitura}` | avance de la lección automática: paso actual, velocidad de la escalera y resultados; si los pasos cambian, se conservan los que siguen siendo iguales |
+| `data.exposicion` | registro anónimo del modo exposición: fecha, número de visitante, actividad y precisión |
 
 `data.practica` (el mejor intento antes de IndexedDB) ya no se usa.
 

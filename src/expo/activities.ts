@@ -1,4 +1,4 @@
-// Modo exposición (docs/modulos/12-modo-exposicion.md): nueve actividades cortas, en tres niveles, para quien pasa por el puesto.
+// Modo exposición (docs/modulos/14-modo-exposicion.md): nueve actividades cortas, en tres niveles, para quien pasa por el puesto.
 import type { ScoreEntry } from '../score/library';
 
 export type ExpoLevel = 'principiante' | 'intermedio' | 'dificil';
