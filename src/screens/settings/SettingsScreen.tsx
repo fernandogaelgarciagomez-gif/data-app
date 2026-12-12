@@ -4,6 +4,7 @@ import { FitBox } from '../../ui/FitBox';
 import { Screen } from '../../ui/Screen';
 import { Tabs } from '../../ui/Tabs';
 import { playNote } from '../../audio/output';
+import { narrate, useNarrationStore } from '../../audio/narration';
 import { unlockAudio } from '../../audio/piano';
 import { noteName, type Naming } from '../../music/notes';
 import { WINDOWS } from '../../practice/grader';
@@ -225,6 +226,7 @@ export function SettingsScreen() {
               onChange={(value) => settings.setMiniBit(value === 'si')}
             />
           </div>
+          <VoiceTest />
           <p className="mt-3 text-sm text-texto-2">
             Mientras tocas, Bit va chico en una esquina: su antena se pone verde cuando aciertas y ámbar cuando fallas. Dale clic para
             esconderlo; queda la luz de su antena para volver a mostrarlo.
@@ -291,6 +293,25 @@ export function SettingsScreen() {
         </FitBox>
       </Tabs>
     </Screen>
+  );
+}
+
+/** Para comprobar antes de una clase o una exposición que Bit habla, y si lo hace sin internet. */
+function VoiceTest() {
+  const { status, voice } = useNarrationStore();
+  return (
+    <div className="mt-4 flex flex-wrap items-center gap-3">
+      <Button variant="secondary" onClick={() => narrate('Hola, soy Bit. Así se oye mi voz.')} data-sonido="no">
+        🔊 Probar la voz
+      </Button>
+      <p className="min-w-0 flex-1 text-sm text-texto-2" aria-live="polite">
+        {status === 'failed'
+          ? 'Bit no pudo hablar: esta computadora no tiene una voz en español. Se agrega en Windows → Hora e idioma → Voz.'
+          : voice
+            ? `${voice.name}. ${voice.local ? 'Funciona sin internet.' : 'Necesita internet.'}`
+            : 'Usa las voces instaladas en tu computadora, así que también habla sin internet.'}
+      </p>
+    </div>
   );
 }
 
