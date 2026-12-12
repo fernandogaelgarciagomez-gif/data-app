@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { fetchContent } from '../../fetchContent';
 import { midiBus } from '../../midi/bus';
 import { noteName } from '../../music/notes';
 import { liveVerdicts } from '../../practice/cascade';
@@ -16,6 +17,7 @@ import { BeatLights } from '../../ui/BeatLights';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Toggle } from '../../ui/Toggle';
+import { usePianoControl } from '../../ui/usePianoControl';
 import { bitReact } from '../../ui/bit3d/reactions';
 import { MiniBit } from '../../ui/MiniBit';
 import { Cascade } from './Cascade';
@@ -220,7 +222,7 @@ export function ScorePractice({
   // La línea de tiempo (notas, compases, compás) para el modo tiempo
   useEffect(() => {
     let cancelled = false;
-    (entry.xml !== undefined ? Promise.resolve(entry.xml) : fetch(scoreUrl(entry)).then((response) => response.text()))
+    (entry.xml !== undefined ? Promise.resolve(entry.xml) : fetchContent(scoreUrl(entry)).then((response) => response.text()))
       .then((xml) => {
         if (cancelled) return;
         const parsed = parseScore(xml);
@@ -343,6 +345,11 @@ export function ScorePractice({
   const timedMode = mode === 'tiempo';
   const timedResult = timedMode ? timed.result : null;
 
+  // En las lecciones, la tecla más grave empieza o repite: solo cuando no hay nada que tocar
+  const autoAdvance = useSettingsStore((state) => state.autoAdvance);
+  const pianoStart = lessonMode && !expo && autoAdvance;
+  usePianoControl(pianoStart && score !== null && (timedMode ? !timed.running : waitScore !== null), { onLowest: timedMode ? () => void timed.start() : restart });
+
   const meter = score ? meterFrom(score.timeSignature.beats, score.timeSignature.beatType) : '4/4';
   const perBar = clicksPerBar(meter);
   const measureOptions = [...new Set((score?.measures ?? []).map((measure) => measure.number))].map((number) => ({ value: number, text: String(number) }));
@@ -369,7 +376,7 @@ export function ScorePractice({
       </>
     );
   } else if (timedMode && !timed.running && !timedResult) {
-    hint = <span className="text-texto-2">Espacio para empezar</span>;
+    hint = <span className="text-texto-2">{pianoStart ? 'Para empezar: la tecla más grave del piano, o Espacio' : 'Espacio para empezar'}</span>;
   }
 
   const live = timed.live?.counts;

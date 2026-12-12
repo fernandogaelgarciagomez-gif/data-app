@@ -1,4 +1,5 @@
 // Contenido de las lecciones (public/contenido), con el formato de docs/06-modelo-de-datos.md.
+import { fetchContent } from '../fetchContent';
 
 /**
  * Una unidad de la ruta. Las unidades `extra` (como la de acordes) no bloquean la ruta principal:
@@ -51,7 +52,7 @@ export type Lesson = {
 const BASE = '/contenido/';
 
 async function getJson<T>(path: string): Promise<T> {
-  const response = await fetch(`${BASE}${path}`);
+  const response = await fetchContent(`${BASE}${path}`);
   if (!response.ok) throw new Error(`No se pudo leer ${path} (${response.status})`);
   return response.json() as Promise<T>;
 }
@@ -71,7 +72,7 @@ export function loadLesson(id: string): Promise<Lesson> {
 }
 
 export async function loadText(path: string): Promise<string> {
-  const response = await fetch(`${BASE}${path}`);
+  const response = await fetchContent(`${BASE}${path}`);
   if (!response.ok) throw new Error(`No se pudo leer ${path} (${response.status})`);
   return response.text();
 }

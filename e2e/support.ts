@@ -59,6 +59,10 @@ export async function preparePage(page: Page, midi: 'connected' | 'unplugged' | 
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('https://tonejs.github.io/**', (route) => route.abort());
+  // Las pruebas avanzan a mano, paso por paso; el avance automático tiene las suyas (hands-free.spec.ts)
+  await page.addInitScript(() => {
+    if (localStorage.getItem('data.ajustes') === null) localStorage.setItem('data.ajustes', JSON.stringify({ state: { autoAdvance: false }, version: 0 }));
+  });
   if (midi === 'unsupported') await page.addInitScript(() => delete (Navigator.prototype as Partial<Navigator>).requestMIDIAccess);
   else await page.addInitScript(installFakeMidi, { connected: midi === 'connected', name: KEYBOARD_NAME });
   return errors;

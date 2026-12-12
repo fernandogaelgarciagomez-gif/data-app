@@ -46,6 +46,11 @@ export function plainText(markdown: string): string {
   return markdown.replace(/\*\*|__|[*_`#]/g, '').replace(/\s+/g, ' ').trim();
 }
 
+/** Cuánto tarda un alumno en leer el texto en pantalla, sin prisa: para avanzar solo cuando Bit no lo lee. */
+export function readingMs(markdown: string): number {
+  return Math.max(5000, 2000 + plainText(markdown).length * 70);
+}
+
 function loadVoices(): Promise<SpeechSynthesisVoice[]> {
   const synth = window.speechSynthesis;
   const ready = synth.getVoices();

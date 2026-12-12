@@ -227,6 +227,21 @@ export function SettingsScreen() {
             />
           </div>
           <VoiceTest />
+          <div className="mt-4">
+            <Toggle
+              label="Avance automático en las lecciones"
+              value={settings.autoAdvance ? 'si' : 'no'}
+              options={[
+                { value: 'si', text: 'Encendido' },
+                { value: 'no', text: 'Apagado' },
+              ]}
+              onChange={(value) => settings.setAutoAdvance(value === 'si')}
+            />
+            <p className="mt-1 text-sm text-texto-2">
+              Cuando Bit termina de hablar o superas un paso, la lección sigue sola. También la manejas desde el piano: la tecla más aguda
+              avanza y la más grave repite o empieza.
+            </p>
+          </div>
           <p className="mt-3 text-sm text-texto-2">
             Mientras tocas, Bit va chico en una esquina: su antena se pone verde cuando aciertas y ámbar cuando fallas. Dale clic para
             esconderlo; queda la luz de su antena para volver a mostrarlo.

@@ -4,8 +4,11 @@
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..\..')
 
-# Compila la app solo si no está compilada (la primera vez hace falta internet si faltan dependencias)
-if (-not (Test-Path 'dist\index.html')) {
+# Compila la app si falta o si el código cambió después de la última compilación, para no mostrar una versión vieja
+# (la primera vez hace falta internet si faltan dependencias)
+$compilada = Get-Item 'dist\index.html' -ErrorAction SilentlyContinue
+$codigo = Get-ChildItem 'src', 'public', 'index.html', 'vite.config.ts', 'package.json' -Recurse -File | Sort-Object LastWriteTime | Select-Object -Last 1
+if (-not $compilada -or $codigo.LastWriteTime -gt $compilada.LastWriteTime) {
   if (-not (Test-Path 'node_modules')) { pnpm install }
   pnpm build
 }

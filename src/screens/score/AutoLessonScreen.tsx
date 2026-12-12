@@ -1,6 +1,7 @@
 // Lección automática de cualquier partitura (docs/modulos/03-practica.md, "Lección automática"):
 // los pasos los arma src/practice/autoLesson.ts y cada uno se toca con ScorePractice en modo tiempo.
 import { useEffect, useState } from 'react';
+import { fetchContent } from '../../fetchContent';
 import { Link, useParams } from 'react-router';
 import { buildAutoLesson, lessonSignature, type AutoLesson } from '../../practice/autoLesson';
 import { useProgressStore } from '../../progress/progress';
@@ -57,7 +58,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
     const xml =
       entry.xml !== undefined
         ? Promise.resolve(entry.xml)
-        : fetch(scoreUrl(entry)).then((response) => {
+        : fetchContent(scoreUrl(entry)).then((response) => {
             if (!response.ok) throw new Error(`No se pudo leer la partitura (${response.status})`);
             return response.text();
           });

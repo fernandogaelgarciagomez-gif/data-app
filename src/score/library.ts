@@ -1,4 +1,5 @@
 // Biblioteca de partituras incluidas. El índice lo genera `pnpm contenido:partituras`.
+import { fetchContent } from '../fetchContent';
 
 export type ScoreKind = 'ejercicio' | 'ritmo' | 'cancion';
 
@@ -19,7 +20,7 @@ const BASE = '/contenido/partituras/';
 let cache: Promise<ScoreEntry[]> | null = null;
 
 export function loadLibrary(): Promise<ScoreEntry[]> {
-  cache ??= fetch(`${BASE}indice.json`).then((response) => {
+  cache ??= fetchContent(`${BASE}indice.json`).then((response) => {
     if (!response.ok) throw new Error(`No se pudo leer el índice de partituras (${response.status})`);
     return response.json() as Promise<ScoreEntry[]>;
   });
