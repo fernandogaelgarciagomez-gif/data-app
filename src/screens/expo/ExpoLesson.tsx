@@ -12,7 +12,7 @@ import { ExplanationStep, PruebaloStep, ReadingStep } from '../lesson/Steps';
 
 const ADVANCE_S = 2;
 
-/** Una minilección: los pasos de las lecciones, uno tras otro. Aquí siempre avanza sola, sin importar Ajustes. */
+/** Una minilección: los pasos de las lecciones, uno tras otro. Aquí siempre avanza sola, sin importar Ajustes ni con qué se toque. */
 export function ExpoLesson({ lesson, onFinish }: { lesson: ExpoLessonType; onFinish: () => void }) {
   const [index, setIndex] = useState(0);
   const [visit, setVisit] = useState(0);
@@ -32,11 +32,12 @@ export function ExpoLesson({ lesson, onFinish }: { lesson: ExpoLessonType; onFin
     if (index === lesson.steps.length - 1) onFinish();
     else goTo(index + 1);
   };
+  // Resolverlo otra vez no vuelve a empezar la cuenta
   const solve = () => {
     setDone(true);
-    setSolved((count) => count + 1);
+    setSolved(1);
   };
-  const countdown = useAutoAdvance(solved, ADVANCE_S, advance);
+  const countdown = useAutoAdvance(solved, ADVANCE_S, advance, true);
   usePianoControl(done, { onHighest: advance, onLowest: () => step.tipo === 'explicacion' && goTo(index) });
 
   // En la ruta las instrucciones se leen; aquí Bit también las dice, porque la visita no conoce la pantalla
@@ -71,7 +72,7 @@ export function ExpoLesson({ lesson, onFinish }: { lesson: ExpoLessonType; onFin
         <Button variant="secondary" onClick={() => goTo(index - 1)} disabled={index === 0}>
           ◀ Anterior
         </Button>
-        <AdvanceNotice countdown={countdown} help={done ? 'En el piano: la tecla más aguda avanza.' : ''} />
+        <AdvanceNotice always countdown={countdown} help={done ? 'En el piano: la tecla más aguda avanza.' : ''} />
         <Button onClick={advance} disabled={!done}>
           Siguiente ▶
         </Button>

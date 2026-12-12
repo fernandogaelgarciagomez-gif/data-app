@@ -3,7 +3,7 @@
 ## Estado (13 de noviembre de 2026)
 `pnpm verificar` (2026-11-13) es el comando de antes de subir cambios: corre el lint (`pnpm lint`, oxlint), los tipos (`pnpm tipos`), las pruebas unitarias y la revisión de la documentación (`pnpm docs:revisar`), y se detiene en lo primero que falle. GitHub Actions lo repite en cada push y pull request, junto con las pruebas del servidor (`.github/workflows/ci.yml`); el detalle está en `17-entorno-de-desarrollo.md`, "Calidad del código".
 
-`pnpm test` corre **591 pruebas unitarias** en 47 archivos. Desde el 2026-11-10 corren sin navegador simulado, salvo los 21 archivos que lo piden con `// @vitest-environment jsdom` en la primera línea; una prueba nueva que use `document`, `DOMParser` o IndexedDB necesita esa línea. En la última corrida completa (2026-11-14) pasaron las 528:
+`pnpm test` corre **592 pruebas unitarias** en 47 archivos. Desde el 2026-11-10 corren sin navegador simulado, salvo los 21 archivos que lo piden con `// @vitest-environment jsdom` en la primera línea; una prueba nueva que use `document`, `DOMParser` o IndexedDB necesita esa línea. En la última corrida completa (2026-11-14) pasaron las 528:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -57,7 +57,7 @@ El servidor tiene sus propias pruebas con pytest (`servidor/tests/`, 15 pruebas 
 
 **Respaldo con Docker probado (2026-11-02):** con el contenedor de la app apagado, Brave abre las lecciones y dibuja la partitura desde el service worker; de un PDF elegido en la app llega al editor con las notas correctas (en el navegador integrado de Claude, donde el service worker no se registra); y Audiveris lee un PDF en un contenedor sin red. No se probó la laptop completa sin wifi ni el sonido de piano sin internet.
 
-Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 95 pruebas de interfaz con Playwright (abajo). En la corrida completa del 2026-11-14 pasaron las 79. Pendientes: integración con grabaciones reales y pruebas con personas.
+Además, `pnpm contenido:revisar` revisa las lecciones contra la guía de redacción. `pnpm e2e` corre 98 pruebas de interfaz con Playwright (abajo). En la corrida completa del 2026-11-14 pasaron las 79. Pendientes: integración con grabaciones reales y pruebas con personas.
 
 ## Documentación (`pnpm docs:revisar`, 2026-11-13)
 `scripts/docs/revisar.mjs` revisa los documentos de `docs/` y los README contra el proyecto: que exista cada archivo o carpeta que nombran entre comillas invertidas, que exista cada comando de pnpm, que el índice de `docs/README.md` los nombre a todos y que las cifras sean las de hoy (lecciones, partituras, cápsulas e imágenes, contadas en `public/contenido/`; pruebas de interfaz, listadas con Playwright; pruebas del servidor; archivos con jsdom; versión). Las pruebas unitarias las cuenta del resultado que deja `pnpm verificar` en `.vitest/resultado.json`; sin ese archivo, avisa y no revisa esa cifra. En `08-plan-de-trabajo.md`, `14-decisiones.md` y `18-backlog.md` no revisa rutas ni cifras, porque cuentan lo que pasó en su fecha. No revisa lo que no es un número o una ruta: que una explicación siga siendo cierta se revisa leyendo.

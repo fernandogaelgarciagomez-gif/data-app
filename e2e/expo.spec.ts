@@ -134,3 +134,37 @@ test('modo exposición: una canción de Mis canciones sale en el puesto solo con
   }
   await expect(page.getByRole('region', { name: '¡Lo lograste!' })).toBeVisible();
 });
+
+for (const [how, play] of [
+  // Clic en la tecla del centro de las 36 blancas de un teclado de 61: un Do
+  ['la pantalla', async (page: Page) => {
+    const box = (await page.getByRole('group', { name: 'Teclado virtual' }).boundingBox())!;
+    await page.mouse.click(box.x + (box.width * 14.5) / 36, box.y + box.height - 12);
+  }],
+  ['una tecla de la computadora que se deja presionada', async (page: Page) => {
+    for (let i = 0; i < 8; i++) {
+      await page.keyboard.down('a');
+      await page.waitForTimeout(60);
+    }
+    await page.keyboard.up('a');
+  }],
+  ['el piano, sin dejar de tocar', async (page: Page) => {
+    await page.evaluate(() => {
+      window.setInterval(() => {
+        window.fakeMidi.send([0x90, 60, 80]);
+        window.fakeMidi.send([0x80, 60, 0]);
+      }, 400);
+    });
+  }],
+] as const) {
+  test(`modo exposición: la minilección avanza sola al tocar con ${how}`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('data.ajustes', JSON.stringify({ state: { narration: false }, version: 0 })));
+    await page.goto('/exposicion');
+    await page.getByRole('button', { name: /Encuentra el Do/ }).click();
+    await page.getByRole('button', { name: 'Siguiente ▶' }).click();
+    await expect(page.getByText('Toca un Do, el que quieras.')).toBeVisible();
+    await play(page);
+    await expect(page.getByText('¡Eso es!')).toBeVisible();
+    await expect(page.getByText(/Ahora encuentra todos los Do/)).toBeVisible();
+  });
+}
