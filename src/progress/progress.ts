@@ -91,6 +91,15 @@ export function activeProfile(timeoutMs = 15_000): Promise<number> {
   });
 }
 
+let guest = false;
+
+/** Mientras toca una visita (modo exposición), nada se guarda en el perfil: ni intentos, ni minutos, ni logros. */
+export function setGuestMode(on: boolean): void {
+  if (on) flushActivity();
+  guest = on;
+  lastNoteAt = null;
+}
+
 let starting: Promise<void> | null = null;
 
 /** Abre la base, crea el primer perfil si no hay ninguno y carga el activo. Se puede llamar varias veces. */
@@ -174,6 +183,7 @@ export type NewAttempt = Omit<Attempt, 'id' | 'perfilId' | 'fecha'>;
 
 /** Guarda un intento. Devuelve el mejor anterior de la partitura completa (si este intento lo es). */
 export async function recordAttempt(attempt: NewAttempt): Promise<number | undefined> {
+  if (guest) return undefined;
   const perfilId = requireProfile();
   const previous = attempt.completa && attempt.modo === 'tiempo' ? get().best[attempt.partituraId] : undefined;
   await db.intentos.add({ ...attempt, perfilId, fecha: Date.now() });
@@ -253,7 +263,7 @@ let flushTimer = 0;
 
 /** Cada nota tocada suma la pausa desde la anterior (si fue de un minuto o menos) a los minutos de hoy. */
 export function trackNote(t: number): void {
-  if (get().profileId === null) return;
+  if (guest || get().profileId === null) return;
   pendingMs += activityGap(lastNoteAt, t);
   lastNoteAt = t;
   if (!get().notesPlayed) {

@@ -28,6 +28,7 @@ const ScoreScreen = lazy(() => import('./screens/score/ScoreScreen').then((m) =>
 const AutoLessonScreen = lazy(() => import('./screens/score/AutoLessonScreen').then((m) => ({ default: m.AutoLessonScreen })));
 const EditorScreen = lazy(() => import('./screens/editor/EditorScreen').then((m) => ({ default: m.EditorScreen })));
 const ImagesScreen = lazy(() => import('./screens/images/ImagesScreen').then((m) => ({ default: m.ImagesScreen })));
+const ExpoScreen = lazy(() => import('./screens/expo/ExpoScreen').then((m) => ({ default: m.ExpoScreen })));
 const LessonScreen = lazy(() => import('./screens/lesson/LessonScreen').then((m) => ({ default: m.LessonScreen })));
 
 const loading = <p className="font-datos text-sm text-texto-2">Cargando…</p>;
@@ -59,6 +60,7 @@ export function App() {
           <Route path="herramientas" element={<OldToolsRedirect />} />
           <Route path="metronomo" element={<MetronomeScreen />} />
           <Route path="ajustes" element={<SettingsScreen />} />
+          <Route path="exposicion" element={<Suspense fallback={loading}><ExpoScreen /></Suspense>} />
           <Route path="imagenes" element={<Suspense fallback={loading}><ImagesScreen /></Suspense>} />
           <Route path="*" element={<NotFoundScreen />} />
         </Route>
