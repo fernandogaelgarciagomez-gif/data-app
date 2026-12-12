@@ -197,4 +197,6 @@ Rama `feat/modo-exposicion`.
 - [x] Avance automático de las lecciones y control desde el piano (`modulos/05-lecciones.md`).
 - [x] Escalera de velocidades en Aprender paso a paso (`modulos/03-practica.md`).
 - [x] El script de la demo vuelve a compilar si cambió el código, para no mostrar una versión vieja.
-- [ ] Ensayar las cuatro cosas con el PSR-E383 y el wifi apagado, y borrar el registro del puesto al terminar el ensayo.
+- [x] Minilecciones, piezas conocidas con acompañamiento y canciones propias en el modo exposición (rama `feat/exposicion-wow`).
+- [ ] Que Fer oiga los cinco arreglos del modo exposición.
+- [ ] Ensayar todo con el PSR-E383 y el wifi apagado, y borrar el registro del puesto al terminar el ensayo.

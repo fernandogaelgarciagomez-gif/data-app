@@ -14,6 +14,7 @@ Regla: la teoría y la música antigua son libres; los textos, ejercicios y edic
 | Revisión Pozzoli / Ricordi (el PDF que tenemos) | No | No escanear ni copiar digitaciones, notas o textos |
 | Bach, Mozart, Beethoven, Petzold… | Sí | Transcripciones propias o de IMSLP con licencia libre |
 | Canciones comerciales modernas | No | Solo vía MP3 → piano o video a partitura, uso personal, nunca incluidas |
+| Fragmentos del modo exposición (Beethoven, Pierpont † 1893, Grieg † 1907) | Sí | Arreglo propio; una canción moderna solo sale ahí si el usuario la tiene en Mis canciones, en su computadora |
 | PDFs del usuario | Uso personal | Solo en su laptop |
 | Muestras Salamander | Sí, con atribución | En el pie de página (no sale en una lección ni en una partitura abierta, que ocupan toda la ventana); también irá en la pantalla "Acerca de" cuando exista |
 | Modelo de Basic Pitch (Spotify) | Sí, Apache-2.0 | Copia en `public/modelos/basic-pitch/` con su nota de origen |

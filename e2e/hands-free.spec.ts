@@ -7,6 +7,12 @@ const LOWEST = 36;
 /** Una voz instalada de mentira que tarda 400 ms en decir cualquier cosa, y lo que fue diciendo. */
 async function withVoice(page: Page): Promise<void> {
   await page.addInitScript(() => {
+    // Con el Bit plano: el navegador de las pruebas no tiene tarjeta gráfica, y preparar el 3D congela la página más que los
+    // tres segundos de la cuenta. Con la tarjeta de una laptop no pasa.
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+      return kind.startsWith('webgl') ? null : Reflect.apply(getContext, this, [kind, ...rest]);
+    } as typeof getContext;
     localStorage.setItem('data.ajustes', JSON.stringify({ state: { autoAdvance: true, narration: true }, version: 0 }));
     const spoken: string[] = [];
     Object.assign(window, { spoken });

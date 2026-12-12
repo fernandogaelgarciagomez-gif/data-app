@@ -52,7 +52,7 @@ Unos 6 minutos, pensado para el prototipo como está hoy. Se ajusta cuando se se
 | 8 | 0:30 | "Es de costo bajo o mínimo, en español, funciona sin internet y será de código abierto." | ⚙ Ajustes → Sin internet en verde |
 
 ### En la entrada: modo exposición
-Para los alumnos que pasan por el puesto. **Inicio → Modo exposición → Pantalla completa**. Cada persona elige su nivel (Principiante, Intermedio o Difícil) y una de tres actividades de un minuto. Al terminar, **Siguiente persona** o la tecla más aguda del piano; si alguien se va a la mitad, la pantalla vuelve sola a los 45 segundos. No toca el progreso de Fer. El detalle está en `modulos/14-modo-exposicion.md`.
+Para los alumnos que pasan por el puesto. **Inicio → Modo exposición → Pantalla completa**. Cada persona elige: aprender algo en un minuto, tocar una pieza conocida mientras Bit la acompaña, o un nivel (Principiante, Intermedio o Difícil). Al jurado conviene enseñarle primero una minilección. Al terminar, **Siguiente persona** o la tecla más aguda del piano; si alguien se va a la mitad, la pantalla vuelve sola a los 45 segundos. No toca el progreso de Fer. El detalle está en `modulos/14-modo-exposicion.md`.
 
 ### Antes de la demo
 - [ ] **Ajustes → Práctica y Bit → Probar la voz** con el wifi apagado: debe decir "Funciona sin internet".

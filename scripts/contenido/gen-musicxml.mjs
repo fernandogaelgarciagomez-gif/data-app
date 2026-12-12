@@ -1,5 +1,6 @@
 // Genera las partituras MusicXML de las lecciones y su índice.
 // Uso: node gen-musicxml.mjs <carpeta-salida>
+// Los fragmentos del modo exposición van aparte, en src/expo/songs: no son parte de las lecciones ni de la Biblioteca.
 //
 // Formato de cada nota (separadas por espacios, "|" separa compases y solo sirve para leer):
 //   [{MATIZ}][(]NOTA[/FIGURA][@DEDO][~][>][!][)]
@@ -406,3 +407,28 @@ for (const [nombre, def] of Object.entries(partituras)) {
 // La biblioteca de la app lee este índice
 writeFileSync(join(out, 'indice.json'), `${JSON.stringify(indice, null, 2)}\n`, 'utf8');
 console.log(`ok indice.json (${indice.length} partituras)`);
+
+// ---------- Fragmentos del modo exposición (docs/modulos/14-modo-exposicion.md) ----------
+// La visita toca la derecha, de una nota a la vez, y Bit agrega la izquierda. Todo es de dominio público.
+const fragmentos = {
+  'quinta-sinfonia': { titulo: 'Quinta Sinfonía', compositor: 'Ludwig van Beethoven', tempo: 100, compas: [2, 4], armadura: -3,
+    derecha: 'r/8 G4/8 G4/8 G4/8 | Eb4/h | r/8 F4/8 F4/8 F4/8 | D4/h | r/8 G4/8 G4/8 G4/8 | Eb4/8 Ab4/8 Ab4/8 Ab4/8 | G4/8 Eb5/8 Eb5/8 Eb5/8 | C5/h | r/8 G4/8 G4/8 G4/8 | D4/8 Ab4/8 Ab4/8 Ab4/8 | G4/8 F5/8 F5/8 F5/8 | D5/h | r/8 G5/8 G5/8 F5/8 | Eb5/h',
+    izquierda: 'r/8 G2+G3/8 G2+G3/8 G2+G3/8 | Eb2+Eb3/h | r/8 F2+F3/8 F2+F3/8 F2+F3/8 | D2+D3/h | r/h | C2+C3/h | r/h | C2+G2+C3+Eb3/h | r/h | G2+B2/h | r/h | G2+D3+G3+B3/h | r/h | C2+C3+Eb3+G3/h' },
+  'jingle-bells': { titulo: 'Jingle Bells', compositor: 'James Lord Pierpont', tempo: 112,
+    derecha: 'E4 E4 E4/h | E4 E4 E4/h | E4 G4 C4/q. D4/8 | E4/w | F4 F4 F4/q. F4/8 | F4 E4 E4/q. E4/8 | G4 G4 F4 D4 | C4/w',
+    izquierda: 'C2+C3 E3+G3 G2 E3+G3 | C2+C3 E3+G3 G2 E3+G3 | C2+C3 E3+G3 G2 E3+G3 | C2+C3 E3+G3 Bb2 E3+G3 | F2 C3+A3 C3 F3+A3 | C2+C3 E3+G3 G2 E3+G3 | G2 F3+B3 D3 F3+G3 | C2+C3 G2+E3 C2+C3+E3+G3/h' },
+  'para-elisa': { titulo: 'Para Elisa', compositor: 'Ludwig van Beethoven', tempo: 96, compas: [3, 4],
+    derecha: 'r/h E5/8 D#5/8 | E5/8 D#5/8 E5/8 B4/8 D5/8 C5/8 | A4 r/8 C4/8 E4/8 A4/8 | B4 r/8 E4/8 G#4/8 B4/8 | C5 r/8 E4/8 E5/8 D#5/8 | E5/8 D#5/8 E5/8 B4/8 D5/8 C5/8 | A4 r/8 C4/8 E4/8 A4/8 | B4 r/8 E4/8 C5/8 B4/8 | A4/h.',
+    izquierda: 'r/h. | r/h. | A2/8 E3/8 A3/8 r/8 r | E2/8 E3/8 G#3/8 r/8 r | A2/8 E3/8 A3/8 r/8 r | r/h. | A2/8 E3/8 A3/8 r/8 r | E2/8 E3/8 G#3/8 r/8 r | A2/8 E3/8 A3/h' },
+  'rey-de-la-montana': { titulo: 'En la gruta del rey de la montaña', compositor: 'Edvard Grieg', tempo: 112,
+    derecha: 'A3/8 B3/8 C4/8 D4/8 E4/8 C4/8 E4 | D#4/8 B3/8 D#4 D4/8 Bb3/8 D4 | A3/8 B3/8 C4/8 D4/8 E4/8 C4/8 E4/8 A4/8 | G4/8 E4/8 C4/8 E4/8 G4/h | A4/8 B4/8 C5/8 D5/8 E5/8 C5/8 E5 | D#5/8 B4/8 D#5 D5/8 Bb4/8 D5 | A4/8 B4/8 C5/8 D5/8 E5/8 C5/8 E5/8 A5/8 | G5/8 E5/8 C5/8 E5/8 G5/h',
+    izquierda: 'A2 E2 A2 E2 | B2 F#2 Bb2 F2 | A2 E2 A2 E2 | C3 G2 C3 G2 | A2+A3 E3+C4 A2+A3 E3+C4 | B2+B3 F#3+D#4 Bb2+Bb3 F3+D4 | A2+A3 E3+C4 A2+A3 E3+C4 | C3+G3 E3+C4 C2+C3+G3+E4/h' },
+  'himno-a-la-alegria': { titulo: 'Himno a la alegría', compositor: 'Ludwig van Beethoven', tempo: 108,
+    derecha: 'E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | E4/q. D4/8 D4/h | E4 E4 F4 G4 | G4 F4 E4 D4 | C4 C4 D4 E4 | D4/q. C4/8 C4/h',
+    izquierda: 'C2+C3 E3+G3 G2 E3+G3 | G2 D3+G3+B3 D3 G3+B3 | A2 C3+E3+A3 G2 C3+E3+G3 | G2+D3+G3/h G2+B2+F3/h | C2+C3 E3+G3 G2 E3+G3 | G2 D3+G3+B3 D3 G3+B3 | A2 C3+E3+A3 F2 C3+F3+A3 | G2+F3+B3/q. r/8 C2+C3+E3+G3/h' },
+};
+mkdirSync('src/expo/songs', { recursive: true });
+for (const [nombre, def] of Object.entries(fragmentos)) {
+  writeFileSync(join('src/expo/songs', `${nombre}.musicxml`), score({ ...def, arreglo: 'Data', derechos: DOMINIO_PUBLICO }), 'utf8');
+}
+console.log(`ok ${Object.keys(fragmentos).length} fragmentos del modo exposición`);

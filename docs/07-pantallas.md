@@ -55,7 +55,7 @@ Fuera de las pestañas:
 |---|---|---|
 | Mi teclado | `/conexion` | Se abre con el indicador de conexión de la barra. Pestañas internas: Estado, Última nota, Canales, Historial, Latencia (`?vista=nota`, `?vista=latencia`, etc.). Debajo, siempre visibles, los haces de luz y el teclado virtual |
 | Ajustes | `/ajustes` | Se abre con el engrane. Pestañas internas (`?vista=`): **Teclado y sonido** (nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, clic del metrónomo, sonidos de interfaz y tocar sin teclado), **Práctica y Bit** (exigencia y conteo previo de la práctica con el pulso, latencia con enlace a calibrar, voz de Bit con su prueba, avance automático y Bit mientras tocas), **Pantalla** (tamaño de texto, partitura en papel, movimiento), **Perfiles** (también con `/ajustes#perfiles`, desde el avatar) y **Sin internet** (estado de la app y del piano guardados, y Acerca de con la versión y los créditos) |
-| Modo exposición | `/exposicion` | Sin la barra de pestañas. Tres niveles con tres actividades cada uno para las visitas del puesto; vuelve solo al menú y no toca el progreso (`modulos/14-modo-exposicion.md`) |
+| Modo exposición | `/exposicion` | Sin la barra de pestañas. Minilecciones, piezas conocidas que Bit acompaña y tres niveles con tres actividades, para las visitas del puesto; vuelve solo al menú y no toca el progreso (`modulos/14-modo-exposicion.md`) |
 | Imágenes | `/imagenes` | La galería de las 69 imágenes de las lecciones para revisarlas; la lista se desplaza dentro de la pantalla |
 
 ### Mis canciones

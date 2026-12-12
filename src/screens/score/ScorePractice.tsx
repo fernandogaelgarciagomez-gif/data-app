@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { fetchContent } from '../../fetchContent';
+import { playNote } from '../../audio/output';
 import { midiBus } from '../../midi/bus';
 import { noteName } from '../../music/notes';
+import { createAccompanist, melodyOnly, type Accompanist } from '../../practice/accompanist';
 import { liveVerdicts } from '../../practice/cascade';
 import { windowsFor } from '../../practice/grader';
 import { clicksPerBar, meterFrom } from '../../practice/metronome';
@@ -134,6 +136,8 @@ type ScorePracticeProps = {
   expo?: boolean;
   /** En modo tiempo, empieza solo en cuanto la partitura está lista (la exposición y la escalera de velocidades). */
   autoStart?: boolean;
+  /** En modo espera, solo se toca la melodía, de una nota a la vez, y Bit agrega lo demás con cada nota correcta. */
+  accompany?: boolean;
 };
 
 /** Partitura con cursor, teclado y práctica en modo espera, tiempo o "solo ver". Se usa en Partituras y en las lecciones. */
@@ -152,6 +156,7 @@ export function ScorePractice({
   overlay,
   expo = false,
   autoStart = false,
+  accompany = false,
 }: ScorePracticeProps) {
   const lessonMode = onResult !== undefined;
   const isSong = cancion ?? entry.tipo === 'cancion';
@@ -219,8 +224,20 @@ export function ScorePractice({
   const fullSpan = !waitPlan || !score || waitPlan.measures.length === score.measures.length;
 
   // Valores actuales para los listeners del bus
-  const latest = useRef({ cursor, mode, wait, timed, target });
-  latest.current = { cursor, mode, wait, timed, target };
+  const latest = useRef({ cursor, mode, wait, timed, target, waitPlan, tempo });
+  latest.current = { cursor, mode, wait, timed, target, waitPlan, tempo };
+
+  // Bit toca lo demás con cada nota correcta
+  const bit = useRef<Accompanist | null>(null);
+  useEffect(() => {
+    if (!accompany) return;
+    const player = createAccompanist((midi, velocity, on) => playNote(midi, velocity, on));
+    bit.current = player;
+    return () => {
+      player.stop();
+      bit.current = null;
+    };
+  }, [accompany]);
 
   // La línea de tiempo (notas, compases, compás) para el modo tiempo
   useEffect(() => {
@@ -228,7 +245,7 @@ export function ScorePractice({
     (entry.xml !== undefined ? Promise.resolve(entry.xml) : fetchContent(scoreUrl(entry)).then((response) => response.text()))
       .then((xml) => {
         if (cancelled) return;
-        const parsed = parseScore(xml);
+        const parsed = accompany ? melodyOnly(parseScore(xml)) : parseScore(xml);
         setScore(parsed);
         setFrom(span?.from ?? parsed.measures[0]?.number ?? 1);
         setTo(span?.to ?? parsed.measures[parsed.measures.length - 1]?.number ?? 1);
@@ -306,13 +323,14 @@ export function ScorePractice({
   useEffect(
     () =>
       midiBus.on('noteOn', (event) => {
-        const { cursor: current, mode: currentMode, wait: state, target: here } = latest.current;
+        const { cursor: current, mode: currentMode, wait: state, target: here, waitPlan: plan, tempo: bpm } = latest.current;
         if (currentMode !== 'espera' || current.atEnd || here.beforeSpan || here.pastSpan) return;
         const held = Object.keys(useKeysStore.getState().active).map(Number);
         const step = waitNoteOn(state, here.expected, held, event.midi, event.t);
         latest.current.wait = step.state;
         setWait(step.state);
         if (step.wrong) flashWrong(event.midi);
+        if (step.advance && plan) bit.current?.follow(plan, current.beat - plan.offsetBeats, bpm);
         if (step.advance) viewer.current?.next();
         if (step.wrong) bitReact('miss');
         else if (step.advance) bitReact('good');
