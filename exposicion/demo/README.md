@@ -11,7 +11,7 @@ La app no necesita internet para nada de esto: el video se lee en la propia comp
 
 ## Para quien pasa por el puesto
 
-**Inicio → Modo exposición → Pantalla completa.** Tres niveles con tres actividades de un minuto; vuelve solo al menú y no toca el progreso. Detalle en `docs/modulos/14-modo-exposicion.md`.
+**Inicio → Modo exposición → Pantalla completa.** Minilecciones de un minuto, piezas conocidas que Bit acompaña y tres niveles. Para sumar una canción propia: al pie, **Elegir de Mis canciones**. Vuelve solo al menú y no toca el progreso. Detalle en `docs/modulos/14-modo-exposicion.md`.
 
 ## Servidor local (para no depender del internet del CBTIS)
 

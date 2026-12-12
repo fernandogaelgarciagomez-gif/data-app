@@ -96,6 +96,7 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 | `data.lectura.mejor.{clave}.{nivel}` | récord de Encuentra la nota en Ejercicios → Leer notas |
 | `data:leccion-auto:{perfil}:{partitura}` | avance de la lección automática: paso actual, velocidad de la escalera y resultados; si los pasos cambian, se conservan los que siguen siendo iguales |
 | `data.exposicion` | registro anónimo del modo exposición: fecha, número de visitante, actividad y precisión |
+| `data.exposicion.canciones` | qué canciones de Mis canciones salen en el modo exposición y qué compases |
 
 `data.practica` (el mejor intento antes de IndexedDB) ya no se usa.
 

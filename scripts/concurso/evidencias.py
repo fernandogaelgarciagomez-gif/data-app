@@ -214,6 +214,7 @@ D = [
         img(E / '1212_voz.jpg', CH, '12 dic', 'Que Bit no se quede callado (7:59)', 'Ajustes → Práctica y Bit, con el botón Probar la voz', 'versión del 12 dic'),
         img(E / '1212_modo_exposicion.jpg', CH, '12 dic', 'Modo exposición (8:05)', 'Los tres niveles para las visitas del puesto', 'versión del 12 dic'),
         img(E / '1212_escalera.jpg', CH, '12 dic', 'Subir de velocidad poco a poco (8:25)', 'La escalera de 40 a 72 BPM en la Oda a la alegría', 'versión del 12 dic'),
+        img(E / '1212_piezas_conocidas.jpg', CH, '12 dic', 'Aprender y tocar algo conocido (9:29)', 'Las piezas que Bit acompaña en el modo exposición', 'versión del 12 dic'),
     ]),
     ('Anexos, al final del libro', [
         img(GR / 'tipos_de_paso.png', MED, 'Anexo', 'Figura 9', 'De qué tipos de paso están hechas las 45 lecciones'),

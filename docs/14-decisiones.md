@@ -232,3 +232,5 @@
 | 2026-12-12 | El modo exposición no guarda nada en el perfil y lleva aparte un registro sin nombres | Lo van a usar visitas; su avance no debe mezclarse con el del alumno ni tomarse como prueba de H1 |
 | 2026-12-12 | Si un archivo del contenido no responde en 6 segundos, la app lo pide otra vez (`src/fetchContent.ts`) | En las pruebas, una petición sin respuesta dejaba la pantalla en "Cargando…" para siempre |
 | 2026-12-12 | La partitura se pide con `fetchContent` y OSMD solo la dibuja | OSMD abandona a los 5 segundos: con internet lento decía "No se pudo abrir la partitura" |
+| 2026-12-12 | El modo exposición se abre en tres minilecciones; los niveles quedan en su propio apartado | Pedido de Fer: es un prototipo didáctico, así que lo primero que ve la visita debe enseñar algo |
+| 2026-12-12 | En las piezas conocidas se toca solo la melodía y Bit acompaña. Las incluidas son de dominio público; las modernas solo salen si Fer las tiene en Mis canciones, en su computadora | Es lo que más sorprende sin exigir técnica. Una melodía reciente está protegida aunque el fragmento sea corto |
