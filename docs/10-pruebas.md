@@ -119,7 +119,8 @@ Estas pruebas tampoco sustituyen la prueba con el PSR-E383, porque el teclado es
 - 3–5 principiantes (amigos, familia, compañeros) hacen la Unidad 1–2 sin ayuda.
 - Se mide: tiempo, dónde se atoran, qué no entienden.
 - Probadores: compañeros de la universidad, amigos y familia de Fer; alumnos del maestro de música.
+- **Primer uso con otras personas (2026-12-08):** en la exposición del salón (5D), cinco compañeros usaron la app, cada uno con una lección distinta de la Unidad 1, y las cinco se aprobaron. Fue informal: no se cronometró ni se usó la guía de observación, así que no cuenta para H1; las pruebas formales siguen el 14 de diciembre.
 
 ## Equipos de prueba
-- Yamaha PSR-E383 (principal). Primera prueba de conexión hecha el 2026-10-28 con una página sencilla que muestra cada evento y un resumen por canal; resultados en `modulos/01-midi.md`. El 2026-10-31 Fer probó con el PSR-E383 lo de las semanas 1 a 6 y funciona; falta probar con el teclado lo de las semanas 7 y 8 (herramientas, Componer, Bit 3D y el pulido visual), y todavía no se midieron las metas en números (detección < 2 s, latencia < 50 ms, desfase del metrónomo).
+- Yamaha PSR-E383 (principal). Primera prueba de conexión hecha el 2026-10-28 con una página sencilla que muestra cada evento y un resumen por canal; resultados en `modulos/01-midi.md`. El 2026-10-31 Fer probó con el PSR-E383 lo de las semanas 1 a 6 y funciona; el 2026-12-07 probó con el teclado lo agregado después (herramientas, Componer, Bit 3D, pulido visual, cascada, lección automática, Mis canciones y pestañas nuevas). Todavía no se midieron las metas en números (detección < 2 s, latencia < 50 ms, desfase del metrónomo).
 - Si se consigue otro teclado MIDI prestado, probar compatibilidad; si no, usar un teclado MIDI virtual en la PC (por ejemplo VMPK + loopMIDI).

@@ -116,6 +116,22 @@ refs = [p.replace('&amp;', '&') for p in pars[i + 1:] if p.strip()]
 ref_html = '<p class="tit">Referencias del informe, de 2023 en adelante (28 de noviembre de 2026)</p>' + ''.join(
     f'<p class="ref">{esc(r)}</p>' for r in refs)
 
+demo_html = ('<p class="tit">La demostración en 4 pasos (ensayada el 6 de diciembre de 2026)</p><ol>'
+             '<li><b>Conectar:</b> cable USB del teclado y aparece CONECTADO en verde.</li>'
+             '<li><b>Video a partitura:</b> enseñar cómo se elige el video y abrir la canción ya importada en Mis canciones.</li>'
+             '<li><b>A mi ritmo:</b> tocarla con las notas que caen y fallar una nota a propósito para que salga la pista.</li>'
+             '<li><b>Con el pulso:</b> tocarla con metrónomo y enseñar precisión, estrellas y el mapa de compases.</li>'
+             '</ol><p>La app se sirve desde la laptop, sin internet. Plan B: tocar con las teclas A S D F… de la laptop.</p>')
+
+expo_html = ('<p class="tit">Exposición en el salón (martes 8 de diciembre de 2026)</p>' + tabla([
+    ('Grupo', '5D, materia de Desarrollo web'),
+    ('Duración', 'Una hora y media'),
+    ('Qué se presentó', 'Por qué se hizo la app, cómo funciona con el teclado, lecciones, canciones, metrónomo y demostración en vivo'),
+    ('Usuarios', 'Cinco compañeros probaron lecciones de la Unidad 1 y las cinco las aprobaron'),
+    ('Problemas', 'Algunos detalles del internet del salón; no detuvieron la demostración'),
+], ('Dato', 'Resultado')) + '<p class="tit" style="margin-top:2mm">Quién probó qué lección (llénalo a mano)</p>'
+    + tabla([('', '', '')] * 5, ('Compañero', 'Lección', '¿La aprobó?'), 'renglones'))
+
 # ---------- las evidencias, en el orden del guion ----------
 
 E = EV
@@ -189,6 +205,11 @@ D = [
         img(GR / 'pruebas.png', MED, '25 nov', 'Reescribí el guion (18:57)', 'Figura 8. Cómo crecieron las pruebas'),
         texto(ref_html, GRANDE, '28 nov', 'Fuentes de los últimos tres años (16:58)', 'La lista nueva de referencias'),
     ]),
+    ('Del 3 al 8 de diciembre', [
+        img(E / '1203_exposicion_portada.png', MED, '3 dic', 'La exposición para el salón (15:12)', 'Portada de la exposición', 'exposicion/Exposicion_Data_Piano.pdf'),
+        texto(demo_html, MED, '6 dic', 'Preparar la demostración (10:45)', 'Los cuatro pasos de la demo', 'exposicion/demo/README.md'),
+        texto(expo_html, GRANDE, '8 dic', 'Presentar el prototipo y Cinco compañeros la usaron', 'La exposición y la primera prueba con otras personas'),
+    ]),
     ('Anexos, al final del libro', [
         img(GR / 'tipos_de_paso.png', MED, 'Anexo', 'Figura 9', 'De qué tipos de paso están hechas las 45 lecciones'),
     ]),
@@ -200,8 +221,10 @@ PROPIAS = [
     ('31 oct', 'La prueba con mi teclado', 'Foto de la prueba con el PSR-E383.'),
     ('10 nov', 'Los 21 comentarios', 'Una hoja del informe con los comentarios del asesor (imprímela de revision/Proyecto_final_Data_revision_profesor_v1.docx).'),
     ('16 nov', 'Usar la app como alumno', 'La captura que guardaste antes de que fallara la laptop.'),
-    ('Pendiente', 'Registro en el SIGPE', 'Copia del FOREG con el registro 27-AD1596.'),
-    ('Pendiente', 'Prueba con el PSR-E383 y mediciones', 'Fotos de la prueba y tabla con la latencia y la detección.'),
+    ('5 dic', 'Registro en el SIGPE', 'Copia del FOREG con el registro 27-AD1596.'),
+    ('7 dic', 'Probar lo nuevo con el PSR-E383', 'Foto de la prueba con el teclado.'),
+    ('8 dic', 'Presentar el prototipo', 'Una foto de la exposición y una de un compañero tocando.'),
+    ('Pendiente', 'Medir la latencia y la detección', 'Tabla con las mediciones contra las metas de 50 ms y 2 s.'),
     ('14 dic', 'Pruebas con principiantes y maestro', 'Guía de observación, fotos con permiso y notas del maestro.'),
     ('14 dic', 'Fase local', 'Foto del stand.'),
 ]
@@ -247,6 +270,8 @@ body {{ font-family: Arial, Helvetica, sans-serif; color: #1d1530; margin: 0; -w
 .texto th, .texto td {{ border: 0.5px solid #b9b0cc; padding: 1mm 1.5mm; text-align: left; vertical-align: top; }}
 .texto th {{ background: #ede7fb; }}
 .texto table.mini td, .texto table.mini th {{ padding: 0.4mm 1.2mm; font-size: 6pt; }}
+.texto table.renglones td {{ height: 6mm; }}
+.texto ol {{ margin: 0 0 1.5mm; padding-left: 4mm; }}
 .texto ol.dos {{ columns: 2; column-gap: 5mm; margin: 0; padding-left: 4mm; }}
 .texto ol.dos li {{ break-inside: avoid; margin-bottom: 0.6mm; }}
 .texto .ref {{ margin: 0 0 1mm; padding-left: 4mm; text-indent: -4mm; font-size: 6pt; }}
