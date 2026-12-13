@@ -210,9 +210,9 @@ export function ExpoScreen() {
             ))}
           </div>
           {tab === 'aprende' && (
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-4">
               {EXPO_LESSONS.map((item) => (
-                <button key={item.id} type="button" onClick={() => openLesson(item)} className={`${CARD} min-h-56! flex-col items-start! justify-center p-6!`}>
+                <button key={item.id} type="button" onClick={() => openLesson(item)} className={`${CARD} min-h-56! flex-col items-start! justify-start p-6!`}>
                   <span className="font-datos text-5xl font-bold text-ok">{item.number}</span>
                   <span className="font-titulo text-2xl font-bold">{item.title}</span>
                   <span className="text-texto-2">{item.detail}</span>

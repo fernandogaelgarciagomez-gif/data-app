@@ -17,6 +17,9 @@ Es lo que muestra que el prototipo es didáctico: una idea, se toca y la app res
 | 1. Encuentra el Do | Ubicar Do con los grupos de dos teclas negras | Toca todos los Do del teclado |
 | 2. Lee tus primeras notas | Do, Re y Mi en el pentagrama | Lee tres notas seguidas sin ayuda |
 | 3. Toca tu primer acorde | Los acordes de Do y de Sol | Toca los dos completos |
+| 4. Toca de memoria | El inicio de Martinillo (Do, Re, Mi, Do) sin ver las notas | Lo toca dos veces seguidas de memoria |
+
+En la cuarta, las notas se ven una vez en el pentagrama y después se esconden. Tras dos errores sale una pista con los nombres. Es la versión de un minuto de lo que hace **De memoria** en Aprender paso a paso (`03-practica.md`).
 
 ### Toca algo que conoces
 Se toca solo la melodía, una nota a la vez y sin prisa, y **Bit agrega los bajos y los acordes** con cada nota correcta (`src/practice/accompanist.ts`). Así suena a pieza completa aunque sea la primera vez.
@@ -41,4 +44,4 @@ Se toca solo la melodía, una nota a la vez y sin prisa, y **Bit agrega los bajo
 ## Código
 `src/expo/` (`activities.ts`, `lessons.ts`, `ownSongs.ts`, `log.ts` y los fragmentos en `songs/`), `src/screens/expo/` (`ExpoScreen.tsx`, `ExpoLesson.tsx` y `OwnSongsPicker.tsx`), `src/practice/accompanist.ts`, `src/ui/useIdle.ts` y `src/ui/usePianoControl.ts`. La práctica es la misma de siempre (`ScorePractice` con `expo` y `accompany`). Pruebas: `src/expo/expo.test.ts`, `src/practice/accompanist.test.ts` y `e2e/expo.spec.ts`.
 
-**Pendiente:** que Fer oiga los cinco arreglos, y ensayarlo con el PSR-E383 y con el wifi apagado.
+**Pendiente:** que Fer oiga los cinco arreglos, y ensayarlo, también la minilección 4, con el PSR-E383 y con el wifi apagado.

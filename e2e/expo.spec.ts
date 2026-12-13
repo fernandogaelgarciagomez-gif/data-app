@@ -115,6 +115,24 @@ test('modo exposición: una minilección se termina solo con el piano y dice qu�
   await expect(page.getByRole('button', { name: /Registro del puesto: 1 persona, 1 actividad terminada/ })).toBeVisible();
 });
 
+test('modo exposición: la minilección de memoria esconde las notas, ayuda a los dos errores y se termina con el piano', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('data.ajustes', JSON.stringify({ state: { narration: false }, version: 0 })));
+  await page.goto('/exposicion');
+  await page.getByRole('button', { name: /Toca de memoria/ }).click();
+  await expect(page.getByText(/Vas a aprender cuatro notas/)).toBeVisible();
+  await tap(page, HIGHEST);
+  await expect(page.getByText(/Toca Do, Re, Mi y otra vez Do/)).toBeVisible();
+  for (const midi of [60, 62, 64, 60]) await tap(page, midi);
+  await expect(page.getByText(/Ya se escondieron/)).toBeVisible();
+  await expect(page.getByText(/Do, Re, Mi, Do/)).toHaveCount(0);
+  for (const midi of [65, 67]) await tap(page, midi);
+  await expect(page.getByText(/Pista: .*Do, Re, Mi, Do/)).toBeVisible();
+  for (const midi of [60, 62, 64, 60]) await tap(page, midi);
+  await expect(page.getByText(/Así empieza Martinillo/)).toBeVisible();
+  for (const midi of [60, 62, 64, 60, 60, 62, 64, 60]) await tap(page, midi);
+  await expect(page.getByRole('region', { name: '¡Bien hecho!' })).toContainText('Aprendiste de memoria el inicio de Martinillo.');
+});
+
 test('modo exposición: una canción de Mis canciones sale en el puesto solo con los compases elegidos', async ({ page }) => {
   await page.goto('/partituras?vista=mias');
   await page.getByLabel('Elegir archivo de partitura').setInputFiles(`${FOLDER}/martinillo.musicxml`);
