@@ -3,7 +3,7 @@
 ## Estado (13 de noviembre de 2026)
 `pnpm verificar` (2026-11-13) es el comando de antes de subir cambios: corre el lint (`pnpm lint`, oxlint), los tipos (`pnpm tipos`), las pruebas unitarias y la revisión de la documentación (`pnpm docs:revisar`), y se detiene en lo primero que falle. GitHub Actions lo repite en cada push y pull request, junto con las pruebas del servidor (`.github/workflows/ci.yml`); el detalle está en `17-entorno-de-desarrollo.md`, "Calidad del código".
 
-`pnpm test` corre **592 pruebas unitarias** en 47 archivos. Desde el 2026-11-10 corren sin navegador simulado, salvo los 21 archivos que lo piden con `// @vitest-environment jsdom` en la primera línea; una prueba nueva que use `document`, `DOMParser` o IndexedDB necesita esa línea. En la última corrida completa (2026-11-14) pasaron las 528:
+`pnpm test` corre **594 pruebas unitarias** en 48 archivos. Desde el 2026-11-10 corren sin navegador simulado, salvo los 22 archivos que lo piden con `// @vitest-environment jsdom` en la primera línea; una prueba nueva que use `document`, `DOMParser` o IndexedDB necesita esa línea. En la última corrida completa (2026-11-14) pasaron las 528:
 
 | Archivo | Qué prueba |
 |---|---|
@@ -12,6 +12,7 @@
 | `src/midi/pcKeyboard.test.ts` | Teclado de la computadora: notas, teclas negras, octavas, repetición automática |
 | `src/music/notes.test.ts` | Nombres de notas, teclas negras, lectura de "C4" / "F#4" / "Bb3" |
 | `src/audio/routing.test.ts` | Por dónde suena cada nota (teclado, laptop o ambos) |
+| `src/audio/piano.test.ts` | Sonido bloqueado por el navegador: avisa, y el primer clic lo activa sin recargar. Las pruebas de interfaz no lo ven, porque Playwright cuenta como un clic |
 | `src/audio/ui.test.ts` | Sonidos de interfaz: qué clic toca cada botón o enlace, el de confirmar del botón principal y los que se callan |
 | `src/score/liveNotes.test.ts` | Pentagrama en vivo: acordes, claves, formato de VexFlow, octavas de OSMD, notas que siguen por una ligadura y el ritmo con metrónomo (cuantizar a corcheas, tempo, figura de cada duración) |
 | `src/score/timeline.test.ts` | MusicXML a notas esperadas, incluidas **las 72 partituras del contenido**, y repeticiones desenrolladas |
