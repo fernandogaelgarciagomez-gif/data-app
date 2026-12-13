@@ -4,9 +4,15 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseScore } from '../score/timeline';
 import { planRun } from './session';
-import { createWaitState, finishWait, waitNoteOn, waitResult, waitTarget } from './waitMode';
+import { createWaitState, finishWait, waitHelp, waitNoteOn, waitResult, waitTarget } from './waitMode';
 
 describe('modo espera', () => {
+  it('de memoria, pedir la nota cuenta como un error, pero no después de terminar', () => {
+    const started = waitNoteOn(createWaitState(), [64], [64], 64, 1000).state;
+    expect(waitResult(waitHelp(started))).toMatchObject({ correct: 1, errors: 1, precision: 0.5 });
+    expect(waitHelp(finishWait(started, 2000)).errors).toBe(0);
+  });
+
   it('avanza con la nota correcta y empieza a contar el tiempo con la primera nota', () => {
     const step = waitNoteOn(createWaitState(), [64], [64], 64, 1000);
     expect(step.advance).toBe(true);

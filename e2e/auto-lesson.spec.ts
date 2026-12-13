@@ -1,11 +1,11 @@
 import type { Page } from '@playwright/test';
 import { expect, flatBit, notesOf, openOptions, playAt, tap, test, waitForStart, type ScoreNote } from './support';
 
-// La Oda a la alegría (72 BPM, 8 compases, una mano): dos tramos de 4 compases (16 negras cada uno), 6 pasos. Escalera: 40, 50, 55, 65 y 72 BPM
+// La Oda a la alegría (72 BPM, 8 compases, una mano): un nivel con dos partes de 4 compases (16 negras cada una), de 3 pasos. Escalera: 40, 50, 55, 65 y 72 BPM
 const SCORE = 'public/contenido/partituras/oda-alegria-facil.musicxml';
 const SECTION_BEATS = 16;
 
-const step = (page: Page, number: number, total = 6) => expect(page.getByText(`Paso ${number} de ${total}`)).toBeVisible();
+const step = (page: Page, number: number, total = 3, part = 1) => expect(page.getByText(`Nivel 1 · Parte ${part} · Paso ${number} de ${total}`)).toBeVisible();
 const passed = (page: Page) => page.getByRole('region', { name: '¡Lo lograste!' });
 const inSection = (notes: ScoreNote[], offsetBeats: number) => notes.filter((note) => note.startBeats >= offsetBeats && note.startBeats < offsetBeats + SECTION_BEATS);
 
@@ -27,8 +27,8 @@ test('lección automática: el primer paso es nota por nota, termina al final de
   const notes = notesOf(SCORE);
   await page.goto('/partituras/oda-alegria-facil');
   await page.getByRole('link', { name: '🎓 Aprender paso a paso' }).click();
-  await expect(page.getByText('La dividí en 2 tramos')).toBeVisible();
-  await expect(page.getByText('Tramo 1: compases 1–4')).toBeVisible();
+  await expect(page.getByText('La dividí en un nivel')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Parte 1' }).getByText('compases 1–4')).toBeVisible();
   await page.getByRole('button', { name: 'Empezar ▶' }).click();
 
   await step(page, 1);
@@ -48,13 +48,14 @@ test('lección automática: el primer paso es nota por nota, termina al final de
 
   // Al volver, ofrece seguir donde se quedó
   await page.reload();
-  await page.getByRole('button', { name: 'Continuar en el paso 2 ▶' }).click();
+  await page.getByRole('button', { name: 'Continuar: Nivel 1 · Parte 1, paso 2 ▶' }).click();
   await step(page, 2);
   await page.getByRole('button', { name: 'Paso 1: Nota por nota' }).click();
   await expect(page.getByText('✓ Superado')).toBeVisible();
 
-  // Empezar de nuevo borra el avance
+  // Empezar de nuevo borra el avance, pero antes pregunta
   await page.reload();
+  page.once('dialog', (dialog) => void dialog.accept());
   await page.getByRole('button', { name: 'Empezar de nuevo' }).click();
   await step(page, 1);
   await expect(page.getByText('✓ Superado')).toBeHidden();
@@ -64,9 +65,8 @@ test('lección automática: un tramo despacio con metrónomo aprueba, y el segun
   const notes = notesOf(SCORE);
   await page.goto('/partituras/oda-alegria-facil/leccion');
   await page.getByRole('button', { name: 'Empezar ▶' }).click();
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Saltar paso' }).click();
-  await step(page, 4);
-  await expect(page.getByText('Tramo 2 de 2')).toBeVisible();
+  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Saltar paso' }).click();
+  await step(page, 2, 3, 2);
   await expect(page.getByText('Con el pulso · 40 BPM · compases 5–8')).toBeVisible();
   // De la escalera se puede elegir cualquier velocidad; la última supera el paso
   // y el metrónomo arranca con ese clic
@@ -150,20 +150,21 @@ test('lección automática: lo que ya habías superado antes de la escalera no s
   const old = ['1-4-both-espera-100', '1-4-both-tiempo-60', '1-4-both-tiempo-85', '5-8-both-espera-100', '5-8-both-tiempo-60', '5-8-both-tiempo-85', '1-8-both-tiempo-80', '1-8-both-tiempo-100'];
   await page.addInitScript((signature) => {
     const key = 'data:leccion-auto:1:oda-alegria-facil';
-    if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify({ signature, index: 4, results: { 0: { stars: 3, precision: 1 }, 1: { stars: 3, precision: 1 }, 3: { stars: 3, precision: 1 } } }));
+    if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify({ signature, index: 1, results: { 0: { stars: 3, precision: 1 }, 1: { stars: 3, precision: 1 }, 3: { stars: 3, precision: 1 } } }));
   }, old.join('|'));
   await page.goto('/partituras/oda-alegria-facil/leccion');
-  await page.getByRole('button', { name: 'Continuar en el paso 2 ▶' }).click();
+  await page.getByRole('button', { name: 'Continuar: Nivel 1 · Parte 1, paso 2 ▶' }).click();
   await step(page, 2);
-  await page.getByRole('button', { name: /^Paso 3: Nota por nota/ }).click();
+  await page.getByRole('button', { name: '🗺 Niveles' }).click();
+  await page.getByRole('region', { name: 'Parte 2' }).getByRole('button', { name: 'Nota por nota' }).click();
+  await step(page, 1, 3, 2);
   await expect(page.getByText('✓ Superado')).toBeVisible();
 });
 
 test('lección automática a dos manos: nota por nota con la mano izquierda solo pide sus notas', async ({ page }) => {
   await page.goto('/partituras/martinillo/leccion');
-  await expect(page.getByText('La dividí en 3 tramos')).toBeVisible();
   await page.getByRole('button', { name: 'Empezar ▶' }).click();
-  await step(page, 1, 17);
+  await step(page, 1, 7);
   await expect(page.getByText('Mano derecha, nota por nota')).toBeVisible();
   await page.getByRole('button', { name: 'Saltar paso' }).click();
   await expect(page.getByText('Mano derecha, despacio')).toBeVisible();
@@ -176,6 +177,124 @@ test('lección automática a dos manos: nota por nota con la mano izquierda solo
   for (let i = 0; i < 4; i++) await tapInWait(page, 48, i + 1);
   await expect(passed(page)).toBeVisible();
   await expect(passed(page).locator('dt', { hasText: 'Errores' }).locator('+ dd')).toHaveText('0');
+});
+
+test('mapa de niveles: una pestaña por nivel, se entra directo a cualquier parte y al volver marca lo hecho', async ({ page }) => {
+  const notes = notesOf(SCORE);
+  await page.goto('/partituras/oda-alegria-facil/leccion');
+  await expect(page.getByRole('tab')).toHaveText(['Nivel 1', 'Toda la canción']);
+  await page.getByRole('tab', { name: 'Toda la canción' }).click();
+  await expect(page.getByRole('button', { name: 'De memoria y a tiempo' })).toBeVisible();
+  await page.getByRole('tab', { name: 'Nivel 1' }).click();
+  const part = page.getByRole('region', { name: 'Parte 2' });
+  await part.getByRole('button', { name: 'Nota por nota' }).click();
+  await step(page, 1, 3, 2);
+  for (const [index, note] of inSection(notes, SECTION_BEATS).entries()) await tapInWait(page, note.midi, index + 1);
+  await expect(passed(page)).toBeVisible();
+  await page.getByRole('button', { name: '🗺 Niveles' }).click();
+  await expect(part.getByText('1 de 3')).toBeVisible();
+});
+
+test('de memoria: no se ve la partitura ni la nota; si te quedas en blanco la app la da y dice en qué compás', async ({ page }) => {
+  const notes = inSection(notesOf(SCORE), 0);
+  await page.goto('/partituras/oda-alegria-facil/leccion');
+  await page.getByRole('region', { name: 'Parte 1' }).getByRole('button', { name: 'De memoria' }).click();
+  await step(page, 3);
+  await expect(page.getByText('Empiezas en: Mi4')).toBeVisible();
+  await expect(page.getByText('Compás 1', { exact: true })).toBeVisible();
+  const help = page.getByRole('button', { name: '💡 No me acuerdo' });
+  await expect(help).toBeDisabled();
+  for (let i = 0; i < 5; i++) await tapInWait(page, notes[i].midi, i + 1);
+  await expect(page.getByText('Sigue de memoria…')).toBeVisible();
+  await expect(page.getByText('Compás 2', { exact: true })).toBeVisible();
+  // Las flechas no adelantan: sería hacer trampa
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByText('Sigue de memoria…')).toBeVisible();
+  await help.click();
+  await expect(page.getByText(/Sigue: (Do|Re|Mi|Fa|Sol|La|Si)/)).toBeVisible();
+  for (let i = 5; i < notes.length; i++) await tapInWait(page, notes[i].midi, i + 1);
+  await expect(passed(page).getByText('Te quedaste en blanco en el compás 2.')).toBeVisible();
+});
+
+test('de memoria: después de 10 segundos sin tocar, o de 3 equivocadas, la app da la nota sola', async ({ page }) => {
+  const notes = inSection(notesOf(SCORE), 0);
+  await page.goto('/partituras/oda-alegria-facil');
+  await page.getByLabel('De memoria (sin ver)').check();
+  await tapInWait(page, notes[0].midi, 1);
+  for (let i = 0; i < 3; i++) await tap(page, 37);
+  await expect(page.getByText('Sigue: ')).toBeVisible();
+  await tapInWait(page, notes[1].midi, 2);
+  await expect(page.getByText('Sigue de memoria…')).toBeVisible();
+  await expect(page.getByText('Sigue: ')).toBeVisible({ timeout: 13_000 });
+});
+
+const DO = [48, 52, 55];
+const SOL = [43, 47, 50];
+
+/** Cuatro compases a dos manos: la izquierda cambia de Do a Sol en el compás 3. */
+const chordSong = () => {
+  const step = (midi: number) => `<pitch><step>${{ 0: 'C', 2: 'D', 4: 'E', 7: 'G', 11: 'B' }[midi % 12]}</step><octave>${Math.floor(midi / 12) - 1}</octave></pitch>`;
+  const whole = (midi: number, staff: number, chord = false) => `<note>${chord ? '<chord/>' : ''}${step(midi)}<duration>4</duration><voice>${staff}</voice><type>whole</type><staff>${staff}</staff></note>`;
+  const measure = (number: number, left: number[]) =>
+    `<measure number="${number}">${number === 1 ? '<attributes><divisions>1</divisions><time><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes>' : ''}${whole(64, 1)}<backup><duration>4</duration></backup>${left.map((midi, i) => whole(midi, 2, i > 0)).join('')}</measure>`;
+  return `<?xml version="1.0" encoding="UTF-8"?><score-partwise version="4.0"><work><work-title>Acordes</work-title></work><part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list><part id="P1">${[DO, DO, SOL, SOL].map((left, i) => measure(i + 1, left)).join('')}</part></score-partwise>`;
+};
+
+test('cambios de posición: pausa para mover la mano, se acorta, y al final sin ver las teclas', async ({ page }) => {
+  await flatBit(page);
+  await page.goto('/partituras?vista=mias');
+  await page.getByLabel('Elegir archivo de partitura').setInputFiles({ name: 'acordes.musicxml', mimeType: 'application/xml', buffer: Buffer.from(chordSong()) });
+  await expect(page).toHaveURL(/\/partituras\/mias\/\d+$/);
+  await page.goto(`${page.url()}/leccion`);
+  await page.getByRole('button', { name: 'Mano izquierda, cambios de posición' }).click();
+  await expect(page.getByText('La mano izquierda cambia de acorde.')).toBeVisible();
+  await expect(page.getByText('Llega a · compás 3')).toBeVisible();
+  const round = page.getByRole('list', { name: 'Vueltas' }).locator('[aria-current]');
+  const pause = page.getByText('Pausa: mueve la mano y colócala sin tocar');
+  const chord = (notes: number[]) =>
+    page.evaluate((all) => {
+      for (const note of all) window.fakeMidi.send([0x90, note, 80]);
+      for (const note of all) window.fakeMidi.send([0x90, note, 0]);
+    }, notes);
+
+  for (const name of ['Con pausa larga', 'Con pausa corta', 'Sin pausa', 'Sin ver las teclas']) {
+    await expect(round).toHaveText(name);
+    await expect(page.getByText('¿?')).toHaveCount(name === 'Sin ver las teclas' ? 2 : 0);
+    await chord(DO);
+    if (name.startsWith('Con')) {
+      await expect(pause).toBeVisible();
+      await chord([40]); // rozar una tecla al mover la mano no cuenta
+      await expect(pause).toBeHidden();
+    } else await expect(page.getByText(name === 'Sin pausa' ? 'Toca: ' : 'Ahora llega sin ver las teclas')).toBeVisible();
+    await chord(SOL);
+  }
+  const panel = passed(page);
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('dt', { hasText: 'Errores' }).locator('+ dd')).toHaveText('0');
+  await expect(page.getByText('✓ Superado')).toBeVisible();
+  await page.getByRole('button', { name: 'Siguiente ▶' }).click();
+  await expect(page.getByText('Mano izquierda, despacio')).toBeVisible();
+});
+
+test('con el pulso se puede elegir cualquier BPM', async ({ page }) => {
+  await page.goto('/partituras/oda-alegria-facil');
+  await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
+  const bpm = page.getByLabel('Pulsos por minuto');
+  await expect(bpm).toHaveValue('72');
+  await page.getByRole('button', { name: 'Más lento' }).click();
+  await expect(bpm).toHaveValue('67');
+  await bpm.fill('53');
+  await bpm.press('Enter');
+  await expect(bpm).toHaveValue('53');
+  await bpm.fill('nada');
+  await bpm.press('Enter');
+  await expect(bpm).toHaveValue('53');
+  await page.getByRole('button', { name: '▶ Empezar' }).click();
+  await waitForStart(page, 60000 / 53);
+  await expect(bpm).toBeDisabled();
+  await page.getByRole('button', { name: '⏹ Detener' }).click();
+  await page.getByRole('button', { name: 'Volver a 72 BPM' }).click();
+  await expect(bpm).toHaveValue('72');
 });
 
 test('en Canciones, el modo A mi ritmo también deja elegir la mano y el tramo', async ({ page }) => {

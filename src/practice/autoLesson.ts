@@ -1,19 +1,21 @@
 // Lección automática para cualquier partitura (docs/modulos/03-practica.md, "Lección automática"):
 // la pieza se parte en tramos; cada tramo se practica con cada mano y después con las dos juntas, siempre primero nota
-// por nota (modo espera) y luego con el metrónomo, subiendo una escalera de velocidades que depende del tempo de la pieza;
-// los tramos se van uniendo de dos en dos y al final se toca toda la pieza, primero lento y luego a tiempo.
-import type { ParsedScore } from '../score/timeline';
+// por nota (modo espera) y luego con el metrónomo, subiendo una escalera de velocidades que depende del tempo de la pieza.
+// Antes del metrónomo se ensayan los cambios de posición difíciles; después el tramo se toca de memoria y se conecta con lo
+// anterior. Los tramos son las partes de un nivel, y el último nivel es toda la pieza.
+import type { Hand, ParsedScore } from '../score/timeline';
+import { hardMoves, moveText, type HandMove } from './moves';
 import { handsIn, planRun, type Hands } from './session';
 
 export type AutoSection = { from: number; to: number };
 
-export type AutoStepKind = 'mano' | 'tramo' | 'unir' | 'completa';
+export type AutoStepKind = 'mano' | 'cambio' | 'tramo' | 'memoria' | 'unir' | 'completa';
 
-export type AutoStepMode = 'espera' | 'tiempo';
+export type AutoStepMode = 'espera' | 'tiempo' | 'cambio';
 
 export type AutoStep = {
   kind: AutoStepKind;
-  /** Arriba del título: "Tramo 2 de 4", "Unir tramos" o "Toda la pieza". */
+  /** Arriba del título: "Nivel 1 · Parte 2" o "Toda la canción". */
   label: string;
   title: string;
   /** Qué hacer, en una o dos frases cortas. */
@@ -21,8 +23,12 @@ export type AutoStep = {
   from: number;
   to: number;
   hands: Hands;
-  /** Espera: la partitura espera cada nota. Tiempo: con el metrónomo, a la velocidad del paso. */
+  /** Espera: la partitura espera cada nota. Tiempo: con el metrónomo. Cambio: solo el movimiento de una posición a otra. */
   mode: AutoStepMode;
+  /** Sin ver la partitura ni las teclas. */
+  memory?: boolean;
+  /** En los pasos de cambio: los movimientos que se ensayan. */
+  moves?: HandMove[];
   /**
    * Con el metrónomo: las velocidades del paso, en pulsos por minuto, de la más lenta a la más rápida. Se sube al lograr
    * cada una y el paso se supera con la última. Vacía en los pasos de espera.
@@ -32,7 +38,12 @@ export type AutoStep = {
   minimo: number;
 };
 
-export type AutoLesson = { sections: AutoSection[]; steps: AutoStep[] };
+/** Una parte del nivel (un tramo), o su cierre; `steps` son posiciones en `AutoLesson.steps`. */
+export type AutoBlock = AutoSection & { title: string; steps: number[] };
+
+export type AutoLevel = AutoSection & { title: string; blocks: AutoBlock[] };
+
+export type AutoLesson = { sections: AutoSection[]; levels: AutoLevel[]; steps: AutoStep[] };
 
 /** Un tramo tiene como máximo estos compases… */
 export const MAX_SECTION_MEASURES = 4;
@@ -103,6 +114,17 @@ export function splitSections(score: ParsedScore): AutoSection[] {
   return merged.map((group) => ({ from: group[0].number, to: group[group.length - 1].number }));
 }
 
+/**
+ * Cuántas partes lleva cada nivel: con muchas, los niveles crecen hasta cinco partes y se reparten parejo, para que
+ * ninguno quede con una sola.
+ */
+export function levelSizes(parts: number): number[] {
+  if (parts <= 3) return parts > 0 ? [parts] : [];
+  const size = Math.min(5, Math.max(3, Math.ceil(Math.sqrt(parts))));
+  const levels = Math.ceil(parts / size);
+  return Array.from({ length: levels }, (_, i) => Math.floor(parts / levels) + (i < parts % levels ? 1 : 0));
+}
+
 const HAND_NAME = { right: 'derecha', left: 'izquierda' } as const;
 const OTHER = { right: 'left', left: 'right' } as const;
 
@@ -128,130 +150,217 @@ function listText(speeds: number[]): string {
   return values.length === 1 ? String(values[0]) : `${values.slice(0, -1).join(', ')} y ${values[values.length - 1]}`;
 }
 
-/** Arma los pasos de la lección automática de una partitura, con su tempo en negras por minuto. */
+/** Arma los niveles y los pasos de la lección automática de una partitura, con su tempo en negras por minuto. */
 export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
   const handLadder = speedLadder(tempo, true);
   const fullLadder = speedLadder(tempo);
   const joinTempo = Math.max(1, Math.round((tempo * JOIN_SPEED) / 100));
   const sections = splitSections(score);
   const steps: AutoStep[] = [];
-  const total = sections.length;
+  const levels: AutoLevel[] = [];
+  if (sections.length === 0) return { sections, levels, steps };
 
-  sections.forEach((section, index) => {
-    const { from, to } = section;
-    const where = measuresText(from, to);
-    const label = `Tramo ${index + 1} de ${total}`;
-    const notes = planRun(score.notes, score.measures, { from, to, hands: 'both' }).expected;
-    const hands = handsIn(notes);
+  const first = sections[0].from;
+  const last = sections[sections.length - 1].to;
+  const isWhole = (from: number, to: number) => from === first && to === last;
+  const add = (block: AutoBlock, step: AutoStep) => {
+    block.steps.push(steps.length);
+    steps.push(step);
+  };
 
-    if (hands.size === 2) {
-      for (const hand of ['right', 'left'] as const) {
-        steps.push(
-          {
+  let done = 0;
+  levelSizes(sections.length).forEach((size, levelIndex) => {
+    const parts = sections.slice(done, done + size);
+    const level: AutoLevel = { title: `Nivel ${levelIndex + 1}`, from: parts[0].from, to: parts[size - 1].to, blocks: [] };
+    levels.push(level);
+
+    parts.forEach((section, partIndex) => {
+      const { from, to } = section;
+      const where = measuresText(from, to);
+      const block: AutoBlock = { title: `Parte ${partIndex + 1}`, from, to, steps: [] };
+      level.blocks.push(block);
+      const common = { label: `${level.title} · ${block.title}`, from, to };
+      const plan = planRun(score.notes, score.measures, { from, to, hands: 'both' });
+      const hands = handsIn(plan.expected);
+      const together = hands.size === 2;
+
+      /** Los movimientos difíciles de una mano, si los hay: antes del metrónomo, para que la mano ya sepa el camino. */
+      const addMoves = (hand: Hand) => {
+        const moves = hardMoves(score.notes, hand, plan.offsetBeats, plan.offsetBeats + plan.lengthBeats);
+        if (moves.length === 0) return;
+        add(block, {
+          ...common,
+          kind: 'cambio',
+          title: together ? `Mano ${HAND_NAME[hand]}, cambios de posición` : 'Cambios de posición',
+          detail: `La mano ${HAND_NAME[hand]} ${[...new Set(moves.map(moveText))].join(' y ')}. Ensaya solo el movimiento: hay una pausa para llegar antes de tocar.`,
+          hands: together ? hand : 'both',
+          mode: 'cambio',
+          moves,
+          ladder: [],
+          minimo: SLOW_MINIMUM,
+        });
+      };
+
+      if (together) {
+        for (const hand of ['right', 'left'] as const) {
+          add(block, {
+            ...common,
             kind: 'mano',
-            label,
             title: `Mano ${HAND_NAME[hand]}, nota por nota`,
             detail: `Toca ${where} solo con la mano ${HAND_NAME[hand]}. La partitura te espera en cada nota: no hay prisa.`,
-            from,
-            to,
             hands: hand,
             mode: 'espera',
             ladder: [],
             minimo: MINIMUM,
-          },
-          {
+          });
+          addMoves(hand);
+          add(block, {
+            ...common,
             kind: 'mano',
-            label,
             title: `Mano ${HAND_NAME[hand]}, despacio`,
             detail: `Toca ${where} solo con la mano ${HAND_NAME[hand]}, con el metrónomo a ${listText(handLadder)} BPM. La mano ${HAND_NAME[OTHER[hand]]} la toca la app.`,
-            from,
-            to,
             hands: hand,
             mode: 'tiempo',
             ladder: handLadder,
             minimo: SLOW_MINIMUM,
-          },
-        );
+          });
+        }
       }
-    }
-    if (hands.size > 0) {
-      const together = hands.size === 2;
-      steps.push(
-        {
+      if (hands.size > 0) {
+        add(block, {
+          ...common,
           kind: 'tramo',
-          label,
           title: together ? 'Las dos manos, nota por nota' : 'Nota por nota',
           detail: `${together ? 'Ahora junta las manos en' : 'Toca'} ${where}. La partitura te espera en cada nota: no hay prisa.`,
-          from,
-          to,
           hands: 'both',
           mode: 'espera',
           ladder: [],
           minimo: MINIMUM,
-        },
-        {
+        });
+        if (!together) addMoves([...hands][0]);
+        add(block, {
+          ...common,
           kind: 'tramo',
-          label,
           title: together ? 'Las dos manos, cada vez más rápido' : 'Cada vez más rápido',
           detail: `Toca ${where} con el metrónomo a ${listText(fullLadder)} BPM. Al lograr una velocidad, sube a la siguiente.`,
-          from,
-          to,
           hands: 'both',
           mode: 'tiempo',
           ladder: fullLadder,
           minimo: MINIMUM,
-        },
-      );
-    }
+        });
+        add(block, {
+          ...common,
+          kind: 'memoria',
+          title: 'De memoria',
+          detail: `Toca ${where} sin ver la partitura ni las teclas. Si te quedas en blanco, la app te da la nota.`,
+          hands: 'both',
+          mode: 'espera',
+          memory: true,
+          ladder: [],
+          minimo: MINIMUM,
+        });
+      }
 
-    // Con tres tramos o más, cada dos tramos se unen (con dos, unirlos ya es tocar toda la pieza)
-    if (total >= 3 && index % 2 === 1) {
-      const start = sections[index - 1].from;
-      steps.push({
+      // Cada parte se conecta con lo que ya sabes del nivel; la primera de un nivel, con la última del nivel anterior
+      const start = partIndex > 0 ? level.from : sections[done - 1]?.from;
+      if (start !== undefined && !isWhole(start, to)) {
+        add(block, {
+          ...common,
+          kind: 'unir',
+          title: 'Conecta con lo que ya sabes',
+          detail: `Toca ${measuresText(start, to)} sin detenerte, a ${joinTempo} BPM: lo anterior y esta parte, de corrido.`,
+          from: start,
+          hands: 'both',
+          mode: 'tiempo',
+          ladder: [joinTempo],
+          minimo: MINIMUM,
+        });
+      }
+    });
+    done += size;
+
+    // Cierre: el nivel de memoria y la canción desde el principio hasta aquí
+    const closing: AutoBlock = { title: 'Cierre del nivel', from: level.from, to: level.to, steps: [] };
+    const label = `${level.title} · Cierre`;
+    if (size > 1 && !isWhole(level.from, level.to)) {
+      add(closing, {
+        kind: 'memoria',
+        label,
+        title: `${level.title} de memoria`,
+        detail: `Toca ${measuresText(level.from, level.to)} sin ver. Si te quedas en blanco, la app te da la nota.`,
+        from: level.from,
+        to: level.to,
+        hands: 'both',
+        mode: 'espera',
+        memory: true,
+        ladder: [],
+        minimo: MINIMUM,
+      });
+    }
+    if (levelIndex > 0 && !isWhole(first, level.to)) {
+      closing.from = first;
+      add(closing, {
         kind: 'unir',
-        label: 'Unir tramos',
-        title: `Tramos ${index} y ${index + 1} seguidos`,
-        detail: `Toca ${measuresText(start, to)} sin detenerte, a ${joinTempo} BPM.`,
-        from: start,
-        to,
+        label,
+        title: 'La canción hasta aquí',
+        detail: `Toca desde el principio hasta el compás ${level.to}, sin detenerte, a ${joinTempo} BPM.`,
+        from: first,
+        to: level.to,
         hands: 'both',
         mode: 'tiempo',
         ladder: [joinTempo],
         minimo: MINIMUM,
       });
     }
+    if (closing.steps.length > 0) level.blocks.push(closing);
   });
 
-  if (total === 0) return { sections, steps };
-  const first = sections[0].from;
-  const last = sections[total - 1].to;
-  if (total >= 2) {
-    steps.push({
+  const whole: AutoBlock = { title: 'De principio a fin', from: first, to: last, steps: [] };
+  levels.push({ title: 'Toda la canción', from: first, to: last, blocks: [whole] });
+  const common = { label: 'Toda la canción', from: first, to: last, hands: 'both', minimo: MINIMUM } as const;
+  // Con una sola parte, la canción lenta y la de memoria ya se tocaron en ella
+  const several = sections.length >= 2;
+  if (several) {
+    add(whole, {
+      ...common,
       kind: 'completa',
-      label: 'Toda la pieza',
       title: 'De principio a fin, sin prisa',
-      detail: `Toca toda la pieza a ${joinTempo} BPM.`,
-      from: first,
-      to: last,
-      hands: 'both',
+      detail: `Toca toda la canción a ${joinTempo} BPM.`,
       mode: 'tiempo',
       ladder: [joinTempo],
-      minimo: MINIMUM,
     });
   }
-  steps.push({
-    kind: 'completa',
-    label: 'Toda la pieza',
-    title: 'A tiempo',
-    detail: 'Toca toda la pieza a su velocidad real. ¡Este es el reto final!',
-    from: first,
-    to: last,
-    hands: 'both',
+  add(whole, { ...common, kind: 'completa', title: 'A tiempo', detail: 'Toca toda la canción a su velocidad real.', mode: 'tiempo', ladder: [tempo] });
+  if (several) {
+    add(whole, {
+      ...common,
+      kind: 'memoria',
+      title: 'De memoria, sin prisa',
+      detail: 'Toca toda la canción sin ver. Si te quedas en blanco, la app te da la nota.',
+      mode: 'espera',
+      memory: true,
+      ladder: [],
+    });
+  }
+  add(whole, {
+    ...common,
+    kind: 'memoria',
+    title: 'De memoria y a tiempo',
+    detail: 'Toda la canción, sin ver y con el metrónomo. ¡Este es el reto final!',
     mode: 'tiempo',
-    ladder: [tempo],
-    minimo: MINIMUM,
+    memory: true,
+    ladder: [...new Set([joinTempo, tempo])],
   });
-  return { sections, steps };
+  return { sections, levels, steps };
+}
+
+/** En qué nivel y bloque está un paso. */
+export function locateStep(lesson: AutoLesson, index: number): { level: number; block: number } {
+  for (const [level, { blocks }] of lesson.levels.entries()) {
+    const block = blocks.findIndex(({ steps }) => steps.includes(index));
+    if (block >= 0) return { level, block };
+  }
+  return { level: 0, block: 0 };
 }
 
 /** Huella de los pasos: si la partitura cambia (por ejemplo, al corregirla), el avance guardado ya no sirve tal cual. */
@@ -259,7 +368,10 @@ export function lessonSignature(lesson: AutoLesson): string {
   return lesson.steps.map(stepSignature).join('|');
 }
 
-const stepSignature = (step: AutoStep) => `${step.from}-${step.to}-${step.hands}-${step.mode}-${step.mode === 'espera' ? 100 : step.ladder.join('/')}`;
+/** Compases, manos y modo; los pasos de memoria llevan su propio modo para no confundirse con los que sí se ven. */
+const stepBase = (step: AutoStep) => `${step.from}-${step.to}-${step.hands}-${step.memory ? `memoria${step.mode}` : step.mode}`;
+
+const stepSignature = (step: AutoStep) => `${stepBase(step)}-${step.mode === 'tiempo' ? step.ladder.join('/') : 100}`;
 
 /**
  * Pasa el avance guardado con otra huella a los pasos de ahora: no se pierde lo que sigue siendo lo mismo. Cuenta como
@@ -269,20 +381,31 @@ const stepSignature = (step: AutoStep) => `${step.from}-${step.to}-${step.hands}
 export function carryResults<T>(lesson: AutoLesson, tempo: number, oldSignature: string, oldResults: Record<number, T>): Record<number, T> {
   const old = new Map<string, T>();
   oldSignature.split('|').forEach((part, index) => {
-    const match = /^(\d+-\d+)-(both|right|left)-(espera|tiempo)-([\d/.]+)$/.exec(part);
+    const match = /^(\d+-\d+)-(both|right|left)-([a-z]+)-([\d/.]+)$/.exec(part);
     if (!match || !(index in oldResults)) return;
     const [, span, hands, mode, speed] = match;
     const percent = speed.includes('/') ? null : Number(speed);
-    old.set(hands !== 'both' || mode === 'espera' ? `${span}-${hands}-${mode}` : part, oldResults[index]);
+    old.set(hands !== 'both' || mode !== 'tiempo' ? `${span}-${hands}-${mode}` : part, oldResults[index]);
     if (hands === 'both' && mode === 'tiempo' && percent !== null) old.set(`${span}-both-tiempo-${Math.round((tempo * percent) / 100)}`, oldResults[index]);
   });
   const carried: Record<number, T> = {};
   lesson.steps.forEach((step, index) => {
-    const base = `${step.from}-${step.to}-${step.hands}-${step.mode}`;
-    const result = old.get(step.hands !== 'both' || step.mode === 'espera' ? base : stepSignature(step));
+    const result = old.get(step.hands !== 'both' || step.memory || step.mode !== 'tiempo' ? stepBase(step) : stepSignature(step));
     if (result !== undefined) carried[index] = result;
   });
   return carried;
+}
+
+/**
+ * Dónde retomar cuando los pasos cambiaron: el mismo paso en que iba o, si ya no existe, el primero de esos compases. Así
+ * quien iba a media canción no regresa al principio por los pasos nuevos. null si no se reconoce.
+ */
+export function carryIndex(lesson: AutoLesson, oldSignature: string, oldIndex: number): number | null {
+  const match = /^((\d+)-(\d+)-(?:both|right|left)-[a-z]+)-/.exec(oldSignature.split('|')[oldIndex] ?? '');
+  if (!match) return null;
+  const same = lesson.steps.findIndex((step) => stepBase(step) === match[1]);
+  const index = same >= 0 ? same : lesson.steps.findIndex((step) => step.from === Number(match[2]) && step.to === Number(match[3]));
+  return index >= 0 ? index : null;
 }
 
 // ---------- La escalera de velocidades ----------

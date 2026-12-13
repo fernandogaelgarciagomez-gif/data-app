@@ -5,8 +5,17 @@ import type { GradeResult } from './grader';
 
 export type Hands = 'both' | Hand;
 
-/** Velocidades disponibles, en % del tempo original. */
+/** Velocidades que usan las actividades del modo exposición, en % del tempo original. */
 export const SPEEDS = Array.from({ length: 15 }, (_, i) => 50 + i * 5);
+
+/** Pulsos por minuto que se pueden elegir con el metrónomo. */
+export const BPM_RANGE = { min: 30, max: 240 };
+
+/** Los BPM escritos, dentro de lo que se puede tocar; null si no es un número. */
+export function parseBpm(value: string): number | null {
+  const bpm = Math.round(Number(value));
+  return value.trim() === '' || !Number.isFinite(bpm) ? null : Math.min(BPM_RANGE.max, Math.max(BPM_RANGE.min, bpm));
+}
 
 /** Velocidad que propone la sugerencia de los resultados. */
 export const SUGGESTED_SPEED = 70;

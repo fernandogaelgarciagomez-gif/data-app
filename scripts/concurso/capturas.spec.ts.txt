@@ -34,6 +34,7 @@ const SCREENS: [string, string][] = [
   ['15-modo-exposicion', '/exposicion'],
   ['16-escalera', '/partituras/oda-alegria-facil/leccion'],
   ['17-practica-y-bit', '/ajustes?vista=practica'],
+  ['18-niveles', '/partituras/martinillo/leccion'],
 ];
 
 test('capturas para los manuales', async ({ page }) => {

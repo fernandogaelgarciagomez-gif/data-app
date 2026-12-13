@@ -1,10 +1,11 @@
 // Lección automática de cualquier partitura (docs/modulos/03-practica.md, "Lección automática"):
-// los pasos los arma src/practice/autoLesson.ts y cada uno se toca con ScorePractice. Los pasos con metrónomo suben una
+// los niveles y pasos los arma src/practice/autoLesson.ts. Se entra por el mapa de niveles (LevelMap) y cada paso se toca con
+// ScorePractice, o con MoveDrill si es un cambio de posición. Los pasos con metrónomo suben una
 // escalera de velocidades: al lograr una pasa sola a la siguiente y, tras dos intentos fallidos, baja una.
 import { useEffect, useState } from 'react';
 import { fetchContent } from '../../fetchContent';
 import { Link, useParams } from 'react-router';
-import { buildAutoLesson, carryResults, climb, lessonSignature, speedLadder, type AutoLesson, type LadderMove, type LadderState } from '../../practice/autoLesson';
+import { buildAutoLesson, carryIndex, carryResults, climb, lessonSignature, locateStep, speedLadder, type AutoLesson, type LadderMove, type LadderState } from '../../practice/autoLesson';
 import { useProgressStore } from '../../progress/progress';
 import { lessonStars } from '../../progress/rules';
 import { scoreUrl } from '../../score/library';
@@ -17,6 +18,8 @@ import { Button, ButtonLink } from '../../ui/Button';
 import { Notice } from '../../ui/Notice';
 import { useBitLevel } from '../../ui/useBitLevel';
 import { usePianoControl } from '../../ui/usePianoControl';
+import { LevelMap } from './LevelMap';
+import { MoveDrill } from './MoveDrill';
 import { resultIntro, Stars } from './ResultsPanel';
 import { ScorePractice } from './ScorePractice';
 import type { PracticeOutcome } from './useTimedPractice';
@@ -47,10 +50,10 @@ function loadSaved(key: string, lesson: AutoLesson, tempo: number): Saved {
     const saved = JSON.parse(readStored(key) ?? 'null') as Saved | null;
     if (!saved) return empty;
     if (saved.signature !== signature) {
-      // Los pasos cambiaron: se conserva lo que sigue siendo lo mismo y se retoma en lo primero que falte
+      // Los pasos cambiaron: se conserva lo que sigue siendo lo mismo y se retoma donde iba
       const results = carryResults(lesson, tempo, saved.signature ?? '', saved.results ?? {});
       const missing = lesson.steps.findIndex((_, i) => !(i in results));
-      return { signature, index: missing < 0 ? total - 1 : missing, results };
+      return { signature, index: carryIndex(lesson, saved.signature ?? '', saved.index) ?? (missing < 0 ? total - 1 : missing), results };
     }
     const index = Math.min(Math.max(0, saved.index), total - 1);
     const rung = Math.min(Math.max(0, saved.rung ?? 0), Math.max(0, lesson.steps[index].ladder.length - 1));
@@ -158,8 +161,11 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
     return <Notice title="Esta partitura no tiene notas que practicar." back={{ to: back, label: 'Volver a la partitura' }} />;
   }
 
-  const { steps, sections } = lesson;
+  const { steps, levels } = lesson;
   const index = saved.index;
+  const place = locateStep(lesson, index);
+  const block = levels[place.level].blocks[place.block];
+  const stepNumber = block.steps.indexOf(index) + 1;
   const step = steps[index];
   const done = index in saved.results;
   const last = index === steps.length - 1;
@@ -195,7 +201,18 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
           ? { action: 'Otra vez', button: null }
           : { action: 'Sigue', button: null };
 
+  const openMap = () => {
+    // Que al volver el paso esté limpio: sin el resultado anterior ni su cuenta para avanzar
+    openRung({ rung: ladder.rung, fails: 0 }, autoAdvance);
+    setPlaying(false);
+  };
+  const pick = (next: number) => {
+    goTo(next);
+    setPlaying(true);
+  };
+
   const restart = () => {
+    if (doneCount > 0 && !window.confirm('¿Empezar de nuevo? Se borra tu avance en esta canción.')) return;
     setSaved({ ...saved, index: 0, results: {}, rung: 0 });
     openRung(BOTTOM, false);
     setFinished(null);
@@ -218,7 +235,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
             <h1 className="texto-neon font-titulo text-3xl font-bold">¡Ya tocas {entry.titulo}!</h1>
             <Stars count={finished.stars} />
             <p className="text-texto-2">
-              Superaste {doneCount} de {steps.length} pasos. Sigue practicándola a tiempo para que te salga cada vez mejor.
+              Superaste {doneCount} de {steps.length} pasos. Vuelve a tocarla de memoria otro día para que no se te olvide.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <ButtonLink to={back}>Volver a la partitura</ButtonLink>
@@ -235,133 +252,140 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
   if (!playing) {
     const twoHands = steps.some((item) => item.kind === 'mano');
     const fullLadder = speedLadder(entry.tempo);
+    const songLevels = levels.length - 1;
     return (
       <div className="flex min-h-0 flex-1 flex-col gap-3">
-        <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
           {backLink}
           <h1 className="font-titulo text-2xl font-bold">
             <span className="texto-neon">Aprender paso a paso</span> · {entry.titulo}
           </h1>
+          <div className="ml-auto flex flex-wrap gap-3">
+            {doneCount > 0 && (
+              <Button variant="secondary" onClick={restart}>
+                Empezar de nuevo
+              </Button>
+            )}
+            <Button onClick={() => setPlaying(true)}>{doneCount > 0 || index > 0 ? `Continuar: ${step.label}, paso ${stepNumber} ▶` : 'Empezar ▶'}</Button>
+          </div>
         </header>
         <section className="tarjeta min-h-0 flex-1">
-          <div className="tarjeta-cuerpo overflow-y-auto">
-            <div className="mx-auto max-w-2xl animate-entrar space-y-5 px-6 py-8">
-              <p className="text-lg">
-                Vamos a aprender esta pieza por partes. La dividí en <strong>{sections.length === 1 ? 'un tramo' : `${sections.length} tramos`}</strong>.
+          <div className="tarjeta-cuerpo flex flex-col gap-3 p-5">
+            <div>
+              <p>
+                La dividí en <strong>{songLevels === 1 ? 'un nivel' : `${songLevels} niveles`}</strong> y, al final, toda la canción. Sigue el orden o entra directo a la parte que quieras.
               </p>
-              <ol className="space-y-2 text-texto-2">
-                <li>
-                  1. {twoHands
-                    ? 'Cada tramo lo tocas con una mano y luego con la otra: primero nota por nota y después despacio con el metrónomo, mientras la app toca la otra mano.'
-                    : 'Cada tramo lo tocas primero nota por nota, sin prisa.'}
-                </li>
-                <li>
-                  2. {twoHands ? 'Después juntas las dos manos: nota por nota y luego con el metrónomo' : 'Después lo tocas con el metrónomo'}, subiendo poco a
-                  poco: {fullLadder.map((speed) => Math.round(speed)).join(' → ')} BPM.
-                </li>
-                <li>3. Al final tocas toda la pieza, primero sin prisa y luego a tiempo.</li>
-              </ol>
-              <p className="text-texto-2">Cada paso te dice qué precisión necesitas para seguir. Si un paso ya te sale, puedes saltarlo.</p>
-              <ul className="flex flex-wrap gap-2 font-datos text-sm">
-                {sections.map((section, i) => (
-                  <li key={section.from} className="rounded-md border border-linea px-2 py-1">
-                    Tramo {i + 1}: {section.from === section.to ? `compás ${section.from}` : `compases ${section.from}–${section.to}`}
+              <details className="mt-1 text-sm text-texto-2">
+                <summary className="cursor-pointer text-primario">Cómo se aprende cada parte</summary>
+                <ol className="mt-2 list-decimal space-y-1 pl-5">
+                  <li>
+                    {twoHands
+                      ? 'Cada mano por separado: nota por nota, luego sus cambios de posición con pausas y después con el metrónomo.'
+                      : 'Nota por nota, sin prisa, y luego los cambios de posición de la mano con pausas.'}
                   </li>
-                ))}
-              </ul>
-              <div className="flex flex-wrap gap-3">
-                <Button onClick={() => setPlaying(true)}>{doneCount > 0 ? `Continuar en el paso ${index + 1} ▶` : 'Empezar ▶'}</Button>
-                {doneCount > 0 && (
-                  <Button variant="secondary" onClick={restart}>
-                    Empezar de nuevo
-                  </Button>
-                )}
-              </div>
+                  <li>
+                    {twoHands ? 'Las dos manos juntas: nota por nota y subiendo' : 'Con el metrónomo, subiendo'} poco a poco: {fullLadder.map((speed) => Math.round(speed)).join(' → ')} BPM.
+                  </li>
+                  <li>De memoria: sin ver la partitura ni las teclas. Si te quedas en blanco, la app te da la nota.</li>
+                  <li>Conectada con lo anterior, de corrido. Al cerrar cada nivel tocas la canción desde el principio.</li>
+                </ol>
+              </details>
             </div>
+            <LevelMap lesson={lesson} index={index} isDone={(item) => item in saved.results} onPick={pick} />
           </div>
         </section>
       </div>
     );
   }
 
+  const stepHeader = (
+    <div className="text-sm">
+      <p>
+        <span className="etiqueta mr-2">{step.label}</span>
+        <strong>{step.title}</strong>
+        {done && <span className="ml-2 text-ok">✓ Superado</span>}
+      </p>
+      <p className="text-texto-2">
+        {step.detail} Necesitas {step.minimo} %.
+      </p>
+      {speeds.length > 1 && (
+        <div className="mt-1.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Velocidades del paso">
+          {speeds.map((speed, rung) => {
+            const passed = done || rung < ladder.rung || (rung === ladder.rung && move?.move === 'up');
+            return (
+              <button
+                key={speed}
+                type="button"
+                aria-current={rung === ladder.rung ? 'step' : undefined}
+                onClick={() => {
+                  setSaved({ ...saved, rung });
+                  // Elegir una velocidad es pedir tocarla: el metrónomo arranca
+                  openRung({ rung, fails: 0 }, true);
+                }}
+                className={`rounded-md border px-2.5 py-0.5 font-datos transition hover:border-primario ${
+                  rung === ladder.rung ? 'border-acento bg-acento/15 text-acento' : passed ? 'border-ok/50 text-ok' : 'border-linea text-texto-2'
+                }`}
+              >
+                {passed && '✓ '}
+                {Math.round(speed)}
+              </button>
+            );
+          })}
+          <span className="text-texto-2">BPM</span>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <header className="space-y-2">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           {backLink}
           <h1 className="font-titulo text-2xl font-bold">
             <span className="texto-neon">Aprender paso a paso</span> · {entry.titulo}
           </h1>
+          <Button variant="secondary" className="ml-auto px-3! py-1.5!" onClick={openMap}>
+            🗺 Niveles
+          </Button>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex h-1.5 flex-1 gap-1">
-            {steps.map((item, i) => (
+            {block.steps.map((i, position) => (
               <button
                 key={i}
                 type="button"
-                aria-label={`Paso ${i + 1}: ${item.title}`}
-                title={`${item.label} · ${item.title}`}
+                aria-label={`Paso ${position + 1}: ${steps[i].title}`}
+                title={`${steps[i].label} · ${steps[i].title}`}
                 onClick={() => goTo(i)}
                 className={`flex-1 rounded-full transition ${i === index ? 'bg-acento shadow-[0_0_8px_var(--color-acento)]' : i in saved.results ? 'bg-primario' : 'bg-linea'}`}
               />
             ))}
           </div>
           <span className="font-datos text-sm text-texto-2">
-            Paso {index + 1} de {steps.length}
+            {step.label} · Paso {stepNumber} de {block.steps.length}
           </span>
         </div>
       </header>
 
-      <ScorePractice
-        key={`auto-${visit.id}`}
-        entry={entry}
-        lockedMode={step.mode}
-        hands={step.hands}
-        span={{ from: step.from, to: step.to }}
-        speed={(bpm / entry.tempo) * 100}
-        autoStart={visit.auto}
-        minimo={step.minimo}
-        cancion={false}
-        onResult={onResult}
-        header={
-          <div className="text-sm">
-            <p>
-              <span className="etiqueta mr-2">{step.label}</span>
-              <strong>{step.title}</strong>
-              {done && <span className="ml-2 text-ok">✓ Superado</span>}
-            </p>
-            <p className="text-texto-2">
-              {step.detail} Necesitas {step.minimo} %.
-            </p>
-            {speeds.length > 1 && (
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5" role="group" aria-label="Velocidades del paso">
-                {speeds.map((speed, rung) => {
-                  const passed = done || rung < ladder.rung || (rung === ladder.rung && move?.move === 'up');
-                  return (
-                    <button
-                      key={speed}
-                      type="button"
-                      aria-current={rung === ladder.rung ? 'step' : undefined}
-                      onClick={() => {
-                        setSaved({ ...saved, rung });
-                        // Elegir una velocidad es pedir tocarla: el metrónomo arranca
-                        openRung({ rung, fails: 0 }, true);
-                      }}
-                      className={`rounded-md border px-2.5 py-0.5 font-datos transition hover:border-primario ${
-                        rung === ladder.rung ? 'border-acento bg-acento/15 text-acento' : passed ? 'border-ok/50 text-ok' : 'border-linea text-texto-2'
-                      }`}
-                    >
-                      {passed && '✓ '}
-                      {Math.round(speed)}
-                    </button>
-                  );
-                })}
-                <span className="text-texto-2">BPM</span>
-              </div>
-            )}
-          </div>
-        }
-      />
+      {step.mode === 'cambio' ? (
+        <MoveDrill key={`auto-${visit.id}`} moves={step.moves ?? []} minimo={step.minimo} header={stepHeader} onResult={onResult} />
+      ) : (
+        <ScorePractice
+          key={`auto-${visit.id}`}
+          entry={entry}
+          lockedMode={step.mode}
+          memory={step.memory}
+          hands={step.hands}
+          span={{ from: step.from, to: step.to }}
+          speed={(bpm / entry.tempo) * 100}
+          autoStart={visit.auto}
+          minimo={step.minimo}
+          cancion={false}
+          onResult={onResult}
+          header={stepHeader}
+        />
+      )}
 
       <div className="flex items-center justify-between gap-3">
         <Button variant="secondary" onClick={() => goTo(index - 1)} disabled={index === 0}>

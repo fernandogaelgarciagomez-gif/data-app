@@ -7,8 +7,8 @@ import { createAccompanist, melodyOnly, type Accompanist } from '../../practice/
 import { liveVerdicts } from '../../practice/cascade';
 import { windowsFor } from '../../practice/grader';
 import { clicksPerBar, meterFrom } from '../../practice/metronome';
-import { handsIn, planRun, SPEEDS, type Hands } from '../../practice/session';
-import { createWaitState, finishWait, waitNoteOn, waitResult, waitTarget, type WaitState } from '../../practice/waitMode';
+import { BPM_RANGE, handsIn, parseBpm, planRun, type Hands } from '../../practice/session';
+import { createWaitState, finishWait, waitHelp, waitNoteOn, waitResult, waitTarget, type WaitState } from '../../practice/waitMode';
 import { recordAttempt, toastError } from '../../progress/progress';
 import { scoreSource, scoreUrl, type ScoreEntry } from '../../score/library';
 import { ScoreViewer, type CursorState, type ScoreViewerHandle } from '../../score/ScoreViewer';
@@ -23,6 +23,7 @@ import { usePianoControl } from '../../ui/usePianoControl';
 import { bitReact } from '../../ui/bit3d/reactions';
 import { MiniBit } from '../../ui/MiniBit';
 import { Cascade } from './Cascade';
+import { MemoryCover } from './MemoryCover';
 import { ResultsPanel, type Stat } from './ResultsPanel';
 import { useTimedPractice, type PracticeOutcome } from './useTimedPractice';
 
@@ -30,6 +31,9 @@ export type PracticeMode = 'espera' | 'tiempo' | 'ver';
 
 const START: CursorState = { expected: [], atStart: true, atEnd: false, beat: 0 };
 const WRONG_FLASH_MS = 450;
+/** De memoria: tras este rato sin tocar, o estas notas equivocadas en el mismo lugar, la app da la nota. */
+const BLANK_MS = 10_000;
+const BLANK_ERRORS = 3;
 
 const HANDS_TEXT: Record<Hands, string> = { both: 'Ambas', right: 'Derecha', left: 'Izquierda' };
 const VIEWS: { value: PracticeView; text: string }[] = [
@@ -63,6 +67,13 @@ function Elapsed({ wait }: { wait: WaitState }) {
   }, [running]);
   if (wait.startedAt === null) return <>0:00</>;
   return <>{formatTime((wait.finishedAt ?? now) - wait.startedAt)}</>;
+}
+
+/** Dónde hizo falta ayuda y qué repasar: casi siempre falla la unión con el compás anterior. */
+function blankText(blanks: number[]): string {
+  const sorted = [...blanks].sort((a, b) => a - b);
+  if (sorted.length === 1) return `Te quedaste en blanco en el compás ${sorted[0]}. Repásalo desde el compás anterior.`;
+  return `Te quedaste en blanco en los compases ${sorted.slice(0, -1).join(', ')} y ${sorted[sorted.length - 1]}. Repásalos desde el compás anterior.`;
 }
 
 /** Selector compacto para la barra de herramientas de la práctica. */
@@ -110,6 +121,52 @@ function Check({ label, checked, onChange, disabled }: { label: string; checked:
   );
 }
 
+/** Pulsos por minuto: − y + de 5 en 5, o el número escrito. */
+function BpmControl({ bpm, original, onChange, disabled }: { bpm: number; original: number; onChange: (bpm: number) => void; disabled?: boolean }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const shown = Math.round(bpm);
+  const commit = () => {
+    const value = draft === null ? null : parseBpm(draft);
+    setDraft(null);
+    if (value !== null && value !== shown) onChange(value);
+  };
+  const stepTo = (value: number) => onChange(Math.min(BPM_RANGE.max, Math.max(BPM_RANGE.min, value)));
+  return (
+    <div className="space-y-1">
+      <div className="flex items-center justify-between gap-2">
+        <span className="etiqueta">BPM</span>
+        <div className="flex items-center gap-1.5">
+          <Button variant="secondary" className="px-3! py-1!" onClick={() => stepTo(shown - 5)} disabled={disabled || shown <= BPM_RANGE.min} aria-label="Más lento">
+            −
+          </Button>
+          <input
+            type="text"
+            inputMode="numeric"
+            aria-label="Pulsos por minuto"
+            className="w-14 rounded-md border border-linea bg-superficie-2 px-1 py-1 text-center font-datos text-lg text-acento disabled:opacity-50"
+            value={draft ?? String(shown)}
+            disabled={disabled}
+            onFocus={(event) => event.target.select()}
+            onChange={(event) => setDraft(event.target.value)}
+            onBlur={commit}
+            onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
+          />
+          <Button variant="secondary" className="px-3! py-1!" onClick={() => stepTo(shown + 5)} disabled={disabled || shown >= BPM_RANGE.max} aria-label="Más rápido">
+            +
+          </Button>
+        </div>
+      </div>
+      {shown === Math.round(original) ? (
+        <p className="text-right text-sm text-texto-2">La velocidad de la canción</p>
+      ) : (
+        <button type="button" className="block w-full text-right text-sm text-primario hover:underline disabled:opacity-50" onClick={() => onChange(original)} disabled={disabled}>
+          Volver a {Math.round(original)} BPM
+        </button>
+      )}
+    </div>
+  );
+}
+
 type ScorePracticeProps = {
   entry: ScoreEntry;
   /** Cabecera de la pantalla (título, enlace de regreso). */
@@ -138,6 +195,8 @@ type ScorePracticeProps = {
   autoStart?: boolean;
   /** En modo espera, solo se toca la melodía, de una nota a la vez, y Bit agrega lo demás con cada nota correcta. */
   accompany?: boolean;
+  /** Sin ver la partitura ni las teclas; en modo espera, la app da la nota si te quedas en blanco. */
+  memory?: boolean;
 };
 
 /** Partitura con cursor, teclado y práctica en modo espera, tiempo o "solo ver". Se usa en Partituras y en las lecciones. */
@@ -157,6 +216,7 @@ export function ScorePractice({
   expo = false,
   autoStart = false,
   accompany = false,
+  memory: lessonMemory = false,
 }: ScorePracticeProps) {
   const lessonMode = onResult !== undefined;
   const isSong = cancion ?? entry.tipo === 'cancion';
@@ -174,6 +234,10 @@ export function ScorePractice({
   const [repeat, setRepeat] = useState(false);
   const [autoSpeed, setAutoSpeed] = useState(false);
   const [clickOn, setClickOn] = useState(true);
+  const [memoryOn, setMemoryOn] = useState(lessonMemory);
+  // De memoria: en qué tiempo de la partitura se está dando la nota, y los compases donde hizo falta
+  const [helpBeat, setHelpBeat] = useState<number | null>(null);
+  const [blanks, setBlanks] = useState<number[]>([]);
   const [pendingStart, setPendingStart] = useState(false);
   const viewer = useRef<ScoreViewerHandle>(null);
   const naming = useSettingsStore((state) => state.naming);
@@ -186,7 +250,8 @@ export function ScorePractice({
   const setPanelOpen = useSettingsStore((state) => state.setPracticePanel);
   const level = useSettingsStore((state) => state.level);
   const keyboard = useRef<HTMLDivElement>(null);
-  const cascade = expo || view === 'cascade';
+  const memory = memoryOn && mode !== 'ver';
+  const cascade = expo || (view === 'cascade' && !memory);
 
   // En una partitura de una sola mano, la mano elegida no aplica (ver planRun)
   const activeHands: Hands = score && handsIn(score.notes).size > 1 ? hands : 'both';
@@ -224,8 +289,8 @@ export function ScorePractice({
   const fullSpan = !waitPlan || !score || waitPlan.measures.length === score.measures.length;
 
   // Valores actuales para los listeners del bus
-  const latest = useRef({ cursor, mode, wait, timed, target, waitPlan, tempo });
-  latest.current = { cursor, mode, wait, timed, target, waitPlan, tempo };
+  const latest = useRef({ cursor, mode, wait, timed, target, waitPlan, tempo, memory });
+  latest.current = { cursor, mode, wait, timed, target, waitPlan, tempo, memory };
 
   // Bit toca lo demás con cada nota correcta
   const bit = useRef<Accompanist | null>(null);
@@ -262,7 +327,36 @@ export function ScorePractice({
     viewer.current?.reset();
     setWait(createWaitState());
     setWrongKey(null);
+    setHelpBeat(null);
+    setBlanks([]);
   };
+
+  const spanNumbers = useMemo(() => [...new Set((waitPlan?.measures ?? []).map((measure) => measure.number))], [waitPlan]);
+  const currentMeasure = waitPlan?.measures.findLast((measure) => measure.startBeats <= cursor.beat + 1e-6)?.number ?? spanNumbers[0] ?? 1;
+  const helping = helpBeat !== null && helpBeat === cursor.beat;
+  const recalling = memory && mode === 'espera' && wait.startedAt !== null && wait.finishedAt === null && target.expected.length > 0;
+  const askHelp = () => {
+    if (!recalling || helping) return;
+    setHelpBeat(cursor.beat);
+    setBlanks((current) => (current.includes(currentMeasure) ? current : [...current, currentMeasure]));
+    setWait(waitHelp);
+  };
+  const help = useRef(askHelp);
+  help.current = askHelp;
+  // Se quedó en blanco: mucho rato sin tocar, o varias equivocadas en el mismo lugar
+  const errorsBefore = useRef(0);
+  useEffect(() => {
+    errorsBefore.current = latest.current.wait.errors;
+  }, [cursor]);
+  useEffect(() => {
+    if (!recalling || helping) return;
+    if (wait.errors - errorsBefore.current >= BLANK_ERRORS) {
+      help.current();
+      return;
+    }
+    const timer = window.setTimeout(() => help.current(), BLANK_MS);
+    return () => window.clearTimeout(timer);
+  }, [recalling, helping, wait.errors, cursor]);
 
   // Desde los resultados: practicar un tramo en loop (se arranca después de aplicar los cambios)
   useEffect(() => {
@@ -358,6 +452,8 @@ export function ScorePractice({
         } else if (event.key === 'r' || event.key === 'R') void practice.start();
         return;
       }
+      // De memoria no se adelanta: para eso está «No me acuerdo»
+      if (latest.current.memory) return;
       if (event.key === 'ArrowRight') viewer.current?.next();
       if (event.key === 'ArrowLeft') viewer.current?.previous();
     };
@@ -379,7 +475,10 @@ export function ScorePractice({
   const bothHands = score ? handsIn(score.notes).size > 1 : false;
 
   const highlighted = cursor.atEnd ? [] : timedMode && timed.running ? timed.expectedAt(cursor.beat) : timedMode ? cursor.expected : target.expected;
-  const expectedNames = highlighted.map((midi) => noteName(midi, naming)).join(' + ');
+  // De memoria solo se ve la primera nota, para saber dónde empezar, y la que dio la app
+  const revealed = !memory || (timedMode ? !timed.running : wait.startedAt === null || helping);
+  const shownKeys = revealed ? highlighted : [];
+  const expectedNames = shownKeys.map((midi) => noteName(midi, naming)).join(' + ');
 
   let hint: ReactNode = null;
   if (timedMode && timed.phase === 'count-in') {
@@ -388,13 +487,15 @@ export function ScorePractice({
     hint = (
       <>
         <span className="text-error">Esa fue {noteName(wait.lastWrong.midi, naming)}.</span>{' '}
-        <span className="text-texto-2">Busca</span> <span className="text-acento">{expectedNames}</span>
+        <span className="text-texto-2">{revealed ? 'Busca' : 'Recuerda cómo seguía.'}</span> <span className="text-acento">{expectedNames}</span>
       </>
     );
+  } else if (!cursor.atEnd && !revealed) {
+    hint = <span className="text-texto-2">Sigue de memoria…</span>;
   } else if (!cursor.atEnd && highlighted.length > 0) {
     hint = (
       <>
-        <span className="text-texto-2">Toca: </span>
+        <span className="text-texto-2">{!memory ? 'Toca: ' : helping ? 'Sigue: ' : 'Empiezas en: '}</span>
         <span className="text-acento">{expectedNames}</span>
       </>
     );
@@ -431,7 +532,15 @@ export function ScorePractice({
           { label: 'Errores', value: waitScore.errors, className: 'text-error' },
           { label: 'Tiempo', value: formatTime(waitScore.totalMs) },
         ]}
-        best={passedText}
+        best={
+          blanks.length > 0 ? (
+            <>
+              {passedText} <span className="text-tarde">{blankText(blanks)}</span>
+            </>
+          ) : (
+            passedText
+          )
+        }
         onRetry={restart}
         onClose={restart}
       />
@@ -447,7 +556,7 @@ export function ScorePractice({
     ];
     let best: ReactNode;
     if (lessonMode) best = passedText;
-    else if (!timedResult.isFullRun) best = `Tramo ${from}–${to} · ${timedResult.speed} %`;
+    else if (!timedResult.isFullRun) best = `Tramo ${from}–${to} · ${Math.round((tempo * timedResult.speed) / 100)} BPM`;
     else if (previousBest === undefined) best = 'Primer intento guardado';
     else if (grade.precision > previousBest) best = `¡Nuevo récord! Antes: ${Math.round(previousBest * 100)} %`;
     else best = `Tu mejor: ${Math.round(previousBest * 100)} %`;
@@ -522,13 +631,6 @@ export function ScorePractice({
       <>
         {!lessonMode && (
           <>
-            <Picker
-              label="Velocidad"
-              value={speed}
-              options={SPEEDS.map((value) => ({ value, text: `${value} %` }))}
-              onChange={setSpeed}
-              disabled={timed.running}
-            />
             {bothHands && (
               <Picker
                 label="Manos"
@@ -553,10 +655,22 @@ export function ScorePractice({
       <Button onClick={timed.running ? timed.stop : () => void timed.start()} disabled={!score} className="w-full" data-sonido="no">
         {timed.running ? '⏹ Detener' : '▶ Empezar'}
       </Button>
+      {!lessonMode && (
+        <BpmControl bpm={(tempo * speed) / 100} original={tempo} onChange={(bpm) => setSpeed(bpm === tempo ? 100 : (bpm / tempo) * 100)} disabled={timed.running} />
+      )}
       {pianoStart && !timed.running && <p className="text-center text-sm text-texto-2">o toca la tecla más grave del piano</p>}
       <div className="flex h-8 items-center justify-center">
         <BeatLights perBar={perBar} click={timed.click} countIn={timed.phase === 'count-in'} />
       </div>
+    </div>
+  ) : memory ? (
+    <div className="flex gap-2">
+      <Button variant="secondary" onClick={restart} disabled={wait.startedAt === null} aria-label="Volver al inicio">
+        ⏮
+      </Button>
+      <Button variant="secondary" className="flex-1 px-2!" onClick={askHelp} disabled={!recalling || helping}>
+        💡 No me acuerdo
+      </Button>
     </div>
   ) : (
     <div className="grid grid-cols-3 gap-2">
@@ -627,6 +741,18 @@ export function ScorePractice({
                   </div>
                 )}
 
+                {!lessonMode && !expo && mode !== 'ver' && (
+                  <Check
+                    label="De memoria (sin ver)"
+                    checked={memoryOn}
+                    onChange={(value) => {
+                      setMemoryOn(value);
+                      restart();
+                    }}
+                    disabled={timed.running}
+                  />
+                )}
+
                 {!expo && controls}
                 {expo && timedMode && (
                   <div className="flex h-8 items-center justify-center">
@@ -645,7 +771,7 @@ export function ScorePractice({
                   </dl>
                 )}
 
-                {!expo && <div className="flex items-center justify-between gap-2">
+                {!expo && !memory && <div className="flex items-center justify-between gap-2">
                   <span className="etiqueta">Tamaño</span>
                   <div className="flex items-center gap-1.5">
                     <Button
@@ -670,7 +796,7 @@ export function ScorePractice({
                   </div>
                 </div>}
 
-                {!expo && <Picker label="Vista" value={view} options={VIEWS} onChange={setView} />}
+                {!expo && !memory && <Picker label="Vista" value={view} options={VIEWS} onChange={setView} />}
 
                 {options && !expo && (
                   <details className="group">
@@ -705,9 +831,15 @@ export function ScorePractice({
                   <Button variant="secondary" className="px-2!" onClick={restart} aria-label="Volver al inicio">
                     ⏮
                   </Button>
-                  <Button variant="secondary" className="px-2!" onClick={() => viewer.current?.next()} disabled={cursor.atEnd} aria-label="Nota siguiente">
-                    ▶
-                  </Button>
+                  {memory ? (
+                    <Button variant="secondary" className="px-2!" onClick={askHelp} disabled={!recalling || helping} aria-label="No me acuerdo">
+                      💡
+                    </Button>
+                  ) : (
+                    <Button variant="secondary" className="px-2!" onClick={() => viewer.current?.next()} disabled={cursor.atEnd} aria-label="Nota siguiente">
+                      ▶
+                    </Button>
+                  )}
                 </>
               )}
               <p className="text-center font-datos text-sm text-acento [writing-mode:vertical-rl] max-lg:[writing-mode:initial]" aria-live="polite">
@@ -721,12 +853,16 @@ export function ScorePractice({
           <section className="tarjeta min-h-32 flex-1">
             <div className="tarjeta-cuerpo">
               {/* En la cascada la partitura sigue montada: su cursor es el que lleva la práctica */}
-              <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''} ${cascade ? 'invisible' : ''}`} aria-hidden={cascade || undefined}>
+              <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''} ${cascade || memory ? 'invisible' : ''}`} aria-hidden={cascade || memory || undefined}>
                 <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} zoom={SCORE_ZOOM * zoom} />
               </div>
 
               {cascade && score && (
                 <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={mode === 'ver' ? 'both' : activeHands} verdicts={verdicts} />
+              )}
+
+              {memory && score && (
+                <MemoryCover measures={spanNumbers} current={currentMeasure} blanks={blanks} done={wait.finishedAt !== null || timedResult !== null} pulse={timedMode} />
               )}
 
               {panel && (
@@ -736,7 +872,7 @@ export function ScorePractice({
           </section>
 
           <div ref={keyboard} className="shrink-0">
-            <LiveKeyboard compact beams={!cascade} expected={highlighted} wrong={wrongKey !== null ? [wrongKey] : []} />
+            <LiveKeyboard compact beams={!cascade} expected={shownKeys} wrong={wrongKey !== null ? [wrongKey] : []} />
           </div>
         </div>
       </div>

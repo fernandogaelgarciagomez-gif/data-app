@@ -48,6 +48,11 @@ export function waitNoteOn(state: WaitState, expected: number[], held: Iterable<
   return { state: { ...state, startedAt, correct: state.correct + 1, lastWrong: null }, advance: true, wrong: false };
 }
 
+/** De memoria: se quedó en blanco y la app le da la nota. Cuenta como un error. */
+export function waitHelp(state: WaitState): WaitState {
+  return state.finishedAt !== null ? state : { ...state, errors: state.errors + 1, lastWrong: null };
+}
+
 /** Marca el final (el cursor llegó al final de la partitura). */
 export function finishWait(state: WaitState, t: number): WaitState {
   return state.finishedAt === null ? { ...state, finishedAt: t } : state;
