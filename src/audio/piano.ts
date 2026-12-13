@@ -11,7 +11,7 @@ export const SAMPLE_URLS = Object.values(SAMPLE_FILES).map((file) => `${SAMPLES_
 
 let sampler: Tone.Sampler | null = null;
 let synth: Tone.PolySynth | null = null;
-let starting: Promise<void> | null = null;
+let prepared = false;
 
 const setStatus = (piano: ReturnType<typeof useAudioStore.getState>['piano']) => useAudioStore.setState({ piano });
 
@@ -26,27 +26,41 @@ function ensureSynth(): Tone.PolySynth {
   return synth;
 }
 
-/** El navegador solo deja sonar audio después de un gesto del usuario. Se llama en el primer clic o tecla. */
+/** Si el audio no arranca en este tiempo, es que el navegador espera un clic. */
+const BLOCKED_AFTER_MS = 500;
+
+/**
+ * El navegador solo deja sonar audio después de un clic o una tecla de la computadora; las teclas del piano no cuentan. Si se
+ * llama antes (al recargar una lección con metrónomo), el primer intento se queda esperando: cada llamada lo vuelve a pedir, sin depender de
+ * los anteriores.
+ * Antes se guardaba ese primer intento y el metrónomo ya no arrancaba hasta recargar la página.
+ */
 export function unlockAudio(): Promise<void> {
-  // Si el primer intento fue sin gesto (una nota del piano) o la laptop se durmió, el audio quedó en pausa: cada clic o tecla
-  // lo vuelve a intentar. Sin esto, el metrónomo se quedaba esperando para siempre.
-  if (starting) return Tone.getContext().state === 'running' ? starting : Promise.all([starting, Tone.start()]).then(() => {});
-  starting = Tone.start().then(() => {
-    ensureSynth();
-    setStatus('loading');
-    sampler = new Tone.Sampler({
-      urls: SAMPLE_FILES,
-      baseUrl: SAMPLES_URL,
-      release: 1.2,
-      onload: () => setStatus('ready'),
-      onerror: () => {
-        sampler?.dispose();
-        sampler = null;
-        setStatus('synth');
-      },
-    }).toDestination();
+  if (prepared && Tone.getContext().state === 'running') return Promise.resolve();
+  const timer = window.setTimeout(() => useAudioStore.setState({ blocked: true }), BLOCKED_AFTER_MS);
+  return Tone.start().then(() => {
+    window.clearTimeout(timer);
+    useAudioStore.setState({ blocked: false });
+    prepareInstruments();
   });
-  return starting;
+}
+
+function prepareInstruments(): void {
+  if (prepared) return;
+  prepared = true;
+  ensureSynth();
+  setStatus('loading');
+  sampler = new Tone.Sampler({
+    urls: SAMPLE_FILES,
+    baseUrl: SAMPLES_URL,
+    release: 1.2,
+    onload: () => setStatus('ready'),
+    onerror: () => {
+      sampler?.dispose();
+      sampler = null;
+      setStatus('synth');
+    },
+  }).toDestination();
 }
 
 function instrument(): Tone.Sampler | Tone.PolySynth | null {

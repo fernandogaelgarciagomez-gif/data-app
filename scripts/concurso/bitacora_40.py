@@ -355,7 +355,7 @@ sesion('Subir de velocidad poco a poco', '8:25',
     'Al practicar una canción sentí muy brusco pasar de una mano a las dos con metrónomo. En Aprender paso a paso las dos manos ahora se juntan primero nota por nota y luego suben una escalera hasta la velocidad de la canción: si va a 60, son 40, 50 y 60. Si lo logro sube sola y si fallo dos veces baja una.',
     'captura de la escalera de velocidades.')
 sesion('Aprender y tocar algo conocido', '9:29',
-    'Mi proyecto es un prototipo didáctico, así que el modo exposición también tenía que enseñar. Pedí agregar tres minilecciones de un minuto: encontrar el Do, leer las primeras notas y tocar un acorde. También hay cinco piezas conocidas, como la Quinta Sinfonía y Jingle Bells: la persona toca solo la melodía y Bit agrega los acordes. Quería poner canciones de hoy, pero tienen derechos de autor; por eso solo salen si yo las tengo en Mis canciones, en mi laptop. Al probarla, la lección no avanzó cuando toqué un Do; se corrigió para que siempre siga sola. También vi que en la escalera de velocidades el metrónomo no iniciaba; ahora el conteo empieza solo. Las pruebas unitarias llegaron a 592 y las de interfaz a 100. Me falta oír los arreglos y ensayarlo todo con mi teclado y sin internet antes del lunes.',
+    'Mi proyecto es un prototipo didáctico, así que el modo exposición también tenía que enseñar. Pedí agregar tres minilecciones de un minuto: encontrar el Do, leer las primeras notas y tocar un acorde. También hay cinco piezas conocidas, como la Quinta Sinfonía y Jingle Bells: la persona toca solo la melodía y Bit agrega los acordes. Quería poner canciones de hoy, pero tienen derechos de autor; por eso solo salen si yo las tengo en Mis canciones, en mi laptop. Al probarla, la lección no avanzó cuando toqué un Do; se corrigió para que siempre siga sola. También vi que en la escalera de velocidades el metrónomo no iniciaba; ahora el conteo empieza solo. Después encontré la causa de fondo: el navegador no deja sonar nada antes del primer clic, y la app se quedaba esperando. Las pruebas unitarias llegaron a 594 y las de interfaz a 100. Me falta oír los arreglos y ensayarlo todo con mi teclado y sin internet antes del lunes.',
     'captura de las piezas conocidas.')
 asesor()
 
@@ -375,7 +375,7 @@ PRUEBAS = [
     ['29 de octubre, 7:50', '27', '—', '—'], ['29 de octubre, 9:06', '102', '—', '—'], ['1 de noviembre, 11:05', '277', '—', '—'],
     ['4 de noviembre, 13:48', '304', '7', '60'], ['8 de noviembre, 10:00', '448', '15', '71'], ['14 de noviembre, 7:44', '480', '15', '75'],
     ['14 de noviembre, 9:10', '528', '15', '79'], ['21 de noviembre, 13:42', '539', '15', '83'],
-    ['12 de diciembre', '592', '15', '100'],
+    ['12 de diciembre', '594', '15', '100'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),

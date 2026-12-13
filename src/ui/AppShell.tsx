@@ -4,6 +4,7 @@ import { useSettingsStore } from '../state/settingsStore';
 import { ConnectionBadge } from './ConnectionBadge';
 import { ErrorBoundary } from './ErrorBoundary';
 import { KeyboardLostBanner } from './KeyboardLostBanner';
+import { SoundBlockedBanner } from './SoundBlockedBanner';
 import { ProfileBadge } from './ProfileBadge';
 import { ProfilePicker, Toasts } from './ProgressOverlay';
 import { UpdateBanner } from './UpdateBanner';
@@ -202,6 +203,7 @@ export function AppShell() {
       <Toasts />
       <UpdateBanner />
       <KeyboardLostBanner />
+      <SoundBlockedBanner />
       {!kiosk && <ProfilePicker />}
     </div>
   );

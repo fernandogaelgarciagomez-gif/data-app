@@ -25,10 +25,10 @@ export function startSoundRouting(): () => void {
     if (state.laptopVolume !== previous.laptopVolume) setLaptopVolume(state.laptopVolume);
   });
 
-  // El audio del navegador se desbloquea con el primer gesto del usuario.
+  // El audio del navegador se desbloquea con un clic o una tecla; si se vuelve a pausar, el siguiente lo recupera
   const unlock = () => void unlockAudio();
-  window.addEventListener('pointerdown', unlock, { once: true });
-  window.addEventListener('keydown', unlock, { once: true });
+  window.addEventListener('pointerdown', unlock);
+  window.addEventListener('keydown', unlock);
 
   return () => {
     offOn();

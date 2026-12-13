@@ -6,4 +6,10 @@ export type PianoStatus =
   | 'ready' // piano de muestras listo
   | 'synth'; // no se pudieron cargar las muestras: se usa el sintetizador
 
-export const useAudioStore = create<{ piano: PianoStatus }>(() => ({ piano: 'locked' }));
+type AudioState = {
+  piano: PianoStatus;
+  /** Algo quiso sonar (el metrónomo, por ejemplo) y el navegador no lo deja hasta que haya un clic: lo dice SoundBlockedBanner. */
+  blocked: boolean;
+};
+
+export const useAudioStore = create<AudioState>(() => ({ piano: 'locked', blocked: false }));
