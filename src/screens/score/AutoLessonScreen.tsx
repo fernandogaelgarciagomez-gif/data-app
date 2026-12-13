@@ -75,11 +75,14 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
   // La escalera del paso abierto, y lo que sigue según el último intento (null mientras no hay resultado)
   const [ladder, setLadder] = useState<LadderState>(BOTTOM);
   const [move, setMove] = useState<LadderMove | null>(null);
-  /** Arma de nuevo la práctica al cambiar de paso o de velocidad; `auto`: empieza el conteo sin pedir otro clic. */
-  const [visit, setVisit] = useState({ id: 0, auto: false });
+  const autoAdvance = useSettingsStore((state) => state.autoAdvance);
+  /**
+   * Arma de nuevo la práctica al cambiar de paso o de velocidad; `auto`: en los pasos con metrónomo, el conteo empieza sin
+   * pedir otro clic. Con el avance automático apagado, al llegar a un paso se espera a Empezar.
+   */
+  const [visit, setVisit] = useState({ id: 0, auto: autoAdvance });
   /** Sube con cada resultado que permite seguir solo. */
   const [solved, setSolved] = useState(0);
-  const autoAdvance = useSettingsStore((state) => state.autoAdvance);
 
   useEffect(() => {
     setLesson(entry === null ? null : undefined);
@@ -117,7 +120,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
 
   const goTo = (next: number) => {
     setSaved((current) => current && { ...current, index: next, rung: 0 });
-    openRung(BOTTOM, false);
+    openRung(BOTTOM, autoAdvance);
   };
   const openRung = (state: LadderState, auto: boolean) => {
     setLadder(state);
@@ -341,7 +344,8 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
                       aria-current={rung === ladder.rung ? 'step' : undefined}
                       onClick={() => {
                         setSaved({ ...saved, rung });
-                        openRung({ rung, fails: 0 }, false);
+                        // Elegir una velocidad es pedir tocarla: el metrónomo arranca
+                        openRung({ rung, fails: 0 }, true);
                       }}
                       className={`rounded-md border px-2.5 py-0.5 font-datos transition hover:border-primario ${
                         rung === ladder.rung ? 'border-acento bg-acento/15 text-acento' : passed ? 'border-ok/50 text-ok' : 'border-linea text-texto-2'

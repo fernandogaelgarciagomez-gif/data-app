@@ -1,4 +1,4 @@
-import { completeFirstLesson, expect, preparePage, tap, test } from './support';
+import { completeFirstLesson, expect, flatBit, preparePage, tap, test } from './support';
 
 test('de Inicio a terminar la lección 1.1, y el avance se queda guardado', async ({ page }) => {
   await page.goto('/');
@@ -32,6 +32,7 @@ test('una nota del acompañamiento no aprueba un paso', async ({ page }) => {
 });
 
 test('el respaldo lleva el progreso a otro navegador', async ({ page, browser }) => {
+  await flatBit(page);
   await completeFirstLesson(page);
   await page.goto('/progreso');
   await page.getByRole('tab', { name: 'Respaldo' }).click();
@@ -42,6 +43,7 @@ test('el respaldo lleva el progreso a otro navegador', async ({ page, browser })
   const other = await browser.newContext({ baseURL: new URL(page.url()).origin, locale: 'es-MX', serviceWorkers: 'block' });
   const otherPage = await other.newPage();
   await preparePage(otherPage);
+  await flatBit(otherPage);
   await otherPage.goto('/lecciones');
   await expect(otherPage.getByText('0 de 40 lecciones')).toBeVisible();
 

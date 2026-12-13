@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, notesOf, openOptions, playAt, tap, test, waitForStart, type ScoreNote } from './support';
+import { expect, flatBit, notesOf, openOptions, playAt, tap, test, waitForStart, type ScoreNote } from './support';
 
 // La Oda a la alegría (72 BPM, 8 compases, una mano): dos tramos de 4 compases (16 negras cada uno), 6 pasos. Escalera: 40, 50, 55, 65 y 72 BPM
 const SCORE = 'public/contenido/partituras/oda-alegria-facil.musicxml';
@@ -69,9 +69,8 @@ test('lección automática: un tramo despacio con metrónomo aprueba, y el segun
   await expect(page.getByText('Tramo 2 de 2')).toBeVisible();
   await expect(page.getByText('Con el pulso · 40 BPM · compases 5–8')).toBeVisible();
   // De la escalera se puede elegir cualquier velocidad; la última supera el paso
+  // y el metrónomo arranca con ese clic
   await page.getByRole('button', { name: '72', exact: true }).click();
-
-  await page.getByRole('button', { name: '▶ Empezar' }).click();
   await playSection(page, notes, SECTION_BEATS, 72);
   const panel = passed(page);
   const stat = (label: string) => panel.locator('dt', { hasText: label }).locator('+ dd');
@@ -84,6 +83,7 @@ test('lección automática: un tramo despacio con metrónomo aprueba, y el segun
 
 test('lección automática: la escalera sube sola al lograr una velocidad y baja tras dos intentos fallidos', async ({ page }) => {
   test.slow(); // cuatro pasadas con metrónomo, a su velocidad real
+  await flatBit(page);
   await page.addInitScript(() => localStorage.setItem('data.ajustes', JSON.stringify({ state: { autoAdvance: true, narration: false }, version: 0 })));
   const notes = notesOf(SCORE);
   await page.goto('/partituras/oda-alegria-facil/leccion');
@@ -92,8 +92,11 @@ test('lección automática: la escalera sube sola al lograr una velocidad y baja
   const speeds = page.getByRole('group', { name: 'Velocidades del paso' });
   await expect(speeds.getByRole('button')).toHaveText(['40', '50', '55', '65', '72']);
 
-  // Solo con el piano: la tecla más grave empieza, y lo demás sigue solo
+  // Al llegar al paso el conteo empieza solo; si se detiene, la tecla más grave lo vuelve a empezar, y lo demás sigue solo
+  await expect(page.getByText(/Prepárate/)).toBeVisible();
+  await page.getByRole('button', { name: '⏹ Detener' }).click();
   await expect(page.getByText('o toca la tecla más grave del piano')).toBeVisible();
+  await page.waitForTimeout(3500); // que los clics de antes no se confundan con los del conteo nuevo
   await tap(page, 36);
   await playSection(page, notes, 0, 40);
   await expect(page.getByText(/Sube a 50 BPM en \d…/)).toBeVisible();
@@ -111,6 +114,36 @@ test('lección automática: la escalera sube sola al lograr una velocidad y baja
   await expect(page.getByRole('region', { name: /Casi/ })).toHaveCount(0);
   await fail();
   await expect(page.getByText(/Bajamos a 40 BPM en \d…/)).toBeVisible();
+});
+
+test('lección automática: en una canción propia el metrónomo arranca al llegar al paso, al elegir velocidad y al volver a entrar', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('data.ajustes', JSON.stringify({ state: { autoAdvance: true, narration: false }, version: 0 })));
+  await page.goto('/partituras?vista=mias');
+  await page.getByLabel('Elegir archivo de partitura').setInputFiles('public/contenido/partituras/martinillo.musicxml');
+  await expect(page).toHaveURL(/\/partituras\/mias\/\d+$/);
+  const id = /\d+$/.exec(page.url())![0];
+  await page.goto(`/partituras/mias/${id}/leccion`);
+  await page.getByRole('button', { name: 'Empezar ▶' }).click();
+  await page.getByRole('button', { name: 'Saltar paso' }).click();
+  await waitForStart(page, 60000 / 40);
+  await page.getByRole('button', { name: '55', exact: true }).click();
+  await expect(page.getByText(/Con el pulso · 5\d BPM/)).toBeVisible();
+  await expect(page.getByRole('button', { name: '⏹ Detener' })).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: /^(Continuar|Empezar)/ }).first().click();
+  await expect(page.getByText(/Prepárate/)).toBeVisible();
+});
+
+test('lección automática: con el avance automático apagado, el metrónomo espera a Empezar', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('data.ajustes', JSON.stringify({ state: { autoAdvance: false }, version: 0 })));
+  await page.goto('/partituras/oda-alegria-facil/leccion');
+  await page.getByRole('button', { name: 'Empezar ▶' }).click();
+  await page.getByRole('button', { name: 'Saltar paso' }).click();
+  await expect(page.getByText('Toca: Mi4')).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(page.getByRole('button', { name: '▶ Empezar' })).toBeVisible();
+  await page.getByRole('button', { name: '▶ Empezar' }).click();
+  await expect(page.getByText(/Prepárate/)).toBeVisible();
 });
 
 test('lección automática: lo que ya habías superado antes de la escalera no se pierde', async ({ page }) => {

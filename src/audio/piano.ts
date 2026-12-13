@@ -28,7 +28,9 @@ function ensureSynth(): Tone.PolySynth {
 
 /** El navegador solo deja sonar audio después de un gesto del usuario. Se llama en el primer clic o tecla. */
 export function unlockAudio(): Promise<void> {
-  if (starting) return starting;
+  // Si el primer intento fue sin gesto (una nota del piano) o la laptop se durmió, el audio quedó en pausa: cada clic o tecla
+  // lo vuelve a intentar. Sin esto, el metrónomo se quedaba esperando para siempre.
+  if (starting) return Tone.getContext().state === 'running' ? starting : Promise.all([starting, Tone.start()]).then(() => {});
   starting = Tone.start().then(() => {
     ensureSynth();
     setStatus('loading');
