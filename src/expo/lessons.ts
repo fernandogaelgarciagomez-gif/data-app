@@ -45,4 +45,17 @@ export const EXPO_LESSONS: ExpoLesson[] = [
       { tipo: 'pruebalo', instruccion: 'Recorre la mano hasta Sol: toca juntas Sol, Si y Re.', acorde: ['G4', 'B4', 'D5'], pista: 'Es la misma forma de la mano, cuatro teclas blancas a la derecha.' },
     ],
   },
+  {
+    id: 'l4',
+    number: 4,
+    title: 'Toca de memoria',
+    detail: 'Cuatro notas: primero las ves y luego no.',
+    learned: 'Aprendiste de memoria el inicio de Martinillo.',
+    steps: [
+      { tipo: 'explicacion', texto: 'Vas a aprender cuatro notas **de memoria**. Primero las tocas viéndolas. Después se esconden y las tocas tú solo.' },
+      { tipo: 'pruebalo', instruccion: 'Toca Do, Re, Mi y otra vez Do. Di sus nombres mientras tocas.', esperado: ['C4', 'D4', 'E4', 'C4'], pentagrama: { clave: 'sol', notas: ['C4/q', 'D4/q', 'E4/q', 'C4/q'] }, pista: 'Empieza en el Do central. Cuenta los Do desde la izquierda: es el tercero.' },
+      { tipo: 'pruebalo', instruccion: 'Ya se escondieron. Toca las cuatro de memoria.', esperado: ['C4', 'D4', 'E4', 'C4'], pista: 'Son tres teclas blancas seguidas y regresas a la primera: Do, Re, Mi, Do.' },
+      { tipo: 'pruebalo', instruccion: 'Así empieza Martinillo. Tócalas dos veces seguidas, sin ver.', esperado: ['C4', 'D4', 'E4', 'C4', 'C4', 'D4', 'E4', 'C4'], pista: 'Do, Re, Mi, Do. Y otra vez: Do, Re, Mi, Do.' },
+    ],
+  },
 ];
