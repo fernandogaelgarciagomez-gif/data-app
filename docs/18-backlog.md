@@ -200,3 +200,28 @@ Rama `feat/modo-exposicion`.
 - [x] Minilecciones, piezas conocidas con acompañamiento y canciones propias en el modo exposición (rama `feat/exposicion-wow`).
 - [ ] Que Fer oiga los cinco arreglos del modo exposición.
 - [ ] Ensayar todo con el PSR-E383 y el wifi apagado, y borrar el registro del puesto al terminar el ensayo.
+
+## Aprender una canción larga (2026-12-12)
+Rama `feat/niveles-memoria`. Pedido de Fer después de aprender con la app una canción propia de unos 55 compases (`modulos/03-practica.md`, "Lección automática").
+- [x] Niveles con partes y mapa con una pestaña por nivel, para entrar directo a cualquier paso.
+- [x] BPM a elección en Con el pulso (30 a 240).
+- [x] Tocar de memoria: en cada parte, al cerrar el nivel, en toda la canción y en cualquier canción suelta.
+- [x] Cambios de posición de la mano con pausas cada vez más cortas.
+- [x] Conectar cada parte con lo anterior del nivel, y la canción desde el principio al cerrar cada nivel.
+- [ ] Que Fer lo pruebe con el PSR-E383 y su canción: si los cambios que elige la app son los que de verdad cuestan, si 2 segundos de pausa alcanzan y si 10 segundos antes de dar la nota es poco o mucho.
+
+### Para aprender mejor una canción (ideas pendientes)
+Propuestas del 2026-12-12 a partir de situaciones parecidas. Fer pidió dejarlas pendientes; están en el orden sugerido.
+
+Primero:
+- [ ] **Repaso del día** ("ayer me salía y hoy ya no me acuerdo"): al abrir la canción, pedir de memoria las partes ya superadas. Si salen, se vuelven a pedir en 1, 3 y 7 días; si no, al día siguiente.
+- [ ] **Mis compases difíciles** ("siempre me trabo en el mismo compás y repito toda la parte"): juntar dónde falla o se queda en blanco y armar una práctica corta con el compás anterior, el difícil y el siguiente. Hoy los compases en blanco solo se dicen en el resultado; habría que guardarlos.
+- [ ] **Empezar desde cualquier lado** ("si me equivoco, tengo que empezar desde el principio"): de memoria, arrancar en un compás al azar de los que ya se saben, para poder retomar al perderse.
+- [ ] **Escuchar la parte antes de tocarla** ("no sé cómo debe sonar"), con cada mano o las dos. Es el modo escuchar pendiente de `modulos/03-practica.md`; `src/practice/playback.ts` ya reproduce una partitura a un tempo.
+
+Después:
+- [ ] **Memoria gradual** ("pasé de ver todo a no ver nada"): primero se ve solo la primera nota de cada compás y luego nada.
+- [ ] **Unir las manos** ("cada mano me sale, pero juntas no"): marcar qué notas caen al mismo tiempo y cuáles van solas.
+- [ ] **Dedos para los cambios de posición** ("no sé qué dedo usar"): es la más delicada, porque una mala sugerencia enseña un mal hábito. Que la revise un maestro antes de mostrarla.
+- [ ] **Sesión corta** ("solo tengo 10 minutos"): un repaso, un compás difícil y un paso nuevo.
+- [ ] **Partes repetidas** ("esa parte es igual al coro que ya me sé"): detectarlas para no aprender lo mismo dos veces.

@@ -44,7 +44,7 @@ Desde el 2026-11-21 la app los llama **A mi ritmo**, **Con el pulso** y **Solo v
 
 ## Herramientas
 - **Loop A–B:** elegir compás de inicio y fin; repetir N veces o infinito.
-- **Velocidad:** 50–120 % del tempo original, en pasos de 5 %.
+- **Velocidad:** en pulsos por minuto, de 30 a 240: − y + de 5 en 5, o el número escrito (desde el 2026-12-12; antes, 50–120 % del tempo original).
 - **Subida automática:** si logras ≥ 90 % en el loop, sube 5 % sola.
 - **Conteo previo:** 1 compás (configurable 0–2).
 - **Manos:** ambas, derecha, izquierda; la mano no elegida la toca la app (o se silencia).
@@ -77,20 +77,44 @@ Desde el 2026-11-21 la app los llama **A mi ritmo**, **Con el pulso** y **Solo v
 - **Tramos con repeticiones (2026-11-05):** Desde/Hasta toma la vez en que el tramo suena seguido. Antes, en una pieza con la repetición de los compases 1–8, practicar 1–4 tomaba desde el primer 1 hasta el último 4, o sea 1–8 y otra vez 1–4.
 - **Escuchar tu pasada (2026-11-14):** el resultado del modo tiempo tiene **Escuchar → ▶ Mi pasada** y **▶ Cómo va**. La primera reproduce lo que tocaste, con la fuerza y la duración de cada nota; la segunda, la partitura a ese mismo tempo. Suenan por la salida de sonido elegida y se pueden detener. La pasada no se guarda: se pierde al cerrar el resultado. Código: `src/practice/playback.ts` (8 pruebas).
 - **La otra mano la toca la app:** al practicar una sola mano en modo tiempo, la app toca la otra (`accompaniment` en `src/practice/session.ts`). Ya existía desde la semana 4.
+- **BPM a elección (2026-12-12, pedido de Fer):** en Con el pulso, debajo de ▶ Empezar, − y + cambian de 5 en 5 y el número se puede escribir (30 a 240); "Volver a N BPM" regresa al de la canción. Reemplaza el selector de porcentaje que estaba en Opciones. En Aprender paso a paso sigue la fila de velocidades.
+- **De memoria (2026-12-12, pedido de Fer):** casilla "De memoria (sin ver)" en cualquier canción, en A mi ritmo y Con el pulso. Ver "Tocar de memoria".
 - **Pendiente:** modo escuchar antes de tocar, calificación de duración y dinámica y colorear las notas en la partitura.
 
 ## Lección automática
-Convierte cualquier partitura en una lección por pasos, con el método de siempre: por tramos, cada mano, lento y luego a tiempo. Usa el modo espera y el modo tiempo con las herramientas que ya existían (tramo, manos, velocidad).
+Convierte cualquier partitura en una lección por niveles, con el método de siempre: por tramos, cada mano, lento y luego a tiempo, y después de memoria. Usa el modo espera y el modo tiempo con las herramientas que ya existían (tramo, manos, velocidad).
 
-1. **Tramos:** de 2 a 4 compases; si en un tramo de 2 o más compases ya hay más de 16 momentos con notas, se corta antes. Un compás suelto al final o un tramo sin notas se juntan con su vecino. Con repeticiones, cada compás cuenta una vez.
-2. **Cada tramo, a dos manos:** mano derecha nota por nota (modo espera) y luego con el metrónomo por la escalera corta (la otra mano la toca la app); lo mismo con la izquierda; después las dos juntas nota por nota, y las dos juntas por la escalera completa. Si en ese tramo solo toca una mano: nota por nota y la escalera completa.
+### Niveles y partes (2026-12-12, pedido de Fer)
+Fer importó una canción de unos 55 compases y la fila de pasos era tan larga que agobiaba; además, tocando sin la app se quedaba en blanco al pasar del compás 5 al 6. Por eso ahora hay niveles, memoria, cambios de posición y repasos que conectan.
+
+1. **Partes:** tramos de 2 a 4 compases; si en un tramo de 2 o más compases ya hay más de 16 momentos con notas, se corta antes. Un compás suelto al final o un tramo sin notas se juntan con su vecino. Con repeticiones, cada compás cuenta una vez.
+2. **Niveles:** de 2 a 5 partes cada uno, repartidas parejo. Hasta 3 partes, un solo nivel; con 14 partes (unos 55 compases), 4 niveles. El último es siempre **Toda la canción**.
+3. **Mapa:** es la entrada, y se vuelve a él con 🗺 Niveles. Tiene una pestaña por nivel y, adentro, una tarjeta por parte con sus pasos y cuántos lleva. Nada está bloqueado: un clic lleva a cualquier paso. Al practicar, la barra de arriba solo muestra los pasos de la parte.
+
+### Pasos de cada parte
+1. **Cada mano, si la parte usa las dos:** nota por nota (modo espera); sus cambios de posición, si tiene alguno difícil; y con el metrónomo por la escalera corta (la otra mano la toca la app).
+2. **Las dos juntas:** nota por nota y luego por la escalera completa. Si solo toca una mano: nota por nota, sus cambios de posición y la escalera.
    - **Escalera de velocidades (2026-12-12, idea de Fer):** las velocidades dependen del tempo de la pieza y la última es siempre la suya. A 60 BPM: 40, 50, 60. A 80: 40, 50, 60, 70, 80. A 120: 50, 70, 85, 105, 120. Una mano sola sube hasta el 70 % (a 120 BPM: 50, 70, 85). Al lograr una velocidad sube a la siguiente y el conteo empieza solo; al segundo intento fallido en la misma, baja una. También se puede elegir cualquiera en la fila de velocidades, y el conteo arranca con ese clic. Todo pasa dentro del mismo paso, que se supera con la última.
-3. **Unir:** con 3 tramos o más, cada dos tramos se tocan seguidos al 80 % del tempo.
-4. **Toda la pieza:** al 80 % (si hay más de un tramo) y al final a tiempo, al 100 %.
-5. **Para pasar:** 75 % en los pasos de una mano con metrónomo y 80 % en los demás (también en los de espera). Cada paso se puede saltar, y la barra de pasos lleva a cualquiera. Al llegar a un paso con metrónomo, el conteo empieza solo en cuanto la partitura está dibujada; con el avance automático apagado espera a **Empezar** (2026-12-12: Fer vio que el metrónomo no iniciaba).
-6. **Avance:** se guarda en este navegador, por perfil y partitura. Si la partitura cambia (por ejemplo, al corregirla), se conserva el avance de los pasos que siguen siendo los mismos (desde el 2026-12-12; antes empezaba de cero). También recuerda en qué velocidad iba la escalera. Al abrir, ofrece "Continuar en el paso N" o "Empezar de nuevo". Al terminar: estrellas (las del peor paso superado, como en las lecciones) y Bit.
+3. **De memoria:** la parte sin ver.
+4. **Conecta con lo que ya sabes:** al 80 % del tempo, de corrido, desde el principio del nivel hasta esta parte. La primera parte de un nivel se conecta con la última del anterior.
 
-Código: `src/practice/autoLesson.ts` (tramos y pasos; 24 pruebas con las 72 partituras, que revisan que los tramos cubran todos los compases y que cada paso tenga notas) y `src/screens/score/AutoLessonScreen.tsx`. Pruebas de interfaz en `e2e/auto-lesson.spec.ts`. Falta probarla con el PSR-E383. Los pasos nota por nota se agregaron el 2026-11-05, cuando el modo espera aprendió a practicar un tramo y una mano. Desde la escalera, Martinillo tiene 17 pasos y la Oda a la alegría 6. Con el avance automático encendido, los pasos siguen solos (`05-lecciones.md`, "Sin soltar el piano").
+**Cierre del nivel:** el nivel completo de memoria y, desde el segundo, la canción desde el principio hasta ahí al 80 %. Tocar desde el compás 1 se deja para el cierre porque hacerlo en cada parte repetiría casi toda la canción ya avanzada. **Toda la canción:** al 80 %, a tiempo, de memoria sin prisa, y de memoria con el metrónomo. Si un paso sería igual a otro (por ejemplo, conectar las dos únicas partes ya es tocar toda la canción), no se repite.
+
+### Cambios de posición
+- **Cuáles:** por mano, entre dos momentos seguidos: un **salto** (el centro de la mano se mueve 8 semitonos o más; de 11 a 13 se dice "sube/baja una octava") o un **cambio de acorde** (dos o más notas nuevas). Se eligen los 2 más difíciles de cada mano en la parte, sin repetir. El que llega desde la parte anterior pesa más, porque ahí es donde uno se queda en blanco.
+- **Cómo se ensayan:** cada cambio se toca en cuatro vueltas, de donde sale la mano a donde llega: con pausa de 2 s, con pausa de 1 s, sin pausa y sin ver las teclas. En la pausa la mano se mueve y se coloca; las teclas que roce no cuentan. En la vuelta sin ver, después de 2 equivocadas se enseñan las teclas.
+- La app no sugiere qué dedos usar: eso queda pendiente (`../18-backlog.md`). Las piezas cortas del contenido casi no tienen cambios difíciles; donde no hay, el paso no aparece.
+
+### Tocar de memoria
+- Se tapan la partitura, las notas que caen y las teclas iluminadas. Queda en qué compás vas. Solo se dice la primera nota, para saber dónde empezar.
+- **En A mi ritmo:** si pasan 10 segundos sin tocar, si hay 3 equivocadas en el mismo lugar o si se presiona **💡 No me acuerdo**, la app da la nota que sigue. Cuenta como un error y el compás queda marcado; al final dice "Te quedaste en blanco en el compás 6. Repásalo desde el compás anterior". Las flechas no adelantan.
+- **Con el pulso:** no hay ayuda, porque la música no se detiene.
+
+### Para pasar y avance guardado
+- **Para pasar:** 75 % en los pasos de una mano con metrónomo y en los cambios de posición, y 80 % en los demás. Cada paso se puede saltar. Al llegar a un paso con metrónomo, el conteo empieza solo en cuanto la partitura está dibujada; con el avance automático apagado espera a **Empezar** (2026-12-12: Fer vio que el metrónomo no iniciaba).
+- **Avance:** se guarda en este navegador, por perfil y partitura. Si los pasos cambian (al corregir la partitura o con una versión nueva de la app), se conserva el avance de los que siguen siendo los mismos y se retoma en el paso en que iba o, si ya no existe, en el primero de esos compases. También recuerda en qué velocidad iba la escalera. Al abrir, ofrece "Continuar: Nivel 1 · Parte 2, paso 3"; "Empezar de nuevo" pregunta antes de borrar. Al terminar: estrellas (las del peor paso superado, como en las lecciones) y Bit. Con el avance automático encendido, los pasos siguen solos (`05-lecciones.md`, "Sin soltar el piano").
+
+Código: `src/practice/autoLesson.ts` (niveles y pasos), `src/practice/moves.ts` (cambios de posición), `src/screens/score/AutoLessonScreen.tsx`, `LevelMap.tsx` (mapa), `MoveDrill.tsx` (ensayo de los cambios) y `MemoryCover.tsx` (la tapa). Pruebas: `autoLesson.test.ts`, `moves.test.ts`, `waitMode.test.ts` y `e2e/auto-lesson.spec.ts`. **Falta probar lo nuevo con el PSR-E383 y con la canción de Fer.** Las ideas que siguen están en `../18-backlog.md`, "Para aprender mejor una canción".
 
 ## Criterios de aceptación
 - [ ] Tocando con un MIDI grabado perfecto, la precisión es 100 %.

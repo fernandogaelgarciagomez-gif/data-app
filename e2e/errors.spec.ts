@@ -10,8 +10,9 @@ base('si el archivo de una pantalla ya no está en el servidor, avisa y el resto
   await page.getByRole('link', { name: 'Ejercicios', exact: true }).first().click();
   await page.getByRole('tab', { name: 'Tocar libre' }).click();
 
-  const notice = page.getByRole('alert');
-  await expect(notice).toContainText('Esta pantalla no se pudo descargar');
+  // El aviso de activar el sonido también es una alerta y puede salir al mismo tiempo
+  const notice = page.getByRole('alert').filter({ hasText: 'Esta pantalla no se pudo descargar' });
+  await expect(notice).toBeVisible();
   await expect(notice.getByRole('button', { name: 'Recargar la página' })).toBeVisible();
   await expect(notice.getByRole('button', { name: 'Intentar otra vez' })).toHaveCount(0);
   await expect(page).toHaveTitle('Ejercicios · Data Piano');

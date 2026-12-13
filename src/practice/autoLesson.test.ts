@@ -3,7 +3,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseScore, type ExpectedNote, type Measure, type ParsedScore } from '../score/timeline';
-import { buildAutoLesson as build, carryResults, climb, lessonSignature, speedLadder, MAX_SECTION_MEASURES, measuresText, splitSections } from './autoLesson';
+import { type AutoStep } from './autoLesson';
+import { buildAutoLesson as build, carryIndex, carryResults, climb, lessonSignature, levelSizes, locateStep, speedLadder, MAX_SECTION_MEASURES, measuresText, splitSections } from './autoLesson';
 import { planRun } from './session';
 
 const DIR = join(__dirname, '../../public/contenido/partituras');
@@ -84,70 +85,100 @@ describe('tramos', () => {
 });
 
 describe('pasos', () => {
-  it('con dos manos: cada mano nota por nota y despacio, luego juntas nota por nota y subiendo de velocidad; al final toda la pieza lenta y a tiempo', () => {
+  const short = (step: AutoStep) => [step.kind, step.from, step.to, step.hands, step.memory ? `${step.mode} sin ver` : step.mode, step.ladder.join(' ')];
+
+  it('con dos manos: cada mano, juntas, de memoria y conectando; al final toda la canción', () => {
     const steps = buildAutoLesson(fake(8, 2, ['right', 'left'])).steps;
-    expect(steps.map((step) => [step.kind, step.from, step.to, step.hands, step.mode, step.ladder.join(' ')])).toEqual([
-      ['mano', 1, 4, 'right', 'espera', ''],
-      ['mano', 1, 4, 'right', 'tiempo', '40'],
-      ['mano', 1, 4, 'left', 'espera', ''],
-      ['mano', 1, 4, 'left', 'tiempo', '40'],
-      ['tramo', 1, 4, 'both', 'espera', ''],
-      ['tramo', 1, 4, 'both', 'tiempo', '40 50 60'],
-      ['mano', 5, 8, 'right', 'espera', ''],
-      ['mano', 5, 8, 'right', 'tiempo', '40'],
-      ['mano', 5, 8, 'left', 'espera', ''],
-      ['mano', 5, 8, 'left', 'tiempo', '40'],
-      ['tramo', 5, 8, 'both', 'espera', ''],
-      ['tramo', 5, 8, 'both', 'tiempo', '40 50 60'],
+    const part = (from: number, to: number) => [
+      ['mano', from, to, 'right', 'espera', ''],
+      ['mano', from, to, 'right', 'tiempo', '40'],
+      ['mano', from, to, 'left', 'espera', ''],
+      ['mano', from, to, 'left', 'tiempo', '40'],
+      ['tramo', from, to, 'both', 'espera', ''],
+      ['tramo', from, to, 'both', 'tiempo', '40 50 60'],
+      ['memoria', from, to, 'both', 'espera sin ver', ''],
+    ];
+    expect(steps.map(short)).toEqual([
+      ...part(1, 4),
+      ...part(5, 8),
       ['completa', 1, 8, 'both', 'tiempo', '48'],
       ['completa', 1, 8, 'both', 'tiempo', '60'],
+      ['memoria', 1, 8, 'both', 'espera sin ver', ''],
+      ['memoria', 1, 8, 'both', 'tiempo sin ver', '48 60'],
     ]);
-    expect(steps[0]).toMatchObject({ label: 'Tramo 1 de 2', title: 'Mano derecha, nota por nota' });
-    expect(steps[1]).toMatchObject({ title: 'Mano derecha, despacio' });
+    expect(steps[0]).toMatchObject({ label: 'Nivel 1 · Parte 1', title: 'Mano derecha, nota por nota' });
     expect(steps[1].detail).toContain('La mano izquierda la toca la app');
   });
 
-  it('con una mano: cada tramo nota por nota y luego subiendo hasta el tempo', () => {
-    const steps = buildAutoLesson(read('oda-alegria-facil.musicxml'), 72).steps;
-    expect(steps.map((step) => [step.kind, step.from, step.to, step.mode, step.ladder.join(' ')])).toEqual([
-      ['tramo', 1, 4, 'espera', ''],
-      ['tramo', 1, 4, 'tiempo', '40 50 55 65 72'],
-      ['tramo', 5, 8, 'espera', ''],
-      ['tramo', 5, 8, 'tiempo', '40 50 55 65 72'],
-      ['completa', 1, 8, 'tiempo', '58'],
-      ['completa', 1, 8, 'tiempo', '72'],
-    ]);
-    expect(steps.every((step) => step.hands === 'both')).toBe(true);
-  });
-
-  it('con tres tramos o más, une los tramos de dos en dos', () => {
-    const steps = buildAutoLesson(fake(16, 2)).steps;
-    const joins = steps.filter((step) => step.kind === 'unir');
-    expect(joins.map((step) => [step.from, step.to, step.title])).toEqual([
-      [1, 8, 'Tramos 1 y 2 seguidos'],
-      [9, 16, 'Tramos 3 y 4 seguidos'],
-    ]);
-    // Cada unión va justo después de su segundo tramo
-    expect(steps.indexOf(joins[0])).toBe(4);
-  });
-
-  it('un solo tramo no repite la pieza completa lenta', () => {
+  it('un solo tramo no repite la canción lenta ni de memoria', () => {
     const steps = buildAutoLesson(fake(4, 2, ['right', 'left'])).steps;
-    expect(steps.map((step) => step.kind)).toEqual(['mano', 'mano', 'mano', 'mano', 'tramo', 'tramo', 'completa']);
-    expect(steps[6].ladder).toEqual([TEMPO]);
+    expect(steps.map((step) => step.kind)).toEqual(['mano', 'mano', 'mano', 'mano', 'tramo', 'tramo', 'memoria', 'completa', 'memoria']);
+    expect(steps[7].ladder).toEqual([TEMPO]);
+  });
+
+  it('los niveles se reparten parejo, de dos a cinco partes', () => {
+    expect([1, 2, 3, 4, 7, 14, 27].map(levelSizes)).toEqual([[1], [2], [3], [2, 2], [3, 2, 2], [4, 4, 3, 3], [5, 5, 5, 4, 4, 4].slice(0, 6)]);
+    for (let parts = 1; parts <= 120; parts++) {
+      const sizes = levelSizes(parts);
+      expect(sizes.reduce((sum, size) => sum + size, 0)).toBe(parts);
+      expect(Math.min(...sizes), `${parts}`).toBeGreaterThanOrEqual(Math.min(parts, 2));
+      expect(Math.max(...sizes)).toBeLessThanOrEqual(5);
+    }
+    expect(levelSizes(0)).toEqual([]);
+  });
+
+  it('cada parte se conecta con lo anterior del nivel, y cada cierre con la canción desde el principio', () => {
+    // 56 compases: 14 partes en 4 niveles de 4, 4, 3 y 3
+    const lesson = buildAutoLesson(fake(56, 2));
+    expect(lesson.levels.map((level) => [level.title, level.from, level.to])).toEqual([
+      ['Nivel 1', 1, 16],
+      ['Nivel 2', 17, 32],
+      ['Nivel 3', 33, 44],
+      ['Nivel 4', 45, 56],
+      ['Toda la canción', 1, 56],
+    ]);
+    const joins = (level: number) =>
+      lesson.levels[level].blocks.map((block) => [block.title, ...block.steps.map((step) => lesson.steps[step]).filter((step) => step.kind === 'unir').map((step) => `${step.from}-${step.to}`)]);
+    expect(joins(0)).toEqual([['Parte 1'], ['Parte 2', '1-8'], ['Parte 3', '1-12'], ['Parte 4', '1-16'], ['Cierre del nivel']]);
+    expect(joins(1)).toEqual([['Parte 1', '13-20'], ['Parte 2', '17-24'], ['Parte 3', '17-28'], ['Parte 4', '17-32'], ['Cierre del nivel', '1-32']]);
+    // El cierre del último nivel sería toda la canción, que ya tiene el suyo
+    expect(joins(3).at(-1)).toEqual(['Cierre del nivel']);
+    const closing = lesson.levels[1].blocks.at(-1)!;
+    expect(closing.steps.map((step) => lesson.steps[step].title)).toEqual(['Nivel 2 de memoria', 'La canción hasta aquí']);
+  });
+
+  it('todos los pasos están en un solo bloque, en orden', { timeout: CONTENT_TIMEOUT }, () => {
+    for (const { file, score } of allContent()) {
+      const lesson = buildAutoLesson(score);
+      const listed = lesson.levels.flatMap((level) => level.blocks.flatMap((block) => block.steps));
+      expect(listed, file).toEqual(lesson.steps.map((_, i) => i));
+      listed.forEach((index) => {
+        const { level, block } = locateStep(lesson, index);
+        expect(lesson.levels[level].blocks[block].steps).toContain(index);
+      });
+    }
+  });
+
+  it('los cambios de posición van antes del metrónomo de esa mano', () => {
+    const score = fake(4, 2, ['right', 'left']);
+    for (const note of score.notes) if (note.hand === 'left' && note.measure >= 3) note.midi = 60;
+    const titles = buildAutoLesson(score).steps.map((step) => step.title);
+    expect(titles.slice(2, 5)).toEqual(['Mano izquierda, nota por nota', 'Mano izquierda, cambios de posición', 'Mano izquierda, despacio']);
+    expect(buildAutoLesson(score).steps[3].detail).toContain('La mano izquierda sube una octava.');
   });
 
   it('si en un tramo solo toca una mano, no pide practicar la otra', () => {
     const score = fake(8, 2, ['right', 'left']);
     score.notes = score.notes.filter((note) => note.hand === 'right' || note.measure > 4);
     const first = buildAutoLesson(score).steps.filter((step) => step.from === 1 && step.to === 4);
-    expect(first.map((step) => step.hands)).toEqual(['both', 'both']);
+    expect(first.map((step) => step.hands)).toEqual(['both', 'both', 'both']);
   });
 
   it('cada paso tiene notas que tocar y, con metrónomo, al menos una velocidad', { timeout: CONTENT_TIMEOUT }, () => {
     for (const { file, score } of allContent()) {
       for (const step of buildAutoLesson(score).steps) {
         expect(step.ladder.length > 0, file).toBe(step.mode === 'tiempo');
+        expect((step.moves ?? []).length > 0, file).toBe(step.mode === 'cambio');
         expect(planRun(score.notes, score.measures, step).expected.length, `${file} ${step.title}`).toBeGreaterThan(0);
       }
     }
@@ -209,7 +240,23 @@ describe('avance guardado antes de la escalera', () => {
 
   it('conserva las manos por separado y la pieza a tiempo; lo nuevo queda por hacer', () => {
     const results = { 0: 'a', 1: 'b', 2: 'c', 3: 'd', 4: 'e', 5: 'f' };
-    expect(carryResults(lesson, 80, OLD, results)).toEqual({ 0: 'a', 1: 'b', 2: 'c', 3: 'd', 6: 'f' });
+    expect(carryResults(lesson, 80, OLD, results)).toEqual({ 0: 'a', 1: 'b', 2: 'c', 3: 'd', 7: 'f' });
+  });
+
+  it('retoma en el mismo paso o, si ya no existe, en los mismos compases', () => {
+    const long = build(fake(16, 2, ['right', 'left']), 80);
+    const old = '1-4-right-espera-100|9-12-left-tiempo-40/55|9-12-otra-100|9-16-both-tiempo-64';
+    expect(long.steps[carryIndex(long, old, 1)!]).toMatchObject({ from: 9, to: 12, title: 'Mano izquierda, despacio' });
+    expect(long.steps[carryIndex(long, '9-12-both-nada-100', 0)!]).toMatchObject({ from: 9, to: 12, title: 'Mano derecha, nota por nota' });
+    expect(carryIndex(long, old, 2)).toBeNull();
+    expect(carryIndex(long, old, 9)).toBeNull();
+  });
+
+  it('la memoria se conserva y no se da por hecha con el mismo tramo visto', () => {
+    const signature = lessonSignature(lesson);
+    const memory = lesson.steps.findIndex((step) => step.kind === 'memoria');
+    expect(carryResults(lesson, 80, signature, { [memory]: 'm' })).toEqual({ [memory]: 'm' });
+    expect(carryResults(lesson, 80, signature, { 4: 'visto' })).toEqual({ 4: 'visto' });
   });
 
   it('no inventa pasos superados, y una huella irreconocible no rompe nada', () => {

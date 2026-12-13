@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, notesOf, playAt, tap, test, waitForStart } from './support';
+import { expect, notesOf, playAt, tap, test, waitForStart, flatBit } from './support';
 
 const FOLDER = 'public/contenido/partituras';
 const HIGHEST = 96;
@@ -158,13 +158,14 @@ for (const [how, play] of [
   }],
 ] as const) {
   test(`modo exposición: la minilección avanza sola al tocar con ${how}`, async ({ page }) => {
+    await flatBit(page); // «¡Eso es!» dura dos segundos
     await page.addInitScript(() => localStorage.setItem('data.ajustes', JSON.stringify({ state: { narration: false }, version: 0 })));
     await page.goto('/exposicion');
     await page.getByRole('button', { name: /Encuentra el Do/ }).click();
     await page.getByRole('button', { name: 'Siguiente ▶' }).click();
     await expect(page.getByText('Toca un Do, el que quieras.')).toBeVisible();
-    await play(page);
-    await expect(page.getByText('¡Eso es!')).toBeVisible();
+    // Se mira mientras se toca: después, el aviso ya pudo haberse ido
+    await Promise.all([expect(page.getByText('¡Eso es!')).toBeVisible(), play(page)]);
     await expect(page.getByText(/Ahora encuentra todos los Do/)).toBeVisible();
   });
 }

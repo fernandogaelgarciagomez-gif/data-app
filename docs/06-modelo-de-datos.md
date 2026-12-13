@@ -94,7 +94,7 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 | `data.perfil` | id del perfil activo |
 | `data.midi.entrada` | último teclado MIDI elegido |
 | `data.lectura.mejor.{clave}.{nivel}` | récord de Encuentra la nota en Ejercicios → Leer notas |
-| `data:leccion-auto:{perfil}:{partitura}` | avance de la lección automática: paso actual, velocidad de la escalera y resultados; si los pasos cambian, se conservan los que siguen siendo iguales |
+| `data:leccion-auto:{perfil}:{partitura}` | avance de la lección automática: paso actual, velocidad de la escalera y resultados; si los pasos cambian, se conservan los que siguen siendo iguales y se retoma en los mismos compases |
 | `data.exposicion` | registro anónimo del modo exposición: fecha, número de visitante, actividad y precisión |
 | `data.exposicion.canciones` | qué canciones de Mis canciones salen en el modo exposición y qué compases |
 

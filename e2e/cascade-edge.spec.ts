@@ -214,7 +214,9 @@ test.describe('modo tiempo', () => {
     await open(page, 'oda-alegria-facil');
     await page.getByRole('button', { name: 'Con el pulso', exact: true }).click();
     await openOptions(page);
-    await page.getByLabel('Velocidad').selectOption('50');
+    const bpm = page.getByLabel('Pulsos por minuto');
+    await bpm.fill(String(Math.round(Number(await bpm.inputValue()) / 2)));
+    await bpm.press('Enter');
     await page.getByLabel('Desde').selectOption('3');
     await page.getByLabel('Hasta').selectOption('4');
     await page.getByRole('button', { name: '▶ Empezar' }).click();
@@ -225,7 +227,7 @@ test.describe('modo tiempo', () => {
 
     await expect(results(page)).toBeVisible({ timeout: 60_000 });
     await expect(stat(page, 'A tiempo')).toHaveText(String(notes.length));
-    await expect(results(page).getByText('Tramo 3–4 · 50 %')).toBeVisible();
+    await expect(results(page).getByText('Tramo 3–4 · 36 BPM')).toBeVisible();
     await expect(page.locator('[data-cascada] [data-verdict]')).toHaveCount(notes.length);
   });
 
