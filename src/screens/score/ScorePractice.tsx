@@ -134,7 +134,7 @@ type ScorePracticeProps = {
    * muestra quien lo usa, en `overlay`).
    */
   expo?: boolean;
-  /** En modo tiempo, empieza solo en cuanto la partitura está lista (la exposición y la escalera de velocidades). */
+  /** En modo tiempo, empieza solo en cuanto la partitura está lista (la exposición y Aprender paso a paso). */
   autoStart?: boolean;
   /** En modo espera, solo se toca la melodía, de una nota a la vez, y Bit agrega lo demás con cada nota correcta. */
   accompany?: boolean;
@@ -271,12 +271,15 @@ export function ScorePractice({
     void timed.start();
   }, [pendingStart, timed]);
 
+  // Espera a que la partitura esté dibujada (el cursor ya avisó dónde está): en una canción larga, dibujarla congela la
+  // pantalla y el conteo se perdería
+  const drawn = cursor !== START;
   const autoStarted = useRef(false);
   useEffect(() => {
-    if (!autoStart || lockedMode !== 'tiempo' || !score || autoStarted.current) return;
+    if (!autoStart || lockedMode !== 'tiempo' || !score || !drawn || autoStarted.current) return;
     autoStarted.current = true;
-    setPendingStart(true);
-  }, [autoStart, lockedMode, score]);
+    if (!latest.current.timed.running) setPendingStart(true);
+  }, [autoStart, lockedMode, score, drawn]);
 
   const practiceSpan = (spanFrom: number, spanTo: number, spanSpeed?: number) => {
     setFrom(spanFrom);

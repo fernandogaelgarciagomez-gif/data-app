@@ -79,6 +79,19 @@ export const test = base.extend<{ midi: MidiMode }>({
   },
 });
 
+/**
+ * Con el Bit plano, para las pruebas que miran avisos de pocos segundos o abren varias pantallas con Bit: el navegador de las
+ * pruebas no tiene tarjeta gráfica y preparar el 3D congela la página de 3 a 8 segundos. Con la de una laptop no pasa.
+ */
+export async function flatBit(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+      return kind.startsWith('webgl') ? null : Reflect.apply(getContext, this, [kind, ...rest]);
+    } as typeof getContext;
+  });
+}
+
 /** Toca y suelta una tecla. El PSR-E383 apaga las notas con 0x90 y velocidad 0. */
 export async function tap(page: Page, midi: number, { velocity = 80, channel = 1 } = {}): Promise<void> {
   await page.evaluate(
