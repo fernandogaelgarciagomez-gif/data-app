@@ -133,6 +133,34 @@ test('modo exposición: la minilección de memoria esconde las notas, ayuda a lo
   await expect(page.getByRole('region', { name: '¡Bien hecho!' })).toContainText('Aprendiste de memoria el inicio de Martinillo.');
 });
 
+test('modo exposición: al terminar una minilección Bit dice qué se aprendió, sin que nada lo calle', async ({ page }) => {
+  // Voz de prueba: apunta lo que se terminó de decir, no lo que se quedó a medias
+  await page.addInitScript(() => {
+    const said: string[] = [];
+    let timer = 0;
+    const voice = { name: 'Microsoft Raul', lang: 'es-MX', localService: true };
+    class Utterance { voice = voice; lang = ''; rate = 1; onstart?: () => void; onend?: () => void; constructor(public text: string) {} }
+    const synth = Object.assign(new EventTarget(), {
+      getVoices: () => [voice],
+      cancel: () => window.clearTimeout(timer),
+      speak: (phrase: Utterance) => {
+        phrase.onstart?.();
+        timer = window.setTimeout(() => { said.push(phrase.text); phrase.onend?.(); }, 100);
+      },
+    });
+    Object.defineProperty(window, 'speechSynthesis', { value: synth });
+    Object.assign(window, { SpeechSynthesisUtterance: Utterance, said });
+  });
+  await page.goto('/exposicion');
+  await page.getByRole('button', { name: /Toca de memoria/ }).click();
+  for (const [text, keys] of [[/Toca Do, Re, Mi y otra vez Do/, 1], [/Ya se escondieron/, 1], [/Así empieza Martinillo/, 2]] as const) {
+    await expect(page.getByText(text)).toBeVisible();
+    for (let i = 0; i < keys; i++) for (const midi of [60, 62, 64, 60]) await tap(page, midi);
+  }
+  await expect(page.getByRole('region', { name: '¡Bien hecho!' })).toBeVisible();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { said: string[] }).said.at(-1))).toBe('¡Bien hecho! Aprendiste de memoria el inicio de Martinillo.');
+});
+
 test('modo exposición: una canción de Mis canciones sale en el puesto solo con los compases elegidos', async ({ page }) => {
   await page.goto('/partituras?vista=mias');
   await page.getByLabel('Elegir archivo de partitura').setInputFiles(`${FOLDER}/martinillo.musicxml`);

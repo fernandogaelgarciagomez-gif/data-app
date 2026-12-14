@@ -113,7 +113,6 @@ export function ExpoScreen() {
   const finishLesson = () => {
     setPhase('learned');
     setLog(addExpoEntry({ fecha: Date.now(), visitante: visitor.current, actividad: lesson.id, precision: null }));
-    say(`¡Bien hecho! ${lesson.learned}`);
   };
 
   const toMenu = () => {
@@ -144,6 +143,10 @@ export function ExpoScreen() {
   }, [phase, play]);
 
   const learned = phase === 'learned';
+  // Se dice cuando la minilección ya salió de la pantalla: al irse calla a Bit, y antes también callaba esta frase
+  useEffect(() => {
+    if (learned && narration) narrate(`¡Bien hecho! ${lesson.learned}`);
+  }, [learned, narration, lesson]);
   usePianoControl(outcome !== null || learned, { onHighest: nextPerson, onLowest: learned ? () => openLesson(lesson) : play });
   const idleLeft = useIdle(phase === 'menu' ? null : outcome ? 'result' : phase, IDLE_S, nextPerson);
 
