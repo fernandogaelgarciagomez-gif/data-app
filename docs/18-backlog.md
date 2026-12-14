@@ -62,7 +62,7 @@ Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fe
 | 15–18 de diciembre | Medir la detección (< 2 s), la latencia (< 50 ms) y el desfase del metrónomo. Prueba con ACMP encendido (`12-preguntas-abiertas.md`). Ajustar los límites de fuerza. Probar el respaldo con el wifi apagado y el sonido de piano sin internet (`10-pruebas.md`) |
 | 15–18 de diciembre | Cuentas con Supabase (necesita el proyecto y las llaves de Fer). Subir el servidor de PDF a Hugging Face (necesita la cuenta de Fer). Volver a medir los 4 PDF con Audiveris real, con la corrección del tresillo, y probar PDF de MuseScore y escaneados |
 | 14 de diciembre | Pruebas con 3 a 5 principiantes (H1), con FOHE, y revisión del maestro de música, canciones por verificar y comparar la calificación automática con la suya (H2) |
-| 14 de diciembre | Fase local del concurso: ensayo de la demo, informe impreso, cartel, bitácora y manuales |
+| 14 de diciembre | ✅ Hecho: fase local del concurso; Fer expuso a unas 80 personas. Falta anotar el resultado y los comentarios del jurado |
 | 15–18 de diciembre | Separación de voz con Demucs. Los 4 videos de manos. Fer prueba las 45 lecciones y revisa las 72 partituras. Pendientes de video a partitura: fondo de video en movimiento, notas repetidas en videos de solo teclas, 6/8 y una medición a ciegas (`modulos/13-video-a-partitura.md`) |
 | 21–23 de diciembre | Correcciones posteriores a la fase local y versión para la fase estatal; elegir la licencia y publicar el repositorio |
 | Sin fecha | Dominio, logotipo de Data Piano y hoja de personaje de Bit (`12-preguntas-abiertas.md`) |

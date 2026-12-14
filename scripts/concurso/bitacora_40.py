@@ -359,6 +359,28 @@ sesion('Aprender y tocar algo conocido', '9:29',
     'captura de las piezas conocidas.')
 asesor()
 
+# ---------------------------------------------------------------- 13 dic
+dia('Domingo 13 de diciembre de 2026 · Aprender de memoria')
+sesion('Una canción larga, por niveles', '7:57',
+    'Aprendiendo una canción de unos 55 compases me pasó algo: con la app la tocaba, pero sin verla me quedaba en blanco del compás 5 al 6. Además, ver todos los pasos en una fila me agobiaba. Ahora Aprender paso a paso tiene un mapa con niveles y partes, cada parte termina tocándola de memoria y se conecta con la anterior, y los cambios de posición de la mano se ensayan con pausas. En Con el pulso ya puedo elegir los BPM. De 105 pruebas de interfaz fallaron 3, por cómo estaban escritas y no por la app; se corrigieron.',
+    'captura del mapa de niveles.')
+sesion('Un reto de memoria para el puesto', '8:31',
+    'Llevé esa misma idea al modo exposición con una cuarta minilección: cuatro notas de Martinillo que primero se ven y luego se esconden. No quise meter más cosas un día antes. Pasaron las 106 pruebas de interfaz.',
+    'captura de las cuatro minilecciones.')
+sesion('Dejar lista la laptop', '19:38',
+    'Decidí usar la app en Brave, con la página publicada, porque el servidor en mi laptop se puede caer. Se comprobó que abre y que la voz de Bit habla con la red cortada. En esa prueba salió un error: al terminar una minilección, Bit no decía el «¡Bien hecho!». Se corrigió en el código.',
+    None)
+asesor()
+
+# ---------------------------------------------------------------- 14 dic
+dia('Lunes 14 de diciembre de 2026 · El día del concurso')
+sesion('Fase local', 'hora: ____',
+    'Hoy fue la fase local del concurso y todo salió bien. Le expuse Data Piano a unas 80 personas y se me hizo fácil explicarlo, porque conozco cada parte del proyecto. [Escribe aquí qué te preguntó el jurado, qué fue lo que más le gustó a la gente y si algo falló.] El número es un cálculo mío, no un conteo. Haber expuesto antes en mi salón y preparar el modo exposición me ayudó a llegar con todo listo.',
+    'una foto del stand y, cuando la den, la hoja con el resultado.')
+sesion('La siguiente mejora', 'hora: ____',
+    'Ya pasado el concurso, volví a pensar en cómo estudio. Cuando empiezo compases nuevos, la mano no sabe de dónde viene. Mi idea es que cada parte nueva empiece tocando el último compás que ya me sé, para que la mano se acostumbre al cambio y no me pierda entre compases.')
+asesor()
+
 B += [
     ('h1', 'Lo que falta (escríbelo el día que pase)'),
     ('table', ['Actividad', 'Qué anotar', 'Pega'], [
@@ -366,7 +388,7 @@ B += [
         ['Pruebas con 3 a 5 principiantes (la primera fue el 8 de diciembre con 5 compañeros)', 'Cuánto tardaron en la Unidad 1, su precisión en la Unidad 2 y dónde se atoraron.', 'Guía de observación y fotos con permiso.'],
         ['Revisión del maestro de música', 'Qué corrigió y en cuántos intentos coincidió con la app.', 'Notas del maestro.'],
         ['Búsqueda en el IMPI y Google Patents', 'Qué busqué y qué encontré.', 'Capturas.'],
-        ['Fase local', 'Fecha, cómo salió y qué dijo el jurado.', 'Foto del stand.'],
+        ['Resultado de la fase local (fue el 14 de diciembre)', 'Puntaje, qué dijo el jurado y si paso a la fase estatal.', 'Hoja de resultados y foto del stand.'],
     ], [2900, 3900, 2548]),
 ]
 
@@ -376,6 +398,7 @@ PRUEBAS = [
     ['4 de noviembre, 13:48', '304', '7', '60'], ['8 de noviembre, 10:00', '448', '15', '71'], ['14 de noviembre, 7:44', '480', '15', '75'],
     ['14 de noviembre, 9:10', '528', '15', '79'], ['21 de noviembre, 13:42', '539', '15', '83'],
     ['12 de diciembre', '594', '15', '100'],
+    ['13 de diciembre', '607', '15', '106'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),

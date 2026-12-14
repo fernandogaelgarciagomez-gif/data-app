@@ -43,7 +43,8 @@ export async function offlineStatus(): Promise<OfflineStatus> {
   const kept = await progressKept();
   if (!('serviceWorker' in navigator) || typeof caches === 'undefined') return { supported: false, app: false, piano: 0, pianoTotal, kept };
   const names = await caches.keys();
-  const app = names.some((name) => name.startsWith('workbox-precache')) && (await navigator.serviceWorker.getRegistration()) !== undefined;
+  // Activo, no solo registrado: mientras descarga (unos 25 s la primera vez) todavía no abre sin internet
+  const app = names.some((name) => name.startsWith('workbox-precache')) && Boolean((await navigator.serviceWorker.getRegistration())?.active);
   let piano = 0;
   if (names.includes(PIANO_CACHE)) {
     const cache = await caches.open(PIANO_CACHE);
