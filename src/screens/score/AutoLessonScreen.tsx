@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react';
 import { fetchContent } from '../../fetchContent';
 import { Link, useParams } from 'react-router';
-import { buildAutoLesson, carryIndex, carryResults, climb, lessonSignature, locateStep, speedLadder, type AutoLesson, type LadderMove, type LadderState } from '../../practice/autoLesson';
+import { buildAutoLesson, carryIndex, carryResults, climb, entryFor, lessonSignature, locateStep, speedLadder, type AutoLesson, type LadderMove, type LadderState } from '../../practice/autoLesson';
 import { useProgressStore } from '../../progress/progress';
 import { lessonStars } from '../../progress/rules';
 import { scoreUrl } from '../../score/library';
@@ -286,6 +286,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
                   <li>
                     {twoHands ? 'Las dos manos juntas: nota por nota y subiendo' : 'Con el metrónomo, subiendo'} poco a poco: {fullLadder.map((speed) => Math.round(speed)).join(' → ')} BPM.
                   </li>
+                  <li>Desde la segunda parte, empiezas en el último compás que ya te sabes, para que la mano aprenda a llegar. Ese compás no se califica.</li>
                   <li>De memoria: sin ver la partitura ni las teclas. Si te quedas en blanco, la app te da la nota.</li>
                   <li>Conectada con lo anterior, de corrido. Al cerrar cada nivel tocas la canción desde el principio.</li>
                 </ol>
@@ -378,6 +379,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
           memory={step.memory}
           hands={step.hands}
           span={{ from: step.from, to: step.to }}
+          entryMeasure={entryFor(lesson, index, (item) => item in saved.results)}
           speed={(bpm / entry.tempo) * 100}
           autoStart={visit.auto}
           minimo={step.minimo}

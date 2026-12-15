@@ -106,3 +106,27 @@ describe('parseScore', () => {
     expect(vals.measures.every((measure) => measure.beats === 3)).toBe(true);
   });
 });
+
+describe('compás de entrada', () => {
+  it('se toca con el tramo y se sabe cuánto dura; sin él, no hay entrada', () => {
+    const plan = planRun(oda.notes, oda.measures, { from: 4, to: 8, hands: 'both', newFrom: 5 });
+    expect(plan).toMatchObject({ offsetBeats: 12, lengthBeats: 20, leadBeats: 4 });
+    expect(planRun(oda.notes, oda.measures, { from: 5, to: 8, hands: 'both' }).leadBeats).toBe(0);
+  });
+
+  it('al calificar no cuenta: ni por tocarlo mal sube o baja, ni por tocarlo bien', () => {
+    const plan = planRun(oda.notes, oda.measures, { from: 4, to: 8, hands: 'both', newFrom: 5 });
+    const play = (notes: typeof plan.expected): PlayedNote[] => notes.map((note) => ({ midi: note.midi, t: note.startBeats * 1000 }));
+    const options = { bpm: 60, startMs: 0, fromBeat: plan.leadBeats };
+    const fresh = plan.expected.filter((note) => note.measure >= 5);
+    const known = plan.expected.filter((note) => note.measure === 4);
+    // Solo lo nuevo, con teclas de más en la entrada
+    const good = gradePerformance(plan.expected, [{ midi: 30, t: 2500 }, { midi: 31, t: 2600 }, ...play(fresh)], options);
+    expect(good).toMatchObject({ precision: 1, counts: { onTime: fresh.length, wrong: 0, missed: 0, extra: 0 } });
+    // Solo la entrada: lo nuevo quedó sin tocar
+    const bad = gradePerformance(plan.expected, play(known), options);
+    expect(bad).toMatchObject({ precision: 0, counts: { onTime: 0, missed: fresh.length } });
+    // Cada nota de la entrada sí queda marcada, para verla en las notas que caen
+    expect(bad.notes.filter((note) => note.measure === 4).every((note) => note.verdict === 'on-time')).toBe(true);
+  });
+});

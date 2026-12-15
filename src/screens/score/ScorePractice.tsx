@@ -177,6 +177,8 @@ type ScorePracticeProps = {
   hands?: Hands;
   /** Para la lección automática: el tramo de compases y la velocidad (en % del tempo) del modo tiempo. */
   span?: { from: number; to: number };
+  /** El compás anterior al tramo, ya aprendido: se empieza en él y no se califica. */
+  entryMeasure?: number;
   speed?: number;
   minimo?: number;
   leccionId?: string;
@@ -207,6 +209,7 @@ export function ScorePractice({
   lockedMode,
   hands: lessonHands,
   span,
+  entryMeasure,
   speed: lessonSpeed,
   minimo = 80,
   leccionId,
@@ -256,6 +259,8 @@ export function ScorePractice({
   // En una partitura de una sola mano, la mano elegida no aplica (ver planRun)
   const activeHands: Hands = score && handsIn(score.notes).size > 1 ? hands : 'both';
 
+  const newFrom = entryMeasure !== undefined ? span?.from : undefined;
+
   const flashWrong = (midi: number) => {
     setWrongKey(midi);
     window.setTimeout(() => setWrongKey((key) => (key === midi ? null : key)), WRONG_FLASH_MS);
@@ -273,6 +278,7 @@ export function ScorePractice({
       hands: activeHands,
       from,
       to,
+      newFrom,
       repeat,
       autoSpeed,
       clickOn,
@@ -284,9 +290,9 @@ export function ScorePractice({
   );
 
   // Modo espera con tramo y mano: qué pide la posición del cursor y dónde empieza y termina el tramo
-  const waitPlan = useMemo(() => (score ? planRun(score.notes, score.measures, { from, to, hands }) : null), [score, from, to, hands]);
+  const waitPlan = useMemo(() => (score ? planRun(score.notes, score.measures, { from, to, hands, newFrom }) : null), [score, from, to, hands, newFrom]);
   const target = waitTarget(cursor.expected, cursor.beat, activeHands, waitPlan);
-  const fullSpan = !waitPlan || !score || waitPlan.measures.length === score.measures.length;
+  const fullSpan = !waitPlan || !score || (waitPlan.leadBeats === 0 && waitPlan.measures.length === score.measures.length);
 
   // Valores actuales para los listeners del bus
   const latest = useRef({ cursor, mode, wait, timed, target, waitPlan, tempo, memory });
@@ -312,7 +318,7 @@ export function ScorePractice({
         if (cancelled) return;
         const parsed = accompany ? melodyOnly(parseScore(xml)) : parseScore(xml);
         setScore(parsed);
-        setFrom(span?.from ?? parsed.measures[0]?.number ?? 1);
+        setFrom(entryMeasure ?? span?.from ?? parsed.measures[0]?.number ?? 1);
         setTo(span?.to ?? parsed.measures[parsed.measures.length - 1]?.number ?? 1);
       })
       .catch(() => setScore(null));
@@ -331,6 +337,10 @@ export function ScorePractice({
     setBlanks([]);
   };
 
+  // El compás de entrada, para verlo más tenue
+  const lead = waitPlan && waitPlan.leadBeats > 0 ? { startBeats: waitPlan.offsetBeats, beats: waitPlan.leadBeats } : undefined;
+  const knownIndex = useMemo(() => (entryMeasure === undefined || !score ? undefined : [...new Set(score.measures.map((measure) => measure.number))].indexOf(entryMeasure)), [entryMeasure, score]);
+
   const spanNumbers = useMemo(() => [...new Set((waitPlan?.measures ?? []).map((measure) => measure.number))], [waitPlan]);
   const currentMeasure = waitPlan?.measures.findLast((measure) => measure.startBeats <= cursor.beat + 1e-6)?.number ?? spanNumbers[0] ?? 1;
   const helping = helpBeat !== null && helpBeat === cursor.beat;
@@ -338,25 +348,25 @@ export function ScorePractice({
   const askHelp = () => {
     if (!recalling || helping) return;
     setHelpBeat(cursor.beat);
-    setBlanks((current) => (current.includes(currentMeasure) ? current : [...current, currentMeasure]));
-    setWait(waitHelp);
+    if (!target.inLead) setBlanks((current) => (current.includes(currentMeasure) ? current : [...current, currentMeasure]));
+    setWait((current) => waitHelp(current, !target.inLead));
   };
   const help = useRef(askHelp);
   help.current = askHelp;
   // Se quedó en blanco: mucho rato sin tocar, o varias equivocadas en el mismo lugar
   const errorsBefore = useRef(0);
   useEffect(() => {
-    errorsBefore.current = latest.current.wait.errors;
+    errorsBefore.current = latest.current.wait.slips;
   }, [cursor]);
   useEffect(() => {
     if (!recalling || helping) return;
-    if (wait.errors - errorsBefore.current >= BLANK_ERRORS) {
+    if (wait.slips - errorsBefore.current >= BLANK_ERRORS) {
       help.current();
       return;
     }
     const timer = window.setTimeout(() => help.current(), BLANK_MS);
     return () => window.clearTimeout(timer);
-  }, [recalling, helping, wait.errors, cursor]);
+  }, [recalling, helping, wait.slips, cursor]);
 
   // Desde los resultados: practicar un tramo en loop (se arranca después de aplicar los cambios)
   useEffect(() => {
@@ -423,7 +433,7 @@ export function ScorePractice({
         const { cursor: current, mode: currentMode, wait: state, target: here, waitPlan: plan, tempo: bpm } = latest.current;
         if (currentMode !== 'espera' || current.atEnd || here.beforeSpan || here.pastSpan) return;
         const held = Object.keys(useKeysStore.getState().active).map(Number);
-        const step = waitNoteOn(state, here.expected, held, event.midi, event.t);
+        const step = waitNoteOn(state, here.expected, held, event.midi, event.t, !here.inLead);
         latest.current.wait = step.state;
         setWait(step.state);
         if (step.wrong) flashWrong(event.midi);
@@ -725,6 +735,7 @@ export function ScorePractice({
                       {lockedMode === 'espera' ? MODE_TEXT.espera.name : `${MODE_TEXT.tiempo.name} · ${Math.round((tempo * speed) / 100)} BPM`}
                       {span && ` · compases ${span.from === span.to ? span.from : `${span.from}–${span.to}`}`}
                     </p>
+                    {entryMeasure !== undefined && <p className="mt-1 text-sm text-texto-2">Entras desde el compás {entryMeasure}, que ya te sabes: ahí no se califica.</p>}
                   </div>
                 ) : (
                   <div className="space-y-2">
@@ -854,15 +865,15 @@ export function ScorePractice({
             <div className="tarjeta-cuerpo">
               {/* En la cascada la partitura sigue montada: su cursor es el que lleva la práctica */}
               <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''} ${cascade || memory ? 'invisible' : ''}`} aria-hidden={cascade || memory || undefined}>
-                <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} zoom={SCORE_ZOOM * zoom} />
+                <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} zoom={SCORE_ZOOM * zoom} known={knownIndex} />
               </div>
 
               {cascade && score && (
-                <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={mode === 'ver' ? 'both' : activeHands} verdicts={verdicts} />
+                <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={mode === 'ver' ? 'both' : activeHands} verdicts={verdicts} lead={lead} />
               )}
 
               {memory && score && (
-                <MemoryCover measures={spanNumbers} current={currentMeasure} blanks={blanks} done={wait.finishedAt !== null || timedResult !== null} pulse={timedMode} />
+                <MemoryCover measures={spanNumbers} current={currentMeasure} blanks={blanks} done={wait.finishedAt !== null || timedResult !== null} pulse={timedMode} known={entryMeasure} />
               )}
 
               {panel && (

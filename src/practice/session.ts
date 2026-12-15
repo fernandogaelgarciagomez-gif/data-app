@@ -31,6 +31,8 @@ export type RunPlan = {
   /** Dónde empieza el tramo en la partitura, en negras. */
   offsetBeats: number;
   lengthBeats: number;
+  /** Cuánto dura la entrada: el compás anterior, ya aprendido, que se toca pero no se califica. 0 si no hay. */
+  leadBeats: number;
   measures: Measure[];
 };
 
@@ -65,15 +67,17 @@ function spanMeasures(measures: Measure[], low: number, high: number): Measure[]
  * Arma una pasada: los compases `from`–`to` (incluidos) y la mano elegida.
  * En una partitura de una sola mano la elección no aplica: un pentagrama solo se lee como mano derecha aunque
  * esté en clave de Fa, y pedir la izquierda dejaba la pasada sin notas que calificar (y la app tocaba todo).
+ * Con `newFrom`, lo que suena antes de ese compás es la entrada.
  */
-export function planRun(notes: ExpectedNote[], measures: Measure[], options: { from: number; to: number; hands: Hands }): RunPlan {
-  const { from, to } = options;
+export function planRun(notes: ExpectedNote[], measures: Measure[], options: { from: number; to: number; hands: Hands; newFrom?: number }): RunPlan {
+  const { from, to, newFrom = from } = options;
   const hands = handsIn(notes).size > 1 ? options.hands : 'both';
   const range = spanMeasures(measures, Math.min(from, to), Math.max(from, to));
   const chosen = range.length > 0 ? range : measures;
   const first = chosen[0];
   const last = chosen[chosen.length - 1];
   const offsetBeats = first ? first.startBeats : 0;
+  const firstNew = newFrom > from ? chosen.find((measure) => measure.number >= newFrom) : undefined;
   const end = last ? last.startBeats + last.beats : Math.max(0, ...notes.map((note) => note.startBeats + note.durationBeats));
 
   const inRange = notes.filter((note) => note.startBeats >= offsetBeats - EPSILON && note.startBeats < end - EPSILON);
@@ -83,6 +87,7 @@ export function planRun(notes: ExpectedNote[], measures: Measure[], options: { f
     accompaniment: hands === 'both' ? [] : inRange.filter((note) => note.hand !== hands).map(shift),
     offsetBeats,
     lengthBeats: end - offsetBeats,
+    leadBeats: firstNew ? firstNew.startBeats - offsetBeats : 0,
     measures: chosen,
   };
 }

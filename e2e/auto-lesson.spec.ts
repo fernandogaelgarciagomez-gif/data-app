@@ -195,6 +195,64 @@ test('mapa de niveles: una pestaña por nivel, se entra directo a cualquier part
   await expect(part.getByText('1 de 3')).toBeVisible();
 });
 
+/** Oda a la alegría con la parte 1 ya superada. */
+async function withFirstPart(page: Page): Promise<void> {
+  await page.goto('/partituras/oda-alegria-facil/leccion');
+  await page.getByRole('button', { name: 'Empezar ▶' }).click();
+  await step(page, 1);
+  await page.evaluate(() => {
+    const key = Object.keys(localStorage).find((name) => name.startsWith('data:leccion-auto:'))!;
+    const saved = JSON.parse(localStorage.getItem(key)!);
+    localStorage.setItem(key, JSON.stringify({ ...saved, results: { 0: { stars: 3, precision: 1 } } }));
+  });
+  await page.reload();
+}
+
+test('compás de entrada: la parte nueva empieza en el último compás aprendido, que se ve tenue y no cuenta', async ({ page }) => {
+  const all = notesOf(SCORE);
+  const entry = all.filter((note) => note.startBeats >= 12 && note.startBeats < 16);
+  const fresh = inSection(all, SECTION_BEATS);
+  await withFirstPart(page);
+  const part = page.getByRole('region', { name: 'Parte 2' });
+  await part.getByRole('button', { name: 'Nota por nota' }).click();
+  await expect(page.getByText('Entras desde el compás 4, que ya te sabes: ahí no se califica.')).toBeVisible();
+  await expect(page.locator('[data-entrada]')).toBeVisible();
+  await expect(page.getByText('Ya te lo sabes')).toBeVisible();
+  // En la entrada, ni el error ni los aciertos suman
+  await tap(page, 37);
+  await expect(page.getByText(/Esa fue/)).toBeVisible();
+  for (const note of entry) await tapInWait(page, note.midi, 0);
+  for (const [index, note] of fresh.entries()) await tapInWait(page, note.midi, index + 1);
+  await expect(passed(page).getByText('100%')).toBeVisible();
+
+  // De memoria, la entrada también va tapada
+  await page.getByRole('button', { name: '🗺 Niveles' }).click();
+  await part.getByRole('button', { name: 'De memoria' }).click();
+  await expect(page.getByText('Compás 4', { exact: true })).toBeVisible();
+  await expect(page.getByText('Ya te lo sabes: no se califica')).toBeVisible();
+  for (let i = 0; i < 3; i++) await tap(page, 37);
+  await expect(page.getByText('Sigue: ')).toBeVisible();
+  for (const note of entry) await tapInWait(page, note.midi, 0);
+  await expect(page.getByText('Compás 5', { exact: true })).toBeVisible();
+  for (const [index, note] of fresh.entries()) await tapInWait(page, note.midi, index + 1);
+  await expect(passed(page).getByText('100%')).toBeVisible();
+  await expect(page.getByText(/Te quedaste en blanco/)).toHaveCount(0);
+});
+
+test('compás de entrada: con el metrónomo se toca, pero solo se califica lo nuevo', async ({ page }) => {
+  const fresh = inSection(notesOf(SCORE), SECTION_BEATS);
+  await withFirstPart(page);
+  await page.getByRole('region', { name: 'Parte 2' }).getByRole('button', { name: 'Cada vez más rápido' }).click();
+  await page.getByRole('button', { name: '72', exact: true }).click();
+  const beatMs = 60000 / 72;
+  const start = await waitForStart(page, beatMs);
+  // La entrada se deja sin tocar: no baja la calificación
+  await playAt(page, fresh.map((note) => ({ midi: note.midi, at: start + (note.startBeats - 12) * beatMs })));
+  await expect(passed(page)).toBeVisible({ timeout: 60_000 });
+  await expect(passed(page).getByText('100%')).toBeVisible();
+  await expect(passed(page).locator('dt', { hasText: 'Omitidas' }).locator('+ dd')).toHaveText('0');
+});
+
 test('de memoria: no se ve la partitura ni la nota; si te quedas en blanco la app la da y dice en qué compás', async ({ page }) => {
   const notes = inSection(notesOf(SCORE), 0);
   await page.goto('/partituras/oda-alegria-facil/leccion');

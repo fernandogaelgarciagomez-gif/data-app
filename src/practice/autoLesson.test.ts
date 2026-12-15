@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseScore, type ExpectedNote, type Measure, type ParsedScore } from '../score/timeline';
 import { type AutoStep } from './autoLesson';
-import { buildAutoLesson as build, carryIndex, carryResults, climb, lessonSignature, levelSizes, locateStep, speedLadder, MAX_SECTION_MEASURES, measuresText, splitSections } from './autoLesson';
+import { buildAutoLesson as build, carryIndex, carryResults, climb, entryFor, lessonSignature, levelSizes, locateStep, speedLadder, MAX_SECTION_MEASURES, measuresText, splitSections } from './autoLesson';
 import { planRun } from './session';
 
 const DIR = join(__dirname, '../../public/contenido/partituras');
@@ -282,4 +282,58 @@ describe('tramos con repeticiones (planRun)', () => {
     expect(numbers(3, 6)).toEqual([3, 4, 5, 6]);
     expect(planRun(score.notes, score.measures, { from: 3, to: 6, hands: 'both' }).offsetBeats).toBe(score.measures[6].startBeats);
   });
+});
+
+describe('compás de entrada', () => {
+  const entries = (score: ParsedScore) => buildAutoLesson(score).steps.map((step) => ({ kind: step.kind, from: step.from, hands: step.hands, entry: step.entry }));
+
+  it('cada parte empieza en el último compás de la anterior, también al cambiar de nivel; la primera no', () => {
+    const steps = entries(fake(24, 4, ['right', 'left'])).filter((step) => ['mano', 'tramo'].includes(step.kind));
+    expect(steps.length).toBeGreaterThan(0);
+    for (const step of steps) expect(step.entry).toBe(step.from === 1 ? undefined : step.from - 1);
+  });
+
+  it('de memoria también, pero no al unir, en los cierres ni en toda la canción', () => {
+    const { levels, steps } = buildAutoLesson(fake(24, 4));
+    for (const level of levels) for (const block of level.blocks) for (const i of block.steps) {
+      const inPart = block.title.startsWith('Parte') && ['tramo', 'memoria'].includes(steps[i].kind);
+      expect(steps[i].entry).toBe(inPart && steps[i].from > 1 ? steps[i].from - 1 : undefined);
+    }
+  });
+
+  it('si esa mano no toca nada en el compás anterior, empieza en lo nuevo', () => {
+    const score = fake(8, 4, ['right', 'left']);
+    score.notes = score.notes.filter((note) => note.measure !== 4 || note.hand === 'right');
+    const second = entries(score).filter((step) => step.from === 5);
+    expect(second.find((step) => step.hands === 'right')?.entry).toBe(4);
+    expect(second.find((step) => step.hands === 'left')?.entry).toBeUndefined();
+    expect(second.find((step) => step.kind === 'tramo')?.entry).toBe(4);
+  });
+
+  it('solo se usa si ya se aprendió con las dos manos', () => {
+    const lesson = buildAutoLesson(fake(8, 4, ['right', 'left']));
+    const index = lesson.steps.findIndex((step) => step.entry === 4);
+    const oneHand = lesson.steps.findIndex((step) => step.from === 1 && step.hands === 'right');
+    const both = lesson.steps.findIndex((step) => step.from === 1 && step.kind === 'tramo');
+    expect(entryFor(lesson, index, () => false)).toBeUndefined();
+    expect(entryFor(lesson, index, (i) => i === oneHand)).toBeUndefined();
+    expect(entryFor(lesson, index, (i) => i === both)).toBe(4);
+    expect(entryFor(lesson, both, () => true)).toBeUndefined();
+  });
+
+  it('no cambia la huella: el avance guardado se queda igual', () => {
+    expect(lessonSignature(buildAutoLesson(fake(8, 4)))).toContain('5-8-both-espera-100');
+  });
+
+  it('en las 72 partituras, la entrada es el compás que suena justo antes y siempre tiene notas que tocar', () => {
+    for (const { file, score } of allContent()) {
+      for (const step of buildAutoLesson(score).steps) {
+        if (step.entry === undefined) continue;
+        const plan = planRun(score.notes, score.measures, { from: step.entry, to: step.to, hands: step.hands, newFrom: step.from });
+        const alone = planRun(score.notes, score.measures, { from: step.from, to: step.to, hands: step.hands });
+        expect(plan.measures.slice(1), file).toEqual(alone.measures);
+        expect(plan.expected.filter((note) => note.startBeats < plan.leadBeats - 1e-6).length, file).toBeGreaterThan(0);
+      }
+    }
+  }, CONTENT_TIMEOUT);
 });

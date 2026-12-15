@@ -44,6 +44,8 @@ export type GradeOptions = {
   level?: Level;
   /** Latencia calibrada: se resta a cada nota tocada. */
   latencyMs?: number;
+  /** Desde dónde se califica, en negras: lo anterior (la entrada) se marca nota por nota, pero no cuenta. */
+  fromBeat?: number;
 };
 
 /** A menos de 60 BPM las ventanas crecen en proporción, hasta ×1.5. */
@@ -66,7 +68,7 @@ export function starsFor(precision: number): 0 | 1 | 2 | 3 {
 
 /** Califica una ejecución completa contra la partitura. */
 export function gradePerformance(expected: ExpectedNote[], played: PlayedNote[], options: GradeOptions): GradeResult {
-  const { bpm, startMs, level = 'beginner', latencyMs = 0 } = options;
+  const { bpm, startMs, level = 'beginner', latencyMs = 0, fromBeat = 0 } = options;
   const windows = windowsFor(level, bpm);
   const notes: (GradedNote & { verdict: Verdict | undefined })[] = expected.map((note) => ({
     ...note,
@@ -128,16 +130,20 @@ export function gradePerformance(expected: ExpectedNote[], played: PlayedNote[],
     }
   }
 
+  // La entrada no cuenta: ni sus notas ni las de más que se tocaron en ella
+  const own = fromBeat > 0 ? notes.filter((note) => note.startBeats >= fromBeat - 1e-6) : notes;
+  const ownExtras = fromBeat > 0 ? extras.filter((play) => play.t - latencyMs >= startMs + fromBeat * (60000 / bpm)) : extras;
+
   const counts = {
-    onTime: notes.filter((note) => note.verdict === 'on-time').length,
-    late: notes.filter((note) => note.verdict === 'late').length,
-    wrong: notes.filter((note) => note.verdict === 'wrong').length,
-    missed: notes.filter((note) => note.verdict === 'missed').length,
-    extra: extras.length,
+    onTime: own.filter((note) => note.verdict === 'on-time').length,
+    late: own.filter((note) => note.verdict === 'late').length,
+    wrong: own.filter((note) => note.verdict === 'wrong').length,
+    missed: own.filter((note) => note.verdict === 'missed').length,
+    extra: ownExtras.length,
   };
   // Precisión = (a tiempo + fuera de tiempo × 0.5 − extras × 0.25) / notas esperadas, mínimo 0.
   const precision =
-    notes.length === 0 ? 1 : Math.max(0, (counts.onTime + counts.late * 0.5 - counts.extra * 0.25) / notes.length);
+    own.length === 0 ? 1 : Math.max(0, (counts.onTime + counts.late * 0.5 - counts.extra * 0.25) / own.length);
   const stars = starsFor(precision);
   return { notes, extras, counts, precision, stars, passed: precision >= 0.8 };
 }
