@@ -3,6 +3,7 @@ import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
 import { continuesTie, osmdPitchToMidi } from './osmdNotes';
 import { fetchContent } from '../fetchContent';
 import { userMessage } from '../errors';
+import { KnownTag } from './KnownTag';
 
 // Tinta sobre la tarjeta oscura y sobre papel (Ajustes → Pantalla → Partitura)
 const INK = '#ece6ff';
@@ -19,6 +20,23 @@ function centerInScroller(element: HTMLElement) {
   const box = scroller.getBoundingClientRect();
   const target = element.getBoundingClientRect();
   scroller.scrollTo({ top: scroller.scrollTop + target.top - box.top - (box.height - target.height) / 2, behavior: 'smooth' });
+}
+
+type Box = { left: number; top: number; width: number; height: number };
+
+/** OSMD mide en espacios del pentagrama: cada uno son 10 píxeles al 100 %. */
+const UNIT = 10;
+/** Espacios libres arriba y abajo del compás, para la digitación y las líneas adicionales. */
+const BOX_MARGIN = 3;
+
+/** Dónde quedó dibujado un compás, con todos sus pentagramas, en píxeles. */
+function measureBox(display: OpenSheetMusicDisplay, index: number): Box | null {
+  const staves = (display.GraphicSheet?.MeasureList[index] ?? []).filter(Boolean).map((measure) => measure.PositionAndShape);
+  if (staves.length === 0) return null;
+  const scale = UNIT * display.Zoom;
+  const top = Math.min(...staves.map((box) => box.AbsolutePosition.y)) - BOX_MARGIN;
+  const bottom = Math.max(...staves.map((box) => box.AbsolutePosition.y)) + 4 + BOX_MARGIN;
+  return { left: staves[0].AbsolutePosition.x * scale, top: top * scale, width: staves[0].Size.width * scale, height: (bottom - top) * scale };
 }
 
 export type CursorState = {
@@ -46,16 +64,19 @@ type ScoreViewerProps = {
   paper?: boolean;
   /** Tamaño del dibujo (1 es el de OSMD); se cambia con Tamaño − / + sin volver a cargar la partitura. */
   zoom?: number;
+  /** El compás de entrada, que se ve más tenue: su lugar en la partitura, contando desde 0. */
+  known?: number;
 };
 
 /** Partitura completa con cursor, dibujada con OpenSheetMusicDisplay. */
-export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(function ScoreViewer({ source, onCursorChange, paper = false, zoom = 1 }, ref) {
+export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(function ScoreViewer({ source, onCursorChange, paper = false, zoom = 1, known }, ref) {
   const zoomRef = useRef(zoom);
   zoomRef.current = zoom;
   const container = useRef<HTMLDivElement>(null);
   const osmd = useRef<OpenSheetMusicDisplay | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [knownBox, setKnownBox] = useState<Box | null>(null);
   // Pasos desde el inicio, para saber si el cursor está al principio
   const position = useRef(0);
   // Tiempo (en negras) de cada posición del cursor
@@ -204,11 +225,28 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- report solo lee refs
   }, [zoom, loading, error]);
 
+  // La partitura se vuelve a dibujar al cambiar el tamaño o el ancho: la tapa del compás de entrada se mide otra vez
+  useEffect(() => {
+    const element = container.current;
+    if (!element || known === undefined || loading || error) return setKnownBox(null);
+    const place = () => setKnownBox(osmd.current && measureBox(osmd.current, known));
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [known, zoom, loading, error]);
+
   return (
     <div className="relative">
       {loading && <p className="py-10 text-center font-datos text-sm text-texto-2">Cargando partitura…</p>}
       {error && <p className="py-10 text-center text-sm text-error">{error}</p>}
       <div ref={container} className="w-full" />
+      {knownBox && (
+        <div data-entrada className={`pointer-events-none absolute rounded border border-dashed border-acento/60 ${paper ? 'bg-white/55' : 'bg-superficie/55'}`} style={knownBox}>
+          {/* Debajo del compás: adentro tapaba la digitación */}
+          <KnownTag className="left-0 top-full" />
+        </div>
+      )}
     </div>
   );
 });

@@ -209,6 +209,7 @@ Rama `feat/niveles-memoria`. Pedido de Fer después de aprender con la app una c
 - [x] Tocar de memoria: en cada parte, al cerrar el nivel, en toda la canción y en cualquier canción suelta.
 - [x] Cambios de posición de la mano con pausas cada vez más cortas.
 - [x] Conectar cada parte con lo anterior del nivel, y la canción desde el principio al cerrar cada nivel.
+- [x] Compás de entrada (2026-12-14, rama `feat/compas-de-entrada`): cada parte nueva empieza en el último compás ya aprendido, sin calificarlo. *Falta probarlo con el PSR-E383.*
 - [ ] Que Fer lo pruebe con el PSR-E383 y su canción: si los cambios que elige la app son los que de verdad cuestan, si 2 segundos de pausa alcanzan y si 10 segundos antes de dar la nota es poco o mucho.
 
 ### Para aprender mejor una canción (ideas pendientes)

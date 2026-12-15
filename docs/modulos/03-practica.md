@@ -100,6 +100,16 @@ Fer importó una canción de unos 55 compases y la fila de pasos era tan larga q
 
 **Cierre del nivel:** el nivel completo de memoria y, desde el segundo, la canción desde el principio hasta ahí al 80 %. Tocar desde el compás 1 se deja para el cierre porque hacerlo en cada parte repetiría casi toda la canción ya avanzada. **Toda la canción:** al 80 %, a tiempo, de memoria sin prisa, y de memoria con el metrónomo. Si un paso sería igual a otro (por ejemplo, conectar las dos únicas partes ya es tocar toda la canción), no se repite.
 
+### Compás de entrada (2026-12-14, idea de Fer)
+Cada parte nueva se empieza a tocar en el último compás de la anterior, que ya se sabe: así la mano ensaya cómo llega y no se pierde entre un compás y otro. Por ejemplo, la parte de los compases 5 a 8 empieza en el 4.
+
+- **Dónde:** en cada mano sola, en las dos juntas, con el metrónomo y de memoria; también al pasar de un nivel al siguiente. No en la primera parte, ni en Cambios de posición, Conecta, los cierres y Toda la canción.
+- **Cómo se ve:** más tenue y con la etiqueta "Ya te lo sabes", en la partitura y en las notas que caen. De memoria va tapado como los demás.
+- **No se califica:** si la nota no es, se avisa igual, pero ni los aciertos ni los errores de ese compás cuentan. La precisión, las estrellas, el mapa de compases y los compases en blanco salen solo de lo nuevo.
+- **Cuándo no sale:** si todavía no se supera con las dos manos un paso que incluya ese compás (quien entra directo a una parte empieza en lo nuevo), si esa mano no toca nada en él o si, por una repetición, no suena justo antes de la parte.
+- **Avance:** los pasos siguen siendo los mismos compases, así que lo guardado no cambia.
+- **Código:** `entry` y `entryFor` en `src/practice/autoLesson.ts`, `leadBeats` en `planRun` (`src/practice/session.ts`), `fromBeat` en `src/practice/grader.ts` e `inLead` en `src/practice/waitMode.ts`.
+
 ### Cambios de posición
 - **Cuáles:** por mano, entre dos momentos seguidos: un **salto** (el centro de la mano se mueve 8 semitonos o más; de 11 a 13 se dice "sube/baja una octava") o un **cambio de acorde** (dos o más notas nuevas). Se eligen los 2 más difíciles de cada mano en la parte, sin repetir. El que llega desde la parte anterior pesa más, porque ahí es donde uno se queda en blanco.
 - **Cómo se ensayan:** cada cambio se toca en cuatro vueltas, de donde sale la mano a donde llega: con pausa de 2 s, con pausa de 1 s, sin pausa y sin ver las teclas. En la pausa la mano se mueve y se coloca; las teclas que roce no cuentan. En la vuelta sin ver, después de 2 equivocadas se enseñan las teclas.

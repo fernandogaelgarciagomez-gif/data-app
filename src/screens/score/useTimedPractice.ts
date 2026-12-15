@@ -25,6 +25,8 @@ export type TimedOptions = {
   hands: Hands;
   from: number;
   to: number;
+  /** Desde qué compás se califica, si antes hay uno de entrada. */
+  newFrom?: number;
   repeat: boolean;
   autoSpeed: boolean;
   clickOn: boolean;
@@ -105,6 +107,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       startMs: current.startPerf,
       level: current.level,
       latencyMs: current.latencyMs,
+      fromBeat: current.plan.leadBeats,
     });
 
   const start = useCallback(async () => {
@@ -116,7 +119,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
     setLive(null);
 
     const settings = useSettingsStore.getState();
-    const runPlan = planRun(opts.score.notes, opts.score.measures, { from: opts.from, to: opts.to, hands: opts.hands });
+    const runPlan = planRun(opts.score.notes, opts.score.measures, { from: opts.from, to: opts.to, hands: opts.hands, newFrom: opts.newFrom });
     const bpm = (opts.tempo * opts.speed) / 100;
     const meter = meterFrom(opts.score.timeSignature.beats, opts.score.timeSignature.beatType);
     const perBar = clicksPerBar(meter);
@@ -133,7 +136,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
     // Se detuvo o se volvió a empezar mientras arrancaba: de eso se encarga quien lo detuvo
     if (clock.cancelled) return;
     const isFullRun =
-      opts.hands === 'both' && runPlan.measures.length === opts.score.measures.length;
+      opts.hands === 'both' && runPlan.leadBeats === 0 && runPlan.measures.length === opts.score.measures.length;
     const current: Run = {
       plan: runPlan,
       bpm,
@@ -191,7 +194,8 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       return;
     }
 
-    const map = measureMap(final, current.plan.measures);
+    const { offsetBeats, leadBeats } = current.plan;
+    const map = measureMap(final, current.plan.measures.filter((measure) => measure.startBeats >= offsetBeats + leadBeats - 1e-6));
     const show = (previousBest?: number) =>
       setResult({
         grade: final,

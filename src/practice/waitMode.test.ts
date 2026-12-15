@@ -63,7 +63,7 @@ describe('modo espera con tramo y mano (waitTarget)', () => {
     score.notes.filter((note) => Math.abs(note.startBeats - beat) < 1e-6 && (!hand || note.hand === hand)).map((note) => note.midi).sort((a, b) => a - b);
 
   it('sin tramo ni mano, pide lo que hay bajo el cursor', () => {
-    expect(waitTarget([60, 64], 0, 'both', null)).toEqual({ expected: [60, 64], beforeSpan: false, pastSpan: false });
+    expect(waitTarget([60, 64], 0, 'both', null)).toEqual({ expected: [60, 64], beforeSpan: false, pastSpan: false, inLead: false });
     expect(waitTarget([60, 64], 0, 'both', plan(1, 4, 'both')).expected).toEqual([60, 64]);
   });
 
@@ -89,8 +89,23 @@ describe('modo espera con tramo y mano (waitTarget)', () => {
   it('antes del tramo pide llevar el cursor al inicio, y después del tramo termina', () => {
     const span = plan(2, 3, 'both');
     expect(span.offsetBeats).toBeGreaterThan(0);
-    expect(waitTarget([60], 0, 'both', span)).toEqual({ expected: [], beforeSpan: true, pastSpan: false });
+    expect(waitTarget([60], 0, 'both', span)).toEqual({ expected: [], beforeSpan: true, pastSpan: false, inLead: false });
     expect(waitTarget([60], span.offsetBeats, 'both', span)).toMatchObject({ expected: [60], beforeSpan: false, pastSpan: false });
-    expect(waitTarget([60], span.offsetBeats + span.lengthBeats, 'both', span)).toEqual({ expected: [], beforeSpan: false, pastSpan: true });
+    expect(waitTarget([60], span.offsetBeats + span.lengthBeats, 'both', span)).toEqual({ expected: [], beforeSpan: false, pastSpan: true, inLead: false });
+  });
+});
+
+describe('compás de entrada (modo espera)', () => {
+  it('avanza y avisa, pero no suma aciertos ni errores', () => {
+    const wrong = waitNoteOn(createWaitState(), [64], [62], 62, 1000, false);
+    expect(wrong).toMatchObject({ wrong: true, state: { errors: 0, slips: 1, startedAt: 1000 } });
+    const right = waitNoteOn(waitHelp(wrong.state, false), [64], [64], 64, 1100, false);
+    expect(right).toMatchObject({ advance: true, state: { correct: 0, errors: 0 } });
+  });
+
+  it('sabe dónde termina la entrada', () => {
+    const score = parseScore(readFileSync(join(__dirname, '../../public/contenido/partituras/oda-alegria-facil.musicxml'), 'utf8'));
+    const plan = planRun(score.notes, score.measures, { from: 4, to: 8, hands: 'both', newFrom: 5 });
+    expect([12, 15, 16, 20].map((beat) => waitTarget([64], beat, 'both', plan).inLead)).toEqual([true, true, false, false]);
   });
 });

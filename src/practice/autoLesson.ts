@@ -2,7 +2,8 @@
 // la pieza se parte en tramos; cada tramo se practica con cada mano y después con las dos juntas, siempre primero nota
 // por nota (modo espera) y luego con el metrónomo, subiendo una escalera de velocidades que depende del tempo de la pieza.
 // Antes del metrónomo se ensayan los cambios de posición difíciles; después el tramo se toca de memoria y se conecta con lo
-// anterior. Los tramos son las partes de un nivel, y el último nivel es toda la pieza.
+// anterior. Los tramos son las partes de un nivel, y el último nivel es toda la pieza. Cada tramo se toca desde el último
+// compás que ya se sabe (la entrada), para ensayar también cómo se llega.
 import type { Hand, ParsedScore } from '../score/timeline';
 import { hardMoves, moveText, type HandMove } from './moves';
 import { handsIn, planRun, type Hands } from './session';
@@ -22,6 +23,8 @@ export type AutoStep = {
   detail: string;
   from: number;
   to: number;
+  /** El compás anterior a la parte: se toca antes de lo nuevo, sin calificar, si ya se aprendió (`entryFor`). */
+  entry?: number;
   hands: Hands;
   /** Espera: la partitura espera cada nota. Tiempo: con el metrónomo. Cambio: solo el movimiento de una posición a otra. */
   mode: AutoStepMode;
@@ -125,6 +128,18 @@ export function levelSizes(parts: number): number[] {
   return Array.from({ length: levels }, (_, i) => Math.floor(parts / levels) + (i < parts % levels ? 1 : 0));
 }
 
+/**
+ * El compás con el que se entra a una parte: el último de la anterior. No hay si esa mano no toca nada en él, o si en la
+ * partitura no suena justo antes de la parte.
+ */
+function entryMeasure(score: ParsedScore, previous: AutoSection | undefined, section: AutoSection, hands: Hands): number | undefined {
+  if (!previous) return undefined;
+  const alone = planRun(score.notes, score.measures, { ...section, hands });
+  const joined = planRun(score.notes, score.measures, { from: previous.to, to: section.to, hands, newFrom: section.from });
+  const follows = joined.measures.length === alone.measures.length + 1 && joined.measures[0].number === previous.to && joined.leadBeats > 0;
+  return follows && joined.expected.some((note) => note.startBeats < joined.leadBeats - EPSILON) ? previous.to : undefined;
+}
+
 const HAND_NAME = { right: 'derecha', left: 'izquierda' } as const;
 const OTHER = { right: 'left', left: 'right' } as const;
 
@@ -183,6 +198,8 @@ export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
       const plan = planRun(score.notes, score.measures, { from, to, hands: 'both' });
       const hands = handsIn(plan.expected);
       const together = hands.size === 2;
+      const previous = sections[done + partIndex - 1];
+      const entry = entryMeasure(score, previous, section, 'both');
 
       /** Los movimientos difíciles de una mano, si los hay: antes del metrónomo, para que la mano ya sepa el camino. */
       const addMoves = (hand: Hand) => {
@@ -203,10 +220,12 @@ export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
 
       if (together) {
         for (const hand of ['right', 'left'] as const) {
+          const handEntry = entryMeasure(score, previous, section, hand);
           add(block, {
             ...common,
             kind: 'mano',
             title: `Mano ${HAND_NAME[hand]}, nota por nota`,
+            entry: handEntry,
             detail: `Toca ${where} solo con la mano ${HAND_NAME[hand]}. La partitura te espera en cada nota: no hay prisa.`,
             hands: hand,
             mode: 'espera',
@@ -218,6 +237,7 @@ export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
             ...common,
             kind: 'mano',
             title: `Mano ${HAND_NAME[hand]}, despacio`,
+            entry: handEntry,
             detail: `Toca ${where} solo con la mano ${HAND_NAME[hand]}, con el metrónomo a ${listText(handLadder)} BPM. La mano ${HAND_NAME[OTHER[hand]]} la toca la app.`,
             hands: hand,
             mode: 'tiempo',
@@ -231,6 +251,7 @@ export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
           ...common,
           kind: 'tramo',
           title: together ? 'Las dos manos, nota por nota' : 'Nota por nota',
+          entry,
           detail: `${together ? 'Ahora junta las manos en' : 'Toca'} ${where}. La partitura te espera en cada nota: no hay prisa.`,
           hands: 'both',
           mode: 'espera',
@@ -242,6 +263,7 @@ export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
           ...common,
           kind: 'tramo',
           title: together ? 'Las dos manos, cada vez más rápido' : 'Cada vez más rápido',
+          entry,
           detail: `Toca ${where} con el metrónomo a ${listText(fullLadder)} BPM. Al lograr una velocidad, sube a la siguiente.`,
           hands: 'both',
           mode: 'tiempo',
@@ -252,6 +274,7 @@ export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
           ...common,
           kind: 'memoria',
           title: 'De memoria',
+          entry,
           detail: `Toca ${where} sin ver la partitura ni las teclas. Si te quedas en blanco, la app te da la nota.`,
           hands: 'both',
           mode: 'espera',
@@ -352,6 +375,17 @@ export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
     ladder: [...new Set([joinTempo, tempo])],
   });
   return { sections, levels, steps };
+}
+
+/**
+ * El compás de entrada de un paso, solo si ya se aprendió: se superó con las dos manos algún paso que lo incluye. Quien
+ * entra directo a una parte sin haber hecho la anterior empieza en lo nuevo.
+ */
+export function entryFor(lesson: AutoLesson, index: number, isDone: (index: number) => boolean): number | undefined {
+  const { entry } = lesson.steps[index];
+  if (entry === undefined) return undefined;
+  const known = lesson.steps.some((step, i) => step.hands === 'both' && step.mode !== 'cambio' && step.from <= entry && step.to >= entry && isDone(i));
+  return known ? entry : undefined;
 }
 
 /** En qué nivel y bloque está un paso. */

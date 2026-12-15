@@ -34,6 +34,7 @@
 | Con el pulso | Modo de práctica con metrónomo: cada nota se califica a tiempo, tarde o equivocada (por dentro, modo tiempo) |
 | Aprender paso a paso | La lección que la app arma sola para cualquier canción: en niveles y partes, cada mano, nota por nota, subiendo de velocidad hasta el tempo de la canción, de memoria y conectando con lo anterior (antes, Lección automática) |
 | Parte (de un nivel) | Un tramo de 2 a 4 compases dentro de un nivel de Aprender paso a paso |
+| Compás de entrada | El último compás de la parte anterior, que ya se sabe: se toca antes de la parte nueva y no se califica |
 | Cambio de posición | El movimiento de una mano de un lugar o acorde a otro; los difíciles se ensayan solos, con pausas |
 | Mis canciones | Las canciones que agregaste tú: importadas, convertidas de MP3 o video, o grabadas |
 | Tiempo | Cada golpe del pulso |

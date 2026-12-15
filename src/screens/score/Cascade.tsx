@@ -5,6 +5,7 @@ import type { Verdict } from '../../practice/grader';
 import type { Hands } from '../../practice/session';
 import type { ParsedScore } from '../../score/timeline';
 import { prefersReducedMotion, useSettingsStore } from '../../state/settingsStore';
+import { KnownTag } from '../../score/KnownTag';
 import { layoutKeys } from '../../ui/VirtualKeyboard';
 
 const HAND_COLOR = { right: 'bg-primario', left: 'bg-secundario' } as const;
@@ -70,10 +71,12 @@ type CascadeProps = {
   keyboard: RefObject<HTMLElement | null>;
   hands: Hands;
   verdicts?: ReadonlyMap<string, Verdict>;
+  /** La entrada, en negras de la partitura: se ve más tenue. */
+  lead?: { startBeats: number; beats: number };
 };
 
 /** Las notas caen sobre el teclado (docs/modulos/03-practica.md): se mueve una sola capa, sin redibujar cada nota. */
-export function Cascade({ score, cursorBeat, beatNow, keyboard, hands, verdicts }: CascadeProps) {
+export function Cascade({ score, cursorBeat, beatNow, keyboard, hands, verdicts, lead }: CascadeProps) {
   const naming = useSettingsStore((state) => state.naming);
   const keyboardSize = useSettingsStore((state) => state.keyboardSize);
   const { low, high } = KEYBOARD_RANGES[keyboardSize];
@@ -149,6 +152,11 @@ export function Cascade({ score, cursorBeat, beatNow, keyboard, hands, verdicts 
                 verdict={verdicts?.get(block.id)}
               />
             ))}
+          {lead && pixelsPerBeat > 0 && (
+            <div className="absolute inset-x-0 z-20 border-t-2 border-dashed border-acento/60 bg-fondo/50" style={{ bottom: lead.startBeats * pixelsPerBeat, height: lead.beats * pixelsPerBeat }}>
+              <KnownTag className="right-1 top-1" />
+            </div>
+          )}
         </div>
       </div>
       {/* La línea donde cada nota llega a su tecla */}
