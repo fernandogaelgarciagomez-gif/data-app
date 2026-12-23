@@ -1,11 +1,12 @@
 import { memo, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
-import { noteName, KEYBOARD_RANGES, type Naming } from '../../music/notes';
+import { noteName, type Naming } from '../../music/notes';
 import { blockHeight, blockState, cascadeBlocks, cascadePixelsPerBeat, easeBeat, isOwnHand, labelLayout, VERDICT_MARK, type CascadeBlock } from '../../practice/cascade';
 import type { Verdict } from '../../practice/grader';
 import type { Hands } from '../../practice/session';
 import type { ParsedScore } from '../../score/timeline';
 import { prefersReducedMotion, useSettingsStore } from '../../state/settingsStore';
 import { KnownTag } from '../../score/KnownTag';
+import type { KeyRange } from '../../ui/keyboardRange';
 import { layoutKeys } from '../../ui/VirtualKeyboard';
 
 const HAND_COLOR = { right: 'bg-primario', left: 'bg-secundario' } as const;
@@ -69,6 +70,8 @@ type CascadeProps = {
   beatNow: () => number | null;
   /** El teclado virtual con el que se alinea cada columna. */
   keyboard: RefObject<HTMLElement | null>;
+  /** Las teclas que dibuja ese teclado. */
+  range: KeyRange;
   hands: Hands;
   verdicts?: ReadonlyMap<string, Verdict>;
   /** La entrada, en negras de la partitura: se ve más tenue. */
@@ -76,10 +79,9 @@ type CascadeProps = {
 };
 
 /** Las notas caen sobre el teclado (docs/modulos/03-practica.md): se mueve una sola capa, sin redibujar cada nota. */
-export function Cascade({ score, cursorBeat, beatNow, keyboard, hands, verdicts, lead }: CascadeProps) {
+export function Cascade({ score, cursorBeat, beatNow, keyboard, range, hands, verdicts, lead }: CascadeProps) {
   const naming = useSettingsStore((state) => state.naming);
-  const keyboardSize = useSettingsStore((state) => state.keyboardSize);
-  const { low, high } = KEYBOARD_RANGES[keyboardSize];
+  const { low, high } = range;
   const keys = useMemo(() => layoutKeys(low, high), [low, high]);
   const { blocks, outOfRange } = useMemo(() => cascadeBlocks(score.notes, keys), [score.notes, keys]);
   const octaves = useMemo(() => keys.filter((key) => key.midi % 12 === 0), [keys]);

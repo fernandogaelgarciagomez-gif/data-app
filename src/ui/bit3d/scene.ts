@@ -24,8 +24,6 @@ export type BitSceneOptions = {
   reducedMotion: boolean;
   /** full: Bit completo · bust: cabeza y hombros, para el mini Bit mientras tocas. */
   view?: 'full' | 'bust';
-  /** Cuadros por segundo como máximo (el mini Bit va a 30 para no cargar la laptop). */
-  fps?: number;
   /** Saluda con la mano al aparecer (salvo dormido). */
   greet?: boolean;
   /** Baila con lo que tocas: un saltito por nota y un brazo arriba, alternando lados (Tocar libre). */
@@ -33,6 +31,8 @@ export type BitSceneOptions = {
 };
 
 export type BitScene = {
+  /** En un equipo lento: menos cuadros por segundo y menos resolución. */
+  setLight(on: boolean): void;
   setLevel(level: number): void;
   setMood(mood: BitMood): void;
   /** Una nota tocada: Bit asiente, parpadean sus luces y se ilumina su tecla. */
@@ -299,7 +299,8 @@ export function createBitScene(canvas: HTMLCanvasElement, options: BitSceneOptio
   let mood = options.mood;
   const reduced = options.reducedMotion;
   const view = options.view ?? 'full';
-  const minFrame = options.fps ? 1 / options.fps : 0;
+  // A 30 cuadros por segundo Bit se ve igual de vivo y cuesta la mitad
+  let minFrame = 1 / 30;
   const started = performance.now();
   const now = () => (performance.now() - started) / 1000;
   let lastFrame = -1;
@@ -498,6 +499,10 @@ export function createBitScene(canvas: HTMLCanvasElement, options: BitSceneOptio
   updateLoop();
 
   return {
+    setLight(on) {
+      minFrame = 1 / (on ? 15 : 30);
+      renderer.setPixelRatio(on ? 1 : Math.min(window.devicePixelRatio, 2));
+    },
     setLevel(level) {
       parts = bitParts(level);
       applyParts();

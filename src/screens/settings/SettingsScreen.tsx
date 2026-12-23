@@ -284,9 +284,22 @@ export function SettingsScreen() {
               onChange={settings.setMotion}
             />
           </div>
+          <div className="mt-4">
+            <Toggle
+              label="Efectos"
+              value={settings.effects}
+              options={[
+                { value: 'auto', text: 'Automático' },
+                { value: 'full', text: 'Completos' },
+                { value: 'light', text: 'Ligeros' },
+              ]}
+              onChange={settings.setEffects}
+            />
+          </div>
           <p className="mt-3 text-sm text-texto-2">
             Papel pone la partitura sobre fondo claro, para quien lea mejor así. Tranquilo deja quietos el fondo, las tarjetas y a Bit;
-            también pasa solo si tu sistema pide reducir el movimiento.
+            también pasa solo si tu sistema pide reducir el movimiento. Efectos: en automático, la app baja los adornos si nota que tu equipo
+            va lento, por ejemplo con poca batería.
           </p>
         </Card>
         )}

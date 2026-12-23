@@ -19,6 +19,8 @@ import { BeatLights } from '../../ui/BeatLights';
 import { Button } from '../../ui/Button';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { Toggle } from '../../ui/Toggle';
+import { rangeAround, wholeKeyboard } from '../../ui/keyboardRange';
+import { useMedia, usePhoneWidth } from '../../ui/usePhone';
 import { usePianoControl } from '../../ui/usePianoControl';
 import { bitReact } from '../../ui/bit3d/reactions';
 import { MiniBit } from '../../ui/MiniBit';
@@ -50,6 +52,8 @@ export const MODE_TEXT: Record<PracticeMode, { name: string; detail: string }> =
 
 /** La partitura se dibuja un poco más grande que el tamaño de OSMD: se lee mejor desde el banco del piano. */
 const SCORE_ZOOM = 1.2;
+/** En un celular se lee de cerca y así caben más compases por renglón. */
+const PHONE_SCORE_ZOOM = 0.9;
 
 function formatTime(ms: number): string {
   const seconds = Math.max(0, Math.round(ms / 1000));
@@ -249,8 +253,20 @@ export function ScorePractice({
   const setView = useSettingsStore((state) => state.setPracticeView);
   const zoom = useSettingsStore((state) => state.practiceZoom);
   const setZoom = useSettingsStore((state) => state.setPracticeZoom);
-  const panelOpen = useSettingsStore((state) => state.practicePanel) || expo;
-  const setPanelOpen = useSettingsStore((state) => state.setPracticePanel);
+  // En un celular el panel taparía la partitura: empieza plegado y al abrirlo va encima
+  const phoneWidth = usePhoneWidth();
+  const phone = phoneWidth !== null;
+  const upright = useMedia('(min-height: 501px)');
+  const [phonePanel, setPhonePanel] = useState(false);
+  const savedPanel = useSettingsStore((state) => state.practicePanel);
+  const setSavedPanel = useSettingsStore((state) => state.setPracticePanel);
+  const panelOpen = expo || (phone ? phonePanel : savedPanel);
+  const setPanelOpen = phone ? setPhonePanel : setSavedPanel;
+  const keyboardSize = useSettingsStore((state) => state.keyboardSize);
+  const range = useMemo(
+    () => wholeKeyboard(keyboardSize, phoneWidth) ?? rangeAround(keyboardSize, phoneWidth ?? 0, score?.notes.map((note) => note.midi) ?? []),
+    [keyboardSize, phoneWidth, score],
+  );
   const level = useSettingsStore((state) => state.level);
   const keyboard = useRef<HTMLDivElement>(null);
   const memory = memoryOn && mode !== 'ver';
@@ -700,13 +716,13 @@ export function ScorePractice({
 
   return (
     // Todo cabe en la ventana: el panel a la izquierda y la partitura o la cascada con el teclado en lo que sobra
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
+    <div className="flex min-h-0 flex-1 flex-col gap-3 celular:gap-2">
       {header}
 
-      <div className="flex min-h-0 flex-1 gap-3 max-lg:flex-col">
+      <div className="relative flex min-h-0 flex-1 gap-3 celular:gap-2 max-lg:flex-col acostado:flex-row!">
         {panelOpen ? (
-          <aside className="tarjeta shrink-0 lg:w-64" aria-label="Panel de práctica">
-            <div className="tarjeta-cuerpo flex h-full flex-col max-lg:max-h-56">
+          <aside className={`tarjeta shrink-0 lg:w-64 ${expo ? 'acostado:w-56' : 'celular:absolute! celular:inset-0 celular:z-40'}`} aria-label="Panel de práctica">
+            <div className={`tarjeta-cuerpo flex h-full flex-col ${expo ? 'max-lg:max-h-56 acostado:max-h-none' : 'max-lg:max-h-56 celular:max-h-none'}`}>
               <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-3">
                 <div className="flex items-center gap-2">
                   <MiniBit size="size-14" />
@@ -718,11 +734,11 @@ export function ScorePractice({
                     <button
                       type="button"
                       onClick={() => setPanelOpen(false)}
-                      className="self-start rounded px-1 text-texto-2 hover:text-texto max-lg:hidden"
+                      className="self-start rounded px-1 text-texto-2 hover:text-texto max-lg:hidden celular:block celular:size-11 celular:text-xl"
                       aria-label="Plegar el panel"
                       title="Plegar el panel"
                     >
-                      «
+                      {phone ? '✕' : '«'}
                     </button>
                   )}
                 </div>
@@ -822,10 +838,10 @@ export function ScorePractice({
           </aside>
         ) : (
           // Plegado: una tira delgada con lo indispensable; el teclado y las notas se quedan con todo el ancho
-          <aside className="tarjeta shrink-0 lg:w-14" aria-label="Panel de práctica plegado">
-            <div className="tarjeta-cuerpo flex h-full flex-col items-center gap-3 py-3 max-lg:flex-row max-lg:px-3">
-              <button type="button" onClick={() => setPanelOpen(true)} className="rounded px-1 text-texto-2 hover:text-texto" aria-label="Abrir el panel" title="Abrir el panel">
-                »
+          <aside className="tarjeta shrink-0 lg:w-14 acostado:w-16" aria-label="Panel de práctica plegado">
+            <div className="tarjeta-cuerpo flex h-full flex-col items-center gap-3 py-3 max-lg:flex-row max-lg:px-3 celular:py-1.5 acostado:flex-col! acostado:px-1! acostado:overflow-hidden">
+              <button type="button" onClick={() => setPanelOpen(true)} className="rounded px-1 text-texto-2 hover:text-texto celular:size-10 celular:text-xl" aria-label="Abrir el panel" title="Abrir el panel">
+                {phone ? '☰' : '»'}
               </button>
               {timedMode ? (
                 <Button
@@ -854,7 +870,7 @@ export function ScorePractice({
                 </>
               )}
               <p className="text-center font-datos text-sm text-acento [writing-mode:vertical-rl] max-lg:[writing-mode:initial]" aria-live="polite">
-                {expectedNames}
+                {phone && upright ? hint : expectedNames}
               </p>
             </div>
           </aside>
@@ -864,12 +880,12 @@ export function ScorePractice({
           <section className="tarjeta min-h-32 flex-1">
             <div className="tarjeta-cuerpo">
               {/* En la cascada la partitura sigue montada: su cursor es el que lleva la práctica */}
-              <div className={`absolute inset-0 overflow-y-auto px-4 py-2 ${paper ? 'papel' : ''} ${cascade || memory ? 'invisible' : ''}`} aria-hidden={cascade || memory || undefined}>
-                <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} zoom={SCORE_ZOOM * zoom} known={knownIndex} />
+              <div className={`absolute inset-0 overflow-y-auto px-4 py-2 celular:px-1 ${paper ? 'papel' : ''} ${cascade || memory ? 'invisible' : ''}`} aria-hidden={cascade || memory || undefined}>
+                <ScoreViewer ref={viewer} source={scoreSource(entry)} onCursorChange={setCursor} paper={paper} zoom={(phone ? PHONE_SCORE_ZOOM : SCORE_ZOOM) * zoom} known={knownIndex} />
               </div>
 
               {cascade && score && (
-                <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} hands={mode === 'ver' ? 'both' : activeHands} verdicts={verdicts} lead={lead} />
+                <Cascade score={score} cursorBeat={cursor.beat} beatNow={timed.beatNow} keyboard={keyboard} range={range} hands={mode === 'ver' ? 'both' : activeHands} verdicts={verdicts} lead={lead} />
               )}
 
               {memory && score && (
@@ -883,7 +899,7 @@ export function ScorePractice({
           </section>
 
           <div ref={keyboard} className="shrink-0">
-            <LiveKeyboard compact beams={!cascade} expected={shownKeys} wrong={wrongKey !== null ? [wrongKey] : []} />
+            <LiveKeyboard compact range={range} beams={!cascade} expected={shownKeys} wrong={wrongKey !== null ? [wrongKey] : []} />
           </div>
         </div>
       </div>

@@ -189,6 +189,8 @@ test('mapa de niveles: una pestaña por nivel, se entra directo a cualquier part
   const part = page.getByRole('region', { name: 'Parte 2' });
   await part.getByRole('button', { name: 'Nota por nota' }).click();
   await step(page, 1, 3, 2);
+  // Antes de que se ilumine la primera tecla, la partitura todavía se está dibujando y las notas no cuentan
+  await expect(page.locator('[role="group"] [data-expected]')).toBeVisible();
   for (const [index, note] of inSection(notes, SECTION_BEATS).entries()) await tapInWait(page, note.midi, index + 1);
   await expect(passed(page)).toBeVisible();
   await page.getByRole('button', { name: '🗺 Niveles' }).click();

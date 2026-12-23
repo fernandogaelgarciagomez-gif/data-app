@@ -74,7 +74,7 @@ Para los alumnos que pasan por el puesto. **Inicio → Modo exposición → Pant
 |---|---|
 | El teclado no conecta | Seguir con el teclado de la computadora (A S D F G H J K) y decirlo; el video de respaldo muestra el teclado real |
 | No hay internet | La app ya está guardada (PWA); si hace falta el servidor de PDF, `docker compose up` en la laptop |
-| La laptop va lenta | Ajustes → Pantalla → Movimiento → Tranquilo, y apagar a Bit mientras tocas |
+| La laptop va lenta | Conectarla a la corriente; Ajustes → Pantalla → Efectos → Ligeros (en Automático lo hace sola) y apagar a Bit mientras tocas |
 | MP3 a piano tarda | Tener el arreglo ya guardado en Mis canciones y abrirlo directo |
 
 ## Póster (borrador, 2026-11-01)

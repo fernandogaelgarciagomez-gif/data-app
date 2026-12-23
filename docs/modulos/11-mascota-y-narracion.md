@@ -49,7 +49,7 @@
   | Metrónomo | No aparece | Esa pestaña ya tiene luces de pulso |
   - Las pantallas avisan con `bitReact()` (`src/ui/bit3d/reactions.ts`) y cada Bit en pantalla reacciona; la voz avisa cuándo habla (`src/audio/narration.ts`).
   - Aunque Bit todavía no tenga la antena con luz (Unidad 1), la antena y los ojos se prenden un momento para avisar si acertaste.
-  - Mini Bit (`src/ui/MiniBit.tsx`): 64–80 px, dibujado a 30 cuadros por segundo, oculto en pantallas angostas. Un clic lo esconde y deja la luz de su antena para volver a mostrarlo; también en **Ajustes → Bit**, junto con la voz de Bit.
+  - Mini Bit (`src/ui/MiniBit.tsx`): 64–80 px, dibujado a 30 cuadros por segundo como todo Bit (15 con Efectos → Ligeros). En pantallas de menos de 640 px no se carga: antes solo se ocultaba y three.js se descargaba y dibujaba igual. Un clic lo esconde y deja la luz de su antena para volver a mostrarlo; también en **Ajustes → Bit**, junto con la voz de Bit.
   - La calificación usa la hora de cada mensaje MIDI, así que dibujar a Bit no cambia los resultados.
 
 ## 3D

@@ -62,6 +62,8 @@ type SettingsState = {
   uiSounds: boolean;
   /** 'calm' deja quieto el fondo, sin barridos ni bordes que giran, aunque el sistema no pida reducir movimiento. */
   motion: Motion;
+  /** Cuánto adorno se dibuja: 'auto' lo baja solo si el equipo va lento (src/ui/effects.ts). */
+  effects: Effects;
   setNaming: (naming: Naming) => void;
   setKeyboardSize: (size: KeyboardSize) => void;
   setShowKeyLabels: (show: boolean) => void;
@@ -80,11 +82,13 @@ type SettingsState = {
   setPracticeZoom: (zoom: number) => void;
   setPracticePanel: (open: boolean) => void;
   setMotion: (motion: Motion) => void;
+  setEffects: (effects: Effects) => void;
   setUiSounds: (on: boolean) => void;
 };
 
 export type TextScale = 100 | 115 | 130 | 150;
 export type Motion = 'full' | 'calm';
+export type Effects = 'auto' | 'full' | 'light';
 export type PracticeView = 'score' | 'cascade';
 
 export const PRACTICE_ZOOM = { min: 0.7, max: 1.6, step: 0.15 } as const;
@@ -128,6 +132,7 @@ export const useSettingsStore = create<SettingsState>()(
       practiceZoom: 1,
       practicePanel: true,
       motion: 'full',
+      effects: 'auto',
       uiSounds: true,
       setNaming: (naming) => set({ naming }),
       setKeyboardSize: (keyboardSize) => set({ keyboardSize }),
@@ -147,6 +152,7 @@ export const useSettingsStore = create<SettingsState>()(
       setPracticeZoom: (zoom) => set({ practiceZoom: clampPracticeZoom(zoom) }),
       setPracticePanel: (practicePanel) => set({ practicePanel }),
       setMotion: (motion) => set({ motion }),
+      setEffects: (effects) => set({ effects }),
       setUiSounds: (uiSounds) => set({ uiSounds }),
     }),
     {
