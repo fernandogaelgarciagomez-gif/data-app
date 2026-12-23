@@ -60,6 +60,8 @@ export function VirtualKeyboard({
   heightClass = 'h-[clamp(120px,16vw,210px)]',
 }: VirtualKeyboardProps) {
   const keys = useMemo(() => layoutKeys(low, high), [low, high]);
+  // En un celular se ven pocas teclas, más anchas, y el nombre puede ser más grande
+  const labelSize = high - low < 48 ? 'text-xs' : 'text-[clamp(7px,0.75vw,11px)]';
   // Qué tecla tiene presionada cada puntero (ratón o dedo); null = arrastrando fuera de una tecla.
   const pointers = useRef(new Map<number, number | null>());
 
@@ -140,7 +142,7 @@ export function VirtualKeyboard({
               )}
               {label && !key.black && (
                 <span
-                  className={`font-datos text-[clamp(7px,0.75vw,11px)] leading-none ${pressed ? 'font-bold text-fondo' : isC ? 'text-[#4a3d6e]' : 'text-[#7d72a0]'}`}
+                  className={`font-datos ${labelSize} leading-none ${pressed ? 'font-bold text-fondo' : isC ? 'text-[#4a3d6e]' : 'text-[#7d72a0]'}`}
                 >
                   {label}
                 </span>

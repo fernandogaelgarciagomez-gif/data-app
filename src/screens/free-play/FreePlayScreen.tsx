@@ -48,9 +48,9 @@ export function FreePlayScreen() {
 
   return (
     // Pestaña de Ejercicios: barra, pentagrama y teclado caben juntos en la ventana
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-4">
-        <p className="text-texto-2">Toca lo que quieras: cada nota aparece en el pentagrama al instante.</p>
+    <div className="flex min-h-0 flex-1 flex-col gap-3 celular:overflow-y-auto">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-4 celular:gap-2">
+        <p className="celular:hidden text-texto-2">Toca lo que quieras: cada nota aparece en el pentagrama al instante.</p>
         <div className="flex flex-wrap items-center gap-4">
           <div className="flex items-center gap-2">
             <Button variant="secondary" onClick={() => setRhythmOn(!rhythmOn)} aria-pressed={rhythmOn} data-sonido="no">
@@ -81,7 +81,7 @@ export function FreePlayScreen() {
         </div>
       </header>
 
-      <Card title="Pentagrama en vivo" className="min-h-0 shrink">
+      <Card title="Pentagrama en vivo" className="min-h-0 shrink celular:shrink-0">
         <LiveStaff chords={chords} rhythm={rhythm} />
         <p className="mt-2 min-h-6 font-datos text-sm text-texto-2" aria-live="polite">
           {last ? (
@@ -96,7 +96,7 @@ export function FreePlayScreen() {
         </p>
       </Card>
 
-      <div className="mt-auto shrink-0">
+      <div className="mt-auto shrink-0 celular:sticky celular:bottom-0 celular:z-10 celular:bg-fondo">
         <LiveKeyboard compact />
       </div>
     </div>

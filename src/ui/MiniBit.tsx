@@ -4,6 +4,7 @@
 import { useSettingsStore } from '../state/settingsStore';
 import { Bit3D } from './Bit3D';
 import { useBitLevel } from './useBitLevel';
+import { useMedia } from './usePhone';
 
 type MiniBitProps = {
   className?: string;
@@ -18,6 +19,9 @@ export function MiniBit({ className = '', size = 'size-16', view = 'bust', dance
   const visible = useSettingsStore((state) => state.miniBit);
   const setMiniBit = useSettingsStore((state) => state.setMiniBit);
   const level = useBitLevel();
+  // Esconderlo con CSS no bastaba: three.js se descargaba y dibujaba aunque no se viera
+  const wide = useMedia('(min-width: 640px)');
+  if (!wide) return null;
 
   if (!visible) {
     return (
@@ -26,7 +30,7 @@ export function MiniBit({ className = '', size = 'size-16', view = 'bust', dance
         onClick={() => setMiniBit(true)}
         title="Mostrar a Bit"
         aria-label="Mostrar a Bit"
-        className={`hidden size-6 shrink-0 items-center justify-center rounded-full border border-linea hover:border-acento sm:flex ${className}`}
+        className={`flex size-6 shrink-0 items-center justify-center rounded-full border border-linea hover:border-acento ${className}`}
       >
         <span className="size-2 rounded-full bg-acento shadow-[0_0_8px_var(--color-acento)]" />
       </button>
@@ -35,8 +39,8 @@ export function MiniBit({ className = '', size = 'size-16', view = 'bust', dance
 
   // El contenedor lleva la posición: Bit3D ya es `relative` por dentro
   return (
-    <div className={`hidden shrink-0 sm:block ${className}`}>
-      <Bit3D level={level} view={view} intro="none" fps={30} dance={dance} onClick={() => setMiniBit(false)} title="Clic para esconder a Bit" className={size} />
+    <div className={`shrink-0 ${className}`}>
+      <Bit3D level={level} view={view} intro="none" dance={dance} onClick={() => setMiniBit(false)} title="Clic para esconder a Bit" className={size} />
     </div>
   );
 }

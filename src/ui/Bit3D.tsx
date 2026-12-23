@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { midiBus } from '../midi/bus';
 import { prefersReducedMotion } from '../state/settingsStore';
 import { Bit } from './Bit';
+import { useLightEffects } from './effects';
 import type { BitMood } from './bit3d/parts';
 import { onBitReaction, onBitTalking } from './bit3d/reactions';
 import type { BitScene } from './bit3d/scene';
@@ -19,8 +20,6 @@ type Bit3DProps = {
   /** full: Bit completo · bust: cabeza y hombros (mini Bit mientras tocas). */
   view?: 'full' | 'bust';
   intro?: BitIntro;
-  /** Cuadros por segundo como máximo. */
-  fps?: number;
   /** Baila con lo que tocas (Tocar libre). */
   dance?: boolean;
   /** Al hacerle clic; si no se pasa, saluda. */
@@ -28,7 +27,7 @@ type Bit3DProps = {
   title?: string;
 };
 
-export function Bit3D({ level = 0, mood = 'normal', className = 'mx-auto size-72 sm:size-80', view = 'full', intro = 'wave', fps, dance, onClick, title }: Bit3DProps) {
+export function Bit3D({ level = 0, mood = 'normal', className = 'mx-auto size-72 sm:size-80', view = 'full', intro = 'wave', dance, onClick, title }: Bit3DProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<BitScene | null>(null);
   const [ready, setReady] = useState(false);
@@ -44,7 +43,7 @@ export function Bit3D({ level = 0, mood = 'normal', className = 'mx-auto size-72
     import('./bit3d/scene')
       .then(({ createBitScene }) => {
         if (cancelled || !canvasRef.current) return;
-        const scene = createBitScene(canvasRef.current, { level, mood: moodRef.current, reducedMotion: prefersReducedMotion(), view, fps, dance, greet: intro === 'wave' });
+        const scene = createBitScene(canvasRef.current, { level, mood: moodRef.current, reducedMotion: prefersReducedMotion(), view, dance, greet: intro === 'wave' });
         sceneRef.current = scene;
         if (intro === 'celebrate') scene.celebrate();
         else if (intro === 'cheer') scene.cheer();
@@ -62,6 +61,8 @@ export function Bit3D({ level = 0, mood = 'normal', className = 'mx-auto size-72
 
   useEffect(() => sceneRef.current?.setLevel(level), [level, ready]);
   useEffect(() => sceneRef.current?.setMood(current), [current, ready]);
+  const light = useLightEffects();
+  useEffect(() => sceneRef.current?.setLight(light), [light, ready]);
 
   useEffect(() => {
     const offNote = midiBus.on('noteOn', (event) => {

@@ -31,10 +31,12 @@ Contraste (medido el 2026-11-02): texto principal sobre fondo, 17.4:1; sobre `--
 |---|---|
 | Fondo | Nebulosas moradas, magenta y cian que se desplazan; estrellas que suben y titilan; piso de cuadrícula que avanza; líneas de escaneo |
 | Cambio de pantalla | Barrido de luz de arriba abajo y entrada del contenido con desenfoque |
-| Tarjetas | Borde de luz que gira, esquinas de mira, entrada escalonada, se elevan al pasar el ratón |
+| Tarjetas | Borde de luz que gira solo al pasar el ratón (2026-12-23: con las 72 tarjetas de Canciones girando, un celular simulado bajaba a 20 cuadros por segundo), esquinas de mira, entrada escalonada, se elevan al pasar el ratón |
 | Al tocar una nota | Haz de luz que crece sobre la tecla mientras la sostienes y sube flotando al soltarla; la nota aparece con un destello y anillos de onda |
 | Indicador de conexión | Anillo que late (verde conectado, ámbar buscando, rojo con problema) |
 | Inicio | Título con degradado que se desplaza, Bit flotando entre órbitas, ecualizador |
+
+**Efectos (2026-12-23):** Ajustes → Pantalla → Efectos: Automático, Completos o Ligeros. En Ligeros el fondo queda quieto y sin desenfoque, los botones y títulos no laten y Bit se dibuja a 15 cuadros por segundo; las respuestas a lo que tocas siguen. En Automático, `src/ui/effects.ts` mide 1.2 s cada 8 s y pasa a Ligeros si dos muestras seguidas bajan de 40 cuadros por segundo, por ejemplo con el ahorro de batería. Dura hasta recargar la página.
 
 ## Partitura
 - Pentagrama en líneas `--texto` al 85 % sobre `--superficie`; notas en `--texto`.
@@ -59,7 +61,7 @@ Mínimo de 14 px en toda la interfaz (2026-11-02). Excepciones: los nombres dent
 |---|---|
 | Botón principal | Degradado `--primario` → `--secundario`, texto `--fondo`, esquinas 6 px, brillo que late |
 | Botón secundario | Borde 1 px `--linea`, texto `--texto` |
-| Tarjeta | `--superficie` translúcida, borde de luz que gira (morado → magenta), esquina cortada (chaflán) y esquinas de mira abajo |
+| Tarjeta | `--superficie` translúcida, borde de luz (morado → magenta) que gira al pasar el ratón, esquina cortada (chaflán) y esquinas de mira abajo |
 | Indicadores (BPM, precisión) | Números en JetBrains Mono con etiqueta pequeña en mayúsculas |
 | Barra de progreso | Segmentada, como batería |
 | Teclado virtual | Teclas blancas lavanda mate, negras violeta oscuro; tecla presionada con degradado morado-magenta y halo; escenario de haces de luz encima |

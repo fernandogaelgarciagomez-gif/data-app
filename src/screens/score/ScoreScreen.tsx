@@ -34,8 +34,8 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
           <Link to={imported ? '/partituras?vista=mias' : '/partituras'} className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
             ← {imported ? 'Mis canciones' : 'Canciones'}
           </Link>
-          <h1 className="texto-neon font-titulo text-2xl font-bold">{entry.titulo}</h1>
-          <p className="text-sm text-texto-2">{subtitle}</p>
+          <h1 className="texto-neon font-titulo text-2xl font-bold celular:text-lg">{entry.titulo}</h1>
+          <p className="text-sm text-texto-2 celular:hidden">{subtitle}</p>
           <div className="ml-auto flex gap-2">
             <Link
               to={`${base}/leccion`}

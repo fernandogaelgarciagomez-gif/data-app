@@ -238,7 +238,8 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
 
   return (
     <div className="relative">
-      {loading && <p className="py-10 text-center font-datos text-sm text-texto-2">Cargando partitura…</p>}
+      {/* Encimado: si ocupara lugar, al quitarse subía la partitura y la nota actual quedaba cortada */}
+      {loading && <p className="absolute inset-x-0 top-0 py-10 text-center font-datos text-sm text-texto-2">Cargando partitura…</p>}
       {error && <p className="py-10 text-center text-sm text-error">{error}</p>}
       <div ref={container} className="w-full" />
       {knownBox && (

@@ -8,6 +8,11 @@ export const SECTIONS = [
   { to: '/progreso', label: 'Progreso' },
 ];
 
+/** En un celular van abajo las cuatro que más se usan, con un signo; las demás, en «Más». */
+const ICONS: Record<string, string> = { '/': '⌂', '/lecciones': '✎', '/partituras': '♫', '/ejercicios': '♩' };
+export const BOTTOM_SECTIONS = SECTIONS.filter((item) => item.to in ICONS).map((item) => ({ ...item, icon: ICONS[item.to] }));
+export const MORE_SECTIONS = SECTIONS.filter((item) => !(item.to in ICONS));
+
 /** Secciones sin pestaña: se abren desde los botones de la derecha de la barra. */
 const OTHER_SECTIONS = [
   { to: '/ajustes', label: 'Ajustes' },

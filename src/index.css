@@ -1,5 +1,14 @@
 @import 'tailwindcss';
 
+/* Celular parado o acostado (la misma condición que src/ui/usePhone.ts), solo acostado y solo parado */
+@custom-variant celular {
+  @media (max-width: 767px) or (max-height: 500px) {
+    @slot;
+  }
+}
+@custom-variant acostado (@media (max-height: 500px));
+@custom-variant parado (@media (max-width: 767px) and (min-height: 501px));
+
 /* Tokens de docs/15-diseno-visual.md (versión morada, 2026-10-29) */
 @theme {
   --color-fondo: #08050f;
@@ -108,7 +117,7 @@
 
 @keyframes avanzar-piso {
   to {
-    background-position: 0 64px, 64px 0;
+    transform: translateY(64px);
   }
 }
 
@@ -247,10 +256,22 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+
+  /* Ajustes → Pantalla → Efectos: Ligeros (o automático en un equipo lento). Sin adornos que se redibujan todo el tiempo;
+     las respuestas a lo que tocas se quedan. */
+  html[data-efectos='ligeros'] * {
+    backdrop-filter: none !important;
+  }
+  html[data-efectos='ligeros'] :is(.adorno, .tarjeta, .texto-neon, .animate-latido, .animate-parpadeo, .animate-flotar) {
+    animation: none !important;
+  }
+  html[data-efectos='ligeros'] .resplandor {
+    filter: none !important;
+  }
 }
 
 @layer components {
-  /* Tarjeta HUD: esquina cortada, borde de luz que gira y esquinas de mira */
+  /* Tarjeta HUD: esquina cortada, borde de luz (gira al pasar el cursor) y esquinas de mira */
   .tarjeta {
     --corte: 16px;
     position: relative;
@@ -263,10 +284,9 @@
       var(--color-secundario) 330deg,
       var(--color-linea) 360deg
     );
-    /* Entrada (con retraso configurable desde Card) + borde de luz que gira */
-    animation:
-      entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both,
-      girar 7s linear infinite;
+    /* Entrada (con retraso configurable desde Card). El borde no gira todo el tiempo: con las 72 tarjetas de Canciones, un
+       celular bajaba a 20 cuadros por segundo. */
+    animation: entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
     transition: transform 0.25s ease, filter 0.25s ease;
   }
@@ -276,13 +296,20 @@
     filter: drop-shadow(0 8px 24px rgb(180 108 255 / 0.18));
   }
 
+  @media (hover: hover) {
+    .tarjeta:hover {
+      animation:
+        entrar 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+        girar 7s linear infinite;
+    }
+  }
+
   .tarjeta > .tarjeta-cuerpo {
     position: relative;
     height: 100%;
     background:
       radial-gradient(120% 80% at 0% 0%, rgb(180 108 255 / 0.08), transparent 60%),
       linear-gradient(180deg, rgb(26 17 48 / 0.92), rgb(17 11 31 / 0.96));
-    backdrop-filter: blur(6px);
     clip-path: polygon(0 0, calc(100% - var(--corte)) 0, 100% var(--corte), 100% 100%, 0 100%);
   }
 

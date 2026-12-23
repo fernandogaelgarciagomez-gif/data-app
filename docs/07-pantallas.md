@@ -2,6 +2,8 @@
 
 La pantalla de práctica es el centro y se reutiliza para lecciones, canciones e importaciones.
 
+**En un celular (2026-12-23):** hasta 767 px de ancho o 500 px de alto. Parado, las secciones van en una barra abajo (Inicio, Lecciones, Canciones, Ejercicios y Más); dentro de una lección o una canción la barra se quita. Acostado, siguen arriba y dentro de una lección o canción también se quitan. El panel de la práctica empieza plegado y se abre encima (☰). El teclado muestra solo un tramo con teclas anchas (`src/ui/keyboardRange.ts`): en la práctica, todas las notas de la canción; en lo demás se recorre con Graves y Agudas, y sigue a lo que hay que tocar o a la mano en el piano conectado.
+
 ## Mapa de navegación
 ```
 Bienvenida ─► Cuenta ─► Elegir perfil ─► Conexión ─► Inicio
@@ -54,7 +56,7 @@ Fuera de las pestañas:
 | Pantalla | Ruta | Contenido |
 |---|---|---|
 | Mi teclado | `/conexion` | Se abre con el indicador de conexión de la barra. Pestañas internas: Estado, Última nota, Canales, Historial, Latencia (`?vista=nota`, `?vista=latencia`, etc.). Debajo, siempre visibles, los haces de luz y el teclado virtual |
-| Ajustes | `/ajustes` | Se abre con el engrane. Pestañas internas (`?vista=`): **Teclado y sonido** (nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, clic del metrónomo, sonidos de interfaz y tocar sin teclado), **Práctica y Bit** (exigencia y conteo previo de la práctica con el pulso, latencia con enlace a calibrar, voz de Bit con su prueba, avance automático y Bit mientras tocas), **Pantalla** (tamaño de texto, partitura en papel, movimiento), **Perfiles** (también con `/ajustes#perfiles`, desde el avatar) y **Sin internet** (estado de la app y del piano guardados, y Acerca de con la versión y los créditos) |
+| Ajustes | `/ajustes` | Se abre con el engrane. Pestañas internas (`?vista=`): **Teclado y sonido** (nombres de notas, 61 u 88 teclas, etiquetas, salida de sonido, volumen, clic del metrónomo, sonidos de interfaz y tocar sin teclado), **Práctica y Bit** (exigencia y conteo previo de la práctica con el pulso, latencia con enlace a calibrar, voz de Bit con su prueba, avance automático y Bit mientras tocas), **Pantalla** (tamaño de texto, partitura en papel, movimiento y efectos), **Perfiles** (también con `/ajustes#perfiles`, desde el avatar) y **Sin internet** (estado de la app y del piano guardados, y Acerca de con la versión y los créditos) |
 | Modo exposición | `/exposicion` | Sin la barra de pestañas. Minilecciones, piezas conocidas que Bit acompaña y tres niveles con tres actividades, para las visitas del puesto; vuelve solo al menú y no toca el progreso (`modulos/14-modo-exposicion.md`) |
 | Imágenes | `/imagenes` | La galería de las 69 imágenes de las lecciones para revisarlas; la lista se desplaza dentro de la pantalla |
 

@@ -23,6 +23,20 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Hacer los 4 videos de manos: postura, mano curva, posición de Do y legato.
 - [ ] Revisión del maestro de música.
 
+### Rendimiento, celular y calidad de vida
+Plan del 2026-12-23. Fer reportó que la laptop se traba con menos de 20 % de batería, y sus amigos, que en celular (Chrome y Brave) va mal.
+- [x] Etapa 1 (2026-12-23): bordes de las tarjetas quietos, Ajustes → Pantalla → Efectos con modo automático, secciones abajo en celular, panel de práctica plegado y teclado por tramos. En un celular simulado, Canciones pasó de 20 a 60 cuadros por segundo.
+- [ ] Probar la etapa 1 en celulares reales (Chrome y Brave) y en la laptop con menos de 20 % de batería, desconectada.
+- [ ] Etapa 2, carga: quitar el congelón de casi 1 segundo al abrir Inicio o una lección en celular (cargar a Bit después del contenido).
+- [ ] Etapa 2, descarga: guardar lo pesado (MP3 a piano) solo cuando se use; hoy se guardan unos 7 MB desde la primera visita.
+- [ ] Etapa 2, al tocar: redibujar solo las teclas que cambian y pausar el fondo mientras se toca.
+- [ ] Tocar libre en celular: que el pentagrama se vea sin deslizar en pantallas chicas o acostado.
+- [ ] Etapa 3: "Continuar donde te quedaste" en Inicio, también a media lección.
+- [ ] Etapa 3: buscador, favoritas y recientes en Canciones.
+- [ ] Etapa 3: pantalla completa y que el celular no se apague mientras se practica.
+- [ ] Etapa 3: respaldar y restaurar el progreso en un archivo (revisar antes qué existe ya).
+- [ ] Manuales: explicar Efectos y el uso en celular, y volver a tomar la captura de Ajustes.
+
 ### Documento del proyecto final
 - [ ] Confirmar los $4,351 de "Otros gastos e imprevistos" (Tabla 6). Fer dio la laptop ($10,000), el cable ($300) y el total ($20,000); con el teclado ($5,349) faltaban $4,351, y esa fila los completa.
 - [x] Desfases corregidos (2026-12-23) en el informe, el cartel, los manuales, la exposición y `docs/`: cifras al 14 de diciembre, 607 minutos de lecciones, 66 términos, laptop actual, Docker sin instalar y cronograma. *Faltan los datos de Fer: mediciones, correo de contacto, resultado de la fase local, fecha de las pruebas y costo de la laptop en la Tabla 6.*

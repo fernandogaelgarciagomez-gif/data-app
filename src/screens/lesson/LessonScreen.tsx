@@ -158,12 +158,12 @@ export function LessonScreen() {
   };
 
   const header = (
-    <header className="space-y-2">
+    <header className="space-y-2 acostado:space-y-1">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <Link to="/lecciones" className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
           ← Lecciones
         </Link>
-        <h1 className="font-titulo text-2xl font-bold">
+        <h1 className="font-titulo text-2xl font-bold celular:text-lg">
           <span className="texto-neon">Lección {lessonNumber(lesson.id)}</span> · {lesson.titulo}
         </h1>
         <button
@@ -255,7 +255,7 @@ export function LessonScreen() {
   if (isScoreStep(step)) {
     const entry = library.find((item) => item.archivo === step.partitura);
     return (
-      <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <div className="flex min-h-0 flex-1 flex-col gap-3 celular:gap-2">
         {header}
         {entry ? (
           <ScorePractice
@@ -284,7 +284,7 @@ export function LessonScreen() {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
+    <div className="flex min-h-0 flex-1 flex-col gap-3 celular:gap-2">
       {header}
       <section className="tarjeta min-h-0 flex-1">
         <div className="tarjeta-cuerpo flex h-full flex-col">
