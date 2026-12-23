@@ -12,7 +12,7 @@ PORTADA = [
     'Centro de Bachillerato Tecnológico industrial y de servicios No. 82',
     'Autor: Fernando Gael García Gómez',
     'Asesor: Mtro. Gustavo Arturo Martínez Ríos',
-    'Taxco de Alarcón, Guerrero, noviembre de 2026',
+    'Taxco de Alarcón, Guerrero, diciembre de 2026',
 ]
 CONTACTO = [
     ('p', 'Para dudas sobre el uso o la instalación de Data Piano:'),
@@ -223,7 +223,7 @@ instalacion = [
 
     ('h1', '2. Requisitos previos'),
     ('table', ['Requisito', 'Detalle'], [
-        ['Computadora', 'El prototipo se desarrolló y probó en una laptop HP 15 con procesador AMD Ryzen, 8 GB de RAM y Windows 11.'],
+        ['Computadora', 'El prototipo se desarrolló y probó en dos laptops con Windows 11: una HP 15 (AMD Ryzen, 8 GB de RAM) y una Surface Pro 8 (Intel Core i7, 16 GB de RAM). El respaldo con Docker solo se probó en la HP 15.'],
         ['Navegador', 'Chrome, Edge o Brave. Safari no puede leer teclados y en Firefox no se garantiza la conexión.'],
         ['Teclado', 'Con conexión USB-MIDI y cable USB A-B. Probado con un Yamaha PSR-E383.'],
         ['Controladores', 'En Windows 11 el teclado usa el controlador MIDI de Microsoft y no necesita nada más.'],

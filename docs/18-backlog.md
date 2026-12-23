@@ -25,6 +25,7 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 
 ### Documento del proyecto final
 - [ ] Confirmar los $4,351 de "Otros gastos e imprevistos" (Tabla 6). Fer dio la laptop ($10,000), el cable ($300) y el total ($20,000); con el teclado ($5,349) faltaban $4,351, y esa fila los completa.
+- [x] Desfases corregidos (2026-12-23) en el informe, el cartel, los manuales, la exposición y `docs/`: cifras al 14 de diciembre, 607 minutos de lecciones, 66 términos, laptop actual, Docker sin instalar y cronograma. *Faltan los datos de Fer: mediciones, correo de contacto, resultado de la fase local, fecha de las pruebas y costo de la laptop en la Tabla 6.*
 - [x] Fechas de la Tabla 1 confirmadas por Fer (2026-12-05): lo del 14 de noviembre al 3 de diciembre queda hecho, y las pruebas con principiantes, el maestro y la fase local son el 14 de diciembre.
 - [x] Registro en el SIGPE: **27-AD1596**. Puesto en el encabezado del informe, los manuales, el cartel y la bitácora (2026-12-05).
 - [ ] Bitácora del concurso: libro de actas foliado, a mano, con firma y comentarios del asesor. El guion por fechas y por sesión de trabajo está en `bitacora/Guion_bitacora_Data.docx` (2026-11-15, 89 páginas). Falta comprar el libro, pasarlo a mano, pegar las evidencias, las firmas, y seguir escribiendo el mismo día de cada actividad. Requisitos en `11-concurso.md`.
@@ -61,7 +62,7 @@ Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fe
 | 8 de diciembre | ✅ Hecho: exposición en el salón (5D, hora y media); cinco compañeros usaron la app y aprobaron lecciones de la Unidad 1. Prueba informal: sin cronometrar ni guía de observación |
 | 15–18 de diciembre | Medir la detección (< 2 s), la latencia (< 50 ms) y el desfase del metrónomo. Prueba con ACMP encendido (`12-preguntas-abiertas.md`). Ajustar los límites de fuerza. Probar el respaldo con el wifi apagado y el sonido de piano sin internet (`10-pruebas.md`) |
 | 15–18 de diciembre | Cuentas con Supabase (necesita el proyecto y las llaves de Fer). Subir el servidor de PDF a Hugging Face (necesita la cuenta de Fer). Volver a medir los 4 PDF con Audiveris real, con la corrección del tresillo, y probar PDF de MuseScore y escaneados |
-| 14 de diciembre | Pruebas con 3 a 5 principiantes (H1), con FOHE, y revisión del maestro de música, canciones por verificar y comparar la calificación automática con la suya (H2) |
+| Por reprogramar (eran el 14 de diciembre) | Pruebas con 3 a 5 principiantes (H1), con FOHE, y revisión del maestro de música, canciones por verificar y comparar la calificación automática con la suya (H2) |
 | 14 de diciembre | ✅ Hecho: fase local del concurso; Fer expuso a unas 80 personas. Falta anotar el resultado y los comentarios del jurado |
 | 15–18 de diciembre | Separación de voz con Demucs. Los 4 videos de manos. Fer prueba las 45 lecciones y revisa las 72 partituras. Pendientes de video a partitura: fondo de video en movimiento, notas repetidas en videos de solo teclas, 6/8 y una medición a ciegas (`modulos/13-video-a-partitura.md`) |
 | 21–23 de diciembre | Correcciones posteriores a la fase local y versión para la fase estatal; elegir la licencia y publicar el repositorio |

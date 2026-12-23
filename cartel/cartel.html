@@ -155,7 +155,7 @@
             <li><b>El teclado como medio.</b> Minijuegos en un controlador MIDI desarrollan habilidades en el teclado <span class="cita">(Tarondo et al., 2024)</span>.</li>
             <li><b>Gamificación.</b> Mejora el rendimiento y la motivación <span class="cita">(Soria-Vílchez y Palazón-Herrera, 2023)</span>. Data Piano usa estrellas, racha y logros.</li>
             <li><b>Web MIDI.</b> Permite a una página recibir los mensajes del teclado <span class="cita">(Wilson, 2026)</span>.</li>
-            <li><b>MusicXML.</b> Formato abierto de partituras <span class="cita">(MakeMusic, 2026)</span>; es el formato interno de Data.</li>
+            <li><b>MusicXML.</b> Formato abierto de partituras <span class="cita">(MakeMusic, 2026)</span>; es el formato interno de Data Piano.</li>
           </ul>
         </section>
         <div style="display: flex; flex-direction: column; gap: 9mm;">
@@ -163,24 +163,24 @@
             <h2><span>//</span>Tipo de investigación</h2>
             <p><b>Tecnológica o aplicada</b>, de nivel <b>descriptivo</b> con un componente exploratorio y enfoque <b>mixto</b> <span class="cita">(Hernández-Sampieri y Mendoza, 2023)</span>: datos de cada intento y observación de las sesiones. Desarrollo ágil e incremental, en ciclos de una semana.</p>
           </section>
-          <figure class="arq"><img src="img/arquitectura.png" alt="" /><figcaption>Arquitectura general de Data. Elaboración propia.</figcaption></figure>
+          <figure class="arq"><img src="img/arquitectura.png" alt="" /><figcaption>Arquitectura general de Data Piano. Elaboración propia.</figcaption></figure>
         </div>
       </div>
       <section>
-        <h2><span>//</span>Resultados <span style="font-family: Inter; font-weight: 400; font-size: 20pt; color: var(--texto-2);">parciales, al 8 de noviembre de 2026</span></h2>
+        <h2><span>//</span>Resultados <span style="font-family: Inter; font-weight: 400; font-size: 20pt; color: var(--texto-2);">parciales, al 14 de diciembre de 2026</span></h2>
         <div class="cifras">
           <div class="cifra"><b>45</b><span>lecciones en borrador y 72 partituras</span></div>
           <div class="cifra"><b>1–5 ms</b><span>entre notas casi simultáneas; llegaron todas</span></div>
           <div class="cifra"><b>100 %</b><span>de alturas al leer 4 PDF (169 notas)</span></div>
           <div class="cifra"><b>15–18 s</b><span>por página al leer un PDF</span></div>
-          <div class="cifra"><b>534</b><span>pruebas automáticas: 448 unitarias, 15 del servidor y 71 de interfaz</span></div>
+          <div class="cifra"><b>741</b><span>pruebas automáticas: 617 unitarias, 15 del servidor y 109 de interfaz</span></div>
         </div>
         <div class="res">
           <table>
             <tr><th>Objetivo medible</th><th>Meta</th><th>Estado</th></tr>
             <tr><td>Detección del teclado</td><td>&lt; 2 s</td><td><span class="falta">Funciona;</span> falta cronometrarla</td></tr>
             <tr><td>Latencia de la tecla a la pantalla</td><td>&lt; 50 ms</td><td><span class="falta">Funciona;</span> falta medirla</td></tr>
-            <tr><td>Unidad 1 sin ayuda</td><td>&lt; 30 min</td><td><span class="falta">Pendiente:</span> pruebas con principiantes</td></tr>
+            <tr><td>Unidad 1 sin ayuda</td><td>&lt; 30 min</td><td><span class="falta">Pendiente:</span> cinco compañeros ya aprobaron lecciones, sin cronometrar</td></tr>
             <tr><td>Coincidencia con un maestro</td><td>9 de 10</td><td><span class="falta">Pendiente:</span> falta la comparación</td></tr>
             <tr><td>Importar un PDF de una página</td><td>&lt; 2 min</td><td><span class="si">Se cumple</span> en la laptop</td></tr>
           </table>
@@ -190,7 +190,7 @@
             <div class="barra"><span>Todos los estilos</span><i style="width: 94.4%"></i><em>94.4 %</em></div>
             <div class="barra"><span>Bloques blancos o grises</span><i style="width: 72.7%"></i><em>72.7 %</em></div>
             <div class="barra"><span>Solo se encienden las teclas</span><i style="width: 71.7%"></i><em>71.7 %</em></div>
-            <p class="nota">Segunda medición con 18 videos de notas conocidas. Función experimental. Elaboración propia.</p>
+            <p class="nota">Medición del 8 de noviembre con 18 videos de notas conocidas. Función experimental. Elaboración propia.</p>
           </div>
         </div>
       </section>
@@ -211,7 +211,7 @@
         <h2><span>//</span>Conclusiones</h2>
         <ul>
           <li>El proyecto responde de forma parcial al problema: un teclado común se comunica con el navegador sin instalar nada, y la aplicación ya escucha, dibuja y califica lo que toca el alumno.</li>
-          <li>Las 10 unidades y la unidad extra tienen borrador, producido con un proceso medible.</li>
+          <li>Las 10 unidades y la unidad extra tienen borrador, producido con un proceso medible. Lo programado hasta noviembre se probó con el teclado real.</li>
           <li>H1 y H2 todavía no se pueden aceptar ni rechazar: se pondrán a prueba con 3 a 5 principiantes y con un maestro de música.</li>
           <li>Documentar y probar antes de programar evitó dos errores de diseño.</li>
         </ul>
