@@ -1,6 +1,6 @@
 // Ajustes → Sin internet (docs/03-arquitectura.md): qué tan lista está la app para el día sin red y un botón para terminar de prepararla.
 import { useCallback, useEffect, useState } from 'react';
-import { offlineStatus, preparePiano, type OfflineStatus } from '../../pwa/offline';
+import { offlineStatus, prepareMp3, preparePiano, type OfflineStatus } from '../../pwa/offline';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 
@@ -21,6 +21,7 @@ function Row({ ok, label, detail }: { ok: boolean; label: string; detail: string
 export function OfflineCard({ delay = 0 }: { delay?: number }) {
   const [status, setStatus] = useState<OfflineStatus | null>(null);
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
+  const [savingMp3, setSavingMp3] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
   const refresh = useCallback(() => {
@@ -34,6 +35,14 @@ export function OfflineCard({ delay = 0 }: { delay?: number }) {
     const failed = await preparePiano((done, total) => setProgress({ done, total }));
     setProgress(null);
     if (failed > 0) setMessage(`No se pudieron descargar ${failed} sonidos. Revisa tu conexión e inténtalo otra vez.`);
+    refresh();
+  };
+
+  const saveMp3 = async () => {
+    setMessage(null);
+    setSavingMp3(true);
+    await prepareMp3().catch(() => setMessage('No se pudo descargar MP3 a piano. Revisa tu conexión e inténtalo otra vez.'));
+    setSavingMp3(false);
     refresh();
   };
 
@@ -55,12 +64,17 @@ export function OfflineCard({ delay = 0 }: { delay?: number }) {
             <Row
               ok={status.app}
               label="La app"
-              detail={status.app ? 'guardada: lecciones, partituras, herramientas y MP3 a piano' : import.meta.env.DEV ? 'solo en la versión compilada (pnpm build y pnpm preview)' : 'se está guardando; recarga la página en un momento'}
+              detail={status.app ? 'guardada: lecciones, partituras y herramientas' : import.meta.env.DEV ? 'solo en la versión compilada (pnpm build y pnpm preview)' : 'se está guardando; recarga la página en un momento'}
             />
             <Row
               ok={pianoReady}
               label="El sonido de piano"
               detail={pianoReady ? `${status.piano} de ${status.pianoTotal} sonidos guardados` : `${status.piano} de ${status.pianoTotal} sonidos guardados; sin ellos suena un sintetizador`}
+            />
+            <Row
+              ok={status.mp3}
+              label="MP3 a piano"
+              detail={status.mp3 ? 'guardado: convierte audios sin internet' : 'se guarda la primera vez que conviertes un audio, o con el botón (2 MB)'}
             />
             <Row
               ok={status.kept}
@@ -72,6 +86,11 @@ export function OfflineCard({ delay = 0 }: { delay?: number }) {
             {!pianoReady && (
               <Button variant="secondary" onClick={() => void prepare()} disabled={progress !== null}>
                 {progress ? `Descargando ${progress.done} de ${progress.total}…` : 'Guardar el sonido de piano'}
+              </Button>
+            )}
+            {!status.mp3 && !import.meta.env.DEV && (
+              <Button variant="secondary" onClick={() => void saveMp3()} disabled={savingMp3}>
+                {savingMp3 ? 'Descargando…' : 'Guardar MP3 a piano'}
               </Button>
             )}
             {message && <p className="text-sm text-tarde">{message}</p>}

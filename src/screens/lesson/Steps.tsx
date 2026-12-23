@@ -1,6 +1,6 @@
 // Un componente por tipo de paso (docs/modulos/05-lecciones.md). Los pasos con partitura los arma LessonScreen
 // con ScorePractice. Cada paso llama a onComplete cuando el alumno lo resolvió.
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useEffectEvent, useRef, useState } from 'react';
 import { startClock, stopClock } from '../../audio/clock';
 import { playNote } from '../../audio/output';
 import { unlockAudio } from '../../audio/piano';
@@ -21,17 +21,19 @@ import {
 } from '../../lessons/notes';
 import { midiBus } from '../../midi/bus';
 import { KEYBOARD_RANGES, noteName } from '../../music/notes';
-import { StaticStaff } from '../../score/StaticStaff';
+import { StaticStaff } from '../../score/LazyStaff';
 import { vexKey } from '../../score/liveNotes';
 import { useKeysStore } from '../../state/keysStore';
 import { useSettingsStore } from '../../state/settingsStore';
 import { Bit3D } from '../../ui/Bit3D';
 import { bitReact } from '../../ui/bit3d/reactions';
 import { Button } from '../../ui/Button';
-import { LessonImage } from '../../lessons/images';
 import { Markdown } from '../../ui/Markdown';
 import { useBitLevel } from '../../ui/useBitLevel';
 import { usePianoControl } from '../../ui/usePianoControl';
+
+// Las imágenes con pentagrama traen VexFlow: se descargan cuando un paso tiene imagen
+const LessonImage = lazy(() => import('../../lessons/images').then((m) => ({ default: m.LessonImage })));
 
 type StepProps<T extends Step['tipo']> = { step: Extract<Step, { tipo: T }>; done: boolean; onComplete: () => void };
 /** Los pasos que solo se leen o escuchan avisan aparte cuándo se puede avanzar: al terminar la voz o el tiempo de leer. */
@@ -115,7 +117,11 @@ export function ExplanationStep({ step, onComplete, onReady }: StepProps<'explic
             {step.metronomo && <span className="font-datos text-acento">Metrónomo a {step.metronomo} BPM</span>}
           </div>
         </div>
-        {step.imagen && <LessonImage name={step.imagen} className="[&_svg]:max-h-56" />}
+        {step.imagen && (
+          <Suspense fallback={<div className="min-h-56" />}>
+            <LessonImage name={step.imagen} className="[&_svg]:max-h-56" />
+          </Suspense>
+        )}
       </div>
     </div>
   );

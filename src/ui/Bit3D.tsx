@@ -7,6 +7,7 @@ import { prefersReducedMotion } from '../state/settingsStore';
 import { Bit } from './Bit';
 import { useLightEffects } from './effects';
 import type { BitMood } from './bit3d/parts';
+import { whenIdle } from './whenIdle';
 import { onBitReaction, onBitTalking } from './bit3d/reactions';
 import type { BitScene } from './bit3d/scene';
 
@@ -31,6 +32,7 @@ export function Bit3D({ level = 0, mood = 'normal', className = 'mx-auto size-72
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sceneRef = useRef<BitScene | null>(null);
   const [ready, setReady] = useState(false);
+  const [near, setNear] = useState(false);
   const [failed, setFailed] = useState(false);
   // Tocar una nota lo despierta hasta que se vuelva a abrir la pantalla
   const [awake, setAwake] = useState(false);
@@ -38,9 +40,20 @@ export function Bit3D({ level = 0, mood = 'normal', className = 'mx-auto size-72
   const moodRef = useRef(current);
   moodRef.current = current;
 
+  // En un celular, el Bit de Inicio queda más abajo y el de las lecciones no se muestra: no se arma hasta que se vea
   useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || typeof IntersectionObserver === 'undefined') return setNear(true);
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true));
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!near) return;
     let cancelled = false;
-    import('./bit3d/scene')
+    // Primero el contenido: armar a Bit ocupa el procesador un momento
+    const cancelIdle = whenIdle(() => void import('./bit3d/scene')
       .then(({ createBitScene }) => {
         if (cancelled || !canvasRef.current) return;
         const scene = createBitScene(canvasRef.current, { level, mood: moodRef.current, reducedMotion: prefersReducedMotion(), view, dance, greet: intro === 'wave' });
@@ -48,16 +61,18 @@ export function Bit3D({ level = 0, mood = 'normal', className = 'mx-auto size-72
         if (intro === 'celebrate') scene.celebrate();
         else if (intro === 'cheer') scene.cheer();
         else if (intro === 'upgrade') scene.upgrade();
-        setReady(true);
+        // Mientras la tarjeta gráfica prepara los materiales se sigue viendo el Bit 2D
+        void scene.ready.then(() => !cancelled && setReady(true));
       })
-      .catch(() => !cancelled && setFailed(true));
+      .catch(() => !cancelled && setFailed(true)));
     return () => {
       cancelled = true;
+      cancelIdle();
       sceneRef.current?.dispose();
       sceneRef.current = null;
     };
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- el nivel y el ánimo se pasan después con setLevel y setMood; la vista y la entrada son de un solo uso
-  }, []);
+  }, [near]);
 
   useEffect(() => sceneRef.current?.setLevel(level), [level, ready]);
   useEffect(() => sceneRef.current?.setMood(current), [current, ready]);

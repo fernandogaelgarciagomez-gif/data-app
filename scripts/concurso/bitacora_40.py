@@ -381,11 +381,22 @@ sesion('La siguiente mejora', 'hora: ____',
     'Ya pasado el concurso, volví a pensar en cómo estudio. Cuando empiezo compases nuevos, la mano no sabe de dónde viene. Mi idea es que cada parte nueva empiece tocando el último compás que ya me sé, para que la mano se acostumbre al cambio y no me pierda entre compases.')
 asesor()
 
+# ---------------------------------------------------------------- 23 dic
+dia('Miércoles 23 de diciembre de 2026 · Que no se trabe')
+sesion('En celular iba fatal', 'hora: ____',
+    'Mis amigos abrieron Data Piano en su celular, con Chrome y Brave, y me dijeron que iba muy mal. A mí también se me traba la laptop desconectada con menos de 20 % de pila. Al medir en un celular simulado, Canciones iba a 20 cuadros por segundo, porque el borde de las 72 tarjetas giraba todo el tiempo. Ahora solo gira al pasar el ratón y la lista va a 60. También puse Efectos en Ajustes, que en Automático quita los adornos si el equipo va lento, y en celular las secciones van abajo y las teclas se ven más anchas.',
+    'captura de la app en un celular y la opción Efectos.')
+sesion('Abrir más rápido', 'hora: ____',
+    'Seguí con lo que tarda en abrir. En el celular simulado, una lección congelaba la pantalla casi un segundo por preparar a Bit y la partitura antes de necesitarlos; ahora se cargan mientras leo los primeros pasos y quedó en 0.27 segundos. MP3 a piano se guarda hasta que se usa, y la primera visita baja de 6.7 a 4.8 MB. Al tocar, solo se redibuja la tecla que cambia y el fondo se queda quieto. Todavía falta que las partituras abran más rápido y, sobre todo, probarlo en celulares de verdad: hasta hoy solo lo medí en uno simulado.',
+    'tabla con lo medido antes y después.')
+asesor()
+
 B += [
     ('h1', 'Lo que falta (escríbelo el día que pase)'),
     ('table', ['Actividad', 'Qué anotar', 'Pega'], [
         ['Medir la latencia y la detección', 'Cómo lo medí y los valores contra las metas de 50 ms y 2 s.', 'Tabla con las mediciones.'],
         ['Pruebas con 3 a 5 principiantes (la primera fue el 8 de diciembre con 5 compañeros)', 'Cuánto tardaron en la Unidad 1, su precisión en la Unidad 2 y dónde se atoraron.', 'Guía de observación y fotos con permiso.'],
+        ['Prueba en celulares reales y en la laptop con poca pila', 'Qué celular y navegador, y qué se trabó o se vio cortado.', 'Capturas que me manden mis amigos.'],
         ['Revisión del maestro de música', 'Qué corrigió y en cuántos intentos coincidió con la app.', 'Notas del maestro.'],
         ['Búsqueda en el IMPI y Google Patents', 'Qué busqué y qué encontré.', 'Capturas.'],
         ['Resultado de la fase local (fue el 14 de diciembre)', 'Puntaje, qué dijo el jurado y si paso a la fase estatal.', 'Hoja de resultados y foto del stand.'],
@@ -399,6 +410,7 @@ PRUEBAS = [
     ['14 de noviembre, 9:10', '528', '15', '79'], ['21 de noviembre, 13:42', '539', '15', '83'],
     ['12 de diciembre', '594', '15', '100'],
     ['13 de diciembre', '607', '15', '106'],
+    ['23 de diciembre', '632', '15', '118'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),

@@ -61,6 +61,30 @@ for (const [name, viewport] of [['parado', UPRIGHT], ['acostado', SIDEWAYS]] as 
   });
 }
 
+for (const [name, viewport] of [['parado', { width: 360, height: 640 }], ['acostado', { width: 740, height: 320 }]] as const) {
+  test.describe(`celular chico ${name}`, () => {
+    test.use({ viewport, hasTouch: true });
+
+    test('en Tocar libre el pentagrama completo se ve arriba del teclado', async ({ page }) => {
+      await page.goto('/ejercicios?vista=libre');
+      const key = page.locator('[role="group"] [data-midi="64"]');
+      await expect(key).toBeInViewport({ ratio: 1 });
+      const box = (await key.boundingBox())!;
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height - 8);
+      await expect(page.locator('.vf-stavenote')).toHaveCount(1);
+      const staff = page.locator('.tarjeta svg:has(.vf-stavenote)');
+      await expect(staff).toBeInViewport({ ratio: 1 });
+      const bottom = async (locator: typeof staff) => {
+        const area = (await locator.boundingBox())!;
+        return area.y + area.height;
+      };
+      const card = page.locator('.tarjeta', { has: page.locator('.vf-stavenote') });
+      expect(await bottom(staff), 'la tarjeta no corta la clave de Fa').toBeLessThanOrEqual((await bottom(card)) + 1);
+      expect(await bottom(card)).toBeLessThanOrEqual((await page.getByRole('group', { name: 'Teclado virtual' }).boundingBox())!.y);
+    });
+  });
+}
+
 test('en Ligeros nada se anima solo, y en la laptop el borde de las tarjetas está quieto', async ({ page }) => {
   await page.goto('/ajustes?vista=pantalla');
   const spinning = () => page.evaluate(() => document.getAnimations().filter((a) => (a as CSSAnimation).animationName === 'girar').length);

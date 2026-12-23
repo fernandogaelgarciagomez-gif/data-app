@@ -52,3 +52,20 @@ describe('VirtualKeyboard', () => {
     expect(onRelease).toHaveBeenCalledWith(64, expect.any(Number));
   });
 });
+
+it('al tocar redibuja solo la tecla que cambia', () => {
+  const props = { low: 48, high: 72, naming: 'do-re-mi' as const, showLabels: true, onPress: vi.fn(), onRelease: vi.fn() };
+  const { container, rerender } = render(<VirtualKeyboard {...props} active={{}} />);
+  // React guarda en cada elemento sus propiedades actuales: si son las mismas, esa tecla no se volvió a dibujar
+  const drawn = () =>
+    new Map(
+      [...container.querySelectorAll('[data-midi]')].map((key) => {
+        const name = Object.keys(key).find((item) => item.startsWith('__reactProps'))!;
+        return [key.getAttribute('data-midi'), (key as unknown as Record<string, unknown>)[name]];
+      }),
+    );
+  const before = drawn();
+  rerender(<VirtualKeyboard {...props} active={{ 60: { velocity: 80, source: 'midi', t: 0 } }} />);
+  const after = drawn();
+  expect([...after].filter(([midi, value]) => before.get(midi) !== value).map(([midi]) => midi)).toEqual(['60']);
+});

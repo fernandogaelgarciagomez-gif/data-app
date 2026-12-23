@@ -44,8 +44,9 @@ function Starfield({ light }: { light: boolean }) {
     let frame = 0;
     let previous = performance.now();
 
+    const root = document.documentElement;
     const draw = (now: number) => {
-      if (!still && now - previous < FRAME_MS - 4) {
+      if (!still && (now - previous < FRAME_MS - 4 || 'tocando' in root.dataset)) {
         frame = requestAnimationFrame(draw);
         return;
       }

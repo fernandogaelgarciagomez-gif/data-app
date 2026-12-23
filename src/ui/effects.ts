@@ -1,6 +1,7 @@
 // Efectos visuales según lo que aguante el equipo (Ajustes → Pantalla → Efectos). En automático se miden los cuadros por
 // segundo: así cuenta igual un celular modesto que una laptop con el ahorro de batería, sin adivinar por el modelo.
 import { create } from 'zustand';
+import { midiBus } from '../midi/bus';
 import { useSettingsStore } from '../state/settingsStore';
 
 /** Arriba de esto (menos de 40 cuadros por segundo) ya se nota que la app se traba. */
@@ -58,5 +59,25 @@ export function watchSpeed(onSlow: () => void): () => void {
   return () => {
     window.clearTimeout(timer);
     cancelAnimationFrame(frame);
+  };
+}
+
+/** Cuánto sigue quieto el fondo después de la última nota: así no arranca y para entre una nota y otra. */
+export const QUIET_MS = 2500;
+
+/** Mientras se toca, el fondo se queda quieto (`html[data-tocando]`) y el equipo atiende primero las notas. */
+export function pauseWhilePlaying(): () => void {
+  const root = document.documentElement;
+  let timer = 0;
+  const resume = () => delete root.dataset.tocando;
+  const off = midiBus.on('noteOn', () => {
+    window.clearTimeout(timer);
+    if (!('tocando' in root.dataset)) root.dataset.tocando = '';
+    timer = window.setTimeout(resume, QUIET_MS);
+  });
+  return () => {
+    off();
+    window.clearTimeout(timer);
+    resume();
   };
 }

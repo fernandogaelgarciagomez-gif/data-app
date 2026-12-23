@@ -4,6 +4,9 @@ import { SAMPLE_URLS } from '../audio/piano';
 
 /** Debe coincidir con el `cacheName` de vite.config.ts. */
 const PIANO_CACHE = 'piano-salamander';
+const MP3_CACHE = 'mp3-a-piano';
+/** Los archivos de MP3 a piano en esta versión; lo escribe vite.config.ts al compilar (no existe en `pnpm dev`). */
+const MP3_LIST = '/mp3-a-piano.json';
 
 export type OfflineStatus = {
   /** El navegador tiene service worker y Cache Storage (no en ventanas privadas de algunos navegadores). */
@@ -13,6 +16,8 @@ export type OfflineStatus = {
   /** Muestras del piano guardadas, de `pianoTotal`. */
   piano: number;
   pianoTotal: number;
+  /** MP3 a piano está guardado completo, en la versión actual. */
+  mp3: boolean;
   /** El navegador prometió no borrar el progreso para liberar espacio (`keepProgress`). */
   kept: boolean;
 };
@@ -41,7 +46,7 @@ async function progressKept(): Promise<boolean> {
 export async function offlineStatus(): Promise<OfflineStatus> {
   const pianoTotal = SAMPLE_URLS.length;
   const kept = await progressKept();
-  if (!('serviceWorker' in navigator) || typeof caches === 'undefined') return { supported: false, app: false, piano: 0, pianoTotal, kept };
+  if (!('serviceWorker' in navigator) || typeof caches === 'undefined') return { supported: false, app: false, piano: 0, pianoTotal, mp3: false, kept };
   const names = await caches.keys();
   // Activo, no solo registrado: mientras descarga (unos 25 s la primera vez) todavía no abre sin internet
   const app = names.some((name) => name.startsWith('workbox-precache')) && Boolean((await navigator.serviceWorker.getRegistration())?.active);
@@ -51,7 +56,7 @@ export async function offlineStatus(): Promise<OfflineStatus> {
     const saved = new Set((await cache.keys()).map((request) => request.url));
     piano = SAMPLE_URLS.filter((url) => saved.has(url)).length;
   }
-  return { supported: true, app, piano, pianoTotal, kept };
+  return { supported: true, app, piano, pianoTotal, mp3: await mp3Saved().catch(() => false), kept };
 }
 
 /**
@@ -74,4 +79,27 @@ export async function preparePiano(onProgress: (done: number, total: number) => 
     }),
   );
   return failed;
+}
+
+async function mp3Files(): Promise<string[]> {
+  const response = await fetch(MP3_LIST);
+  if (!response.ok) throw new Error('No se encontró la lista de MP3 a piano');
+  return (await response.json()) as string[];
+}
+
+const savedPaths = async (cache: Cache) => new Set((await cache.keys()).map((request) => new URL(request.url).pathname));
+
+async function mp3Saved(): Promise<boolean> {
+  const files = await mp3Files();
+  const saved = await savedPaths(await caches.open(MP3_CACHE));
+  return files.every((file) => saved.has(file));
+}
+
+/** Guarda MP3 a piano para usarlo sin internet y borra lo que quedó de versiones anteriores. */
+export async function prepareMp3(): Promise<void> {
+  const files = await mp3Files();
+  const cache = await caches.open(MP3_CACHE);
+  const saved = await savedPaths(cache);
+  await cache.addAll(files.filter((file) => !saved.has(file)));
+  await Promise.all([...saved].filter((path) => !files.includes(path)).map((path) => cache.delete(path, { ignoreVary: true })));
 }

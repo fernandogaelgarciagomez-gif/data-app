@@ -26,16 +26,18 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 ### Rendimiento, celular y calidad de vida
 Plan del 2026-12-23. Fer reportó que la laptop se traba con menos de 20 % de batería, y sus amigos, que en celular (Chrome y Brave) va mal.
 - [x] Etapa 1 (2026-12-23): bordes de las tarjetas quietos, Ajustes → Pantalla → Efectos con modo automático, secciones abajo en celular, panel de práctica plegado y teclado por tramos. En un celular simulado, Canciones pasó de 20 a 60 cuadros por segundo.
-- [ ] Probar la etapa 1 en celulares reales (Chrome y Brave) y en la laptop con menos de 20 % de batería, desconectada.
-- [ ] Etapa 2, carga: quitar el congelón de casi 1 segundo al abrir Inicio o una lección en celular (cargar a Bit después del contenido).
-- [ ] Etapa 2, descarga: guardar lo pesado (MP3 a piano) solo cuando se use; hoy se guardan unos 7 MB desde la primera visita.
-- [ ] Etapa 2, al tocar: redibujar solo las teclas que cambian y pausar el fondo mientras se toca.
-- [ ] Tocar libre en celular: que el pentagrama se vea sin deslizar en pantallas chicas o acostado.
+- [ ] Probar las etapas 1 y 2 en celulares reales (Chrome y Brave) y en la laptop con menos de 20 % de batería, desconectada.
+- [x] Etapa 2, carga (2026-12-23): en un celular simulado, el congelón más largo al abrir una lección bajó de unos 0.9 a 0.27 segundos, y el de Inicio de 0.4 a 0.35 (el trabajo total, de 1.3 a 0.8). Bit se arma al llegar a él, con una pausa de unos 0.4 segundos.
+- [x] Etapa 2, descarga (2026-12-23): MP3 a piano se guarda al usarlo o desde Ajustes → Sin internet. La primera visita guarda 4.8 MB en lugar de 6.7.
+- [x] Etapa 2, al tocar (2026-12-23): solo se redibujan las teclas que cambian y el fondo se queda quieto mientras se toca.
+- [x] Tocar libre en celular (2026-12-23): el pentagrama se encoge y se ve completo, también acostado y en pantallas chicas.
+- [ ] Abrir una partitura en celular todavía congela la pantalla unos 0.8 segundos: es lo que tarda OpenSheetMusicDisplay en dibujarla. Ver si se puede dibujar por partes.
+- [ ] Averiguar por qué el navegador de las pruebas a veces se queda parado de 10 a 70 segundos al abrir la primera pantalla (también en `main`; `10-pruebas.md`).
 - [ ] Etapa 3: "Continuar donde te quedaste" en Inicio, también a media lección.
 - [ ] Etapa 3: buscador, favoritas y recientes en Canciones.
 - [ ] Etapa 3: pantalla completa y que el celular no se apague mientras se practica.
 - [ ] Etapa 3: respaldar y restaurar el progreso en un archivo (revisar antes qué existe ya).
-- [ ] Manuales: explicar Efectos y el uso en celular, y volver a tomar la captura de Ajustes.
+- [x] Manual de usuario (2026-12-23): Efectos, uso en celular y guardar MP3 a piano, con capturas nuevas.
 
 ### Documento del proyecto final
 - [ ] Confirmar los $4,351 de "Otros gastos e imprevistos" (Tabla 6). Fer dio la laptop ($10,000), el cable ($300) y el total ($20,000); con el teclado ($5,349) faltaban $4,351, y esa fila los completa.

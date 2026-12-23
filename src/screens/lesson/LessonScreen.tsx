@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { FitBox } from '../../ui/FitBox';
 import { Link, useNavigate, useParams } from 'react-router';
 import { stopNarration } from '../../audio/narration';
@@ -15,11 +15,16 @@ import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { MiniBit } from '../../ui/MiniBit';
 import { Notice } from '../../ui/Notice';
 import { usePianoControl } from '../../ui/usePianoControl';
+import { whenIdle } from '../../ui/whenIdle';
+import { preloadStaff } from '../../score/LazyStaff';
 import { resultIntro, Stars } from '../score/ResultsPanel';
-import { ScorePractice } from '../score/ScorePractice';
 import { CapsuleStep, EarStep, ExplanationStep, PruebaloStep, QuizStep, ReadingStep } from './Steps';
 
 const HANDS: Record<string, Hands> = { der: 'right', izq: 'left', ambas: 'both' };
+
+// El visor de partituras pesa 1.4 MB: se descarga mientras el alumno lee los primeros pasos
+const loadPractice = () => import('../score/ScorePractice');
+const ScorePractice = lazy(() => loadPractice().then((m) => ({ default: m.ScorePractice })));
 
 const isScoreStep = (step: Step): step is Extract<Step, { tipo: 'ejercicio' | 'cancion' | 'ritmo' }> =>
   step.tipo === 'ejercicio' || step.tipo === 'cancion' || step.tipo === 'ritmo';
@@ -72,6 +77,15 @@ export function LessonScreen() {
     loadUnits().then(setUnits, () => setUnits([]));
     loadLibrary().then(setLibrary, () => setLibrary([]));
   }, [id]);
+
+  // Lo que usan los pasos siguientes, en cuanto el navegador se desocupa: así al llegar ya está
+  useEffect(() => {
+    if (!lesson) return;
+    return whenIdle(() => {
+      preloadStaff();
+      if (lesson.pasos.some(isScoreStep)) loadPractice().catch(() => {});
+    });
+  }, [lesson]);
 
   useEffect(() => stopNarration, []);
 
@@ -258,6 +272,7 @@ export function LessonScreen() {
       <div className="flex min-h-0 flex-1 flex-col gap-3 celular:gap-2">
         {header}
         {entry ? (
+          <Suspense fallback={<p className="flex-1 font-datos text-sm text-texto-2">Cargando partitura…</p>}>
           <ScorePractice
             key={`${lesson.id}-${visit}`}
             entry={entry}
@@ -275,6 +290,7 @@ export function LessonScreen() {
               </p>
             }
           />
+          </Suspense>
         ) : (
           <p className="text-error">Falta la partitura {step.partitura}.</p>
         )}

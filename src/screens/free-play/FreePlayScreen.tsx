@@ -9,6 +9,7 @@ import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { MiniBit } from '../../ui/MiniBit';
+import { usePhoneWidth } from '../../ui/usePhone';
 
 const TEMPOS = [50, 60, 72, 80, 90, 100, 120];
 
@@ -20,6 +21,7 @@ export function FreePlayScreen() {
   const [clockStart, setClockStart] = useState<number | null>(null);
   const nextId = useRef(0);
   const naming = useSettingsStore((state) => state.naming);
+  const phone = usePhoneWidth() !== null;
 
   useEffect(
     () => midiBus.on('noteOn', (event) => setChords((current) => addNote(current, event.midi, event.t, nextId.current++))),
@@ -47,14 +49,14 @@ export function FreePlayScreen() {
   const last = chords[chords.length - 1];
 
   return (
-    // Pestaña de Ejercicios: barra, pentagrama y teclado caben juntos en la ventana
-    <div className="flex min-h-0 flex-1 flex-col gap-3 celular:overflow-y-auto">
-      <header className="flex shrink-0 flex-wrap items-center justify-between gap-4 celular:gap-2">
+    // Pestaña de Ejercicios: barra, pentagrama y teclado caben juntos en la ventana. En un celular acostado, los botones van al lado del pentagrama
+    <div className="flex min-h-0 flex-1 flex-col gap-3 celular:gap-2 acostado:grid acostado:grid-cols-[minmax(0,1fr)_auto] acostado:grid-rows-[minmax(0,1fr)_auto]">
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-4 celular:gap-2 acostado:order-2 acostado:self-start">
         <p className="celular:hidden text-texto-2">Toca lo que quieras: cada nota aparece en el pentagrama al instante.</p>
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-4 celular:gap-2 acostado:flex-col acostado:items-stretch">
+          <div className="flex items-center gap-2 acostado:flex-col acostado:items-stretch">
             <Button variant="secondary" onClick={() => setRhythmOn(!rhythmOn)} aria-pressed={rhythmOn} data-sonido="no">
-              {rhythmOn ? '♩ Ritmo encendido' : '♩ Escribir con ritmo'}
+              {phone ? (rhythmOn ? '♩ Con ritmo' : '♩ Ritmo') : rhythmOn ? '♩ Ritmo encendido' : '♩ Escribir con ritmo'}
             </Button>
             {rhythmOn && (
               <label className="flex items-center gap-2 text-sm">
@@ -74,16 +76,22 @@ export function FreePlayScreen() {
             )}
           </div>
           <Button variant="secondary" onClick={() => setChords([])} disabled={chords.length === 0}>
-            Borrar pentagrama
+            {phone ? 'Borrar' : 'Borrar pentagrama'}
           </Button>
           {/* Aquí no hay calificación: Bit baila con lo que tocas */}
-          <MiniBit view="full" dance size="size-16" className="-my-2" />
+          <MiniBit view="full" dance size="size-16" className="-my-2 acostado:hidden" />
         </div>
       </header>
 
-      <Card title="Pentagrama en vivo" className="min-h-0 shrink celular:shrink-0">
-        <LiveStaff chords={chords} rhythm={rhythm} />
-        <p className="mt-2 min-h-6 font-datos text-sm text-texto-2" aria-live="polite">
+      {/* En un celular el pentagrama ocupa lo que dejan la barra y el teclado, y se encoge para caber */}
+      <Card
+        title={phone ? undefined : 'Pentagrama en vivo'}
+        className="min-h-0 shrink celular:max-h-80 celular:flex-1 parado:min-h-32 celular:[&>.tarjeta-cuerpo]:flex celular:[&>.tarjeta-cuerpo]:h-full celular:[&>.tarjeta-cuerpo]:flex-col celular:[&>.tarjeta-cuerpo]:p-2 acostado:[&>.tarjeta-cuerpo]:py-0"
+      >
+        <div className="celular:min-h-0 celular:flex-1">
+          <LiveStaff chords={chords} rhythm={rhythm} fit={phone} />
+        </div>
+        <p className="mt-2 min-h-6 font-datos text-sm text-texto-2 celular:mt-0 celular:text-xs acostado:hidden" aria-live="polite">
           {last ? (
             <>
               Última: <span className="text-secundario">{last.midis.map((midi) => noteName(midi, naming)).join(' + ')}</span>
@@ -96,7 +104,7 @@ export function FreePlayScreen() {
         </p>
       </Card>
 
-      <div className="mt-auto shrink-0 celular:sticky celular:bottom-0 celular:z-10 celular:bg-fondo">
+      <div className="mt-auto shrink-0 acostado:order-3 acostado:col-span-2">
         <LiveKeyboard compact />
       </div>
     </div>

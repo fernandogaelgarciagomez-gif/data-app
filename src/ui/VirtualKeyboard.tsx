@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type PointerEvent } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, type PointerEvent } from 'react';
 import { MIDDLE_C, isBlackKey, noteName, type Naming } from '../music/notes';
 import type { ActiveNote } from '../state/keysStore';
 
@@ -47,6 +47,51 @@ function velocityFromPointer(event: PointerEvent<HTMLDivElement>): number {
   return Math.round(Math.min(127, Math.max(30, 30 + depth * 90)));
 }
 
+type KeyHandler = (midi: number, event: PointerEvent<HTMLDivElement>) => void;
+
+type KeyProps = {
+  layout: KeyLayout;
+  pressed: boolean;
+  next: boolean;
+  isWrong: boolean;
+  label: string;
+  labelSize: string;
+  onDown: KeyHandler;
+  onEnter: KeyHandler;
+  onLeave: KeyHandler;
+};
+
+/** Una tecla. Con `memo`, al tocar solo se redibujan las que cambian y no las 61. */
+const Key = memo(function Key({ layout: key, pressed, next, isWrong, label, labelSize, onDown, onEnter, onLeave }: KeyProps) {
+  const base = key.black ? 'z-10 h-[62%] rounded-b-[4px] border border-black/70' : 'h-full rounded-b-[5px] border-r border-[#2d2150]/40';
+  const color = isWrong
+    ? 'translate-y-[2px] bg-error shadow-[0_0_20px_rgb(255_77_109/0.9)]'
+    : pressed
+      ? `translate-y-[2px] bg-gradient-to-b from-primario to-secundario ${key.black ? 'shadow-[0_0_18px_rgb(255_79_216/0.9)]' : 'shadow-[0_0_22px_rgb(180_108_255/0.85)]'}`
+      : key.black
+        ? 'bg-gradient-to-b from-[#2a1f45] to-tecla-negra hover:from-[#3a2b60]'
+        : 'bg-gradient-to-b from-[#cfc6ea] to-tecla-blanca hover:to-white';
+  return (
+    <div
+      data-midi={key.midi}
+      data-pressed={pressed || undefined}
+      data-expected={next || undefined}
+      data-wrong={isWrong || undefined}
+      aria-hidden="true"
+      className={`absolute top-0 flex cursor-pointer flex-col items-center justify-end pb-1.5 transition-[transform,box-shadow,background-color] duration-75 ${base} ${color} ${next ? 'z-20 ring-2 ring-inset ring-acento shadow-[0_0_16px_rgb(66_232_255/0.7)]' : ''}`}
+      style={{ left: `${key.left}%`, width: `${key.width}%` }}
+      onPointerDown={(event) => onDown(key.midi, event)}
+      onPointerEnter={(event) => onEnter(key.midi, event)}
+      onPointerLeave={(event) => onLeave(key.midi, event)}
+    >
+      {key.midi === MIDDLE_C && <span className="mb-1 size-1.5 rounded-full bg-secundario shadow-[0_0_8px_var(--color-secundario)]" />}
+      {label && !key.black && (
+        <span className={`font-datos ${labelSize} leading-none ${pressed ? 'font-bold text-fondo' : key.midi % 12 === 0 ? 'text-[#4a3d6e]' : 'text-[#7d72a0]'}`}>{label}</span>
+      )}
+    </div>
+  );
+});
+
 export function VirtualKeyboard({
   low,
   high,
@@ -79,8 +124,8 @@ export function VirtualKeyboard({
     };
   }, [onRelease]);
 
-  const handlers = (midi: number) => ({
-    onPointerDown: (event: PointerEvent<HTMLDivElement>) => {
+  const onDown = useCallback<KeyHandler>(
+    (midi, event) => {
       event.preventDefault();
       // En pantallas táctiles el puntero queda "capturado" por la primera tecla; se libera para poder deslizar.
       const target = event.currentTarget;
@@ -88,17 +133,24 @@ export function VirtualKeyboard({
       pointers.current.set(event.pointerId, midi);
       onPress(midi, velocityFromPointer(event), event.timeStamp);
     },
-    onPointerEnter: (event: PointerEvent<HTMLDivElement>) => {
+    [onPress],
+  );
+  const onEnter = useCallback<KeyHandler>(
+    (midi, event) => {
       if (!pointers.current.has(event.pointerId) || (event.buttons & 1) === 0) return;
       pointers.current.set(event.pointerId, midi);
       onPress(midi, velocityFromPointer(event), event.timeStamp);
     },
-    onPointerLeave: (event: PointerEvent<HTMLDivElement>) => {
+    [onPress],
+  );
+  const onLeave = useCallback<KeyHandler>(
+    (midi, event) => {
       if (pointers.current.get(event.pointerId) !== midi) return;
       pointers.current.set(event.pointerId, null);
       onRelease(midi, event.timeStamp);
     },
-  });
+    [onRelease],
+  );
 
   return (
     <div
@@ -111,43 +163,20 @@ export function VirtualKeyboard({
       <div className="relative h-full w-full">
         {keys.map((key) => {
           const pressed = key.midi in active;
-          const next = !pressed && expected.includes(key.midi);
-          const isWrong = wrong.includes(key.midi);
           const isC = key.midi % 12 === 0;
-          const label = showLabels || isC ? noteName(key.midi, naming, isC) : '';
-          const base = key.black
-            ? 'z-10 h-[62%] rounded-b-[4px] border border-black/70'
-            : 'h-full rounded-b-[5px] border-r border-[#2d2150]/40';
-          const color = isWrong
-            ? 'translate-y-[2px] bg-error shadow-[0_0_20px_rgb(255_77_109/0.9)]'
-            : pressed
-            ? `translate-y-[2px] bg-gradient-to-b from-primario to-secundario ${key.black ? 'shadow-[0_0_18px_rgb(255_79_216/0.9)]' : 'shadow-[0_0_22px_rgb(180_108_255/0.85)]'}`
-            : key.black
-              ? 'bg-gradient-to-b from-[#2a1f45] to-tecla-negra hover:from-[#3a2b60]'
-              : 'bg-gradient-to-b from-[#cfc6ea] to-tecla-blanca hover:to-white';
           return (
-            <div
+            <Key
               key={key.midi}
-              data-midi={key.midi}
-              data-pressed={pressed || undefined}
-              data-expected={next || undefined}
-              data-wrong={isWrong || undefined}
-              aria-hidden="true"
-              className={`absolute top-0 flex cursor-pointer flex-col items-center justify-end pb-1.5 transition-[transform,box-shadow,background-color] duration-75 ${base}${base} ${color} ${next ? 'z-20 ring-2 ring-inset ring-acento shadow-[0_0_16px_rgb(66_232_255/0.7)]' : ''}`}
-              style={{ left: `${key.left}%`, width: `${key.width}%` }}
-              {...handlers(key.midi)}
-            >
-              {key.midi === MIDDLE_C && (
-                <span className="mb-1 size-1.5 rounded-full bg-secundario shadow-[0_0_8px_var(--color-secundario)]" />
-              )}
-              {label && !key.black && (
-                <span
-                  className={`font-datos ${labelSize} leading-none ${pressed ? 'font-bold text-fondo' : isC ? 'text-[#4a3d6e]' : 'text-[#7d72a0]'}`}
-                >
-                  {label}
-                </span>
-              )}
-            </div>
+              layout={key}
+              pressed={pressed}
+              next={!pressed && expected.includes(key.midi)}
+              isWrong={wrong.includes(key.midi)}
+              label={showLabels || isC ? noteName(key.midi, naming, isC) : ''}
+              labelSize={labelSize}
+              onDown={onDown}
+              onEnter={onEnter}
+              onLeave={onLeave}
+            />
           );
         })}
       </div>

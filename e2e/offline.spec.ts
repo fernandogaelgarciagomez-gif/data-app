@@ -25,3 +25,27 @@ test('una vez abierta con internet, funciona sin internet', async ({ page, conte
 
   expect(errors, 'errores no atrapados en la página').toEqual([]);
 });
+
+test('MP3 a piano no se guarda desde la primera visita, y con el botón de Ajustes queda para usarlo sin internet', async ({ page, context }) => {
+  await page.goto('/');
+  await expect
+    .poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state), { timeout: 60_000 })
+    .toBe('activated');
+  await page.goto('/ajustes?vista=sin-internet');
+  const files = await page.evaluate(async () => (await (await fetch('/mp3-a-piano.json')).json()) as string[]);
+  expect(files).toHaveLength(3);
+  const saved = () => page.evaluate(async (list) => (await Promise.all(list.map((file) => caches.match(file, { ignoreVary: true })))).filter(Boolean).length, files);
+  expect(await saved()).toBe(0);
+
+  await page.getByRole('button', { name: 'Guardar MP3 a piano' }).click();
+  await expect(page.getByText('guardado: convierte audios sin internet')).toBeVisible();
+  expect(await saved()).toBe(3);
+
+  await context.setOffline(true);
+  const loads = await page.evaluate(async (list) => {
+    const engine = (await import(/* @vite-ignore */ list.find((file) => file.endsWith('.js'))!)) as Record<string, unknown>;
+    const model = await fetch(list.find((file) => file.endsWith('.json'))!);
+    return { engine: Object.keys(engine).length > 0, model: model.ok };
+  }, files);
+  expect(loads).toEqual({ engine: true, model: true });
+});

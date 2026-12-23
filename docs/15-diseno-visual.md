@@ -38,6 +38,8 @@ Contraste (medido el 2026-11-02): texto principal sobre fondo, 17.4:1; sobre `--
 
 **Efectos (2026-12-23):** Ajustes → Pantalla → Efectos: Automático, Completos o Ligeros. En Ligeros el fondo queda quieto y sin desenfoque, los botones y títulos no laten y Bit se dibuja a 15 cuadros por segundo; las respuestas a lo que tocas siguen. En Automático, `src/ui/effects.ts` mide 1.2 s cada 8 s y pasa a Ligeros si dos muestras seguidas bajan de 40 cuadros por segundo, por ejemplo con el ahorro de batería. Dura hasta recargar la página.
 
+**Mientras tocas (2026-12-23):** el fondo se queda quieto y vuelve a moverse 2.5 segundos después de la última nota (`pauseWhilePlaying` en `src/ui/effects.ts`), para que el equipo atienda primero lo que tocas. Al tocar se redibuja solo la tecla que cambia, no las 61 (`src/ui/VirtualKeyboard.tsx`).
+
 ## Partitura
 - Pentagrama en líneas `--texto` al 85 % sobre `--superficie`; notas en `--texto`.
 - Nota actual con halo cian; notas calificadas con su color de estado + forma.

@@ -2,7 +2,7 @@
 
 La pantalla de práctica es el centro y se reutiliza para lecciones, canciones e importaciones.
 
-**En un celular (2026-12-23):** hasta 767 px de ancho o 500 px de alto. Parado, las secciones van en una barra abajo (Inicio, Lecciones, Canciones, Ejercicios y Más); dentro de una lección o una canción la barra se quita. Acostado, siguen arriba y dentro de una lección o canción también se quitan. El panel de la práctica empieza plegado y se abre encima (☰). El teclado muestra solo un tramo con teclas anchas (`src/ui/keyboardRange.ts`): en la práctica, todas las notas de la canción; en lo demás se recorre con Graves y Agudas, y sigue a lo que hay que tocar o a la mano en el piano conectado.
+**En un celular (2026-12-23):** hasta 767 px de ancho o 500 px de alto. Parado, las secciones van en una barra abajo (Inicio, Lecciones, Canciones, Ejercicios y Más); dentro de una lección o una canción la barra se quita. Acostado, siguen arriba y dentro de una lección o canción también se quitan. El panel de la práctica empieza plegado y se abre encima (☰). El teclado muestra solo un tramo con teclas anchas (`src/ui/keyboardRange.ts`): en la práctica, todas las notas de la canción; en lo demás se recorre con Graves y Agudas, y sigue a lo que hay que tocar o a la mano en el piano conectado. En **Tocar libre**, el pentagrama se encoge para caber completo arriba del teclado; acostado, los botones van a su lado y la barra de arriba se quita (se sale con las pestañas de Ejercicios).
 
 ## Mapa de navegación
 ```

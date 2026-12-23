@@ -2,6 +2,7 @@
 // TensorFlow.js pesa varios MB: se descarga solo cuando el alumno convierte un audio.
 import type { HeardNote } from './arrange';
 import { UserError } from '../errors';
+import { prepareMp3 } from '../pwa/offline';
 
 export const MAX_AUDIO_MB = 20;
 export const MAX_AUDIO_MINUTES = 6;
@@ -37,7 +38,9 @@ export async function transcribe(file: File, onProgress: (stage: TranscribeStage
   onProgress('leyendo', 0);
   const audio = await decode(file);
   onProgress('cargando-modelo', 0);
-  const { BasicPitch, noteFramesToTime, outputToNotesPoly } = await import('@spotify/basic-pitch');
+  const { BasicPitch, noteFramesToTime, outputToNotesPoly } = await import('./basicPitch').catch(() => {
+    throw new UserError('No se pudo descargar MP3 a piano. La primera vez necesita internet.');
+  });
   const model = new BasicPitch(MODEL_URL);
   const frames: number[][] = [];
   const onsets: number[][] = [];
@@ -52,6 +55,8 @@ export async function transcribe(file: File, onProgress: (stage: TranscribeStage
   // Umbrales por defecto de Basic Pitch en Python: ataque 0.5, nota 0.3 y al menos 11 cuadros (unos 128 ms)
   const events = noteFramesToTime(outputToNotesPoly(frames, onsets, 0.5, 0.3, 11));
   onProgress('listo', 1);
+  // Ya se descargó para usarlo: se guarda para la próxima vez, aunque no haya internet (en `pnpm dev` no se puede)
+  if (typeof caches !== 'undefined') prepareMp3().catch(() => {});
   return {
     seconds: audio.duration,
     notes: events.map((event) => ({ start: event.startTimeSeconds, duration: event.durationSeconds, midi: event.pitchMidi, amplitude: event.amplitude })),
