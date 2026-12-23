@@ -1,7 +1,7 @@
 # 17. Entorno de desarrollo
 
 ## Equipo
-HP 15, AMD Ryzen, 8 GB RAM, Windows 11. Chrome y Brave actualizados. Yamaha PSR-E383 por cable USB A-B (conexión probada el 2026-10-28 y lo de las semanas 1 a 6 el 2026-10-31; ver `modulos/01-midi.md`).
+Surface Pro 8 (Intel Core i7-1185G7, 16 GB RAM, Windows 11) desde el 2026-11-21; antes, HP 15 (AMD Ryzen, 8 GB RAM). Chrome y Brave actualizados. Yamaha PSR-E383 por cable USB A-B (conexión probada el 2026-10-28 y lo de las semanas 1 a 6 el 2026-10-31; ver `modulos/01-midi.md`).
 
 En Windows 11 el teclado usa el driver MIDI de Microsoft (Windows MIDI Services) y no necesita nada más. La parte de **audio USB** del teclado marca error (código 10) sin el driver de Yamaha ("Yamaha Steinberg USB Driver"); Data Piano no la usa. Solo haría falta para grabar el sonido del teclado en la laptop.
 
@@ -16,7 +16,7 @@ Creado el 2026-11-02: <https://github.com/fernandogaelgarciagomez-gif/data-app>.
 ## Herramientas
 Node 24 LTS, pnpm, Git, Docker Desktop, VS Code (extensiones Oxc, EditorConfig y Tailwind IntelliSense), MuseScore 4 (para escribir y revisar MusicXML), Blender 4, Python 3.11, Piper TTS.
 
-Estado en la laptop (revisado el 2026-10-28 y el 2026-10-29):
+Estado en la laptop anterior, la HP 15 (revisado el 2026-10-28 y el 2026-10-29):
 
 | Herramienta | Estado |
 |---|---|
@@ -26,7 +26,7 @@ Estado en la laptop (revisado el 2026-10-28 y el 2026-10-29):
 | Python 3.11 | ✅ 3.11.9 instalado el 2026-10-29, solo para el usuario, con pip 24.0. Está en el PATH antes que el alias de la Microsoft Store, así que `python` abre el Python real |
 | pnpm | ✅ 12.16.1 instalado el 2026-10-29. En Windows hay que usar `npm install -g --allow-scripts=pnpm pnpm`: sin su script de instalación, el comando `pnpm.cmd` no funciona |
 
-**Laptop nueva (2026-11-21).** La laptop anterior se descompuso y el trabajo del 16 de noviembre, que no se había subido, se perdió. En la nueva se instaló con `winget` (siempre con `--source winget`: el origen `msstore` da error de certificado): Node 24.22 (`OpenJS.NodeJS.24`) y Python 3.12 solo para el usuario (`Python.Python.3.12 --scope user`). pnpm 10 se instaló con `npm install -g pnpm@10`, porque `corepack enable` pide permisos de administrador para escribir en `Program Files`. Git se configuró solo para este repositorio con el mismo nombre y correo de los commits anteriores. Docker, Blender y Piper todavía no están instalados en esta laptop. Desde ese día, cada parte que funciona se sube a GitHub en una rama (`14-decisiones.md`).
+**Laptop nueva (2026-11-21).** La laptop anterior se descompuso y el trabajo del 16 de noviembre, que no se había subido, se perdió. En la nueva se instaló con `winget` (siempre con `--source winget`: el origen `msstore` da error de certificado): Node 24.22 (`OpenJS.NodeJS.24`) y Python 3.12 solo para el usuario (`Python.Python.3.12 --scope user`). pnpm 10 se instaló con `npm install -g pnpm@10`, porque `corepack enable` pide permisos de administrador para escribir en `Program Files`. Git se configuró solo para este repositorio con el mismo nombre y correo de los commits anteriores. Docker, Blender y Piper todavía no están instalados en esta laptop (Docker, revisado otra vez el 2026-12-23). Desde ese día, cada parte que funciona se sube a GitHub en una rama (`14-decisiones.md`).
 
 ## Comandos
 ```

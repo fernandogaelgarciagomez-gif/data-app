@@ -66,7 +66,7 @@ Las filas con *(planeado)* todavía no están instaladas en el proyecto (ver `pa
 |---|---|---|
 | App (frontend) | Vercel | Gratis, despliegue automático desde GitHub privado |
 | Cuentas, perfiles, progreso | Supabase | Auth + base de datos gratis; funciona con Vercel |
-| OMR (Audiveris) y Demucs | Hugging Face Spaces con Docker | CPU gratis con bastante RAM; la laptop (Ryzen, 8 GB) se queda corta para Demucs |
+| OMR (Audiveris) y Demucs | Hugging Face Spaces con Docker | CPU gratis con bastante RAM; la primera laptop (Ryzen, 8 GB) se quedaba corta para Demucs |
 | Respaldo para la demo | Docker en la laptop de Fer: `docker compose up` en la raíz levanta la app (localhost:8080) y el servidor de partituras (localhost:8000) | Si no hay internet en la sede |
 
 El progreso se guarda en IndexedDB, así que funciona sin internet. La sincronización con Supabase llega cuando exista el proyecto (`modulos/12-cuentas.md`).
@@ -85,7 +85,7 @@ El progreso se guarda en IndexedDB, así que funciona sin internet. La sincroniz
 - Probado el 2026-10-31 con `pnpm preview`: con el servidor apagado, la lección 1.1 y una partitura abren desde el caché.
 
 ## Equipo de desarrollo
-HP 15, AMD Ryzen, 8 GB RAM. Suficiente para el frontend y Audiveris; Demucs local es lento (varios minutos por canción) y justo de memoria.
+Hasta noviembre de 2026, HP 15 (AMD Ryzen, 8 GB RAM); desde el 2026-11-21, Surface Pro 8 (Intel Core i7-1185G7, 16 GB RAM). La HP 15 era suficiente para el frontend y Audiveris; Demucs local es lento (varios minutos por canción) y justo de memoria. En la Surface no se ha probado ninguno de los dos: no tiene Docker.
 
 ## Formato interno: MusicXML
 Todo lo que entra (lecciones, PDF, MIDI, MP3) se convierte a MusicXML. Así la partitura, la práctica y la calificación funcionan igual sin importar el origen.

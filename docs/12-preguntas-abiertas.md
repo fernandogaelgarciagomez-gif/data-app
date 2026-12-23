@@ -2,7 +2,7 @@
 
 Lo demás ya está decidido (ver `14-decisiones.md`).
 
-1. **Concurso:** es el XXIX CNPyPE 2027 de la DGETI, como prototipo didáctico (`11-concurso.md`). Ya está registrado en el SIGPE con el número **27-AD1596**, y la fase local es el 14 de diciembre de 2026. Falta: definir la línea de investigación con el asesor (el informe no la menciona) e internet en la sede.
+1. **Concurso:** es el XXIX CNPyPE 2027 de la DGETI, como prototipo didáctico (`11-concurso.md`). Ya está registrado en el SIGPE con el número **27-AD1596**, y la fase local fue el 14 de diciembre de 2026. Falta: definir la línea de investigación con el asesor (el informe no la menciona) e internet en la sede.
 2. **Licencia:** elegir antes de hacer público el repositorio (recomendada AGPL-3.0).
 3. **Maestro de música:** fecha para revisar las unidades; ¿qué instrumento toca?
 4. **Nombre y dominio:** el nombre es **Data Piano** en todo: app, informe, manuales, cartel y exposición (2026-12-05). Falta revisar la disponibilidad del dominio.
@@ -11,5 +11,5 @@ Lo demás ya está decidido (ver `14-decisiones.md`).
 7. **Revisión del maestro, puntos concretos:** dónde poner la Canción de cuna de Brahms (no cabe en la posición de Do de la Unidad 3), el ritmo simplificado de Martinillo ("Sol La Sol Fa" en negras), la digitación de Martinillo y Para Elisa, y qué ejercicio de Beyer Op. 101 usar en la lección 4.4. De la Unidad 6: la versión simplificada del Minueto en Sol (solo mano derecha, sin corcheas) y su digitación fuera de la posición. De las Unidades 7 y 8: verificar las melodías de La cucaracha, Can-can y Aura Lee para escribirlas, y elegir la pieza de Beyer con notas dobles; mientras tanto van El son de Bit y el Vals de las terceras. De las Unidades 9 y 10: verificar La bamba, la Barcarola de Offenbach, Sobre las olas y el Minueto en Fa K. 2 de Mozart; mientras tanto van Tres acordes, Barcarola de Bit y La despedida de Bit.
 8. **Costo para el usuario:** decidido el 2026-12-05: en todos lados se dice "costo bajo o mínimo" (app, repositorio, informe, manuales, cartel y exposición). Falta decidir cuánto sería, quién lo pagaría y cómo se cobraría, porque hoy la app no cobra nada.
 9. **Otros gastos del proyecto:** ¿los $4,351 que completan el total de $20,000 se quedan como una sola fila o se reparten en conceptos con su costo real?
-10. **Fechas del cronograma:** decididas el 2026-12-05: las pruebas con principiantes, la revisión del maestro y la fase local son el 14 de diciembre (Tabla 1 del informe). Falta confirmar la disponibilidad del maestro (pregunta 3).
+10. **Fechas del cronograma:** decididas el 2026-12-05: las pruebas con principiantes, la revisión del maestro y la fase local son el 14 de diciembre (Tabla 1 del informe). La fase local se hizo; las pruebas y la revisión no tienen resultados registrados: falta ponerles fecha (2026-12-23) y confirmar la disponibilidad del maestro (pregunta 3).
 11. **Código abierto:** en la copia del asesor se quitó del apartado 12 la frase de que el código se publicará como software libre, pero el apartado 13 conserva la licencia AGPL-3.0. Hay que confirmar si se publica, junto con la licencia (pregunta 2).
