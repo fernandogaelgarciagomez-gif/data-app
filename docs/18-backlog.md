@@ -25,8 +25,9 @@ Formato: historia de usuario → criterio de "hecho". Las tareas se llevan en es
 
 ### Mejorar las lecciones
 Idea de Fer del 2026-12-23: hay piezas de las lecciones que se le complican, y Aprender paso a paso se hizo después de las unidades. El porqué de cada punto está en `modulos/05-lecciones.md`. En este orden:
-- [ ] **Aprender paso a paso dentro de la lección:** en las 10 canciones, y en los ejercicios de 8 compases o más, un botón que abre la pieza paso a paso y al salir regresa al mismo paso. → Hecho cuando se va y se vuelve sin perder el avance, y el paso se sigue aprobando tocando la pieza.
-- [ ] **Ayuda cuando se atora:** después de dos intentos sin llegar al mínimo, ofrecer tocarla más despacio, repetir solo los compases que fallaron o aprenderla paso a paso. → Hecho cuando sale sola y se puede ignorar.
+- [x] **Aprender paso a paso dentro de la lección** (2026-12-23): botón en las 10 canciones y en los ejercicios de 8 compases o más; al salir se regresa al mismo paso, y el paso se sigue aprobando tocando la pieza.
+- [x] **Ayuda cuando se atora** (2026-12-23): tras dos intentos sin llegar al mínimo ofrece ir más despacio, repetir solo los compases que fallaron o aprenderla paso a paso. No cuenta para el paso y se puede ignorar.
+- [ ] Que Fer pruebe la ayuda con el PSR-E383 en las piezas que se le complican: si dos intentos y el 70 % son buenos valores.
 - [ ] **Cada mano antes de juntarlas** en las 6 canciones a dos manos: Vals de Bit, Martinillo, Son de Bit, Tres acordes, Despedida de Bit y Canta con Bit. Hoy la lección las pide juntas desde la primera vez.
 - [ ] **Una velocidad intermedia** entre A mi ritmo y Con el pulso en las canciones. Martinillo pasa de tocarse sin tempo a 80 pulsos por minuto.
 - [ ] **Enseñar las herramientas nuevas** donde sirven: Notas que caen, De memoria y Mi pasada no aparecen en las lecciones. Revisar primero cuáles textos cambiarían.
@@ -41,6 +42,7 @@ Plan del 2026-12-23. Fer reportó que la laptop se traba con menos de 20 % de ba
 - [x] Etapa 2, al tocar (2026-12-23): solo se redibujan las teclas que cambian y el fondo se queda quieto mientras se toca.
 - [x] Tocar libre en celular (2026-12-23): el pentagrama se encoge y se ve completo, también acostado y en pantallas chicas.
 - [ ] Abrir una partitura en celular todavía congela la pantalla unos 0.8 segundos: es lo que tarda OpenSheetMusicDisplay en dibujarla. Ver si se puede dibujar por partes.
+- [ ] Averiguar por qué la primera prueba del modo exposición (`e2e/expo.spec.ts`) a veces pierde la primera nota: 3 de 16 repeticiones el 2026-12-23. *Ver si es solo del navegador de las pruebas o si también le puede pasar a una visita.*
 - [ ] Averiguar por qué el navegador de las pruebas a veces se queda parado de 10 a 70 segundos al abrir la primera pantalla (también en `main`; `10-pruebas.md`).
 - [x] Etapa 3, continuar (2026-12-23): una lección a medias se abre en el primer paso sin hacer, y Inicio y Lecciones dicen en cuál vas (`modulos/05-lecciones.md`).
 - [x] Etapa 3, Canciones (2026-12-23): buscador en la Biblioteca, favoritas con ☆ en las incluidas y en las propias, y las últimas 4 abiertas en Recientes (`07-pantallas.md`).

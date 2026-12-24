@@ -40,7 +40,13 @@ export type TimedOptions = {
   onResult?: (outcome: PracticeOutcome) => void;
 };
 
-export type PracticeOutcome = { precision: number; stars: number; passed: boolean };
+export type PracticeOutcome = {
+  precision: number;
+  stars: number;
+  passed: boolean;
+  /** Se tocó algo, aunque nada haya caído a tiempo. */
+  played: boolean;
+};
 
 export type TimedResult = {
   grade: GradeResult;
@@ -224,7 +230,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       show();
     });
     busy.current = false;
-    opts.onResult?.({ precision: final.precision, stars: final.stars, passed: final.precision * 100 >= opts.minimo });
+    opts.onResult?.({ precision: final.precision, stars: final.stars, passed: final.precision * 100 >= opts.minimo, played: current.played.length > 0 });
     setPhase('done');
   };
 

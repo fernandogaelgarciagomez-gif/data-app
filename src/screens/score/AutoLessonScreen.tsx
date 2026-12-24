@@ -4,8 +4,9 @@
 // escalera de velocidades: al lograr una pasa sola a la siguiente y, tras dos intentos fallidos, baja una.
 import { useEffect, useState } from 'react';
 import { fetchContent } from '../../fetchContent';
-import { Link, useParams } from 'react-router';
+import { Link, useParams, useSearchParams } from 'react-router';
 import { buildAutoLesson, carryIndex, carryResults, climb, entryFor, lessonSignature, locateStep, speedLadder, type AutoLesson, type LadderMove, type LadderState } from '../../practice/autoLesson';
+import { lessonNumber } from '../../lessons/content';
 import { useProgressStore } from '../../progress/progress';
 import { lessonStars } from '../../progress/rules';
 import { scoreUrl } from '../../score/library';
@@ -70,7 +71,11 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
   const { entry } = useScoreEntry(id, imported);
   const profileId = useProgressStore((state) => state.profileId);
   const level = useBitLevel();
-  const back = imported ? `/partituras/mias/${id}` : `/partituras/${id}`;
+  // Si se abrió desde un paso de una lección (`?volver=u02-l04&paso=12`), se regresa ahí
+  const [search] = useSearchParams();
+  const from = search.get('volver');
+  const fromLesson = from !== null && /^u\w+-l\d+$/.test(from) ? from : null;
+  const back = fromLesson ? `/lecciones/${fromLesson}?paso=${Number(search.get('paso')) || 1}` : imported ? `/partituras/mias/${id}` : `/partituras/${id}`;
   const [lesson, setLesson] = useState<AutoLesson | null | undefined>(undefined);
   const [saved, setSaved] = useState<Saved | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -160,7 +165,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
   if (entry === null) return <Notice title="No encontramos esa partitura." back={{ to: '/partituras', label: 'Volver a Canciones' }} />;
   if (entry === undefined || lesson === undefined || (lesson && !saved)) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (lesson === null || !saved) {
-    return <Notice title="Esta partitura no tiene notas que practicar." back={{ to: back, label: 'Volver a la partitura' }} />;
+    return <Notice title="Esta partitura no tiene notas que practicar." back={{ to: back, label: fromLesson ? 'Volver a la lección' : 'Volver a la partitura' }} />;
   }
 
   const { steps, levels } = lesson;
@@ -223,7 +228,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
 
   const backLink = (
     <Link to={back} className="font-datos text-sm uppercase tracking-[0.16em] text-texto-2 hover:text-primario">
-      ← {entry.titulo}
+      ← {fromLesson ? `Lección ${lessonNumber(fromLesson)}` : entry.titulo}
     </Link>
   );
 
@@ -240,7 +245,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
               Superaste {doneCount} de {steps.length} pasos. Vuelve a tocarla de memoria otro día para que no se te olvide.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              <ButtonLink to={back}>Volver a la partitura</ButtonLink>
+              <ButtonLink to={back}>{fromLesson ? 'Volver a la lección' : 'Volver a la partitura'}</ButtonLink>
               <Button variant="secondary" onClick={restart}>
                 Repetir la lección
               </Button>

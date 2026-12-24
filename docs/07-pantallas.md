@@ -67,6 +67,9 @@ Desde el 2026-12-23, en Canciones:
 - **Recientes:** arriba de la Biblioteca, las últimas 4 canciones que se abrieron, incluidas o propias. Una canción borrada ya no sale.
 - Son de cada perfil. Las favoritas van en el respaldo; las recientes no.
 
+### Ayuda con la pieza de una lección
+Desde el 2026-12-23, los pasos con una canción (o un ejercicio de 8 compases o más) tienen el botón 🎓 Aprender paso a paso, que al salir regresa al mismo paso. Tras dos intentos sin llegar al mínimo, el resultado empieza con un recuadro de ayuda: Más despacio, Solo los compases que fallaron y Aprender paso a paso (`modulos/05-lecciones.md`).
+
 ### Pantalla completa y pantalla encendida
 Desde el 2026-12-23:
 - Botón de **pantalla completa** en lecciones, canciones, Aprender paso a paso y Tocar libre. Se mantiene al pasar de una a otra y se quita sola al salir a otra sección. En iPhone no aparece, porque Safari no la ofrece para páginas.

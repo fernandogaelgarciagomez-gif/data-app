@@ -40,18 +40,20 @@ Duración objetivo: 10–15 minutos por lección.
 - **Calentamientos de lectura y de oído (2026-11-14):** 18 lecciones empiezan, después de la primera explicación, con un paso corto de repaso: 12 de lectura (en 11 lecciones, de la 2.4 a la 10.3) y 7 de oído (de la 9.1 a la A.5). Solo usan rangos e intervalos de lecciones anteriores; llevan `"repaso": true` y el título empieza con "Calentamiento". Con ellos hay 18 pasos de lectura y 9 de oído en total (antes 6 y 2). *Son un borrador: falta que el maestro revise dónde van y cuántos aciertos piden.*
 - **Pendiente:** los videos de manos (mientras no existan, el paso muestra solo el texto), "Saltar unidad" con prueba de nivel y la pantalla de resultados aparte (hoy hay una pantalla de fin de lección).
 
-## Mejoras pendientes: las piezas de las lecciones
-Idea de Fer (2026-12-23). Las tareas, en orden, están en `18-backlog.md`. Lo que se encontró al revisar las piezas de las 45 lecciones:
+## Ayuda con las piezas de las lecciones
+Idea de Fer (2026-12-23): hay piezas que se le complican, y Aprender paso a paso se hizo después de las unidades. Lo que se encontró al revisar las 45 lecciones:
 - Las 10 lecciones con canción la piden de la misma forma: primero **A mi ritmo** completa y luego **Con el pulso** completa, con 80 % para pasar. Entre una y otra no hay paso intermedio.
 - 6 de las 10 son a dos manos, y la lección nunca pide cada mano por separado antes de juntarlas.
-- El tempo del paso es fijo: quien no llega solo puede repetir la pieza entera. El Minueto en Sol tiene 16 compases.
-- Aprender paso a paso ya resuelve las tres cosas (partes cortas, cada mano, velocidad que sube), pero solo se abre desde Canciones.
+- El tempo del paso era fijo: quien no llegaba solo podía repetir la pieza entera. El Minueto en Sol tiene 16 compases.
 
-Cómo se propone:
-- Es una **ayuda opcional**, no un paso obligatorio: a quien ya le sale la pieza no se le alarga la lección (objetivo de 10 a 15 minutos).
-- Terminar Aprender paso a paso **no aprueba** el paso de la lección. Al regresar se toca la pieza, para que las estrellas midan lo mismo que hoy.
-- El avance de Aprender paso a paso es el mismo que el de Canciones: ya se guarda por partitura.
-- No aplica a los pasos de ritmo ni a los ejercicios de 4 compases, que ya son del tamaño de una parte.
+**Ya programado (2026-12-23):**
+- **🎓 Aprender paso a paso** arriba de la pieza, en las 10 canciones y en los ejercicios de 8 compases o más. Al salir o al terminar se regresa al mismo paso (`/partituras/:id/leccion?volver=u02-l04&paso=12` y de vuelta `/lecciones/u02-l04?paso=12`). El avance es el mismo que el de Canciones.
+- **Tras dos intentos sin llegar al mínimo**, el resultado ofrece, antes que nada, **Más despacio** (la pieza al 70 % de su velocidad), **Solo los compases** donde más se falló (también al 70 %) y Aprender paso a paso. Las dos primeras son para los pasos con el pulso; en A mi ritmo no hay velocidad que bajar. Un intento sin tocar nada no cuenta.
+- **Es opcional y no aprueba el paso.** Lo que se toca con la ayuda dice "Práctica: no cuenta para el paso", y con **Tocar la pieza completa** se regresa. Así las estrellas miden lo mismo que antes, y a quien ya le sale no se le alarga la lección.
+- Los pasos de ritmo solo ofrecen ir más despacio o repetir compases, y los ejercicios de 4 compases no llevan el botón: ya son del tamaño de una parte.
+- Código: `ScorePractice.tsx` (`lessonHelp`) y `LessonScreen.tsx`; pruebas en `e2e/lesson-help.spec.ts`.
+
+**Falta** (`18-backlog.md`): cada mano antes de juntarlas, una velocidad intermedia y enseñar las herramientas nuevas. Cambian el contenido de las lecciones, así que conviene verlo con el maestro de música.
 
 ## Reglas
 - La siguiente lección se desbloquea al completar todos los pasos obligatorios.

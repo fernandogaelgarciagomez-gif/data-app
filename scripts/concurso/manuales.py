@@ -84,6 +84,7 @@ usuario = [
     ('step', '4.\tAvance con **Siguiente** hasta el último paso. Con **Anterior** puede regresar.'),
     ('step', '5.\tAl terminar, la aplicación muestra las estrellas obtenidas. Presione **Volver a las lecciones**.'),
     ('p', 'Si sale a media lección, al volver se abre en el primer paso que falta. Con **Desde el principio**, junto al número de paso, empieza de nuevo.'),
+    ('p', 'Si una canción de la lección se le complica, presione **Aprender paso a paso**: la aprende por partes y al salir regresa al mismo paso. Después de dos intentos sin llegar al mínimo, el resultado también ofrece tocarla **Más despacio** o **Solo los compases** donde falló. Esa práctica no cuenta para el paso; para seguir, presione **Tocar la pieza completa** y tóquela a su velocidad.'),
     ('p', 'La lección también avanza sola: cuando Bit termina de hablar o se resuelve un paso, aparece «Sigue en 3…». Para quedarse en el paso, presione **Quedarme aquí**. Sin soltar el piano, la tecla más aguda avanza y la más grave repite la explicación o empieza la partitura; las preguntas se contestan con la tecla que muestra cada opción. Este avance se apaga en Ajustes → Práctica y Bit.'),
     ('p', 'Las lecciones con candado se abren al completar la anterior. La ruta tiene 10 unidades con 40 lecciones y una unidad extra de acordes con 5 lecciones.'),
     ('img', '03-leccion.png', 'Primer paso de la Lección 1.1, con la barra de pasos y el teclado de la pantalla.'),

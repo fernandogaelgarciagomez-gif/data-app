@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { fetchContent } from '../../fetchContent';
 import { playNote } from '../../audio/output';
 import { midiBus } from '../../midi/bus';
@@ -7,7 +8,7 @@ import { createAccompanist, melodyOnly, type Accompanist } from '../../practice/
 import { liveVerdicts } from '../../practice/cascade';
 import { windowsFor } from '../../practice/grader';
 import { clicksPerBar, meterFrom } from '../../practice/metronome';
-import { BPM_RANGE, handsIn, parseBpm, planRun, type Hands } from '../../practice/session';
+import { BPM_RANGE, describeSpan, handsIn, parseBpm, planRun, SUGGESTED_SPEED, type Hands } from '../../practice/session';
 import { createWaitState, finishWait, waitHelp, waitNoteOn, waitResult, waitTarget, type WaitState } from '../../practice/waitMode';
 import { recordAttempt, toastError } from '../../progress/progress';
 import { scoreSource, scoreUrl, type ScoreEntry } from '../../score/library';
@@ -171,6 +172,11 @@ function BpmControl({ bpm, original, onChange, disabled }: { bpm: number; origin
   );
 }
 
+/** Práctica de ayuda en una lección: la pieza más despacio, o solo unos compases. */
+type Aid = { span?: { from: number; to: number } };
+const FAILS_FOR_HELP = 2;
+const STEP_BY_STEP_MEASURES = 8;
+
 type ScorePracticeProps = {
   entry: ScoreEntry;
   /** Cabecera de la pantalla (título, enlace de regreso). */
@@ -190,6 +196,11 @@ type ScorePracticeProps = {
   cancion?: boolean;
   /** Avisa el resultado de cada intento terminado (las lecciones lo usan para completar el paso). */
   onResult?: (outcome: PracticeOutcome) => void;
+  /**
+   * En una lección: ayuda para la pieza (más despacio, solo unos compases). Lo que se toca así no cuenta para el paso.
+   * `stepByStep`: a dónde lleva Aprender paso a paso, si el paso lo permite.
+   */
+  lessonHelp?: { stepByStep?: string };
   /** Panel encima de la partitura (la explicación automática), si no hay resultados que mostrar. */
   overlay?: ReactNode;
   /**
@@ -219,6 +230,7 @@ export function ScorePractice({
   leccionId,
   cancion,
   onResult,
+  lessonHelp,
   overlay,
   expo = false,
   autoStart = false,
@@ -282,10 +294,21 @@ export function ScorePractice({
     window.setTimeout(() => setWrongKey((key) => (key === midi ? null : key)), WRONG_FLASH_MS);
   };
 
+  // Ayuda en las lecciones: se ofrece tras dos intentos sin llegar al mínimo
+  const [fails, setFails] = useState(0);
+  const [aid, setAid] = useState<Aid | null>(null);
+  const report = (outcome: PracticeOutcome) => {
+    if (aid) return;
+    // Sin tocar nada, quizá se levantó: no cuenta como intento
+    if (outcome.passed) setFails(0);
+    else if (outcome.played) setFails((count) => count + 1);
+    onResult?.(outcome);
+  };
+
   const timed = useTimedPractice(
     {
       scoreId: entry.id,
-      cancion: isSong,
+      cancion: isSong && !aid,
       leccionId,
       minimo,
       score,
@@ -300,7 +323,7 @@ export function ScorePractice({
       clickOn,
       onSpeedChange: setSpeed,
       onWrong: flashWrong,
-      onResult,
+      onResult: report,
     },
     viewer,
   );
@@ -410,6 +433,65 @@ export function ScorePractice({
     setPendingStart(true);
   };
 
+  const measureNumbers = [...new Set((score?.measures ?? []).map((measure) => measure.number))];
+  const firstMeasure = measureNumbers[0] ?? 1;
+  const lastMeasure = measureNumbers.at(-1) ?? 1;
+  const startAid = (next: Aid) => {
+    setAid(next);
+    setFrom(next.span?.from ?? firstMeasure);
+    setTo(next.span?.to ?? lastMeasure);
+    setSpeed(SUGGESTED_SPEED);
+    timed.dismiss();
+    setPendingStart(true);
+  };
+  const endAid = () => {
+    setAid(null);
+    setFrom(firstMeasure);
+    setTo(lastMeasure);
+    setSpeed(lessonSpeed ?? 100);
+    restart();
+  };
+  // Un ejercicio de 4 compases ya es del tamaño de una parte: ahí no hace falta
+  const stepByStep = isSong || measureNumbers.length >= STEP_BY_STEP_MEASURES ? lessonHelp?.stepByStep : undefined;
+  const stepByStepLink = stepByStep && (
+    <Link
+      to={stepByStep}
+      title="Por partes, cada mano y despacio. Al terminar regresas a este paso."
+      className="inline-flex items-center rounded-md border border-linea bg-superficie/60 px-3 py-1.5 text-sm hover:border-primario hover:text-primario"
+    >
+      🎓 Aprender paso a paso
+    </Link>
+  );
+  const endAidButton = aid && (
+    <Button variant="secondary" className="px-3! py-1.5!" onClick={endAid}>
+      Tocar la pieza completa
+    </Button>
+  );
+  const helpPanel = (weak: { from: number; to: number } | null) => {
+    if (!lessonHelp || (fails < FAILS_FOR_HELP && !aid)) return undefined;
+    const slower = timedMode && !(aid && !aid.span);
+    if (!slower && !weak && !stepByStepLink && !aid) return undefined;
+    return (
+      <div className="relative z-10 space-y-2 rounded-md border border-acento/50 bg-acento/5 p-3" role="group" aria-label="Ayuda con la pieza">
+        <p className="text-sm">{aid ? 'Esto fue práctica y no cuenta para el paso. Cuando te sientas listo, toca la pieza completa.' : '¿Está difícil? Prueba de otra forma y luego regresas:'}</p>
+        <div className="flex flex-wrap gap-2">
+          {endAidButton}
+          {slower && (
+            <Button variant="secondary" className="px-3! py-1.5!" onClick={() => startAid({})}>
+              Más despacio ({Math.round((tempo * SUGGESTED_SPEED) / 100)} BPM)
+            </Button>
+          )}
+          {weak && (
+            <Button variant="secondary" className="px-3! py-1.5!" onClick={() => startAid({ span: weak })}>
+              Solo {describeSpan(weak)}
+            </Button>
+          )}
+          {stepByStepLink}
+        </div>
+      </div>
+    );
+  };
+
   // En modo espera los silencios (y las posiciones de la otra mano) se saltan solos, el cursor empieza en el tramo
   // elegido y al llegar al final del tramo se detiene el cronómetro.
   useEffect(() => {
@@ -439,7 +521,7 @@ export function ScorePractice({
       precision: waitScore.precision,
       estrellas: waitScore.stars,
     }).catch(toastError('No se pudo guardar este intento.'));
-    onResult?.({ precision: waitScore.precision, stars: waitScore.stars, passed });
+    report({ precision: waitScore.precision, stars: waitScore.stars, passed, played: true });
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- un aviso por intento terminado, con los valores de ese momento
   }, [wait.finishedAt]);
 
@@ -567,6 +649,7 @@ export function ScorePractice({
             passedText
           )
         }
+        help={helpPanel(null)}
         onRetry={restart}
         onClose={restart}
       />
@@ -581,7 +664,8 @@ export function ScorePractice({
       { label: 'Extra', value: grade.counts.extra },
     ];
     let best: ReactNode;
-    if (lessonMode) best = passedText;
+    if (aid) best = `Práctica · ${Math.round((tempo * timedResult.speed) / 100)} BPM`;
+    else if (lessonMode) best = passedText;
     else if (!timedResult.isFullRun) best = `Tramo ${from}–${to} · ${Math.round((tempo * timedResult.speed) / 100)} BPM`;
     else if (previousBest === undefined) best = 'Primer intento guardado';
     else if (grade.precision > previousBest) best = `¡Nuevo récord! Antes: ${Math.round(previousBest * 100)} %`;
@@ -596,6 +680,7 @@ export function ScorePractice({
         take={timedResult.take}
         span={lessonMode ? null : timedResult.span}
         best={best}
+        help={helpPanel(timedResult.span)}
         onRetry={() => void timed.start()}
         onClose={timed.dismiss}
         onPractice={lessonMode ? undefined : practiceSpan}
@@ -603,6 +688,7 @@ export function ScorePractice({
     );
   }
 
+  const shownSpan = aid?.span ?? span;
   const modeText = MODE_TEXT[mode];
   const counters: { label: string; value: ReactNode; className?: string }[] = timedMode
     ? [
@@ -717,7 +803,18 @@ export function ScorePractice({
   return (
     // Todo cabe en la ventana: el panel a la izquierda y la partitura o la cascada con el teclado en lo que sobra
     <div className="flex min-h-0 flex-1 flex-col gap-3 celular:gap-2">
-      {header}
+      {stepByStepLink || aid ? (
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          {header}
+          <div className="flex flex-wrap items-center gap-2">
+            {aid && <span className="text-sm text-tarde">Práctica: no cuenta para el paso</span>}
+            {endAidButton}
+            {!aid && stepByStepLink}
+          </div>
+        </div>
+      ) : (
+        header
+      )}
 
       <div className="relative flex min-h-0 flex-1 gap-3 celular:gap-2 max-lg:flex-col acostado:flex-row!">
         {panelOpen ? (
@@ -749,7 +846,7 @@ export function ScorePractice({
                     <p className="font-datos text-sm text-acento">
                       {/* En espera no hay tempo que seguir: la partitura espera cada nota */}
                       {lockedMode === 'espera' ? MODE_TEXT.espera.name : `${MODE_TEXT.tiempo.name} · ${Math.round((tempo * speed) / 100)} BPM`}
-                      {span && ` · compases ${span.from === span.to ? span.from : `${span.from}–${span.to}`}`}
+                      {shownSpan && ` · compases ${shownSpan.from === shownSpan.to ? shownSpan.from : `${shownSpan.from}–${shownSpan.to}`}`}
                     </p>
                     {entryMeasure !== undefined && <p className="mt-1 text-sm text-texto-2">Entras desde el compás {entryMeasure}, que ya te sabes: ahí no se califica.</p>}
                   </div>

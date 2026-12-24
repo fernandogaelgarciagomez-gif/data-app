@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { FitBox } from '../../ui/FitBox';
 import { FullscreenButton } from '../../ui/FullscreenButton';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { stopNarration } from '../../audio/narration';
 import { lessonNumber, loadLesson, loadUnits, type Lesson, type Step, type Unit } from '../../lessons/content';
 import type { Hands } from '../../practice/session';
@@ -85,15 +85,21 @@ export function LessonScreen() {
   const draftKey = lesson && progress.ready && profileId !== null ? `${profileId}:${lesson.id}` : null;
   const [openDraft, setOpenDraft] = useState<string | null>(null);
   const [resumed, setResumed] = useState(false);
+  // De regreso de Aprender paso a paso: `?paso=` abre el paso de donde salió
+  const [search, setSearch] = useSearchParams();
   useEffect(() => {
     if (!lesson || draftKey === null || profileId === null) return;
     const saved = readLessonDraft(profileId, lesson);
     setResults(saved ?? {});
-    setIndex(saved ? pendingStep(lesson, saved) : 0);
+    const pending = saved ? pendingStep(lesson, saved) : 0;
+    const asked = Number(search.get('paso')) - 1;
+    setIndex(Number.isInteger(asked) && asked >= 0 && asked < pending ? asked : pending);
+    if (search.has('paso')) setSearch({}, { replace: true });
     setVisit((count) => count + 1);
     setSolved(0);
     setResumed(saved !== null);
     setOpenDraft(draftKey);
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `paso` solo se lee al abrir la lección
   }, [lesson, draftKey, profileId]);
   useEffect(() => {
     if (!lesson || profileId === null || draftKey === null || openDraft !== draftKey) return;
@@ -314,6 +320,7 @@ export function LessonScreen() {
             minimo={step.minimo ?? 80}
             leccionId={lesson.id}
             cancion={step.tipo === 'cancion'}
+            lessonHelp={{ stepByStep: step.tipo === 'ritmo' ? undefined : `/partituras/${entry.id}/leccion?volver=${lesson.id}&paso=${index + 1}` }}
             onResult={(outcome) => outcome.passed && solve({ stars: outcome.stars, precision: outcome.precision })}
             header={
               <p className="text-sm text-texto-2">

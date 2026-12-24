@@ -396,7 +396,8 @@ sesion('Seguir donde me quedé', 'hora: ____',
     'Si dejaba una lección a la mitad, al volver empezaba desde el paso uno. Ahora se abre en el paso que falta, y Inicio me dice en cuál voy. En Canciones ya se puede buscar, marcar favoritas y ver las últimas que abrí. También hay pantalla completa, y el celular no se apaga mientras practico; esto último falta probarlo en un celular de verdad.',
     'captura de Inicio con «Vas en el paso…» y de la Biblioteca con una favorita.')
 sesion('Mejorar las lecciones', 'hora: ____',
-    'Hay piezas de las lecciones que se me complican. Aprender paso a paso lo hice después de escribir las unidades, así que las lecciones no lo usan. Al revisarlas vi que las 10 canciones pasan de tocarse sin tempo a tocarse completas con el pulso, y que 6 son a dos manos sin practicar antes cada una. Mi idea es ofrecer ahí Aprender paso a paso como ayuda. Quedó anotado como lo siguiente por hacer.')
+    'Hay piezas de las lecciones que se me complican. Aprender paso a paso lo hice después de escribir las unidades, así que las lecciones no lo usan. Al revisarlas vi que las 10 canciones pasan de tocarse sin tempo a tocarse completas con el pulso, y que 6 son a dos manos sin practicar antes cada una. Mi idea fue ofrecer ahí Aprender paso a paso, y ya se puede: se abre desde la lección y al salir regresa al mismo paso. Si fallo dos veces, la app me ofrece ir más despacio o repetir solo los compases donde fallé. Nada de eso aprueba el paso: para seguir hay que tocar la pieza completa.',
+    'captura de la ayuda después de dos intentos.')
 asesor()
 
 B += [
@@ -418,7 +419,7 @@ PRUEBAS = [
     ['14 de noviembre, 9:10', '528', '15', '79'], ['21 de noviembre, 13:42', '539', '15', '83'],
     ['12 de diciembre', '594', '15', '100'],
     ['13 de diciembre', '607', '15', '106'],
-    ['23 de diciembre', '644', '15', '123'],
+    ['23 de diciembre', '644', '15', '131'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),
