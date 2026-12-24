@@ -5,6 +5,7 @@ import { BottomNav } from './BottomNav';
 import { ConnectionBadge } from './ConnectionBadge';
 import { pauseWhilePlaying, useLightEffects, useSlowStore, watchSpeed } from './effects';
 import { ErrorBoundary } from './ErrorBoundary';
+import { keepAwake } from './keepAwake';
 import { KeyboardLostBanner } from './KeyboardLostBanner';
 import { SoundBlockedBanner } from './SoundBlockedBanner';
 import { ProfileBadge } from './ProfileBadge';
@@ -154,6 +155,12 @@ export function AppShell() {
   const inside = pathname.split('/').filter(Boolean).length > 1;
   // Tocar libre acostado también necesita el alto; se sale con las pestañas de Ejercicios
   const playing = inside || (section === 'ejercicios' && new URLSearchParams(search).get('vista') === 'libre');
+  // Donde se toca, la pantalla no se apaga; al salir de ahí también se deja la pantalla completa
+  const practicing = kiosk || inside || section === 'ejercicios' || section === 'metronomo';
+  useEffect(() => (practicing ? keepAwake() : undefined), [practicing]);
+  useEffect(() => {
+    if (!practicing && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+  }, [practicing]);
   useScreenSettings();
   useEffectsLevel();
   // El título de la pestaña del navegador dice en qué sección estás: se ve en el historial y lo anuncian los lectores de pantalla

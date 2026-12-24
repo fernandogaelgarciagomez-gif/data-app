@@ -389,6 +389,14 @@ sesion('En celular iba fatal', 'hora: ____',
 sesion('Abrir más rápido', 'hora: ____',
     'Seguí con lo que tarda en abrir. En el celular simulado, una lección congelaba la pantalla casi un segundo por preparar a Bit y la partitura antes de necesitarlos; ahora se cargan mientras leo los primeros pasos y quedó en 0.27 segundos. MP3 a piano se guarda hasta que se usa, y la primera visita baja de 6.7 a 4.8 MB. Al tocar, solo se redibuja la tecla que cambia y el fondo se queda quieto. Todavía falta que las partituras abran más rápido y, sobre todo, probarlo en celulares de verdad: hasta hoy solo lo medí en uno simulado.',
     'tabla con lo medido antes y después.')
+sesion('Un respaldo que sí respalda', 'hora: ____',
+    'Al revisar qué faltaba salió un error en el respaldo: al restaurarlo, mis canciones recibían un número nuevo y sus resultados se quedaban con el viejo, así que se perdían o podían salir en otra canción. Ya se corrigió, y ahora el archivo también lleva el avance de Aprender paso a paso. Quedaron tres pruebas automáticas nuevas para que no vuelva a pasar. También se corrigieron los documentos que se habían quedado atrás.',
+    None)
+sesion('Seguir donde me quedé', 'hora: ____',
+    'Si dejaba una lección a la mitad, al volver empezaba desde el paso uno. Ahora se abre en el paso que falta, y Inicio me dice en cuál voy. En Canciones ya se puede buscar, marcar favoritas y ver las últimas que abrí. También hay pantalla completa, y el celular no se apaga mientras practico; esto último falta probarlo en un celular de verdad.',
+    'captura de Inicio con «Vas en el paso…» y de la Biblioteca con una favorita.')
+sesion('Mejorar las lecciones', 'hora: ____',
+    'Hay piezas de las lecciones que se me complican. Aprender paso a paso lo hice después de escribir las unidades, así que las lecciones no lo usan. Al revisarlas vi que las 10 canciones pasan de tocarse sin tempo a tocarse completas con el pulso, y que 6 son a dos manos sin practicar antes cada una. Mi idea es ofrecer ahí Aprender paso a paso como ayuda. Quedó anotado como lo siguiente por hacer.')
 asesor()
 
 B += [
@@ -410,7 +418,7 @@ PRUEBAS = [
     ['14 de noviembre, 9:10', '528', '15', '79'], ['21 de noviembre, 13:42', '539', '15', '83'],
     ['12 de diciembre', '594', '15', '100'],
     ['13 de diciembre', '607', '15', '106'],
-    ['23 de diciembre', '632', '15', '118'],
+    ['23 de diciembre', '644', '15', '123'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),

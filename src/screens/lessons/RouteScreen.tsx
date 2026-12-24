@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { lessonNumber, lessonOrder, loadLesson, loadUnits, mainOrder, unitLabel, type Lesson, type Unit } from '../../lessons/content';
+import { draftStep } from '../../progress/lessonDraft';
 import { useProgressStore } from '../../progress/progress';
 import { completedUnits, isLessonOpen, nextLesson, unitComplete } from '../../progress/rules';
 import { ButtonLink } from '../../ui/Button';
@@ -33,6 +34,7 @@ export function RouteScreen() {
   );
   const unitsDone = units ? completedUnits(units, completed) : [];
   const next = nextLesson(order, completed);
+  const step = draftStep(progress.profileId, next ? lessons[next] : null);
 
   // La unidad que se ve: la que elijas o, al entrar, la de la lección que sigue
   const [picked, setPicked] = useState<number | null>(null);
@@ -49,7 +51,8 @@ export function RouteScreen() {
         next &&
         lessons[next] && (
           <ButtonLink to={`/lecciones/${next}`}>
-            {completed.size === 0 ? 'Empezar' : 'Continuar'}: {lessonNumber(next)} {lessons[next].titulo} →
+            {completed.size === 0 && step === null ? 'Empezar' : 'Continuar'}: {lessonNumber(next)} {lessons[next].titulo}
+            {step ? `, paso ${step}` : ''} →
           </ButtonLink>
         )
       }

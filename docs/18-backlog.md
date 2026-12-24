@@ -1,6 +1,6 @@
 # 18. Backlog
 
-Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de GitHub.
+Formato: historia de usuario → criterio de "hecho". Las tareas se llevan en este archivo; no se usan los Issues de GitHub.
 
 ## Pendientes
 
@@ -23,6 +23,15 @@ Formato: historia de usuario → criterio de "hecho". Se cargan como Issues de G
 - [ ] Hacer los 4 videos de manos: postura, mano curva, posición de Do y legato.
 - [ ] Revisión del maestro de música.
 
+### Mejorar las lecciones
+Idea de Fer del 2026-12-23: hay piezas de las lecciones que se le complican, y Aprender paso a paso se hizo después de las unidades. El porqué de cada punto está en `modulos/05-lecciones.md`. En este orden:
+- [ ] **Aprender paso a paso dentro de la lección:** en las 10 canciones, y en los ejercicios de 8 compases o más, un botón que abre la pieza paso a paso y al salir regresa al mismo paso. → Hecho cuando se va y se vuelve sin perder el avance, y el paso se sigue aprobando tocando la pieza.
+- [ ] **Ayuda cuando se atora:** después de dos intentos sin llegar al mínimo, ofrecer tocarla más despacio, repetir solo los compases que fallaron o aprenderla paso a paso. → Hecho cuando sale sola y se puede ignorar.
+- [ ] **Cada mano antes de juntarlas** en las 6 canciones a dos manos: Vals de Bit, Martinillo, Son de Bit, Tres acordes, Despedida de Bit y Canta con Bit. Hoy la lección las pide juntas desde la primera vez.
+- [ ] **Una velocidad intermedia** entre A mi ritmo y Con el pulso en las canciones. Martinillo pasa de tocarse sin tempo a 80 pulsos por minuto.
+- [ ] **Enseñar las herramientas nuevas** donde sirven: Notas que caen, De memoria y Mi pasada no aparecen en las lecciones. Revisar primero cuáles textos cambiarían.
+- [ ] Decidir con el maestro de música si estos cambios respetan el orden de las unidades.
+
 ### Rendimiento, celular y calidad de vida
 Plan del 2026-12-23. Fer reportó que la laptop se traba con menos de 20 % de batería, y sus amigos, que en celular (Chrome y Brave) va mal.
 - [x] Etapa 1 (2026-12-23): bordes de las tarjetas quietos, Ajustes → Pantalla → Efectos con modo automático, secciones abajo en celular, panel de práctica plegado y teclado por tramos. En un celular simulado, Canciones pasó de 20 a 60 cuadros por segundo.
@@ -33,10 +42,11 @@ Plan del 2026-12-23. Fer reportó que la laptop se traba con menos de 20 % de ba
 - [x] Tocar libre en celular (2026-12-23): el pentagrama se encoge y se ve completo, también acostado y en pantallas chicas.
 - [ ] Abrir una partitura en celular todavía congela la pantalla unos 0.8 segundos: es lo que tarda OpenSheetMusicDisplay en dibujarla. Ver si se puede dibujar por partes.
 - [ ] Averiguar por qué el navegador de las pruebas a veces se queda parado de 10 a 70 segundos al abrir la primera pantalla (también en `main`; `10-pruebas.md`).
-- [ ] Etapa 3: "Continuar donde te quedaste" en Inicio, también a media lección.
-- [ ] Etapa 3: buscador, favoritas y recientes en Canciones.
-- [ ] Etapa 3: pantalla completa y que el celular no se apague mientras se practica.
-- [ ] Etapa 3: respaldar y restaurar el progreso en un archivo (revisar antes qué existe ya).
+- [x] Etapa 3, continuar (2026-12-23): una lección a medias se abre en el primer paso sin hacer, y Inicio y Lecciones dicen en cuál vas (`modulos/05-lecciones.md`).
+- [x] Etapa 3, Canciones (2026-12-23): buscador en la Biblioteca, favoritas con ☆ en las incluidas y en las propias, y las últimas 4 abiertas en Recientes (`07-pantallas.md`).
+- [x] Etapa 3, al practicar (2026-12-23): botón de pantalla completa en lecciones, canciones y Tocar libre, y la pantalla no se apaga mientras se toca.
+- [ ] Probar la etapa 3 en celulares reales: que la pantalla de verdad no se apague y que pantalla completa se vea bien. *En iPhone no hay botón de pantalla completa: Safari no la ofrece para páginas.*
+- [x] Etapa 3, respaldo (2026-12-23): ya existía en Progreso → Respaldo, pero al restaurarlo los resultados y el avance de Mis canciones se quedaban con el número viejo de cada canción. Ahora siguen a su canción, y el archivo también lleva el avance de Aprender paso a paso (`modulos/09-progreso.md`).
 - [x] Manual de usuario (2026-12-23): Efectos, uso en celular y guardar MP3 a piano, con capturas nuevas.
 
 ### Documento del proyecto final
@@ -76,11 +86,11 @@ Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fe
 | 10–14 de noviembre | Cerrar las correcciones de la revisión 1 y adaptar el informe al formato del concurso (hecho el 2026-11-14); llevarle al asesor la versión corregida |
 | 7 de diciembre | ✅ Hecho: Fer probó con el PSR-E383 lo agregado después del 29 de octubre (herramientas, Componer, Bit 3D, cascada, lección automática, Mis canciones, pestañas nuevas y aviso de desconexión) |
 | 8 de diciembre | ✅ Hecho: exposición en el salón (5D, hora y media); cinco compañeros usaron la app y aprobaron lecciones de la Unidad 1. Prueba informal: sin cronometrar ni guía de observación |
-| 15–18 de diciembre | Medir la detección (< 2 s), la latencia (< 50 ms) y el desfase del metrónomo. Prueba con ACMP encendido (`12-preguntas-abiertas.md`). Ajustar los límites de fuerza. Probar el respaldo con el wifi apagado y el sonido de piano sin internet (`10-pruebas.md`) |
-| 15–18 de diciembre | Cuentas con Supabase (necesita el proyecto y las llaves de Fer). Subir el servidor de PDF a Hugging Face (necesita la cuenta de Fer). Volver a medir los 4 PDF con Audiveris real, con la corrección del tresillo, y probar PDF de MuseScore y escaneados |
+| Por reprogramar (eran del 15 al 18 de diciembre) | Medir la detección (< 2 s), la latencia (< 50 ms) y el desfase del metrónomo. Prueba con ACMP encendido (`12-preguntas-abiertas.md`). Ajustar los límites de fuerza. Probar el respaldo con el wifi apagado y el sonido de piano sin internet (`10-pruebas.md`) |
+| Por reprogramar (eran del 15 al 18 de diciembre) | Cuentas con Supabase (necesita el proyecto y las llaves de Fer). Subir el servidor de PDF a Hugging Face (necesita la cuenta de Fer). Volver a medir los 4 PDF con Audiveris real, con la corrección del tresillo, y probar PDF de MuseScore y escaneados |
 | Por reprogramar (eran el 14 de diciembre) | Pruebas con 3 a 5 principiantes (H1), con FOHE, y revisión del maestro de música, canciones por verificar y comparar la calificación automática con la suya (H2) |
 | 14 de diciembre | ✅ Hecho: fase local del concurso; Fer expuso a unas 80 personas. Falta anotar el resultado y los comentarios del jurado |
-| 15–18 de diciembre | Separación de voz con Demucs. Los 4 videos de manos. Fer prueba las 45 lecciones y revisa las 72 partituras. Pendientes de video a partitura: fondo de video en movimiento, notas repetidas en videos de solo teclas, 6/8 y una medición a ciegas (`modulos/13-video-a-partitura.md`) |
+| Por reprogramar (eran del 15 al 18 de diciembre) | Separación de voz con Demucs. Los 4 videos de manos. Fer prueba las 45 lecciones y revisa las 72 partituras. Pendientes de video a partitura: fondo de video en movimiento, notas repetidas en videos de solo teclas, 6/8 y una medición a ciegas (`modulos/13-video-a-partitura.md`) |
 | 21–23 de diciembre | Correcciones posteriores a la fase local y versión para la fase estatal; elegir la licencia y publicar el repositorio |
 | Sin fecha | Dominio, logotipo de Data Piano y hoja de personaje de Bit (`12-preguntas-abiertas.md`) |
 
@@ -137,10 +147,10 @@ Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fe
 
 ## Semana 7
 - [x] MP3 a piano en el navegador con Basic Pitch, en tres niveles (2026-10-31). Probado con un audio generado: tempo, tonalidad y acordes exactos. Falta probarlo con canciones reales, la separación de voz con Demucs en el servidor y probarlo con el PSR-E383.
-- [x] Detector de acordes con diccionario, oído (intervalos, acordes y melodías, con el logro Oído fino) y lectura a primera vista contrarreloj (2026-10-31). Falta probarlos con el PSR-E383.
+- [x] Detector de acordes con diccionario, oído (intervalos, acordes y melodías, con el logro Oído fino) y lectura a primera vista contrarreloj (2026-10-31). Probados con el PSR-E383 el 2026-12-07.
 - [x] Metrónomo en su propia pestaña con 8 sonidos, acentos por pulso, 5/4 y 12/8, semicorcheas, subida automática, compases mudos y temporizador (pedido de Fer, 2026-10-31). Falta oír los sonidos por el PSR-E383.
 - [x] Tu pulso en el metrónomo: cada nota tocada se califica como a tiempo, adelantada o atrasada, con resumen (pedido de Fer, 2026-10-31). Probado con el teclado de la computadora; falta con el PSR-E383.
-- [x] Composición y exportar (2026-10-31): pestaña Componer en Herramientas (grabar con metrónomo, escuchar, guardar en Mis composiciones y corregir en el editor) y exportar a MusicXML, MIDI y PDF desde Componer y desde Tus partituras; logro Compositor. Probado en el navegador con el teclado de la computadora; falta probarlo con el PSR-E383.
+- [x] Composición y exportar (2026-10-31): pestaña Componer en Herramientas (grabar con metrónomo, escuchar, guardar en Mis composiciones y corregir en el editor) y exportar a MusicXML, MIDI y PDF desde Componer y desde Tus partituras; logro Compositor. Probado en el navegador con el teclado de la computadora y, el 2026-12-07, con el PSR-E383.
 - [x] Contenido: unidad extra de acordes con su canción (Canta con Bit) y su cápsula (2026-10-31).
 - [ ] Contenido: canciones del temario por verificar y revisión del maestro.
 
@@ -148,10 +158,10 @@ Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fe
 - [x] PWA offline (2026-10-31): service worker con vite-plugin-pwa, toda la app y el contenido guardados, muestras del piano en caché, aviso de versión nueva, tarjeta Ajustes → Sin internet e íconos nuevos con el logotipo actual. Probado con `pnpm preview` y el servidor apagado.
 - [x] Respaldo Docker local (2026-10-31): `Dockerfile` de la app con nginx y `docker-compose.yml` en la raíz con la app y el servidor. *Construido y probado el 2026-11-02 con Audiveris 5.11.0 (`10-pruebas.md`). Docker Desktop se abre con `docker/abrir-docker.ps1` (`17-entorno-de-desarrollo.md`). Falta probar la laptop completa con el wifi apagado.*
 - [x] Bit 3D (2026-10-31): hecho con three.js en el código, con las 10 mejoras, animaciones y respaldo 2D.
-- [x] Bit en toda la app (2026-10-31): explica junto al texto con la voz, celebra o da ánimo en los resultados, estrena la mejora al completar una unidad, mini Bit que reacciona mientras tocas (lecciones y partituras) y baila en Tocar libre; interruptor en Ajustes → Bit. *Falta probarlo con el PSR-E383.*
-- [x] Vista cascada para cualquier partitura, en espera y en tiempo (pedido de Fer, 2026-11-02). *Probada con las 72 partituras y en casos difíciles (`10-pruebas.md`). Falta probarla con el PSR-E383.*
+- [x] Bit en toda la app (2026-10-31): explica junto al texto con la voz, celebra o da ánimo en los resultados, estrena la mejora al completar una unidad, mini Bit que reacciona mientras tocas (lecciones y partituras) y baila en Tocar libre; interruptor en Ajustes → Práctica y Bit. *Probado con el PSR-E383 el 2026-12-07.*
+- [x] Vista cascada para cualquier partitura, en espera y en tiempo (pedido de Fer, 2026-11-02). *Probada con las 72 partituras y en casos difíciles (`10-pruebas.md`). Probada con el PSR-E383 el 2026-12-07.*
 - [x] Pruebas de interfaz con Playwright y teclado MIDI simulado (2026-11-02). *Encontraron y se corrigieron 6 errores, 3 de ellos anteriores a la cascada (`10-pruebas.md`).*
-- [x] Lección automática para cualquier partitura: por tramos, cada mano, lento y luego a tiempo (idea de Fer, 2026-11-02). *Hecha el 2026-11-05 (`modulos/03-practica.md`): botón 🎓 Lección automática en cada partitura, también en las importadas. Probada con pruebas unitarias en las 72 partituras y de interfaz con el teclado simulado. Falta probarla con el PSR-E383.*
+- [x] Lección automática para cualquier partitura: por tramos, cada mano, lento y luego a tiempo (idea de Fer, 2026-11-02). *Hecha el 2026-11-05 (`modulos/03-practica.md`): botón 🎓 Lección automática en cada partitura, también en las importadas. Probada con pruebas unitarias en las 72 partituras y de interfaz con el teclado simulado, y con el PSR-E383 el 2026-12-07.*
 - [x] Modo espera con tramo y mano (2026-11-05): Manos, Desde y Hasta también en espera, y pasos nota por nota en la lección automática. *De paso se corrigió que en las partituras de una sola mano los pasos "izq" en modo tiempo se aprobaban sin tocar nada (lecciones 3.2, 8.3, A.1, A.2 y A.3).*
 - [x] Tocar libre con ritmo (2026-11-05): con el metrónomo encendido, cada nota se escribe con su figura, redondeada a corcheas.
 - [x] Detector de acordes con 55 casos de prueba (2026-11-05; la meta era 50).
@@ -177,9 +187,9 @@ Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fe
 - [ ] Video a partitura: fondo de video en movimiento (encontrar los bloques por cómo se mueven); notas repetidas pegadas en videos que solo encienden teclas; que la zona empiece debajo de la barra del programa; una medición a ciegas con estilos nuevos (`modulos/13-video-a-partitura.md`, Pendiente).
 - [ ] Video a partitura: 6/8 (hoy sale como 3/4); tresillos de semicorcheas; cada mano con más de una voz (`modulos/13-video-a-partitura.md`, Pendiente).
 - [x] Que `e2e/video.spec.ts` no falle con la computadora ocupada (2026-11-10): la prueba sube una grabación fija (`e2e/fixtures/escala-cascada.webm`, hecha con `e2e/fixtures/grabar-escala.mjs`). *Pasó sola 3 de 3 y en la corrida completa: 73 de 73.*
-- [x] Aviso cuando el teclado se desconecta a media sesión, y el modo tiempo se detiene sin calificar (2026-11-10, `modulos/01-midi.md`). *Probado con el teclado simulado; falta con el PSR-E383.*
+- [x] Aviso cuando el teclado se desconecta a media sesión, y el modo tiempo se detiene sin calificar (2026-11-10, `modulos/01-midi.md`). *Probado con el teclado simulado y, el 2026-12-07, con el PSR-E383.*
 - [x] Pruebas unitarias sin navegador simulado donde no hace falta (2026-11-10, `10-pruebas.md`).
-- [x] Calidad del código (2026-11-13, `17-entorno-de-desarrollo.md`): lint con oxlint, `pnpm verificar`, revisión automática de la documentación (`pnpm docs:revisar`), integración continua en GitHub Actions, TypeScript más estricto y `useEffectEvent` en los pasos de las lecciones. *Falta ver la primera corrida en GitHub, después del siguiente push.*
+- [x] Calidad del código (2026-11-13, `17-entorno-de-desarrollo.md`): lint con oxlint, `pnpm verificar`, revisión automática de la documentación (`pnpm docs:revisar`), integración continua en GitHub Actions, TypeScript más estricto y `useEffectEvent` en los pasos de las lecciones. *Corre en GitHub en cada push y pull request, en verde (revisado el 2026-12-23).*
 - [x] Aviso cuando una pantalla falla al dibujarse, en lugar de la página en blanco (2026-11-13, `src/ui/ErrorBoundary.tsx`, 9 pruebas y `e2e/errors.spec.ts`). Si lo que falló fue descargar el archivo de la pantalla, solo ofrece recargar.
 - [x] Progreso más protegido (2026-11-13): el respaldo se revisa antes de importarlo, con mensajes claros, y la app pide al navegador que no borre lo guardado; Ajustes → Sin internet dice si ya está protegido. *Falta ver en Chrome con la app instalada que diga "protegido".*
 - [x] Escalas y arpegios con digitación (2026-11-14, `modulos/08-herramientas.md`): 12 mayores, 7 menores y 9 arpegios, cada mano, nota por nota. *Falta que el maestro revise la digitación y probarlo con el PSR-E383.*
@@ -192,9 +202,9 @@ Fechas reacomodadas el 2026-11-14 con las del concurso y el 2026-12-05 con la fe
 - [x] Revisar `noUncheckedIndexedAccess` (2026-11-14): de 198 avisos fuera de los módulos numéricos y las pruebas, 119 revisados uno por uno y ninguno un error; se queda apagado (`14-decisiones.md`).
 - [x] Mensajes de error siempre en español (2026-11-13, `src/errors.ts`): los 13 lugares que mostraban el mensaje de cualquier error ahora solo muestran los escritos para el alumno; hay un mensaje propio cuando el navegador se queda sin espacio.
 - [x] Guardar o borrar ya no falla en silencio (2026-11-13): aviso si no se puede guardar la corrección de una partitura, el avance de una lección, un intento o un perfil, borrar una partitura o un perfil, o exportar el progreso. *Los avisos no se probaron provocando el fallo de IndexedDB en el navegador, solo `toastError` con pruebas unitarias.*
-- [x] Título de la pestaña del navegador por sección, aviso si el navegador no tiene JavaScript y cabeceras en `vercel.json` (2026-11-13). *Las cabeceras se ven hasta el siguiente despliegue.*
+- [x] Título de la pestaña del navegador por sección, aviso si el navegador no tiene JavaScript y cabeceras en `vercel.json` (2026-11-13). *Las cabeceras ya salen en la página publicada (revisado el 2026-12-23).*
 - [ ] Videos de manos.
-- [ ] Pulido visual sci-fi. *Primera pasada hecha (2026-11-01): tarjeta Ajustes → Pantalla con tamaño de texto (100–150 %), partitura en papel y movimiento tranquilo; números de compás solo al inicio de cada renglón (se encimaban con la digitación); el cursor de la partitura ya no mueve la página; foco en cian; pestañas de arriba que se desvanecen en la orilla cuando no caben; tarjetas de lecciones y partituras del mismo alto; avisos de "no encontramos" y candado en tarjeta; versión única (v0.8, de `package.json`). Segunda pasada (2026-11-01): sonidos de interfaz (clic suave en botones, pestañas y enlaces, y uno de confirmar en el botón principal; callados en los botones que tocan música; Ajustes → Sonido) y todo el texto en `rem`, así que también las pestañas crecen con el tamaño de texto. Revisadas por dentro una lección, los resultados y las cinco herramientas, sin nada roto. Tercera pasada (2026-11-02): letra mínima de 14 px y `--omitida` más claro, para cumplir lo que pide `15-diseno-visual.md`. Falta: revisarlo con el PSR-E383 y en la laptop de la demo.*
+- [ ] Pulido visual sci-fi. *Primera pasada hecha (2026-11-01): tarjeta Ajustes → Pantalla con tamaño de texto (100–150 %), partitura en papel y movimiento tranquilo; números de compás solo al inicio de cada renglón (se encimaban con la digitación); el cursor de la partitura ya no mueve la página; foco en cian; pestañas de arriba que se desvanecen en la orilla cuando no caben; tarjetas de lecciones y partituras del mismo alto; avisos de "no encontramos" y candado en tarjeta; versión única (v0.8, de `package.json`). Segunda pasada (2026-11-01): sonidos de interfaz (clic suave en botones, pestañas y enlaces, y uno de confirmar en el botón principal; callados en los botones que tocan música; Ajustes → Sonido) y todo el texto en `rem`, así que también las pestañas crecen con el tamaño de texto. Revisadas por dentro una lección, los resultados y las cinco herramientas, sin nada roto. Tercera pasada (2026-11-02): letra mínima de 14 px y `--omitida` más claro, para cumplir lo que pide `15-diseno-visual.md`. Revisado con el PSR-E383 el 2026-12-07.*
 - [ ] Pruebas con 3–5 principiantes; corregir.
 - [ ] Video, cartel y guion de demo. *Guion de la demo (con lista de preparación y planes B) escrito en `11-concurso.md` (2026-11-01). El cartel está hecho (`cartel/Cartel_Data_Piano.pdf`, 2026-11-14). Faltan el video, imprimir el cartel y ensayar.*
 

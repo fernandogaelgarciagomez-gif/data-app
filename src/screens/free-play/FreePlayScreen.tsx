@@ -6,6 +6,7 @@ import { addNote, rhythmFor, type Chord } from '../../score/liveNotes';
 import { LiveStaff } from '../../score/LiveStaff';
 import { useSettingsStore } from '../../state/settingsStore';
 import { Button } from '../../ui/Button';
+import { FullscreenButton } from '../../ui/FullscreenButton';
 import { Card } from '../../ui/Card';
 import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { MiniBit } from '../../ui/MiniBit';
@@ -75,6 +76,7 @@ export function FreePlayScreen() {
               </label>
             )}
           </div>
+          <FullscreenButton />
           <Button variant="secondary" onClick={() => setChords([])} disabled={chords.length === 0}>
             {phone ? 'Borrar' : 'Borrar pentagrama'}
           </Button>

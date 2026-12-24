@@ -1,6 +1,7 @@
 import { FitBox } from '../../ui/FitBox';
 import { useEffect, useMemo, useState } from 'react';
-import { lessonNumber, loadLesson, loadUnits, mainOrder, type Unit } from '../../lessons/content';
+import { lessonNumber, loadLesson, loadUnits, mainOrder, type Lesson, type Unit } from '../../lessons/content';
+import { draftStep } from '../../progress/lessonDraft';
 import { useProgressStore } from '../../progress/progress';
 import { completedUnits, localDay, nextLesson, streakAtRisk, streakDays } from '../../progress/rules';
 import { Bit3D } from '../../ui/Bit3D';
@@ -27,7 +28,7 @@ function daysSinceLastPractice(days: { fecha: string; minutos: number }[], today
 export function HomeScreen() {
   const progress = useProgressStore();
   const [units, setUnits] = useState<Unit[]>([]);
-  const [nextTitle, setNextTitle] = useState<string | null>(null);
+  const [nextUp, setNextUp] = useState<Lesson | null>(null);
 
   const order = useMemo(() => mainOrder(units), [units]);
   const completed = useMemo(
@@ -40,8 +41,11 @@ export function HomeScreen() {
     loadUnits().then(setUnits, () => setUnits([]));
   }, []);
   useEffect(() => {
-    if (next) loadLesson(next).then((lesson) => setNextTitle(lesson.titulo), () => setNextTitle(null));
+    if (next) loadLesson(next).then(setNextUp, () => setNextUp(null));
   }, [next]);
+
+  // Si la dejaste a medias, en qué paso ibas
+  const step = nextUp?.id === next ? draftStep(progress.profileId, nextUp) : null;
 
   const today = localDay(Date.now());
   const streak = streakDays(progress.days, today);
@@ -68,7 +72,7 @@ export function HomeScreen() {
             correcta, a tiempo y con la fuerza indicada.
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            {next && <ButtonLink to={`/lecciones/${next}`}>{completed.size === 0 ? 'Empezar la Lección 1.1' : `Continuar: Lección ${lessonNumber(next)}`} →</ButtonLink>}
+            {next && <ButtonLink to={`/lecciones/${next}`}>{completed.size === 0 && step === null ? 'Empezar la Lección 1.1' : `Continuar: Lección ${lessonNumber(next)}${step ? `, paso ${step}` : ''}`} →</ButtonLink>}
             <ButtonLink to="/conexion" variant="secondary">
               Probar mi teclado
             </ButtonLink>
@@ -93,7 +97,8 @@ export function HomeScreen() {
             <Card>
               <p className="etiqueta">Sigue</p>
               <h2 className="mt-2 font-titulo text-lg font-semibold">{next ? `Lección ${lessonNumber(next)}` : '…'}</h2>
-              <p className="mt-1 text-sm text-texto-2">{nextTitle ?? ''}</p>
+              <p className="mt-1 text-sm text-texto-2">{nextUp?.titulo ?? ''}</p>
+              {step && nextUp && <p className="mt-1 text-sm text-acento">Vas en el paso {step} de {nextUp.pasos.length}</p>}
             </Card>
             <Card delay={80}>
               <p className="etiqueta">Racha</p>

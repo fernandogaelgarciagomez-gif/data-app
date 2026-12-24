@@ -23,6 +23,12 @@
 ## Datos y respaldo
 Todo en IndexedDB. Botón "Exportar mi progreso" (archivo JSON) e "Importar progreso", para cambiar de computadora.
 
+- **Qué lleva el archivo:** lecciones, intentos, logros, minutos, Mis canciones y, desde el 2026-12-23, el avance de Aprender paso a paso, las lecciones a medias y las canciones favoritas. Los ajustes no: son de la computadora (`12-cuentas.md`). Tampoco las canciones recientes, los récords de Leer notas y Escalas, ni lo del modo exposición.
+- **Canciones propias (corregido el 2026-12-23):** cada canción tiene un número y sus resultados la nombran con él (`mia-3`). Al restaurar, las canciones recibían números nuevos y sus resultados se quedaban con el viejo: se perdían o podían salir en otra canción. Ahora el archivo guarda el número anterior (`idAnterior`) y al importar se cambia en los resultados en el avance y en las favoritas. Si la canción ya estaba en esa computadora, conserva su número.
+- **Respaldos hechos antes del 2026-12-23:** se siguen pudiendo importar, pero no traen el número. Los resultados de una canción propia solo se recuperan si esa canción sigue en la misma computadora; los demás se descartan para no ponerlos en otra. Conviene exportar uno nuevo.
+- Los resultados de canciones que ya se habían borrado no se restauran.
+- Código: `src/progress/progress.ts`, `autoLessonStore.ts`, `lessonDraft.ts` y `songLists.ts`, en la misma carpeta.
+
 ## Estado (31 de octubre de 2026)
 - **Hecho:** pestaña **Progreso** (`/progreso`) con racha, minutos de la semana (gráfica de 7 días), lecciones, estrellas, Bit con sus mejoras, logros y respaldo (exportar e importar JSON del perfil activo). Inicio muestra la lección que sigue, la racha, los minutos de hoy y el recordatorio si la racha está por romperse; Bit se duerme con 3 días o más sin practicar.
 - **Tiempo de práctica:** cada nota suma la pausa desde la nota anterior si fue de un minuto o menos; se guarda cada 15 s y al ocultar la página.

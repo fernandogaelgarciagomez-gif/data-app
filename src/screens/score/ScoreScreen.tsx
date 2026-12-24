@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { grantAchievement } from '../../progress/progress';
+import { useRememberSong } from '../../progress/activeSongLists';
 import { Button } from '../../ui/Button';
+import { FavoriteButton } from '../../ui/FavoriteButton';
+import { FullscreenButton } from '../../ui/FullscreenButton';
 import { Notice } from '../../ui/Notice';
 import { ExplanationPanel } from './ExplanationPanel';
 import { ExportButtons } from './ExportButtons';
@@ -16,6 +19,7 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
   const base = imported ? `/partituras/mias/${id}` : `/partituras/${id}`;
 
   useEffect(() => setExplaining(false), [id, imported]);
+  useRememberSong(entry?.id);
 
   if (entry === undefined) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (entry === null) {
@@ -35,6 +39,10 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
             ← {imported ? 'Mis canciones' : 'Canciones'}
           </Link>
           <h1 className="texto-neon font-titulo text-2xl font-bold celular:text-lg">{entry.titulo}</h1>
+          <span className="flex items-center gap-1">
+            <FavoriteButton id={entry.id} title={entry.titulo} />
+            <FullscreenButton />
+          </span>
           <p className="text-sm text-texto-2 celular:hidden">{subtitle}</p>
           <div className="ml-auto flex gap-2">
             <Link

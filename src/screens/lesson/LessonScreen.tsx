@@ -1,9 +1,11 @@
 import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { FitBox } from '../../ui/FitBox';
+import { FullscreenButton } from '../../ui/FullscreenButton';
 import { Link, useNavigate, useParams } from 'react-router';
 import { stopNarration } from '../../audio/narration';
 import { lessonNumber, loadLesson, loadUnits, type Lesson, type Step, type Unit } from '../../lessons/content';
 import type { Hands } from '../../practice/session';
+import { pendingStep, readLessonDraft, writeLessonDraft } from '../../progress/lessonDraft';
 import { completeLesson, toastError, useProgressStore } from '../../progress/progress';
 import { BIT_UPGRADES, completedUnits, isLessonOpen, lessonAfter, lessonStars } from '../../progress/rules';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
@@ -78,6 +80,32 @@ export function LessonScreen() {
     loadLibrary().then(setLibrary, () => setLibrary([]));
   }, [id]);
 
+  // Una lección a medias se abre en el primer paso sin hacer
+  const { profileId } = progress;
+  const draftKey = lesson && progress.ready && profileId !== null ? `${profileId}:${lesson.id}` : null;
+  const [openDraft, setOpenDraft] = useState<string | null>(null);
+  const [resumed, setResumed] = useState(false);
+  useEffect(() => {
+    if (!lesson || draftKey === null || profileId === null) return;
+    const saved = readLessonDraft(profileId, lesson);
+    setResults(saved ?? {});
+    setIndex(saved ? pendingStep(lesson, saved) : 0);
+    setVisit((count) => count + 1);
+    setSolved(0);
+    setResumed(saved !== null);
+    setOpenDraft(draftKey);
+  }, [lesson, draftKey, profileId]);
+  useEffect(() => {
+    if (!lesson || profileId === null || draftKey === null || openDraft !== draftKey) return;
+    writeLessonDraft(profileId, lesson, finished ? {} : results);
+  }, [lesson, profileId, draftKey, openDraft, results, finished]);
+  const startOver = () => {
+    goTo(0);
+    setResults({});
+    setFinished(null);
+    setResumed(false);
+  };
+
   // Lo que usan los pasos siguientes, en cuanto el navegador se desocupa: así al llegar ya está
   useEffect(() => {
     if (!lesson) return;
@@ -143,7 +171,7 @@ export function LessonScreen() {
     onLowest: () => !finished && readOnly && goTo(index),
   });
 
-  if (lesson === undefined || !progress.ready || units.length === 0) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
+  if (lesson === undefined || !progress.ready || units.length === 0 || (lesson && openDraft !== draftKey)) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (lesson === null) {
     return (
       <Notice title="No encontramos esa lección." back={{ to: '/lecciones', label: 'Volver a las lecciones' }} />
@@ -191,6 +219,9 @@ export function LessonScreen() {
         >
           {narration ? '🔊 Voz de Bit' : '🔇 Voz apagada'}
         </button>
+        <span className="self-center">
+          <FullscreenButton />
+        </span>
       </div>
       <div className="flex items-center gap-3">
         <div className="flex h-1.5 flex-1 gap-1">
@@ -208,6 +239,11 @@ export function LessonScreen() {
         <span className="font-datos text-sm text-texto-2">
           Paso {index + 1} de {lesson.pasos.length}
         </span>
+        {resumed && (
+          <button type="button" onClick={startOver} className="font-datos text-sm text-texto-2 hover:text-primario" title="Sigues donde te quedaste">
+            ↺ Desde el principio
+          </button>
+        )}
       </div>
     </header>
   );
@@ -230,11 +266,7 @@ export function LessonScreen() {
               {nextId && <Button onClick={() => navigate(`/lecciones/${nextId}`)}>Siguiente lección: {lessonNumber(nextId)} →</Button>}
               <Button
                 variant="secondary"
-                onClick={() => {
-                  goTo(0);
-                  setResults({});
-                  setFinished(null);
-                }}
+                onClick={startOver}
               >
                 Repetir
               </Button>

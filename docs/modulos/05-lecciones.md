@@ -33,11 +33,25 @@ Duración objetivo: 10–15 minutos por lección.
   - **Desde el piano:** la tecla más aguda avanza y la más grave repite la explicación, o empieza y repite una partitura. Solo funcionan cuando no hay nada que tocar, para que nunca se confundan con una nota.
   - Las preguntas y el oído se contestan con las teclas blancas desde el Do central: Do es la primera opción, Re la segunda… Cada opción dice su tecla.
   - Se apaga en **Ajustes → Práctica y Bit → Avance automático en las lecciones**. Código: `src/ui/AutoAdvance.tsx` y `src/ui/usePianoControl.ts`; pruebas en `src/ui/AutoAdvance.test.tsx` y `e2e/hands-free.spec.ts`.
+- **Continuar donde te quedaste (2026-12-23):** los pasos hechos se guardan por perfil y lección en el navegador (`src/progress/lessonDraft.ts`). Al volver, la lección se abre en el primer paso sin hacer, y con **↺ Desde el principio** se empieza de nuevo. Inicio y Lecciones dicen en qué paso vas. Se borra al terminar la lección, y no se usa si el contenido de la lección cambió.
 - **Código:** `src/lessons/content.ts` (formato y carga), `src/lessons/notes.ts` (comparar notas, pasos Pruébalo, lectura y oído; 11 pruebas, una revisa todas las notas de las lecciones), `src/screens/lesson/` y `src/screens/lessons/RouteScreen.tsx`.
 - **Bit en las lecciones (2026-10-31):** explica junto al texto con su voz, el mini Bit reacciona en Pruébalo, preguntas, lectura y oído, y al final celebra o estrena su mejora (`11-mascota-y-narracion.md`).
 - **Imágenes (hecho, 2026-11-01):** las 69 que piden las explicaciones, en `src/lessons/images/`: teclados con las teclas, nombres, dedos y distancias marcadas (`KeyboardDiagram`), pentagramas con VexFlow y la misma fuente de música de la app (`StaffDiagram`), y las manos, las propiedades del sonido, el patrón de la escala y el cifrado. Siguen los colores de la app y los nombres de notas de Ajustes, y cada una tiene su descripción para lectores de pantalla. En pantallas anchas van a la derecha del texto; en las angostas, abajo. Todas se revisan juntas en `/imagenes` (no está en las pestañas), con la lección y el texto de cada una. Una prueba revisa que existan las 69 y que no sobre ninguna, y `pnpm contenido:revisar` avisa si una lección pide una imagen que no está dibujada.
 - **Calentamientos de lectura y de oído (2026-11-14):** 18 lecciones empiezan, después de la primera explicación, con un paso corto de repaso: 12 de lectura (en 11 lecciones, de la 2.4 a la 10.3) y 7 de oído (de la 9.1 a la A.5). Solo usan rangos e intervalos de lecciones anteriores; llevan `"repaso": true` y el título empieza con "Calentamiento". Con ellos hay 18 pasos de lectura y 9 de oído en total (antes 6 y 2). *Son un borrador: falta que el maestro revise dónde van y cuántos aciertos piden.*
 - **Pendiente:** los videos de manos (mientras no existan, el paso muestra solo el texto), "Saltar unidad" con prueba de nivel y la pantalla de resultados aparte (hoy hay una pantalla de fin de lección).
+
+## Mejoras pendientes: las piezas de las lecciones
+Idea de Fer (2026-12-23). Las tareas, en orden, están en `18-backlog.md`. Lo que se encontró al revisar las piezas de las 45 lecciones:
+- Las 10 lecciones con canción la piden de la misma forma: primero **A mi ritmo** completa y luego **Con el pulso** completa, con 80 % para pasar. Entre una y otra no hay paso intermedio.
+- 6 de las 10 son a dos manos, y la lección nunca pide cada mano por separado antes de juntarlas.
+- El tempo del paso es fijo: quien no llega solo puede repetir la pieza entera. El Minueto en Sol tiene 16 compases.
+- Aprender paso a paso ya resuelve las tres cosas (partes cortas, cada mano, velocidad que sube), pero solo se abre desde Canciones.
+
+Cómo se propone:
+- Es una **ayuda opcional**, no un paso obligatorio: a quien ya le sale la pieza no se le alarga la lección (objetivo de 10 a 15 minutos).
+- Terminar Aprender paso a paso **no aprueba** el paso de la lección. Al regresar se toca la pieza, para que las estrellas midan lo mismo que hoy.
+- El avance de Aprender paso a paso es el mismo que el de Canciones: ya se guarda por partitura.
+- No aplica a los pasos de ritmo ni a los ejercicios de 4 compases, que ya son del tamaño de una parte.
 
 ## Reglas
 - La siguiente lección se desbloquea al completar todos los pasos obligatorios.

@@ -2,7 +2,9 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { UserError } from '../errors';
+import { autoLessonKey } from './autoLessonStore';
 import { db } from './db';
+import { readSongList, writeSongList } from './songLists';
 import {
   chooseProfile,
   completeLesson,
@@ -114,6 +116,70 @@ describe('progreso en IndexedDB', () => {
     await expect(importProgress('{"app":"otra"}')).rejects.toThrow('respaldo de Data');
   });
 
+  describe('respaldo con canciones propias', () => {
+    const song = (perfilId: number, titulo: string, fecha: number) => ({ perfilId, titulo, autor: '', origen: 'midi' as const, musicxml: '<x/>', tempo: 80, fecha });
+    const results = async (perfilId: number) => {
+      const songs = await db.biblioteca.where('perfilId').equals(perfilId).toArray();
+      const attempts = await db.intentos.where('perfilId').equals(perfilId).toArray();
+      return attempts.map((item) => [songs.find((score) => `mia-${score.id}` === item.partituraId)?.titulo, item.precision]);
+    };
+    let me: number;
+    let first: number;
+    let second: number;
+
+    beforeEach(async () => {
+      me = useProgressStore.getState().profileId!;
+      first = await db.biblioteca.add(song(me, 'Primera', 100));
+      second = await db.biblioteca.add(song(me, 'Segunda', 200));
+      await recordAttempt(attempt({ partituraId: `mia-${first}`, precision: 0.6 }));
+      await recordAttempt(attempt({ partituraId: `mia-${second}`, precision: 0.9 }));
+      localStorage.setItem(autoLessonKey(me, `mia-${second}`), JSON.stringify({ signature: 's', index: 4, results: {} }));
+      writeSongList('favoritas', me, ['oda-alegria-facil', `mia-${second}`]);
+      localStorage.setItem(`data:leccion:${me}:u01-l02`, JSON.stringify({ firma: 'x', resultados: { 0: {} } }));
+      localStorage.setItem(autoLessonKey(me, 'oda-alegria-facil'), JSON.stringify({ signature: 'o', index: 2, results: {} }));
+    });
+
+    it('en otro perfil, cada resultado y avance sigue a su canción', async () => {
+      const backup = await exportProgress();
+      const other = await createProfile('Copia', 'luna');
+      await chooseProfile(other);
+      await importProgress(backup);
+      expect(await results(other)).toEqual([['Primera', 0.6], ['Segunda', 0.9]]);
+      const copy = (await db.biblioteca.where('perfilId').equals(other).toArray()).find((score) => score.titulo === 'Segunda')!;
+      expect(copy.id).not.toBe(second);
+      expect(copy).not.toHaveProperty('idAnterior');
+      expect(useProgressStore.getState().best[`mia-${copy.id}`]).toBe(0.9);
+      expect(JSON.parse(localStorage.getItem(autoLessonKey(other, `mia-${copy.id}`))!).index).toBe(4);
+      expect(JSON.parse(localStorage.getItem(autoLessonKey(other, 'oda-alegria-facil'))!).index).toBe(2);
+      expect(readSongList('favoritas', other)).toEqual(['oda-alegria-facil', `mia-${copy.id}`]);
+      expect(localStorage.getItem(`data:leccion:${other}:u01-l02`)).toBe(localStorage.getItem(`data:leccion:${me}:u01-l02`));
+      // Lo del perfil de origen no se toca
+      expect(await results(me)).toEqual([['Primera', 0.6], ['Segunda', 0.9]]);
+    });
+
+    it('en la misma computadora las canciones conservan su número, y una borrada vuelve con sus resultados', async () => {
+      const backup = await exportProgress();
+      await db.biblioteca.delete(first);
+      const later = await db.biblioteca.add(song(me, 'Después', 300));
+      await importProgress(backup);
+      const songs = await db.biblioteca.where('perfilId').equals(me).toArray();
+      expect(songs.map((score) => score.titulo).sort()).toEqual(['Primera', 'Segunda']);
+      expect(songs.find((score) => score.titulo === 'Segunda')!.id).toBe(second);
+      expect(songs.find((score) => score.titulo === 'Primera')!.id).toBeGreaterThan(later);
+      expect(await results(me)).toEqual([['Primera', 0.6], ['Segunda', 0.9]]);
+    });
+
+    it('un respaldo anterior, sin números, liga lo que reconoce y nunca pone un resultado en otra canción', async () => {
+      const backup = JSON.parse(await exportProgress()) as { biblioteca: { idAnterior?: number }[]; pasoAPaso?: unknown };
+      for (const item of backup.biblioteca) delete item.idAnterior;
+      delete backup.pasoAPaso;
+      await db.biblioteca.delete(first);
+      await importProgress(JSON.stringify(backup));
+      expect(await results(me)).toEqual([['Segunda', 0.9]]);
+      expect(localStorage.getItem(autoLessonKey(me, `mia-${second}`))).not.toBeNull();
+    });
+  });
+
   it('un archivo que no sirve se rechaza con un mensaje claro y el progreso no cambia', async () => {
     await initProgress();
     await completeLesson('u01-l01', 3, 1);
@@ -128,6 +194,7 @@ describe('progreso en IndexedDB', () => {
     await expect(importProgress(JSON.stringify({ ...backup, intentos: undefined }))).rejects.toThrow('incompleto o dañado');
     await expect(importProgress(JSON.stringify({ ...backup, sesiones: [null] }))).rejects.toThrow('incompleto o dañado');
     await expect(importProgress(JSON.stringify({ ...backup, biblioteca: 'no' }))).rejects.toThrow('incompleto o dañado');
+    await expect(importProgress(JSON.stringify({ ...backup, pasoAPaso: 'no' }))).rejects.toThrow('incompleto o dañado');
 
     expect(useProgressStore.getState().lessons['u01-l01'].estrellas).toBe(3);
     expect(await db.progreso.count()).toBe(1);

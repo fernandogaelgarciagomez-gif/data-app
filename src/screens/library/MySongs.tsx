@@ -5,7 +5,9 @@ import { ACCEPTED, deleteImported, importFile, listImported, MAX_FILE_MB } from 
 import { omrAvailable } from '../../import/omr';
 import type { ImportedScore } from '../../progress/db';
 import { toastError, useProgressStore } from '../../progress/progress';
+import { useSongList } from '../../progress/activeSongLists';
 import { Button } from '../../ui/Button';
+import { FavoriteButton } from '../../ui/FavoriteButton';
 
 type Origin = ImportedScore['origen'];
 
@@ -38,6 +40,8 @@ export function MySongs() {
   const [confirmDelete, setConfirmDelete] = useState<number | null>(null);
   const [query, setQuery] = useState('');
   const [origin, setOrigin] = useState<Origin | null>(null);
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const favorites = useSongList('favoritas');
   const input = useRef<HTMLInputElement>(null);
 
   const refresh = useCallback(() => {
@@ -49,9 +53,9 @@ export function MySongs() {
   const shown = useMemo(
     () =>
       (scores ?? [])
-        .filter((score) => (origin === null || score.origen === origin) && matchesSearch(score.titulo, query))
+        .filter((score) => (!onlyFavorites || favorites.includes(`mia-${score.id}`)) && (origin === null || score.origen === origin) && matchesSearch(score.titulo, query))
         .sort((a, b) => b.fecha - a.fecha),
-    [scores, origin, query],
+    [scores, origin, query, onlyFavorites, favorites],
   );
 
   const remove = (id: number) =>
@@ -130,8 +134,17 @@ export function MySongs() {
             className="w-60 rounded-md border border-linea bg-superficie-2 px-3 py-1.5 text-sm text-texto placeholder:text-texto-2/70"
           />
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar por origen">
-            <FilterChip active={origin === null} onClick={() => setOrigin(null)}>
+            <FilterChip
+              active={origin === null && !onlyFavorites}
+              onClick={() => {
+                setOrigin(null);
+                setOnlyFavorites(false);
+              }}
+            >
               Todas ({scores.length})
+            </FilterChip>
+            <FilterChip active={onlyFavorites} onClick={() => setOnlyFavorites(!onlyFavorites)}>
+              ★ Favoritas
             </FilterChip>
             {present.map((item) => (
               <FilterChip key={item} active={origin === item} onClick={() => setOrigin(origin === item ? null : item)}>
@@ -145,7 +158,7 @@ export function MySongs() {
       <div className="min-h-0 flex-1 overflow-y-auto pr-1">
         {scores === null && <p className="font-datos text-sm text-texto-2">Cargando…</p>}
         {scores?.length === 0 && <EmptyState />}
-        {scores && scores.length > 0 && shown.length === 0 && <p className="text-texto-2">Ninguna canción coincide con la búsqueda.</p>}
+        {scores && scores.length > 0 && shown.length === 0 && <p className="text-texto-2">{onlyFavorites && query === '' && origin === null ? 'Todavía no tienes favoritas aquí. Márcalas con ☆.' : 'Ninguna canción coincide con la búsqueda.'}</p>}
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {shown.map((score) => (
             <SongCard
@@ -170,7 +183,7 @@ export function MySongs() {
   );
 }
 
-function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
+export function FilterChip({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button
       type="button"
@@ -202,6 +215,7 @@ function SongCard({ score, best, confirming, onAskDelete, onCancelDelete, onDele
         <div className="flex items-center gap-2">
           <span className={`rounded-full border px-2 py-0.5 font-datos text-sm ${tag.color}`}>{tag.text}</span>
           {score.editada && <span className="font-datos text-sm text-texto-2">corregida</span>}
+          <FavoriteButton id={`mia-${score.id}`} title={score.titulo} className="-my-2 -mr-2 ml-auto" />
         </div>
         <h3 className="font-titulo text-lg leading-tight font-semibold">
           <Link to={base} className="hover:text-primario">

@@ -11,10 +11,13 @@ import { lessonStars } from '../../progress/rules';
 import { scoreUrl } from '../../score/library';
 import { parseScore } from '../../score/timeline';
 import { useSettingsStore } from '../../state/settingsStore';
+import { autoLessonKey } from '../../progress/autoLessonStore';
+import { useRememberSong } from '../../progress/activeSongLists';
 import { readStored, writeStored } from '../../state/storage';
 import { AdvanceNotice, useAutoAdvance } from '../../ui/AutoAdvance';
 import { Bit3D } from '../../ui/Bit3D';
 import { Button, ButtonLink } from '../../ui/Button';
+import { FullscreenButton } from '../../ui/FullscreenButton';
 import { Notice } from '../../ui/Notice';
 import { useBitLevel } from '../../ui/useBitLevel';
 import { usePianoControl } from '../../ui/usePianoControl';
@@ -39,8 +42,6 @@ type Saved = {
 const BOTTOM: LadderState = { rung: 0, fails: 0 };
 /** Segundos para ver el resultado antes de seguir. */
 const ADVANCE_S = 6;
-
-const storageKey = (profileId: number | null, scoreId: string) => `data:leccion-auto:${profileId ?? 'sin-perfil'}:${scoreId}`;
 
 function loadSaved(key: string, lesson: AutoLesson, tempo: number): Saved {
   const signature = lessonSignature(lesson);
@@ -74,7 +75,8 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
   const [saved, setSaved] = useState<Saved | null>(null);
   const [playing, setPlaying] = useState(false);
   const [finished, setFinished] = useState<StepResult | null>(null);
-  const key = entry ? storageKey(profileId, entry.id) : null;
+  const key = entry ? autoLessonKey(profileId, entry.id) : null;
+  useRememberSong(entry?.id);
   // La escalera del paso abierto, y lo que sigue según el último intento (null mientras no hay resultado)
   const [ladder, setLadder] = useState<LadderState>(BOTTOM);
   const [move, setMove] = useState<LadderMove | null>(null);
@@ -349,6 +351,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
           <Button variant="secondary" className="ml-auto px-3! py-1.5!" onClick={openMap}>
             🗺 Niveles
           </Button>
+          <FullscreenButton />
         </div>
         <div className="flex items-center gap-3">
           <div className="flex h-1.5 flex-1 gap-1">
