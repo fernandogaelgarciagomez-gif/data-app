@@ -6,7 +6,7 @@
 - **Tiempo:** minutos por día y por semana (gráfica).
 - **Lecciones:** completadas, estrellas por lección.
 - **Precisión:** promedio semanal.
-- **Notas difíciles:** notas o compases donde más fallas.
+- **Compases difíciles:** donde más fallas en cada canción, con una práctica corta (hecho el 2026-12-24, `03-practica.md`). Falta por nota.
 
 ## Logros (ejemplos)
 | Logro | Condición |

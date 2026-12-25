@@ -30,6 +30,8 @@ type ProgressState = {
   /** Mejor precisión de la partitura completa con ambas manos, en modo tiempo. */
   best: Record<string, number>;
   notesPlayed: boolean;
+  /** Sube con cada intento guardado, para volver a leer lo que depende de ellos. */
+  attemptsSaved: number;
   toasts: Toast[];
 };
 
@@ -43,6 +45,7 @@ export const useProgressStore = create<ProgressState>(() => ({
   achievements: {},
   best: {},
   notesPlayed: false,
+  attemptsSaved: 0,
   toasts: [],
 }));
 
@@ -194,11 +197,18 @@ export async function recordAttempt(attempt: NewAttempt): Promise<number | undef
   const perfilId = requireProfile();
   const previous = attempt.completa && attempt.modo === 'tiempo' ? get().best[attempt.partituraId] : undefined;
   await db.intentos.add({ ...attempt, perfilId, fecha: Date.now() });
+  set((state) => ({ attemptsSaved: state.attemptsSaved + 1 }));
   if (attempt.completa && attempt.modo === 'tiempo' && attempt.precision > (previous ?? -1)) {
     set((state) => ({ best: { ...state.best, [attempt.partituraId]: attempt.precision } }));
   }
   await checkAchievements();
   return previous;
+}
+
+/** Los intentos del perfil activo en una partitura. */
+export async function songAttempts(partituraId: string): Promise<Attempt[]> {
+  const perfilId = await activeProfile();
+  return db.intentos.where('[perfilId+partituraId]').equals([perfilId, partituraId]).toArray();
 }
 
 /** Los intentos del perfil activo desde hace `days` días, para armar la práctica de hoy (src/progress/daily.ts). */

@@ -7,6 +7,7 @@ import { noteName } from '../../music/notes';
 import { createAccompanist, melodyOnly, type Accompanist } from '../../practice/accompanist';
 import { liveVerdicts } from '../../practice/cascade';
 import { windowsFor } from '../../practice/grader';
+import { countNote, measureAt, tallyScores, type Tally } from '../../practice/hardSpots';
 import { clicksPerBar, meterFrom } from '../../practice/metronome';
 import { BPM_RANGE, describeSpan, handsIn, parseBpm, planRun, SUGGESTED_SPEED, type Hands } from '../../practice/session';
 import { createWaitState, finishWait, waitHelp, waitNoteOn, waitResult, waitTarget, type WaitState } from '../../practice/waitMode';
@@ -214,6 +215,8 @@ type ScorePracticeProps = {
   accompany?: boolean;
   /** Sin ver la partitura ni las teclas; en modo espera, la app da la nota si te quedas en blanco. */
   memory?: boolean;
+  /** Avisa los compases de la partitura, en orden, cuando ya se leyó. */
+  onMeasures?: (numbers: number[]) => void;
 };
 
 /** Partitura con cursor, teclado y práctica en modo espera, tiempo o "solo ver". Se usa en Partituras y en las lecciones. */
@@ -236,6 +239,7 @@ export function ScorePractice({
   autoStart = false,
   accompany = false,
   memory: lessonMemory = false,
+  onMeasures,
 }: ScorePracticeProps) {
   const lessonMode = onResult !== undefined;
   const isSong = cancion ?? entry.tipo === 'cancion';
@@ -244,6 +248,8 @@ export function ScorePractice({
   const [cursor, setCursor] = useState<CursorState>(START);
   const [mode, setMode] = useState<PracticeMode>(lockedMode ?? 'espera');
   const [wait, setWait] = useState<WaitState>(createWaitState);
+  // En modo espera, qué compases costaron: se guarda con el intento
+  const tally = useRef<Tally>({});
   const [wrongKey, setWrongKey] = useState<number | null>(null);
   // Herramientas del modo tiempo
   const [speed, setSpeed] = useState(lessonSpeed ?? 100);
@@ -358,6 +364,7 @@ export function ScorePractice({
         if (cancelled) return;
         const parsed = accompany ? melodyOnly(parseScore(xml)) : parseScore(xml);
         setScore(parsed);
+        onMeasures?.([...new Set(parsed.measures.map((measure) => measure.number))]);
         setFrom(entryMeasure ?? span?.from ?? parsed.measures[0]?.number ?? 1);
         setTo(span?.to ?? parsed.measures[parsed.measures.length - 1]?.number ?? 1);
       })
@@ -372,6 +379,7 @@ export function ScorePractice({
     timed.stop();
     viewer.current?.reset();
     setWait(createWaitState());
+    tally.current = {};
     setWrongKey(null);
     setHelpBeat(null);
     setBlanks([]);
@@ -388,7 +396,10 @@ export function ScorePractice({
   const askHelp = () => {
     if (!recalling || helping) return;
     setHelpBeat(cursor.beat);
-    if (!target.inLead) setBlanks((current) => (current.includes(currentMeasure) ? current : [...current, currentMeasure]));
+    if (!target.inLead) {
+      tally.current = countNote(tally.current, currentMeasure, false);
+      setBlanks((current) => (current.includes(currentMeasure) ? current : [...current, currentMeasure]));
+    }
     setWait((current) => waitHelp(current, !target.inLead));
   };
   const help = useRef(askHelp);
@@ -522,6 +533,8 @@ export function ScorePractice({
       cancion: isSong,
       precision: waitScore.precision,
       estrellas: waitScore.stars,
+      ...(waitPlan && tallyScores(tally.current, waitPlan)),
+      ...(blanks.length > 0 && { blancos: blanks }),
     }).catch(toastError('No se pudo guardar este intento.'));
     report({ precision: waitScore.precision, stars: waitScore.stars, passed, played: true });
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- un aviso por intento terminado, con los valores de ese momento
@@ -536,6 +549,8 @@ export function ScorePractice({
         const step = waitNoteOn(state, here.expected, held, event.midi, event.t, !here.inLead);
         latest.current.wait = step.state;
         setWait(step.state);
+        const measure = plan ? measureAt(plan, current.beat) : undefined;
+        if (measure !== undefined && !here.inLead && (step.wrong || step.advance)) tally.current = countNote(tally.current, measure, step.advance);
         if (step.wrong) flashWrong(event.midi);
         if (step.advance && plan) bit.current?.follow(plan, current.beat - plan.offsetBeats, bpm);
         if (step.advance) viewer.current?.next();

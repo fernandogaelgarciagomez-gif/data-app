@@ -1,13 +1,30 @@
 // Bit, el oso androide guía (docs/modulos/11-mascota-y-narracion.md). Boceto 2D: el diseño final está pendiente.
 // `level` = unidades completadas; cada una agrega una mejora (docs/modulos/09-progreso.md).
 
+import { useLayoutEffect, useRef, useState } from 'react';
+
+/** El tamaño al que está dibujado, en px (size-72): para otros se escala completo. */
+const DRAWN_PX = 288;
+
 type Mood = 'normal' | 'sleep';
 
 export function Bit({ level = 0, mood = 'normal', className = 'size-72 sm:size-80' }: { level?: number; mood?: Mood; className?: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (!element) return;
+    const fit = () => setScale(element.offsetWidth / DRAWN_PX);
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const has = (unit: number) => level >= unit;
   const eyes = mood === 'sleep' ? 'h-0.5 w-6 bg-texto-2/60' : 'h-1.5 w-6 bg-acento shadow-[0_0_10px_var(--color-acento)]';
   return (
-    <div className={`relative mx-auto flex items-center justify-center ${className}`} aria-hidden="true">
+    <div ref={box} className={`relative mx-auto ${className}`} aria-hidden="true">
+      <div className="absolute left-1/2 top-1/2 flex size-72 items-center justify-center" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
       {/* Órbitas */}
       <div className="absolute inset-0 rounded-full border border-primario/30" style={{ animation: 'orbita 18s linear infinite' }}>
         <span className="absolute -top-1.5 left-1/2 size-3 rounded-full bg-secundario shadow-[0_0_12px_var(--color-secundario)]" />
@@ -82,6 +99,7 @@ export function Bit({ level = 0, mood = 'normal', className = 'size-72 sm:size-8
           </div>
         )}
         {mood === 'sleep' && <span className="absolute -right-10 -top-8 font-datos text-sm text-texto-2">zzz</span>}
+      </div>
       </div>
     </div>
   );

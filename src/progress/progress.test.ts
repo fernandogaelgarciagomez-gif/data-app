@@ -14,7 +14,7 @@ import {
   flushActivity,
   importProgress,
   initProgress,
-  recordAttempt,
+  recordAttempt, songAttempts,
   setGuestMode,
   setUnits,
   toastError,
@@ -132,7 +132,7 @@ describe('progreso en IndexedDB', () => {
       first = await db.biblioteca.add(song(me, 'Primera', 100));
       second = await db.biblioteca.add(song(me, 'Segunda', 200));
       await recordAttempt(attempt({ partituraId: `mia-${first}`, precision: 0.6 }));
-      await recordAttempt(attempt({ partituraId: `mia-${second}`, precision: 0.9 }));
+      await recordAttempt(attempt({ partituraId: `mia-${second}`, precision: 0.9, compases: [1, 0.4], numeros: [4, 5], blancos: [5] }));
       localStorage.setItem(autoLessonKey(me, `mia-${second}`), JSON.stringify({ signature: 's', index: 4, results: {} }));
       writeSongList('favoritas', me, ['oda-alegria-facil', `mia-${second}`]);
       localStorage.setItem(`data:leccion:${me}:u01-l02`, JSON.stringify({ firma: 'x', resultados: { 0: {} } }));
@@ -149,6 +149,7 @@ describe('progreso en IndexedDB', () => {
       expect(copy.id).not.toBe(second);
       expect(copy).not.toHaveProperty('idAnterior');
       expect(useProgressStore.getState().best[`mia-${copy.id}`]).toBe(0.9);
+      expect((await songAttempts(`mia-${copy.id}`))[0]).toMatchObject({ compases: [1, 0.4], numeros: [4, 5], blancos: [5] });
       expect(JSON.parse(localStorage.getItem(autoLessonKey(other, `mia-${copy.id}`))!).index).toBe(4);
       expect(JSON.parse(localStorage.getItem(autoLessonKey(other, 'oda-alegria-facil'))!).index).toBe(2);
       expect(readSongList('favoritas', other)).toEqual(['oda-alegria-facil', `mia-${copy.id}`]);

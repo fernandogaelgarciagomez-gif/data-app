@@ -57,7 +57,7 @@ Desde el 2026-11-21 la app los llama **A mi ritmo**, **Con el pulso** y **Solo v
 - Precisión en modo espera = posiciones correctas / (correctas + errores); usa las mismas estrellas (60 / 80 / 95 %) y el mismo mínimo de 80 % que el modo tiempo. Un acorde cuenta como una posición.
 - Pista amable al equivocarse: "Esa fue Re4. Busca Mi4."
 
-## Estado (23 de diciembre de 2026)
+## Estado (24 de diciembre de 2026)
 - **Motor de calificación:** `src/practice/grader.ts` (14 pruebas), conectado al modo tiempo.
 - **Modo espera:** en la pantalla de Partituras (`src/practice/waitMode.ts`, 10 pruebas).
 - **Solo ver:** el cursor se mueve con ← y →, sin calificar. No es el modo Escuchar: la app todavía no toca la partitura sola.
@@ -79,6 +79,7 @@ Desde el 2026-11-21 la app los llama **A mi ritmo**, **Con el pulso** y **Solo v
 - **La otra mano la toca la app:** al practicar una sola mano en modo tiempo, la app toca la otra (`accompaniment` en `src/practice/session.ts`). Ya existía desde la semana 4.
 - **BPM a elección (2026-12-12, pedido de Fer):** en Con el pulso, debajo de ▶ Empezar, − y + cambian de 5 en 5 y el número se puede escribir (30 a 240); "Volver a N BPM" regresa al de la canción. Reemplaza el selector de porcentaje que estaba en Opciones. En Aprender paso a paso sigue la fila de velocidades.
 - **De memoria (2026-12-12, pedido de Fer):** casilla "De memoria (sin ver)" en cualquier canción, en A mi ritmo y Con el pulso. Ver "Tocar de memoria".
+- **Mis compases difíciles (2026-12-24):** botón 🎯 en la canción cuando hay compases que cuestan. Ver abajo.
 - **Pendiente:** modo escuchar antes de tocar, calificación de duración y dinámica y colorear las notas en la partitura.
 
 ## Lección automática
@@ -125,6 +126,20 @@ Cada parte nueva se empieza a tocar en el último compás de la anterior, que ya
 - **Avance:** se guarda en este navegador, por perfil y partitura. Si los pasos cambian (al corregir la partitura o con una versión nueva de la app), se conserva el avance de los que siguen siendo los mismos y se retoma en el paso en que iba o, si ya no existe, en el primero de esos compases. También recuerda en qué velocidad iba la escalera. Al abrir, ofrece "Continuar: Nivel 1 · Parte 2, paso 3"; "Empezar de nuevo" pregunta antes de borrar. Al terminar: estrellas (las del peor paso superado, como en las lecciones) y Bit. Con el avance automático encendido, los pasos siguen solos (`05-lecciones.md`, "Sin soltar el piano").
 
 Código: `src/practice/autoLesson.ts` (niveles y pasos), `src/practice/moves.ts` (cambios de posición), `src/screens/score/AutoLessonScreen.tsx`, `LevelMap.tsx` (mapa), `MoveDrill.tsx` (ensayo de los cambios) y `MemoryCover.tsx` (la tapa). Pruebas: `autoLesson.test.ts`, `moves.test.ts`, `waitMode.test.ts` y `e2e/auto-lesson.spec.ts`. **Falta probar lo nuevo con el PSR-E383 y con la canción de Fer.** Las ideas que siguen están en `../18-backlog.md`, "Para aprender mejor una canción".
+
+## Mis compases difíciles
+Pedido de Fer (2026-12-24), de la lista de ideas del 12 de diciembre: "siempre me trabo en el mismo compás y repito toda la parte".
+
+- **Cuáles son:** un compás sale mal si en un intento queda por debajo de 80 % o si, de memoria, te quedaste en blanco en él. Entra a la lista si salió mal en alguno de sus dos últimos intentos, y **sale cuando te sale bien dos veces seguidas**. Se miran los últimos 30 días.
+- **De dónde salen los datos:** de cualquier intento terminado de esa canción: suelta, en una lección o en Aprender paso a paso, en A mi ritmo y Con el pulso. No cuentan los que se dejan a medias, las pasadas de Repetir ni lo que se toca en el modo exposición.
+- **En A mi ritmo**, el resultado de un compás es aciertos / (aciertos + errores). Antes esos errores no se guardaban por compás.
+- **La práctica corta:** toma los tres más difíciles y toca cada uno con el compás anterior y el siguiente, porque casi siempre falla la unión. Si van seguidos se practican juntos. Son tres pasos por tramo: a mi ritmo, con el pulso al 70 % y a la velocidad de la canción. Se pasa con 80 % y cada paso se puede saltar.
+- **La mano** es la del último intento en que falló.
+- **Al terminar** dice cuáles ya salieron de la lista y cuáles faltan, según lo guardado y no según los pasos dados.
+- Si cuesta más de la mitad de la canción (y son 5 compases o más), sugiere Aprender paso a paso.
+- **Intentos de antes del 2026-12-24:** no decían de qué compás era cada resultado; solo se aprovechan los de la pieza completa Con el pulso.
+- **Límite:** al corregir una partitura y mover compases, los intentos viejos siguen con el número anterior.
+- **Código:** `src/practice/hardSpots.ts` (reglas), `src/progress/useHardMeasures.ts` y `src/screens/score/HardSpotsScreen.tsx` (`/partituras/:id/dificiles` y `/partituras/mias/:id/dificiles`). Pruebas: `hardSpots.test.ts` y `e2e/hard-spots.spec.ts`. **Falta probarlo con el PSR-E383**, sobre todo si 80 % y dos veces seguidas son buenos valores.
 
 ## Criterios de aceptación
 - [ ] Tocando con un MIDI grabado perfecto, la precisión es 100 %.

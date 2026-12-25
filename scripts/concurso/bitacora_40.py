@@ -406,6 +406,12 @@ sesion('La primera nota que se perdía', 'hora: ____',
     'pantalla con la pieza en la segunda nota y cero correctas.')
 asesor()
 
+dia('Jueves 24 de diciembre de 2026 · Practicar solo lo que cuesta')
+sesion('Mis compases difíciles', 'hora: ____',
+    'Cuando una canción se me complica, casi siempre me trabo en el mismo compás y acabo repitiendo todo. Ahora la app recuerda en qué compases fallo y pone un botón en la canción. Al presionarlo arma una práctica corta con los tres más difíciles; cada uno se toca con el compás anterior y el siguiente, primero a mi ritmo, luego despacio con el pulso y al final a su velocidad. Un compás sale de la lista cuando me sale bien dos veces seguidas. Al principio salía con una sola vez y despacio, y eso no quería decir que ya lo supiera. Falta probarlo con mi teclado.',
+    'captura de la lista de compases difíciles.')
+asesor()
+
 B += [
     ('h1', 'Lo que falta (escríbelo el día que pase)'),
     ('table', ['Actividad', 'Qué anotar', 'Pega'], [
@@ -426,6 +432,7 @@ PRUEBAS = [
     ['12 de diciembre', '594', '15', '100'],
     ['13 de diciembre', '607', '15', '106'],
     ['23 de diciembre', '663', '15', '140'],
+    ['24 de diciembre', '676', '15', '146'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),
