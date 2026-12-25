@@ -2,7 +2,7 @@
   "id": "u03-l04",
   "unidad": 3,
   "titulo": "Compás de tres cuartos",
-  "duracionMin": 16,
+  "duracionMin": 19,
   "objetivos": [
     "Contar compases de tres tiempos",
     "Reconocer la blanca con puntillo",
@@ -72,7 +72,25 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "Ahora, una canción a dos manos. Las manos se turnan: primero canta la derecha y luego le contesta la izquierda. Solo al final tocan juntas."
+      "texto": "Ahora, una canción a dos manos. Las manos se turnan: primero canta la derecha y luego le contesta la izquierda. Solo al final tocan juntas. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "vals-de-bit.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "vals-de-bit.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "ejercicio",
@@ -81,6 +99,15 @@
       "modo": "espera",
       "manos": "ambas",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "vals-de-bit.musicxml",
+      "tempo": 55,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",

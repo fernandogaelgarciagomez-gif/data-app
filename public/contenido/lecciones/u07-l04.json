@@ -2,7 +2,7 @@
   "id": "u07-l04",
   "unidad": 7,
   "titulo": "La síncopa",
-  "duracionMin": 15,
+  "duracionMin": 18,
   "objetivos": [
     "Reconocer la síncopa",
     "Tocar el ritmo corchea, negra, corchea",
@@ -34,7 +34,25 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "Ahora la canción de la unidad: **El son de Bit**. La mano derecha toca la síncopa en la posición de Do. La izquierda toca notas largas: Do, Sol y Fa."
+      "texto": "Ahora la canción de la unidad: **El son de Bit**. La mano derecha toca la síncopa en la posición de Do. La izquierda toca notas largas: Do, Sol y Fa. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "son-de-bit.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "son-de-bit.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "ejercicio",
@@ -43,6 +61,15 @@
       "modo": "espera",
       "manos": "ambas",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "son-de-bit.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",

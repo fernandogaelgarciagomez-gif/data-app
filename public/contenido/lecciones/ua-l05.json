@@ -2,7 +2,7 @@
   "id": "ua-l05",
   "unidad": 11,
   "titulo": "Leer cifrado de canciones",
-  "duracionMin": 16,
+  "duracionMin": 19,
   "objetivos": ["Seguir el cifrado escrito arriba de una letra", "Tocar Canta con Bit con melodía y acordes"],
   "pasos": [
     {
@@ -44,7 +44,25 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "Esta es la canción de la unidad: **Canta con Bit**. La izquierda sigue el cifrado C, G, Am y F, uno por compás. La derecha toca la melodía en la posición de Do. Si quieres, canta mientras tocas."
+      "texto": "Esta es la canción de la unidad: **Canta con Bit**. La izquierda sigue el cifrado C, G, Am y F, uno por compás. La derecha toca la melodía en la posición de Do. Si quieres, canta mientras tocas. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "canta-con-bit.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "canta-con-bit.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "ejercicio",
@@ -53,6 +71,15 @@
       "modo": "espera",
       "manos": "ambas",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "canta-con-bit.musicxml",
+      "tempo": 55,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",
@@ -68,7 +95,7 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "¡Terminaste la unidad de acordes! Con cuatro acordes y un buen ritmo ya puedes acompañar canciones. Para practicar las tuyas, prueba MP3 a piano en Herramientas."
+      "texto": "¡Terminaste la unidad de acordes! Con cuatro acordes y un buen ritmo ya puedes acompañar canciones. Para practicar las tuyas, prueba MP3 a piano en Canciones."
     }
   ],
   "ayudas": { "nombresNotas": true, "colores": true, "dedos": true }

@@ -2,7 +2,7 @@
   "id": "u04-l04",
   "unidad": 4,
   "titulo": "Manos juntas",
-  "duracionMin": 17,
+  "duracionMin": 20,
   "objetivos": [
     "Tocar con las dos manos al mismo tiempo",
     "Reconocer el movimiento paralelo y el contrario",
@@ -76,7 +76,25 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "Ahora, una canción que seguro conoces: Martinillo. La mano derecha canta la melodía. La izquierda sostiene un Do grave, como una campana. Al final, la izquierda toca sola."
+      "texto": "Ahora, una canción que seguro conoces: Martinillo. La mano derecha canta la melodía. La izquierda sostiene un Do grave, como una campana. Al final, la izquierda toca sola. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "martinillo.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "martinillo.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "ejercicio",
@@ -85,6 +103,15 @@
       "modo": "espera",
       "manos": "ambas",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "martinillo.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",

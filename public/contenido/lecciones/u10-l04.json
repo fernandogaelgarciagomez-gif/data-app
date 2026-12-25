@@ -2,7 +2,7 @@
   "id": "u10-l04",
   "unidad": 10,
   "titulo": "Signos de repetición",
-  "duracionMin": 17,
+  "duracionMin": 20,
   "objetivos": [
     "Leer la barra de repetición",
     "Tocar La despedida de Bit con matices, staccato y repetición"
@@ -41,7 +41,25 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "Llegamos a la pieza final: **La despedida de Bit**. Junta todo: matices, staccato y una repetición. Empieza medio fuerte y termina suave."
+      "texto": "Llegamos a la pieza final: **La despedida de Bit**. Junta todo: matices, staccato y una repetición. Empieza medio fuerte y termina suave. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "despedida-de-bit.musicxml",
+      "tempo": 66,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "despedida-de-bit.musicxml",
+      "tempo": 66,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "ejercicio",
@@ -50,6 +68,15 @@
       "modo": "espera",
       "manos": "ambas",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "despedida-de-bit.musicxml",
+      "tempo": 60,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",

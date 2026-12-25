@@ -177,7 +177,7 @@ export function walkWithCascade(page: Page): Promise<{ steps: number; stuck: str
     const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
     const hasResults = () => [...document.querySelectorAll('h2')].some((title) => /Lo lograste|Casi/.test(title.textContent ?? ''));
     const hint = () => document.querySelector('p[aria-live="polite"]')?.textContent ?? '';
-    const currentMidis = () => [...new Set([...document.querySelectorAll<HTMLElement>('[data-cascada] [data-state="current"]')].map((block) => Number(block.dataset.midi)))];
+    const currentMidis = () => [...new Set([...document.querySelectorAll<HTMLElement>('[data-cascada] [data-own="true"][data-state="current"]')].map((block) => Number(block.dataset.midi)))];
     const correct = () => [...document.querySelectorAll('dt')].find((term) => term.textContent === 'Correctas')?.nextElementSibling?.textContent ?? '';
 
     let steps = 0;
@@ -272,4 +272,38 @@ export async function completeFirstLesson(page: Page): Promise<void> {
 export async function openOptions(page: Page): Promise<void> {
   const details = page.locator('details:has(summary:has-text("Opciones"))');
   if (!(await details.evaluate((element) => (element as HTMLDetailsElement).open))) await details.locator('summary').click();
+}
+
+type LessonFile = { pasos: { tipo: string; partitura?: string }[] };
+
+/** Un alumno que va en el paso `step` de una lección, por medio de un respaldo con las demás ya completadas. */
+export async function openAtStep(page: Page, lesson: string, step: number): Promise<void> {
+  const read = <T>(path: string) => JSON.parse(readFileSync(`public/contenido/${path}`, 'utf-8')) as T;
+  const { pasos } = read<LessonFile>(`lecciones/${lesson}.json`);
+  const others = read<{ lecciones: string[] }[]>('unidades.json').flatMap((unit) => unit.lecciones).filter((id) => id !== lesson);
+  const backup = {
+    app: 'data',
+    version: 1,
+    perfil: { nombre: 'Alumno', avatar: 'oso' },
+    progreso: others.map((leccionId) => ({ leccionId, completada: true, mejorPrecision: 1, estrellas: 3, intentos: 1, fechaPrimera: Date.now(), fechaUltima: Date.now() })),
+    intentos: [],
+    logros: [],
+    sesiones: [],
+    lecciones: [
+      {
+        leccionId: lesson,
+        avance: {
+          firma: pasos.map((item) => (item.partitura ? `${item.tipo}:${item.partitura}` : item.tipo)).join('|'),
+          resultados: Object.fromEntries(Array.from({ length: step - 1 }, (_, i) => [i, {}])),
+        },
+      },
+    ],
+  };
+  await page.goto('/progreso');
+  await page.getByRole('tab', { name: 'Respaldo' }).click();
+  await expect(page.getByRole('button', { name: 'Importar progreso' })).toBeVisible();
+  await page.locator('input[type=file]').setInputFiles({ name: 'respaldo.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(backup)) });
+  await expect(page.getByText('Progreso importado.')).toBeVisible();
+  await page.goto(`/lecciones/${lesson}`);
+  await expect(page.getByText(`Paso ${step} de ${pasos.length}`)).toBeVisible();
 }

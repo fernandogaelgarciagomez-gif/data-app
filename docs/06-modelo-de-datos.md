@@ -52,7 +52,7 @@ Tipos adicionales: `oido` (`{ "modo": "intervalo", "opciones": ["2M","3M","5J","
 | `explicacion` | `texto` (markdown, máx. 60 palabras; es también lo que se narra), `imagen?`, `video?` (la pantalla todavía no lo muestra), `metronomo?` (BPM: suena el clic mientras se muestra) |
 | `pruebalo` | `instruccion` y **uno** de: `esperado` (notas en orden), `algunaDe` (basta tocar una), `todas` (todas las teclas con esos nombres, en cualquier orden), `acorde` (todas presionadas a la vez). Además: `rango?`, `fuerza?`, `pentagrama?`, `pista?` |
 | `quiz` | `pregunta`, `opciones`, `correcta` (índice desde 0), `pentagrama?`. `imagen?` está en el formato, pero la pantalla todavía no la dibuja y ninguna lección la usa |
-| `ejercicio`, `cancion` | `partitura`, `tempo`, `modo` (`espera` o `tiempo`), `manos?` (`der`, `izq`, `ambas`), `minimo?` (80 por defecto) |
+| `ejercicio`, `cancion` | `partitura`, `tempo`, `modo` (`espera` o `tiempo`), `manos?` (`der`, `izq`, `ambas`), `minimo?` (80 por defecto), `opcional?` (sale el botón Saltar paso y no cuenta para las estrellas de la lección) |
 | `lectura` | `rango`, `clave` (`sol`, `fa` o `ninguna`), `aciertos`, `titulo?` |
 | `ritmo` | `partitura`, `tecla`, `tempo`, `minimo?` |
 | `capsula` | `markdown` |

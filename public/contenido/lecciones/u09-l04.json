@@ -2,7 +2,7 @@
   "id": "u09-l04",
   "unidad": 9,
   "titulo": "Melodía y acordes",
-  "duracionMin": 17,
+  "duracionMin": 20,
   "objetivos": [
     "Conocer los acordes I, IV y V",
     "Acompañar una melodía con acordes en la mano izquierda"
@@ -37,7 +37,25 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "La canción de la unidad se llama **Tres acordes**. La derecha toca la melodía. La izquierda toca un acorde por compás. Son Do, Do, Fa, Sol, Do, Fa, Sol y Do."
+      "texto": "La canción de la unidad se llama **Tres acordes**. La derecha toca la melodía. La izquierda toca un acorde por compás. Son Do, Do, Fa, Sol, Do, Fa, Sol y Do. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo."
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "tres-acordes.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "tres-acordes.musicxml",
+      "tempo": 60,
+      "modo": "espera",
+      "manos": "izq",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "ejercicio",
@@ -46,6 +64,15 @@
       "modo": "espera",
       "manos": "ambas",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "tres-acordes.musicxml",
+      "tempo": 55,
+      "modo": "tiempo",
+      "manos": "ambas",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",

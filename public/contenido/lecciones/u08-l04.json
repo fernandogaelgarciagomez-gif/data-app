@@ -2,7 +2,7 @@
   "id": "u08-l04",
   "unidad": 8,
   "titulo": "Intervalos de oído",
-  "duracionMin": 15,
+  "duracionMin": 16,
   "objetivos": [
     "Reconocer de oído la segunda, la tercera, la quinta y la octava",
     "Tocar el Vals de las terceras"
@@ -33,7 +33,7 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "¡Buen oído! Ahora la canción de la unidad: el **Vals de las terceras**. La mano derecha toca terceras todo el tiempo y al final una quinta. Cuenta en tres."
+      "texto": "¡Buen oído! Ahora la canción de la unidad: el **Vals de las terceras**. La mano derecha toca terceras todo el tiempo y al final una quinta. Cuenta en tres. Primero sin prisa, luego despacio con el metrónomo y al final a su velocidad."
     },
     {
       "tipo": "ejercicio",
@@ -42,6 +42,15 @@
       "modo": "espera",
       "manos": "der",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "vals-de-las-terceras.musicxml",
+      "tempo": 55,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",

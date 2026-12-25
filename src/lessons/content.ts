@@ -32,7 +32,7 @@ export type Step =
       repaso?: boolean;
     }
   | { tipo: 'quiz'; pregunta: string; opciones: string[]; correcta: number; imagen?: string; pentagrama?: Staff; repaso?: boolean }
-  | { tipo: 'ejercicio' | 'cancion'; partitura: string; tempo: number; modo: 'espera' | 'tiempo'; manos?: 'der' | 'izq' | 'ambas'; minimo?: number; repaso?: boolean }
+  | { tipo: 'ejercicio' | 'cancion'; partitura: string; tempo: number; modo: 'espera' | 'tiempo'; manos?: 'der' | 'izq' | 'ambas'; minimo?: number; repaso?: boolean; /** Se puede saltar y no baja las estrellas de la lección. */ opcional?: boolean }
   | { tipo: 'ritmo'; partitura: string; tecla: string; tempo: number; minimo?: number; repaso?: boolean }
   | { tipo: 'lectura'; rango: [string, string]; clave: 'sol' | 'fa' | 'ninguna'; aciertos: number; titulo?: string; repaso?: boolean }
   | { tipo: 'oido'; modo: 'intervalo'; opciones: string[]; rondas: number; aciertos?: number; titulo?: string; repaso?: boolean }

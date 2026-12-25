@@ -7,7 +7,7 @@ import {
   isUnlocked,
   lastDays,
   lessonAfter,
-  lessonStars,
+  lessonGrade, lessonStars,
   localDay,
   nextLesson,
   streakAtRisk,
@@ -128,5 +128,17 @@ describe('logros', () => {
         streak: 2,
       }),
     ).toEqual([]);
+  });
+});
+
+describe('estrellas de una lección con pasos que se pueden saltar', () => {
+  const steps = [{ tipo: 'ejercicio', opcional: true }, { tipo: 'ejercicio' }, { tipo: 'cancion' }];
+  it('tocar un paso opcional nunca da menos que saltarlo', () => {
+    const needed = { 1: { stars: 3, precision: 1 }, 2: { stars: 2, precision: 0.8 } };
+    expect(lessonGrade(steps, { 0: {}, ...needed })).toEqual({ stars: 2, precision: 0.9 });
+    expect(lessonGrade(steps, { 0: { stars: 1, precision: 0.6 }, ...needed })).toEqual({ stars: 2, precision: 0.9 });
+  });
+  it('sin pasos calificados son 3 estrellas', () => {
+    expect(lessonGrade(steps, { 0: {} })).toEqual({ stars: 3, precision: 1 });
   });
 });

@@ -200,7 +200,7 @@ type ScorePracticeProps = {
    * En una lección: ayuda para la pieza (más despacio, solo unos compases). Lo que se toca así no cuenta para el paso.
    * `stepByStep`: a dónde lleva Aprender paso a paso, si el paso lo permite.
    */
-  lessonHelp?: { stepByStep?: string };
+  lessonHelp?: { stepByStep?: string; /** La pieza es la canción de la lección, aunque este paso sea un ejercicio. */ isSong?: boolean };
   /** Panel encima de la partitura (la explicación automática), si no hay resultados que mostrar. */
   overlay?: ReactNode;
   /**
@@ -308,6 +308,7 @@ export function ScorePractice({
   const timed = useTimedPractice(
     {
       scoreId: entry.id,
+      fullTempo: tempo >= entry.tempo,
       cancion: isSong && !aid,
       leccionId,
       minimo,
@@ -452,7 +453,7 @@ export function ScorePractice({
     restart();
   };
   // Un ejercicio de 4 compases ya es del tamaño de una parte: ahí no hace falta
-  const stepByStep = isSong || measureNumbers.length >= STEP_BY_STEP_MEASURES ? lessonHelp?.stepByStep : undefined;
+  const stepByStep = lessonHelp?.isSong || measureNumbers.length >= STEP_BY_STEP_MEASURES ? lessonHelp?.stepByStep : undefined;
   const stepByStepLink = stepByStep && (
     <Link
       to={stepByStep}
@@ -495,7 +496,8 @@ export function ScorePractice({
   // En modo espera los silencios (y las posiciones de la otra mano) se saltan solos, el cursor empieza en el tramo
   // elegido y al llegar al final del tramo se detiene el cronómetro.
   useEffect(() => {
-    if (mode !== 'espera') return;
+    // Antes del primer aviso del visor no se sabe qué toca: si la partitura ya se dibujó, avanzar se saltaba la primera nota
+    if (mode !== 'espera' || cursor === START) return;
     const { target: here, wait: state } = latest.current;
     if (here.beforeSpan) {
       if (state.startedAt === null && waitPlan) viewer.current?.seek(waitPlan.offsetBeats);

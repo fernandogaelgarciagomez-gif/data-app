@@ -7,7 +7,7 @@ import { lessonNumber, loadLesson, loadUnits, type Lesson, type Step, type Unit 
 import type { Hands } from '../../practice/session';
 import { pendingStep, readLessonDraft, writeLessonDraft } from '../../progress/lessonDraft';
 import { completeLesson, toastError, useProgressStore } from '../../progress/progress';
-import { BIT_UPGRADES, completedUnits, isLessonOpen, lessonAfter, lessonStars } from '../../progress/rules';
+import { BIT_UPGRADES, completedUnits, isLessonOpen, lessonAfter, lessonGrade } from '../../progress/rules';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 import { useSettingsStore } from '../../state/settingsStore';
 import { AdvanceNotice, useAutoAdvance } from '../../ui/AutoAdvance';
@@ -144,9 +144,7 @@ export function LessonScreen() {
   async function finish() {
     if (!lesson || finishing.current) return;
     finishing.current = true;
-    const graded = Object.values(results).filter((result) => result.stars !== undefined);
-    const stars = lessonStars(graded.map((result) => result.stars!));
-    const precision = graded.length ? graded.reduce((sum, result) => sum + (result.precision ?? 0), 0) / graded.length : 1;
+    const { stars, precision } = lessonGrade(lesson.pasos, results);
     const unitsBefore = completedUnits(units, completed);
     // Si no se pudo guardar, el alumno ve su resultado de todos modos y un aviso de que no quedó guardado
     await completeLesson(lesson.id, stars, precision).catch(toastError('No se pudo guardar tu avance de esta lección.'));
@@ -205,6 +203,8 @@ export function LessonScreen() {
     markSolved();
   };
 
+  const optional = 'opcional' in step && step.opcional === true;
+
   const header = (
     <header className="space-y-2 acostado:space-y-1">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -246,8 +246,8 @@ export function LessonScreen() {
           Paso {index + 1} de {lesson.pasos.length}
         </span>
         {resumed && (
-          <button type="button" onClick={startOver} className="font-datos text-sm text-texto-2 hover:text-primario" title="Sigues donde te quedaste">
-            ↺ Desde el principio
+          <button type="button" onClick={startOver} className="font-datos text-sm text-texto-2 hover:text-primario" aria-label="Desde el principio" title="Sigues donde te quedaste. Empezar desde el principio">
+            ↺<span className="celular:hidden"> Desde el principio</span>
           </button>
         )}
       </div>
@@ -292,6 +292,18 @@ export function LessonScreen() {
         ◀ Anterior
       </Button>
       {autoAdvance && <AdvanceNotice countdown={countdown} help={done ? (readOnly ? 'En el piano: la tecla más grave repite y la más aguda avanza.' : 'En el piano: la tecla más aguda avanza.') : ''} />}
+      <div className="flex gap-3 celular:gap-2">
+      {optional && !done && (
+        <Button
+          variant="secondary"
+          onClick={() => {
+            markDone();
+            goTo(index + 1);
+          }}
+        >
+          Saltar paso
+        </Button>
+      )}
       {last ? (
         <Button onClick={advance} disabled={!done}>
           Terminar lección ✓
@@ -301,11 +313,17 @@ export function LessonScreen() {
           Siguiente ▶
         </Button>
       )}
+      </div>
     </div>
   );
 
   if (isScoreStep(step)) {
     const entry = library.find((item) => item.archivo === step.partitura);
+    const samePiece = lesson.pasos.filter((item) => 'partitura' in item && item.partitura === step.partitura);
+    const isSong = samePiece.some((item) => item.tipo === 'cancion');
+    // Una pieza a dos manos que en este paso se toca con una sola
+    const oneHand = step.tipo !== 'ritmo' && step.manos !== 'ambas' && samePiece.some((item) => 'manos' in item && item.manos === 'ambas') ? step.manos : undefined;
+    const detail = oneHand ? `solo la mano ${oneHand === 'der' ? 'derecha' : 'izquierda'} · ` : optional ? `despacio, a ${step.tempo} BPM · ` : '';
     return (
       <div className="flex min-h-0 flex-1 flex-col gap-3 celular:gap-2">
         {header}
@@ -320,12 +338,12 @@ export function LessonScreen() {
             minimo={step.minimo ?? 80}
             leccionId={lesson.id}
             cancion={step.tipo === 'cancion'}
-            lessonHelp={{ stepByStep: step.tipo === 'ritmo' ? undefined : `/partituras/${entry.id}/leccion?volver=${lesson.id}&paso=${index + 1}` }}
+            lessonHelp={{ isSong, stepByStep: step.tipo === 'ritmo' ? undefined : `/partituras/${entry.id}/leccion?volver=${lesson.id}&paso=${index + 1}` }}
             onResult={(outcome) => outcome.passed && solve({ stars: outcome.stars, precision: outcome.precision })}
             header={
               <p className="text-sm text-texto-2">
                 <span className="etiqueta mr-2">{step.tipo === 'cancion' ? 'Canción' : step.tipo === 'ritmo' ? 'Ritmo' : 'Ejercicio'}</span>
-                {entry.titulo} · necesitas {step.minimo ?? 80} %{done && results[index].stars !== undefined && <span className="ml-2 text-ok">✓ Superado</span>}
+                {entry.titulo} · {detail}necesitas {step.minimo ?? 80} %{done && results[index].stars !== undefined && <span className="ml-2 text-ok">✓ Superado</span>}
               </p>
             }
           />

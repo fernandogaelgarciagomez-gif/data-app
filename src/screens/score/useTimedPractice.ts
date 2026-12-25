@@ -21,6 +21,8 @@ export type TimedOptions = {
   score: ParsedScore | null;
   /** Tempo original de la partitura (negras por minuto). */
   tempo: number;
+  /** El tempo es el de la pieza; una lección puede pedirla más despacio. */
+  fullTempo: boolean;
   speed: number;
   hands: Hands;
   from: number;
@@ -219,7 +221,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       modo: 'tiempo',
       manos: opts.hands,
       // Solo cuenta como la pieza completa si fue entera, con ambas manos y al tempo original
-      completa: current.isFullRun && current.speed === 100,
+      completa: current.isFullRun && current.speed === 100 && opts.fullTempo,
       cancion: opts.cancion,
       precision: final.precision,
       estrellas: final.stars,

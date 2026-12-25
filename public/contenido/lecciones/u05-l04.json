@@ -2,7 +2,7 @@
   "id": "u05-l04",
   "unidad": 5,
   "titulo": "La escala mayor",
-  "duracionMin": 15,
+  "duracionMin": 16,
   "objetivos": [
     "Conocer el patrón de la escala mayor",
     "Construir las escalas de Do mayor y Re mayor",
@@ -67,7 +67,7 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "Ahora, el inicio de una pieza muy famosa: Para Elisa, de Beethoven. Empieza con un vaivén entre Mi y Re sostenido: ¡un semitono! Pon el pulgar derecho en el La que está abajo del Do central."
+      "texto": "Ahora, el inicio de una pieza muy famosa: Para Elisa, de Beethoven. Empieza con un vaivén entre Mi y Re sostenido: ¡un semitono! Pon el pulgar derecho en el La que está abajo del Do central. Primero sin prisa, luego despacio con el metrónomo y al final a su velocidad."
     },
     {
       "tipo": "ejercicio",
@@ -76,6 +76,15 @@
       "modo": "espera",
       "manos": "der",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "para-elisa-inicio.musicxml",
+      "tempo": 50,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",

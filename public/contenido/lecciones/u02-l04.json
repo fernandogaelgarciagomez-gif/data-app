@@ -2,7 +2,7 @@
   "id": "u02-l04",
   "unidad": 2,
   "titulo": "Compás de cuatro cuartos",
-  "duracionMin": 16,
+  "duracionMin": 17,
   "objetivos": [
     "Contar compases de cuatro tiempos",
     "Tocar melodías de Do a Sol con la mano derecha",
@@ -71,7 +71,7 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "Ahora, una melodía famosa. La compuso Ludwig van Beethoven hace unos doscientos años. Usa las mismas cinco notas que ya conoces. Primero tócala sin prisa. Yo te espero en cada nota."
+      "texto": "Ahora, una melodía famosa. La compuso Ludwig van Beethoven hace unos doscientos años. Usa las mismas cinco notas que ya conoces. Primero tócala sin prisa: yo te espero en cada nota. Luego, despacio con el metrónomo."
     },
     {
       "tipo": "ejercicio",
@@ -80,6 +80,15 @@
       "modo": "espera",
       "manos": "der",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "oda-alegria-facil.musicxml",
+      "tempo": 55,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",

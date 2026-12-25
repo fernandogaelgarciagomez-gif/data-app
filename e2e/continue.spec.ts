@@ -17,10 +17,10 @@ test('una lección a medias sigue en el paso que falta, y se puede empezar de nu
   await page.getByRole('button', { name: '◀ Anterior' }).click();
   await expect(page.getByText('Toca cualquier tecla.')).toBeVisible();
 
-  await page.getByRole('button', { name: '↺ Desde el principio' }).click();
+  await page.getByRole('button', { name: 'Desde el principio' }).click();
   await expect(page.getByText('Paso 1 de 10')).toBeVisible();
   await page.goto('/lecciones/u01-l01');
-  await expect(page.getByRole('button', { name: '↺ Desde el principio' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Desde el principio' })).toBeHidden();
 });
 
 test('Biblioteca: buscar, marcar favoritas y volver a las recientes', async ({ page }) => {

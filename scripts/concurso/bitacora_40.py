@@ -398,6 +398,12 @@ sesion('Seguir donde me quedé', 'hora: ____',
 sesion('Mejorar las lecciones', 'hora: ____',
     'Hay piezas de las lecciones que se me complican. Aprender paso a paso lo hice después de escribir las unidades, así que las lecciones no lo usan. Al revisarlas vi que las 10 canciones pasan de tocarse sin tempo a tocarse completas con el pulso, y que 6 son a dos manos sin practicar antes cada una. Mi idea fue ofrecer ahí Aprender paso a paso, y ya se puede: se abre desde la lección y al salir regresa al mismo paso. Si fallo dos veces, la app me ofrece ir más despacio o repetir solo los compases donde fallé. Nada de eso aprueba el paso: para seguir hay que tocar la pieza completa.',
     'captura de la ayuda después de dos intentos.')
+sesion('Las canciones, de menos a más', 'hora: ____',
+    'Cambié las 10 lecciones que terminan con una canción. En las 6 a dos manos primero se practica cada mano sola y luego las dos juntas. Antes de tocarla a su velocidad hay una pasada más despacio con el pulso; Martinillo, por ejemplo, va a 60 y luego a 80. Esos pasos se pueden saltar y no bajan las estrellas, para no alargarle la lección a quien ya le sale. Falta que el maestro de música revise el orden y las velocidades.',
+    'tabla con los pasos de Martinillo.')
+sesion('La primera nota que se perdía', 'hora: ____',
+    'Una prueba del modo exposición fallaba a veces y no sabía por qué. La repetí 16 veces y falló 6. Mi primera idea estaba mal. Con mensajes de registro vi que, si la partitura terminaba de dibujarse en el momento justo, la práctica avanzaba sola una nota. Era un error de la app y podía pasarle a un alumno en cualquier pieza en A mi ritmo. Lo corregí, pero la prueba seguía fallando: también tocaba antes de que la partitura terminara de cargar. Corregí las dos cosas y pasó 40 de 40.',
+    'pantalla con la pieza en la segunda nota y cero correctas.')
 asesor()
 
 B += [
@@ -419,7 +425,7 @@ PRUEBAS = [
     ['14 de noviembre, 9:10', '528', '15', '79'], ['21 de noviembre, 13:42', '539', '15', '83'],
     ['12 de diciembre', '594', '15', '100'],
     ['13 de diciembre', '607', '15', '106'],
-    ['23 de diciembre', '644', '15', '131'],
+    ['23 de diciembre', '663', '15', '140'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),
