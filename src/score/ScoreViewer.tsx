@@ -116,7 +116,8 @@ export const ScoreViewer = forwardRef<ScoreViewerHandle, ScoreViewerProps>(funct
       report();
     },
     reset: () => {
-      osmd.current?.cursor.reset();
+      // Hasta que la partitura carga no hay cursor
+      osmd.current?.cursor?.reset();
       position.current = 0;
       report();
     },

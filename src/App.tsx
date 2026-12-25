@@ -55,6 +55,7 @@ function preloadSections(): () => void {
 // VexFlow y OpenSheetMusicDisplay pesan: se descargan solo al abrir esas pantallas.
 const ScoreScreen = lazy(() => import('./screens/score/ScoreScreen').then((m) => ({ default: m.ScoreScreen })));
 const AutoLessonScreen = lazy(() => import('./screens/score/AutoLessonScreen').then((m) => ({ default: m.AutoLessonScreen })));
+const ReviewScreen = lazy(() => import('./screens/score/ReviewScreen').then((m) => ({ default: m.ReviewScreen })));
 const HardSpotsScreen = lazy(() => import('./screens/score/HardSpotsScreen').then((m) => ({ default: m.HardSpotsScreen })));
 const EditorScreen = lazy(() => import('./screens/editor/EditorScreen').then((m) => ({ default: m.EditorScreen })));
 const ImagesScreen = lazy(() => import('./screens/images/ImagesScreen').then((m) => ({ default: m.ImagesScreen })));
@@ -82,10 +83,12 @@ export function App() {
           <Route path="partituras/mias/:id" element={<ScoreScreen imported />} />
           <Route path="partituras/mias/:id/editar" element={<EditorScreen />} />
           <Route path="partituras/mias/:id/leccion" element={<AutoLessonScreen imported />} />
+          <Route path="partituras/mias/:id/repaso" element={<ReviewScreen imported />} />
           <Route path="partituras/mias/:id/dificiles" element={<HardSpotsScreen imported />} />
           <Route path="partituras/importar-pdf" element={<PdfImportScreen />} />
           <Route path="partituras/:id" element={<ScoreScreen />} />
           <Route path="partituras/:id/leccion" element={<AutoLessonScreen />} />
+          <Route path="partituras/:id/repaso" element={<ReviewScreen />} />
           <Route path="partituras/:id/dificiles" element={<HardSpotsScreen />} />
           <Route path="ejercicios" element={<ExercisesScreen />} />
           <Route path="herramientas" element={<OldToolsRedirect />} />

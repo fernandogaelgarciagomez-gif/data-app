@@ -83,7 +83,7 @@ Base `data` (`src/progress/db.ts`), versión 2: la versión 1 creó las primeras
 | sesiones | [perfilId+fecha] | minutos (fecha local AAAA-MM-DD) |
 | biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf, mp3, video, composicion), musicxml, tempo, fecha, editada? |
 
-No se guarda el archivo original (PDF, MIDI o MP3): solo el MusicXML. La tabla `grabaciones` que se había planeado no hizo falta: lo que se graba en Componer se guarda en `biblioteca` con origen `composicion` (2026-10-31). El respaldo JSON del perfil incluye la biblioteca, con el número anterior de cada canción (`idAnterior`), el avance de Aprender paso a paso (`pasoAPaso`), las lecciones a medias (`lecciones`) y las favoritas (`favoritas`) desde el 2026-12-23 (`modulos/09-progreso.md`).
+No se guarda el archivo original (PDF, MIDI o MP3): solo el MusicXML. La tabla `grabaciones` que se había planeado no hizo falta: lo que se graba en Componer se guarda en `biblioteca` con origen `composicion` (2026-10-31). El respaldo JSON del perfil incluye la biblioteca, con el número anterior de cada canción (`idAnterior`), el avance de Aprender paso a paso (`pasoAPaso`) con las fechas del Repaso del día (`repasos`, desde el 2026-12-24), las lecciones a medias (`lecciones`) y las favoritas (`favoritas`) desde el 2026-12-23 (`modulos/09-progreso.md`).
 
 ### localStorage
 Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la sesión) y son de la computadora, no del perfil. Las claves con `{perfil}` sí son de cada perfil y se borran con él:
@@ -95,6 +95,7 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 | `data.midi.entrada` | último teclado MIDI elegido |
 | `data.lectura.mejor.{clave}.{nivel}` | récord de Encuentra la nota en Ejercicios → Leer notas |
 | `data:leccion-auto:{perfil}:{partitura}` | avance de la lección automática: paso actual, velocidad de la escalera y resultados; si los pasos cambian, se conservan los que siguen siendo iguales y se retoma en los mismos compases |
+| `data:repaso:{perfil}:{partitura}` | Repaso del día: por parte (`1-4`), en qué plazo va (`paso`: 0, 1 o 2, para 1, 3 y 7 días) y desde qué día toca (`toca`, AAAA-MM-DD). Qué partes están superadas se lee de `data:leccion-auto` |
 | `data:leccion:{perfil}:{lección}` | lección a medias: resultado de cada paso hecho y una firma de sus pasos; si el contenido cambia, no se usa. Se borra al terminarla |
 | `data:favoritas:{perfil}` y `data:recientes:{perfil}` | ids de las canciones favoritas y de las últimas 4 abiertas (`mia-{número}` si es propia) |
 | `data.exposicion` | registro anónimo del modo exposición: fecha, número de visitante, actividad y precisión |

@@ -6,6 +6,7 @@ import { getImported } from '../../import/library';
 import { lessonNumber, loadLesson } from '../../lessons/content';
 import { RECENT_DAYS, dailyTasks, type DailyTask, type DailyTool } from '../../progress/daily';
 import type { Attempt } from '../../progress/db';
+import { songsToReview } from '../../progress/reviewStore';
 import { recentAttempts, useProgressStore } from '../../progress/progress';
 import { localDay } from '../../progress/rules';
 import { loadLibrary } from '../../score/library';
@@ -42,9 +43,9 @@ function useTaskTitles(tasks: DailyTask[]): Record<string, string | null> {
     const put = (key: string, title: string | null) => !cancelled && setTitles((current) => ({ ...current, [key]: title }));
     for (const task of tasks) {
       if (task.kind === 'leccion') loadLesson(task.lessonId).then((lesson) => put(task.key, lesson.titulo), () => undefined);
-      else if (task.kind === 'partitura' && task.scoreId.startsWith('mia-')) {
+      else if (task.kind !== 'herramienta' && task.scoreId.startsWith('mia-')) {
         getImported(Number(task.scoreId.slice(4))).then((score) => put(task.key, score?.titulo ?? null), () => undefined);
-      } else if (task.kind === 'partitura') {
+      } else if (task.kind !== 'herramienta') {
         loadLibrary().then((entries) => {
           put(task.key, entries.find((item) => item.id === task.scoreId)?.titulo ?? null);
         }, () => undefined);
@@ -65,16 +66,31 @@ function taskText(task: DailyTask, title: string | null | undefined): { title: s
       detail: task.reason === 'estrellas' ? `La dejaste en ${task.stars} de 3 estrellas. Hoy puede salir mejor.` : 'Hace más de una semana que no la tocas.',
     };
   }
+  if (task.kind === 'repaso') {
+    return {
+      title: `Repasa de memoria ${title ?? 'tu canción'}`,
+      detail: task.parts === 1 ? 'Una parte que ya te sabías: que no se te olvide.' : `${task.parts} partes que ya te sabías: que no se te olviden.`,
+    };
+  }
   return {
     title: `Vuelve a tocar ${title ?? 'tu partitura'}`,
     detail: `Tu última pasada completa fue de ${Math.round(task.precision * 100)} %.`,
   };
 }
 
+/** La canción que más urge repasar. Las propias que el alumno borró no cuentan. */
+async function songToReview(profileId: number, today: string) {
+  for (const song of songsToReview(profileId, today)) {
+    if (!song.scoreId.startsWith('mia-') || (await getImported(Number(song.scoreId.slice(4))))) return song;
+  }
+  return undefined;
+}
+
 export function DailyPractice() {
   const profileId = useProgressStore((state) => state.profileId);
   const lessons = useProgressStore((state) => state.lessons);
   const [attempts, setAttempts] = useState<Attempt[] | null>(null);
+  const [review, setReview] = useState<Awaited<ReturnType<typeof songToReview>>>(undefined);
   // El día se fija al abrir Inicio: la lista no cambia mientras la miras
   const [now] = useState(() => Date.now());
   const key = doneKey(profileId, localDay(now));
@@ -85,16 +101,17 @@ export function DailyPractice() {
     if (profileId === null) return;
     let cancelled = false;
     // Sin los intentos se arma igual, con las lecciones y el ejercicio del día
-    recentAttempts(RECENT_DAYS, now).then(
-      (list) => !cancelled && setAttempts(list),
-      () => !cancelled && setAttempts([]),
-    );
+    void Promise.all([recentAttempts(RECENT_DAYS, now).catch(() => []), songToReview(profileId, localDay(now)).catch(() => undefined)]).then(([list, song]) => {
+      if (cancelled) return;
+      setReview(song);
+      setAttempts(list);
+    });
     return () => {
       cancelled = true;
     };
   }, [profileId, key, now]);
 
-  const planned = useMemo(() => (attempts ? dailyTasks({ attempts, lessons: Object.values(lessons), now }) : []), [attempts, lessons, now]);
+  const planned = useMemo(() => (attempts ? dailyTasks({ attempts, lessons: Object.values(lessons), now, review }) : []), [attempts, lessons, now, review]);
   const titles = useTaskTitles(planned);
   const tasks = planned.filter((task) => titles[task.key] !== null);
 

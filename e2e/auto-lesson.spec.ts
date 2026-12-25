@@ -300,6 +300,23 @@ const chordSong = () => {
   return `<?xml version="1.0" encoding="UTF-8"?><score-partwise version="4.0"><work><work-title>Acordes</work-title></work><part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list><part id="P1">${[DO, DO, SOL, SOL].map((left, i) => measure(i + 1, left)).join('')}</part></score-partwise>`;
 };
 
+test('reiniciar o marcar De memoria antes de que cargue la partitura no rompe la práctica', async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/oda-alegria-facil.musicxml', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/partituras/oda-alegria-facil');
+  await expect(page.getByText('Cargando partitura…')).toBeVisible();
+  await page.getByLabel('De memoria (sin ver)').check();
+  await page.getByLabel('De memoria (sin ver)').uncheck();
+  release();
+  // Un error no atrapado también hace fallar la prueba (support.ts)
+  await expect(page.getByText('Toca: Mi4')).toBeVisible();
+  await tapInWait(page, 64, 1);
+});
+
 test('cambios de posición: pausa para mover la mano, se acorta, y al final sin ver las teclas', async ({ page }) => {
   await flatBit(page);
   await page.goto('/partituras?vista=mias');

@@ -3,6 +3,7 @@ import { tap, test } from './support';
 
 // Capturas reales de la app para los manuales (manuales/capturas).
 // 22-compases-dificiles sale de e2e/hard-spots.spec.ts (.playwright/dificiles/1366-lista.png).
+// 23-repaso-del-dia sale de e2e/daily-review.spec.ts (.playwright/repaso/1366-lista.png).
 // Copiar como e2e/_capturas.spec.ts, correr y borrar la copia (scripts/concurso/README.md).
 const DIR = 'manuales/capturas';
 

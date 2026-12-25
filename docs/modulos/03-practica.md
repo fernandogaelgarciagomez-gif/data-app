@@ -80,6 +80,7 @@ Desde el 2026-11-21 la app los llama **A mi ritmo**, **Con el pulso** y **Solo v
 - **BPM a elección (2026-12-12, pedido de Fer):** en Con el pulso, debajo de ▶ Empezar, − y + cambian de 5 en 5 y el número se puede escribir (30 a 240); "Volver a N BPM" regresa al de la canción. Reemplaza el selector de porcentaje que estaba en Opciones. En Aprender paso a paso sigue la fila de velocidades.
 - **De memoria (2026-12-12, pedido de Fer):** casilla "De memoria (sin ver)" en cualquier canción, en A mi ritmo y Con el pulso. Ver "Tocar de memoria".
 - **Mis compases difíciles (2026-12-24):** botón 🎯 en la canción cuando hay compases que cuestan. Ver abajo.
+- **Repaso del día (2026-12-24):** botón 🧠 en la canción cuando toca repasar de memoria lo que ya se sabía. Ver abajo.
 - **Pendiente:** modo escuchar antes de tocar, calificación de duración y dinámica y colorear las notas en la partitura.
 
 ## Lección automática
@@ -140,6 +141,18 @@ Pedido de Fer (2026-12-24), de la lista de ideas del 12 de diciembre: "siempre m
 - **Intentos de antes del 2026-12-24:** no decían de qué compás era cada resultado; solo se aprovechan los de la pieza completa Con el pulso.
 - **Límite:** al corregir una partitura y mover compases, los intentos viejos siguen con el número anterior.
 - **Código:** `src/practice/hardSpots.ts` (reglas), `src/progress/useHardMeasures.ts` y `src/screens/score/HardSpotsScreen.tsx` (`/partituras/:id/dificiles` y `/partituras/mias/:id/dificiles`). Pruebas: `hardSpots.test.ts` y `e2e/hard-spots.spec.ts`. **Falta probarlo con el PSR-E383**, sobre todo si 80 % y dos veces seguidas son buenos valores.
+
+## Repaso del día
+Pedido de Fer (2026-12-24), de la lista de ideas del 12 de diciembre: "ayer me salía y hoy ya no me acuerdo".
+
+- **Qué se repasa:** las partes superadas **de memoria** en Aprender paso a paso. Superar de memoria un nivel o la canción completa cuenta para todas sus partes. Las que solo se tocaron viendo la partitura no entran.
+- **Cuándo:** al día siguiente de aprenderla; si sale, a los 3 días y después cada 7. Si no sale, al día siguiente, y vuelve a empezar la cuenta. Las partes que ya estaban superadas antes de existir el repaso tocan desde el primer día.
+- **Solo cuenta el primer resultado del día en que toca:** repetirla enseguida no cambia la fecha. Superarla otra vez en Aprender paso a paso cuenta igual.
+- **Cómo:** en A mi ritmo, sin ver, con las mismas ayudas de "Tocar de memoria" y 80 % para pasar. Cinco partes como máximo por sesión, las más atrasadas, en el orden de la canción. Una parte saltada sigue pendiente.
+- **Dónde avisa:** botón 🧠 Repaso del día en la canción y en el mapa de Aprender paso a paso, y en **Práctica de hoy** de Inicio, con la canción más atrasada. No se abre solo: quien entra a tocar otra cosa no queda atorado.
+- **Empezar de nuevo** en Aprender paso a paso borra también las fechas. El respaldo las incluye.
+- **Límite:** si una canción se corrige, sus partes se vuelven a leer hasta que se abre Aprender paso a paso; las que tengan compases que ya no existen no se piden.
+- **Código:** `src/practice/review.ts` (reglas), `src/progress/reviewStore.ts` (fechas) y `src/screens/score/ReviewScreen.tsx` (`/partituras/:id/repaso` y `/partituras/mias/:id/repaso`). Pruebas: `review.test.ts`, `reviewStore.test.ts` y `e2e/daily-review.spec.ts`. **Falta probarlo varios días seguidos con el PSR-E383**, sobre todo si 1, 3 y 7 días son buenos plazos.
 
 ## Criterios de aceptación
 - [ ] Tocando con un MIDI grabado perfecto, la precisión es 100 %.

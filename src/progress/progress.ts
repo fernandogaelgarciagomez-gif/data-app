@@ -2,6 +2,7 @@
 // La pantalla lee el estado de useProgressStore; las funciones de aquí escriben en la base y lo refrescan.
 import { create } from 'zustand';
 import { readStored, writeStored } from '../state/storage';
+import { readReviews, replaceReviews, type SavedReview } from './reviewStore';
 import { readDrafts, replaceDrafts, type SavedDraft } from './lessonDraft';
 import { readSongList, writeSongList } from './songLists';
 import { readAutoLessons, replaceAutoLessons, type SavedAutoLesson } from './autoLessonStore';
@@ -182,6 +183,7 @@ export async function deleteProfile(id: number): Promise<void> {
   });
   replaceDrafts(id, []);
   replaceAutoLessons(id, []);
+  replaceReviews(id, []);
   writeSongList('favoritas', id, []);
   writeSongList('recientes', id, []);
   const remaining = await db.perfiles.toArray();
@@ -324,6 +326,8 @@ type Backup = {
   biblioteca?: (Omit<ImportedScore, 'perfilId' | 'id'> & { idAnterior?: number })[];
   /** Avance de Aprender paso a paso (desde el 2026-12-23). */
   pasoAPaso?: SavedAutoLesson[];
+  /** Fechas del Repaso del día (desde el 2026-12-24). */
+  repasos?: SavedReview[];
   /** Lecciones a medias y canciones favoritas (desde el 2026-12-23). */
   lecciones?: SavedDraft[];
   favoritas?: { partituraId: string }[];
@@ -331,7 +335,7 @@ type Backup = {
 
 const BACKUP_LISTS = ['progreso', 'intentos', 'logros', 'sesiones'] as const;
 /** Las que un respaldo más viejo puede no traer. */
-const OPTIONAL_LISTS = ['biblioteca', 'pasoAPaso', 'lecciones', 'favoritas'] as const;
+const OPTIONAL_LISTS = ['biblioteca', 'pasoAPaso', 'repasos', 'lecciones', 'favoritas'] as const;
 
 /**
  * Revisa el archivo antes de tocar el progreso guardado: un archivo cualquiera, un respaldo cortado
@@ -371,6 +375,7 @@ export async function exportProgress(): Promise<string> {
     sesiones: (await db.sesiones.where('perfilId').equals(perfilId).toArray()).map(strip),
     biblioteca: (await db.biblioteca.where('perfilId').equals(perfilId).toArray()).map((score) => ({ ...strip(score), idAnterior: score.id })),
     pasoAPaso: readAutoLessons(perfilId),
+    repasos: readReviews(perfilId),
     lecciones: readDrafts(perfilId),
     favoritas: readSongList('favoritas', perfilId).map((partituraId) => ({ partituraId })),
   };
@@ -427,7 +432,11 @@ export async function importProgress(json: string): Promise<void> {
   });
   const relinked = <T extends { partituraId: string }>(items: T[]) => (ids ? relink(items, ids) : items);
   // Un respaldo anterior al 2026-12-23 no trae estas listas: se deja lo que hay
-  if (backup.pasoAPaso) replaceAutoLessons(perfilId, relinked(backup.pasoAPaso));
+  if (backup.pasoAPaso) {
+    replaceAutoLessons(perfilId, relinked(backup.pasoAPaso));
+    // Van con ese avance: sin fechas en el respaldo, lo ya superado toca hoy
+    replaceReviews(perfilId, relinked(backup.repasos ?? []));
+  }
   if (backup.lecciones) replaceDrafts(perfilId, backup.lecciones);
   if (backup.favoritas) writeSongList('favoritas', perfilId, relinked(backup.favoritas).map((item) => item.partituraId));
   await loadProfile(perfilId);

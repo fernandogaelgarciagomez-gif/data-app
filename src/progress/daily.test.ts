@@ -113,6 +113,17 @@ describe('dailyTasks', () => {
     expect(new Set(tasks.map((task) => task.key)).size).toBe(3);
   });
 
+  it('si hay partes de memoria que repasar, van en lugar de la pasada floja: nunca más de tres', () => {
+    const tasks = dailyTasks({
+      attempts: [attempt({ precision: 0.6 })],
+      lessons: [lesson('u02-l02'), lesson('u01-l03', { estrellas: 2 })],
+      now: NOW,
+      review: { scoreId: 'mia-3', parts: 2 },
+    });
+    expect(tasks.map((task) => task.kind)).toEqual(['herramienta', 'leccion', 'repaso']);
+    expect(tasks[2]).toMatchObject({ to: '/partituras/mias/3/repaso', parts: 2 });
+  });
+
   it('scorePath distingue las partituras del alumno de las incluidas', () => {
     expect(scorePath('estrellita')).toBe('/partituras/estrellita');
     expect(scorePath('mia-12')).toBe('/partituras/mias/12');

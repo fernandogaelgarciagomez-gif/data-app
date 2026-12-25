@@ -108,6 +108,8 @@ usuario = [
     ('p', 'Desde la segunda parte, se empieza en el último compás de la anterior, si ya la superó con las dos manos: así la mano aprende a llegar a lo nuevo. Ese compás se ve más tenue, dice **Ya te lo sabes** y no cuenta para la calificación.'),
     ('img', '19-compas-de-entrada.png', 'La parte de los compases 5 a 8 empieza en el compás 4, que ya se sabe y no se califica.'),
     ('p', 'Si la mano tiene que saltar o cambiar de acorde, la parte incluye **Cambios de posición**: se toca de dónde sale y a dónde llega la mano, con una pausa para moverla que se acorta en cada vuelta. Después la parte se toca **De memoria**: si no recuerda la nota, presione **No me acuerdo**; la aplicación también la da después de 10 segundos sin tocar o de tres notas equivocadas, y al final dice en qué compás fue. Por último, la parte se conecta con las anteriores, de corrido.'),
+    ('p', 'Al día siguiente de superar una parte **De memoria**, junto al título aparece el botón **Repaso del día** (🧠), y en Inicio, dentro de Práctica de hoy, la canción que toca repasar. Se tocan sin ver hasta cinco partes. La que sale se vuelve a pedir a los 3 días y después cada 7; la que no sale, al día siguiente.'),
+    ('img', '23-repaso-del-dia.png', 'Repaso del día: las partes que ya se sabía y que toca volver a tocar de memoria.'),
     ('img', '16-escalera.png', 'Aprender paso a paso: una parte con metrónomo y la fila de velocidades, de 40 a 72 pulsos por minuto.'),
     ('img', '08-partitura-abierta.png', 'Una canción abierta en el modo A mi ritmo: el panel de práctica a la izquierda, la partitura con digitación y el teclado.'),
     ('img', '14-notas-que-caen.png', 'La misma pantalla en la vista Notas que caen: cada nota baja sobre su tecla con su nombre.'),
