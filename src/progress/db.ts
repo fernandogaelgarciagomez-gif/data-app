@@ -34,6 +34,10 @@ export type Attempt = {
   conteos?: { ok: number; tarde: number; error: number; omitida: number; extra: number };
   /** Precisión por compás (0–1, null si el compás no tiene notas). */
   compases?: (number | null)[];
+  /** El número de compás de cada resultado de `compases` (desde el 2026-12-24). */
+  numeros?: number[];
+  /** De memoria: los compases donde se quedó en blanco (desde el 2026-12-24). */
+  blancos?: number[];
 };
 
 export type EarnedAchievement = { perfilId: number; logroId: string; fecha: number };

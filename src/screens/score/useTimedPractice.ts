@@ -227,6 +227,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       estrellas: final.stars,
       conteos: { ok: final.counts.onTime, tarde: final.counts.late, error: final.counts.wrong, omitida: final.counts.missed, extra: final.counts.extra },
       compases: map.map((measure) => measure.score),
+      numeros: map.map((measure) => measure.number),
     }).then(show, (error: unknown) => {
       toastError('No se pudo guardar este intento.')(error);
       show();

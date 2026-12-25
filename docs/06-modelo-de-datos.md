@@ -78,7 +78,7 @@ Base `data` (`src/progress/db.ts`), versión 2: la versión 1 creó las primeras
 |---|---|---|
 | perfiles | ++id | nombre, avatar, creado |
 | progreso | [perfilId+leccionId] | completada, mejorPrecision, estrellas, intentos, fechaPrimera, fechaUltima |
-| intentos | ++id (índices perfilId, [perfilId+partituraId]) | partituraId, leccionId?, fecha, bpm, modo, manos, completa, cancion, precision, estrellas, conteos{ok,tarde,error,omitida,extra}?, compases[]? |
+| intentos | ++id (índices perfilId, [perfilId+partituraId]) | partituraId, leccionId?, fecha, bpm, modo, manos, completa, cancion, precision, estrellas, conteos{ok,tarde,error,omitida,extra}?, compases[]? (0–1 por compás), numeros[]? (el número de cada uno) y blancos[]? (dónde se quedó en blanco de memoria); los dos últimos y `compases` en modo espera, desde el 2026-12-24 |
 | logros | [perfilId+logroId] | fecha |
 | sesiones | [perfilId+fecha] | minutos (fecha local AAAA-MM-DD) |
 | biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf, mp3, video, composicion), musicxml, tempo, fecha, editada? |

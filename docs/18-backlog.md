@@ -242,11 +242,13 @@ Rama `feat/niveles-memoria`. Pedido de Fer después de aprender con la app una c
 - [ ] Que Fer lo pruebe con el PSR-E383 y su canción: si los cambios que elige la app son los que de verdad cuestan, si 2 segundos de pausa alcanzan y si 10 segundos antes de dar la nota es poco o mucho.
 
 ### Para aprender mejor una canción (ideas pendientes)
-Propuestas del 2026-12-12 a partir de situaciones parecidas. Fer pidió dejarlas pendientes; están en el orden sugerido.
+Propuestas del 2026-12-12 a partir de situaciones parecidas. Fer pidió dejarlas pendientes y el 2026-12-24 eligió empezar por Mis compases difíciles; están en el orden sugerido.
 
 Primero:
 - [ ] **Repaso del día** ("ayer me salía y hoy ya no me acuerdo"): al abrir la canción, pedir de memoria las partes ya superadas. Si salen, se vuelven a pedir en 1, 3 y 7 días; si no, al día siguiente.
-- [ ] **Mis compases difíciles** ("siempre me trabo en el mismo compás y repito toda la parte"): juntar dónde falla o se queda en blanco y armar una práctica corta con el compás anterior, el difícil y el siguiente. Hoy los compases en blanco solo se dicen en el resultado; habría que guardarlos.
+- [x] **Mis compases difíciles** (2026-12-24, `modulos/03-practica.md`): botón 🎯 en la canción con los compases donde más fallas y una práctica corta con el anterior y el siguiente. Un compás sale de la lista cuando sale bien dos veces seguidas.
+- [ ] Que Fer pruebe Mis compases difíciles con el PSR-E383: si 80 % y dos veces seguidas son buenos valores, y si tres compases es una práctica corta.
+- [x] Sin 3D, el Bit de repuesto salía enorme en la práctica y tapaba la nota que toca (2026-12-24). Ahora se ajusta al espacio.
 - [ ] **Empezar desde cualquier lado** ("si me equivoco, tengo que empezar desde el principio"): de memoria, arrancar en un compás al azar de los que ya se saben, para poder retomar al perderse.
 - [ ] **Escuchar la parte antes de tocarla** ("no sé cómo debe sonar"), con cada mano o las dos. Es el modo escuchar pendiente de `modulos/03-practica.md`; `src/practice/playback.ts` ya reproduce una partitura a un tempo.
 
