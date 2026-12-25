@@ -76,7 +76,7 @@ export function MoveDrill({ moves, minimo, header, onResult }: MoveDrillProps) {
         setPausing(pause);
         if (last) {
           const { precision, stars } = waitResult(state);
-          report.current({ precision, stars, passed: precision * 100 >= minimo });
+          report.current({ precision, stars, passed: precision * 100 >= minimo, played: true });
         }
       }),
     [turns, minimo],

@@ -52,7 +52,7 @@ Tipos adicionales: `oido` (`{ "modo": "intervalo", "opciones": ["2M","3M","5J","
 | `explicacion` | `texto` (markdown, máx. 60 palabras; es también lo que se narra), `imagen?`, `video?` (la pantalla todavía no lo muestra), `metronomo?` (BPM: suena el clic mientras se muestra) |
 | `pruebalo` | `instruccion` y **uno** de: `esperado` (notas en orden), `algunaDe` (basta tocar una), `todas` (todas las teclas con esos nombres, en cualquier orden), `acorde` (todas presionadas a la vez). Además: `rango?`, `fuerza?`, `pentagrama?`, `pista?` |
 | `quiz` | `pregunta`, `opciones`, `correcta` (índice desde 0), `pentagrama?`. `imagen?` está en el formato, pero la pantalla todavía no la dibuja y ninguna lección la usa |
-| `ejercicio`, `cancion` | `partitura`, `tempo`, `modo` (`espera` o `tiempo`), `manos?` (`der`, `izq`, `ambas`), `minimo?` (80 por defecto) |
+| `ejercicio`, `cancion` | `partitura`, `tempo`, `modo` (`espera` o `tiempo`), `manos?` (`der`, `izq`, `ambas`), `minimo?` (80 por defecto), `opcional?` (sale el botón Saltar paso y no cuenta para las estrellas de la lección) |
 | `lectura` | `rango`, `clave` (`sol`, `fa` o `ninguna`), `aciertos`, `titulo?` |
 | `ritmo` | `partitura`, `tecla`, `tempo`, `minimo?` |
 | `capsula` | `markdown` |
@@ -83,10 +83,10 @@ Base `data` (`src/progress/db.ts`), versión 2: la versión 1 creó las primeras
 | sesiones | [perfilId+fecha] | minutos (fecha local AAAA-MM-DD) |
 | biblioteca (versión 2) | ++id (índice perfilId) | titulo, autor, origen (musicxml, midi, pdf, mp3, video, composicion), musicxml, tempo, fecha, editada? |
 
-No se guarda el archivo original (PDF, MIDI o MP3): solo el MusicXML. La tabla `grabaciones` que se había planeado no hizo falta: lo que se graba en Componer se guarda en `biblioteca` con origen `composicion` (2026-10-31). El respaldo JSON del perfil incluye la biblioteca.
+No se guarda el archivo original (PDF, MIDI o MP3): solo el MusicXML. La tabla `grabaciones` que se había planeado no hizo falta: lo que se graba en Componer se guarda en `biblioteca` con origen `composicion` (2026-10-31). El respaldo JSON del perfil incluye la biblioteca, con el número anterior de cada canción (`idAnterior`), el avance de Aprender paso a paso (`pasoAPaso`), las lecciones a medias (`lecciones`) y las favoritas (`favoritas`) desde el 2026-12-23 (`modulos/09-progreso.md`).
 
 ### localStorage
-Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la sesión) y son de la computadora, no del perfil:
+Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la sesión) y son de la computadora, no del perfil. Las claves con `{perfil}` sí son de cada perfil y se borran con él:
 
 | Clave | Contenido |
 |---|---|
@@ -95,6 +95,8 @@ Los ajustes siguen en `localStorage` (si el navegador lo bloquea, duran solo la 
 | `data.midi.entrada` | último teclado MIDI elegido |
 | `data.lectura.mejor.{clave}.{nivel}` | récord de Encuentra la nota en Ejercicios → Leer notas |
 | `data:leccion-auto:{perfil}:{partitura}` | avance de la lección automática: paso actual, velocidad de la escalera y resultados; si los pasos cambian, se conservan los que siguen siendo iguales y se retoma en los mismos compases |
+| `data:leccion:{perfil}:{lección}` | lección a medias: resultado de cada paso hecho y una firma de sus pasos; si el contenido cambia, no se usa. Se borra al terminarla |
+| `data:favoritas:{perfil}` y `data:recientes:{perfil}` | ids de las canciones favoritas y de las últimas 4 abiertas (`mia-{número}` si es propia) |
 | `data.exposicion` | registro anónimo del modo exposición: fecha, número de visitante, actividad y precisión |
 | `data.exposicion.canciones` | qué canciones de Mis canciones salen en el modo exposición y qué compases |
 

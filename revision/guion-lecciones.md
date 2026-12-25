@@ -158,7 +158,7 @@
 13. **Ritmo:** `u02-l03-ritmo-2.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
 14. **Bit:** ¡Tienes ritmo! Ya sabes qué tecla tocar y cuánto dura. En la siguiente lección juntas las dos cosas para tocar melodías.
 
-### u02-l04 · Compás de cuatro cuartos (16 min)
+### u02-l04 · Compás de cuatro cuartos (17 min)
 
 **Objetivos:** Contar compases de cuatro tiempos; Tocar melodías de Do a Sol con la mano derecha; Tocar un fragmento de la Oda a la alegría.
 
@@ -171,11 +171,12 @@
 7. **Ejercicio:** `u02-l04-melodia-1.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
 8. **Ejercicio:** `u02-l04-melodia-1.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
 9. **Ejercicio:** `u02-l04-melodia-2.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
-10. **Bit:** Ahora, una melodía famosa. La compuso Ludwig van Beethoven hace unos doscientos años. Usa las mismas cinco notas que ya conoces. Primero tócala sin prisa. Yo te espero en cada nota.
+10. **Bit:** Ahora, una melodía famosa. La compuso Ludwig van Beethoven hace unos doscientos años. Usa las mismas cinco notas que ya conoces. Primero tócala sin prisa: yo te espero en cada nota. Luego, despacio con el metrónomo.
 11. **Ejercicio:** `oda-alegria-facil.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-12. **Canción:** `oda-alegria-facil.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
-13. **Cápsula:** `capsulas/guido-de-arezzo.md` (210 palabras)
-14. **Bit:** ¡Terminaste la Unidad 2! Mi visor aprendió expresiones nuevas. Mira esta sonrisa. En la Unidad 3 conocerás la clave de Fa y tu mano izquierda.
+12. **Ejercicio:** `oda-alegria-facil.musicxml` a 55 BPM, modo tiempo, mano der, mínimo 80 %, se puede saltar
+13. **Canción:** `oda-alegria-facil.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+14. **Cápsula:** `capsulas/guido-de-arezzo.md` (210 palabras)
+15. **Bit:** ¡Terminaste la Unidad 2! Mi visor aprendió expresiones nuevas. Mira esta sonrisa. En la Unidad 3 conocerás la clave de Fa y tu mano izquierda.
 
 ## Unidad 3 · Clave de Fa y mano izquierda
 
@@ -235,7 +236,7 @@
 10. **Ejercicio:** `u03-l03-pregunta-respuesta.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
 11. **Bit:** ¡Sabes tocar y también callar a tiempo! En la siguiente lección conocerás un compás de tres tiempos: el del vals.
 
-### u03-l04 · Compás de tres cuartos (16 min)
+### u03-l04 · Compás de tres cuartos (19 min)
 
 **Objetivos:** Contar compases de tres tiempos; Reconocer la blanca con puntillo; Tocar una canción con las manos alternadas.
 
@@ -249,11 +250,14 @@
 8. **Ejercicio:** `u03-l04-mi-primer-vals.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
 9. **Pruébalo *(repaso)*:** Repaso: toca el Do central con la derecha. Luego, el Do de abajo con la izquierda. → _en orden: Do4, Do3_  
    Pista: El Do de la izquierda está una octava abajo del Do central.
-10. **Bit:** Ahora, una canción a dos manos. Las manos se turnan: primero canta la derecha y luego le contesta la izquierda. Solo al final tocan juntas.
-11. **Ejercicio:** `vals-de-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-12. **Canción:** `vals-de-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
-13. **Cápsula:** `capsulas/el-vals.md` (197 palabras)
-14. **Bit:** ¡Terminaste la Unidad 3! Mira mis brazos: ahora tienen placas de color. En la Unidad 4 tus dos manos van a tocar al mismo tiempo.
+10. **Bit:** Ahora, una canción a dos manos. Las manos se turnan: primero canta la derecha y luego le contesta la izquierda. Solo al final tocan juntas. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo.
+11. **Ejercicio:** `vals-de-bit.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %, se puede saltar
+12. **Ejercicio:** `vals-de-bit.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %, se puede saltar
+13. **Ejercicio:** `vals-de-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+14. **Ejercicio:** `vals-de-bit.musicxml` a 55 BPM, modo tiempo, mano ambas, mínimo 80 %, se puede saltar
+15. **Canción:** `vals-de-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+16. **Cápsula:** `capsulas/el-vals.md` (197 palabras)
+17. **Bit:** ¡Terminaste la Unidad 3! Mira mis brazos: ahora tienen placas de color. En la Unidad 4 tus dos manos van a tocar al mismo tiempo.
 
 ## Unidad 4 · Legato y manos juntas
 
@@ -299,7 +303,7 @@
 7. **Quiz:** En tres cuartos, ¿qué tiempo es el fuerte? → **El uno** ✓ / El dos / El tres
 8. **Bit:** ¡Tu música ya tiene pulso propio! En la siguiente lección llega el gran reto. Vas a tocar con las dos manos a la vez.
 
-### u04-l04 · Manos juntas (17 min)
+### u04-l04 · Manos juntas (20 min)
 
 **Objetivos:** Tocar con las dos manos al mismo tiempo; Reconocer el movimiento paralelo y el contrario; Tocar Martinillo a dos manos.
 
@@ -314,11 +318,14 @@
 8. **Pruébalo:** Junta los dos pulgares. El izquierdo va en Sol y el derecho en el Do central. Tócalos al mismo tiempo. → _juntas: Sol3, Do4_
 9. **Ejercicio:** `u04-l04-contrario.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
 10. **Ejercicio:** `u04-l04-dos-manos.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-11. **Bit:** Ahora, una canción que seguro conoces: Martinillo. La mano derecha canta la melodía. La izquierda sostiene un Do grave, como una campana. Al final, la izquierda toca sola.
-12. **Ejercicio:** `martinillo.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-13. **Canción:** `martinillo.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
-14. **Cápsula:** `capsulas/el-canon.md` (205 palabras)
-15. **Bit:** ¡Terminaste la Unidad 4! Mira mis audífonos: ahora tienen luz. En la Unidad 5 vas a conocer las teclas negras por su nombre.
+11. **Bit:** Ahora, una canción que seguro conoces: Martinillo. La mano derecha canta la melodía. La izquierda sostiene un Do grave, como una campana. Al final, la izquierda toca sola. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo.
+12. **Ejercicio:** `martinillo.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %, se puede saltar
+13. **Ejercicio:** `martinillo.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %, se puede saltar
+14. **Ejercicio:** `martinillo.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+15. **Ejercicio:** `martinillo.musicxml` a 60 BPM, modo tiempo, mano ambas, mínimo 80 %, se puede saltar
+16. **Canción:** `martinillo.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
+17. **Cápsula:** `capsulas/el-canon.md` (205 palabras)
+18. **Bit:** ¡Terminaste la Unidad 4! Mira mis audífonos: ahora tienen luz. En la Unidad 5 vas a conocer las teclas negras por su nombre.
 
 ## Unidad 5 · Sostenidos, bemoles y medios tonos
 
@@ -373,7 +380,7 @@
 8. **Ejercicio:** `u05-l03-alteraciones.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
 9. **Bit:** ¡Lees sostenidos, bemoles y becuadros! En la siguiente lección descubrirás la receta secreta de las escalas.
 
-### u05-l04 · La escala mayor (15 min)
+### u05-l04 · La escala mayor (16 min)
 
 **Objetivos:** Conocer el patrón de la escala mayor; Construir las escalas de Do mayor y Re mayor; Tocar el inicio de Para Elisa.
 
@@ -387,11 +394,12 @@
 8. **Pruébalo:** Toca la escala de Re mayor. Empieza en el Re junto al Do central y sube al siguiente Re. → _en orden: Re4, Mi4, Fa♯4, Sol4, La4, Si4, Do♯5, Re5_  
    Pista: Recuerda las dos negras: Fa sostenido y Do sostenido.
 9. **Ejercicio:** `u05-l04-re-mayor.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-10. **Bit:** Ahora, el inicio de una pieza muy famosa: Para Elisa, de Beethoven. Empieza con un vaivén entre Mi y Re sostenido: ¡un semitono! Pon el pulgar derecho en el La que está abajo del Do central.
+10. **Bit:** Ahora, el inicio de una pieza muy famosa: Para Elisa, de Beethoven. Empieza con un vaivén entre Mi y Re sostenido: ¡un semitono! Pon el pulgar derecho en el La que está abajo del Do central. Primero sin prisa, luego despacio con el metrónomo y al final a su velocidad.
 11. **Ejercicio:** `para-elisa-inicio.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-12. **Canción:** `para-elisa-inicio.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
-13. **Cápsula:** `capsulas/doce-teclas.md` (212 palabras)
-14. **Bit:** ¡Terminaste la Unidad 5! Mira mi insignia: el sostenido ahora brilla. En la Unidad 6 vas a mover tu mano a una nueva posición.
+12. **Ejercicio:** `para-elisa-inicio.musicxml` a 50 BPM, modo tiempo, mano der, mínimo 80 %, se puede saltar
+13. **Canción:** `para-elisa-inicio.musicxml` a 66 BPM, modo tiempo, mano der, mínimo 80 %
+14. **Cápsula:** `capsulas/doce-teclas.md` (212 palabras)
+15. **Bit:** ¡Terminaste la Unidad 5! Mira mi insignia: el sostenido ahora brilla. En la Unidad 6 vas a mover tu mano a una nueva posición.
 
 ## Unidad 6 · Sol mayor y transporte
 
@@ -448,7 +456,7 @@
 9. **Ejercicio:** `u06-l03-oda-en-sol.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
 10. **Bit:** ¡Ya sabes transportar! En la siguiente lección repasamos todo. Y vas a tocar un minueto famoso.
 
-### u06-l04 · Repaso y Minueto en Sol (18 min)
+### u06-l04 · Repaso y Minueto en Sol (19 min)
 
 **Objetivos:** Repasar legato, ligaduras, acentos y alteraciones; Leer a primera vista en la posición de Sol; Tocar el Minueto en Sol.
 
@@ -458,11 +466,12 @@
 4. **Bit:** Ahora, **lectura a primera vista**: leer una partitura que nunca has visto. El secreto es no detenerse. Mira la nota que sigue antes de tocar la que toca.
 5. **Primera vista con la derecha:** notas al azar en clave de sol, de Sol4, Re5; 15 aciertos seguidos
 6. **Primera vista con la izquierda:** notas al azar en clave de fa, de Sol2, Re3; 10 aciertos seguidos
-7. **Bit:** Ahora, la canción de la unidad: el **Minueto en Sol**. Un **minueto** es un baile elegante en tres tiempos. En esta versión la mano sale un poco de la posición. Sigue los números de los dedos.
+7. **Bit:** Ahora, la canción de la unidad: el **Minueto en Sol**. Un **minueto** es un baile elegante en tres tiempos. En esta versión la mano sale un poco de la posición. Sigue los números de los dedos. Primero sin prisa, luego despacio con el metrónomo y al final a su velocidad.
 8. **Ejercicio:** `minueto-en-sol.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-9. **Canción:** `minueto-en-sol.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
-10. **Cápsula:** `capsulas/bach-y-el-barroco.md` (222 palabras)
-11. **Bit:** ¡Terminaste la Unidad 6! Mira mi insignia: ahora tiene una clave de Sol dorada. En la Unidad 7 vas a conocer notas más rápidas: las corcheas.
+9. **Ejercicio:** `minueto-en-sol.musicxml` a 55 BPM, modo tiempo, mano der, mínimo 80 %, se puede saltar
+10. **Canción:** `minueto-en-sol.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+11. **Cápsula:** `capsulas/bach-y-el-barroco.md` (222 palabras)
+12. **Bit:** ¡Terminaste la Unidad 6! Mira mi insignia: ahora tiene una clave de Sol dorada. En la Unidad 7 vas a conocer notas más rápidas: las corcheas.
 
 ## Unidad 7 · Corcheas y puntillos
 
@@ -511,7 +520,7 @@
 10. **Ejercicio:** `u07-l02-melodia-puntillo.musicxml` a 90 BPM, modo tiempo, mano der, mínimo 80 %
 11. **Bit:** Un consejo de Bit: aprende lento y sube el tempo poco a poco. En Partituras puedes bajar la velocidad y subirla sola. En la siguiente lección conocerás la síncopa.
 
-### u07-l04 · La síncopa (15 min)
+### u07-l04 · La síncopa (18 min)
 
 **Objetivos:** Reconocer la síncopa; Tocar el ritmo corchea, negra, corchea; Tocar El son de Bit a dos manos.
 
@@ -519,11 +528,14 @@
 2. **Bit:** El ritmo sincopado más común es corchea, negra, corchea. Cuenta así: uno, y, dos, y. Toca en el uno, en la primera y y en la segunda y. En el dos no tocas: la negra sigue sonando. _[imagen: sincopa.svg · metrónomo a 60]_
 3. **Quiz:** En la síncopa corchea, negra, corchea, ¿en qué número no tocas una nota nueva? → **En el dos** ✓ / En el uno / En ninguno
 4. **Ritmo:** `u07-l04-sincopa.musicxml` a 60 BPM, con la tecla Do4, mínimo 80 %
-5. **Bit:** Ahora la canción de la unidad: **El son de Bit**. La mano derecha toca la síncopa en la posición de Do. La izquierda toca notas largas: Do, Sol y Fa.
-6. **Ejercicio:** `son-de-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-7. **Canción:** `son-de-bit.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
-8. **Cápsula:** `capsulas/son-y-huapango.md` (222 palabras)
-9. **Bit:** ¡Terminaste la Unidad 7! Mira mis botas: ahora se encienden al ritmo. En la Unidad 8 vas a medir distancias entre notas.
+5. **Bit:** Ahora la canción de la unidad: **El son de Bit**. La mano derecha toca la síncopa en la posición de Do. La izquierda toca notas largas: Do, Sol y Fa. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo.
+6. **Ejercicio:** `son-de-bit.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %, se puede saltar
+7. **Ejercicio:** `son-de-bit.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %, se puede saltar
+8. **Ejercicio:** `son-de-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+9. **Ejercicio:** `son-de-bit.musicxml` a 60 BPM, modo tiempo, mano ambas, mínimo 80 %, se puede saltar
+10. **Canción:** `son-de-bit.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
+11. **Cápsula:** `capsulas/son-y-huapango.md` (222 palabras)
+12. **Bit:** ¡Terminaste la Unidad 7! Mira mis botas: ahora se encienden al ritmo. En la Unidad 8 vas a medir distancias entre notas.
 
 ## Unidad 8 · Intervalos
 
@@ -574,7 +586,7 @@
 7. **Ejercicio:** `u08-l03-notas-dobles-izq.musicxml` a 60 BPM, modo tiempo, mano izq, mínimo 80 %
 8. **Bit:** ¡Ya conoces todos los intervalos hasta la octava! En la siguiente lección vas a reconocerlos solo con el oído.
 
-### u08-l04 · Intervalos de oído (15 min)
+### u08-l04 · Intervalos de oído (16 min)
 
 **Objetivos:** Reconocer de oído la segunda, la tercera, la quinta y la octava; Tocar el Vals de las terceras.
 
@@ -582,11 +594,12 @@
 2. **Bit:** Los músicos reconocen los intervalos con el oído. Un truco es recordar canciones. Cumpleaños feliz empieza con una segunda. La marcha de La guerra de las galaxias salta una quinta.
 3. **Bit:** Bit va a tocar dos notas, una después de otra. Tú eliges la distancia. Si dudas, pulsa Otra vez. Puedes cantar las notas en voz baja.
 4. **Segunda, tercera, quinta u octava:** la app toca un intervalo y el alumno elige entre 2M, 3M, 5J, 8J; 10 rondas, mínimo 8 aciertos
-5. **Bit:** ¡Buen oído! Ahora la canción de la unidad: el **Vals de las terceras**. La mano derecha toca terceras todo el tiempo y al final una quinta. Cuenta en tres.
+5. **Bit:** ¡Buen oído! Ahora la canción de la unidad: el **Vals de las terceras**. La mano derecha toca terceras todo el tiempo y al final una quinta. Cuenta en tres. Primero sin prisa, luego despacio con el metrónomo y al final a su velocidad.
 6. **Ejercicio:** `vals-de-las-terceras.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %
-7. **Canción:** `vals-de-las-terceras.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
-8. **Cápsula:** `capsulas/intervalos-en-canciones.md` (216 palabras)
-9. **Bit:** ¡Terminaste la Unidad 8! Mira detrás de mí: ahora dejo una estela de luz al caminar. En la Unidad 9 vas a tocar tres notas juntas.
+7. **Ejercicio:** `vals-de-las-terceras.musicxml` a 55 BPM, modo tiempo, mano der, mínimo 80 %, se puede saltar
+8. **Canción:** `vals-de-las-terceras.musicxml` a 72 BPM, modo tiempo, mano der, mínimo 80 %
+9. **Cápsula:** `capsulas/intervalos-en-canciones.md` (216 palabras)
+10. **Bit:** ¡Terminaste la Unidad 8! Mira detrás de mí: ahora dejo una estela de luz al caminar. En la Unidad 9 vas a tocar tres notas juntas.
 
 ## Unidad 9 · Tríadas y acompañamiento
 
@@ -638,7 +651,7 @@
 9. **Ejercicio:** `u09-l03-cifrado.musicxml` a 60 BPM, modo tiempo, mano der, mínimo 80 %
 10. **Bit:** ¡Ya lees acordes! En la siguiente lección vas a acompañar una melodía con la mano izquierda.
 
-### u09-l04 · Melodía y acordes (17 min)
+### u09-l04 · Melodía y acordes (20 min)
 
 **Objetivos:** Conocer los acordes I, IV y V; Acompañar una melodía con acordes en la mano izquierda.
 
@@ -647,13 +660,16 @@
 3. **Bit:** Con la mano izquierda no hace falta saltar lejos. Do es Do, Mi y Sol. Para Fa, deja el Do y mueve los otros dedos a Fa y La. Para Sol, baja a Si, Re y Sol. _[imagen: acordes-izquierda.svg]_
 4. **Pruébalo:** Con la izquierda, toca Do, Fa y La juntos. Es el acorde de Fa. → _juntas: Do3, Fa3, La3_
 5. **Pruébalo:** Ahora Si, Re y Sol juntos. Es el acorde de Sol. → _juntas: Si2, Re3, Sol3_
-6. **Bit:** La canción de la unidad se llama **Tres acordes**. La derecha toca la melodía. La izquierda toca un acorde por compás. Son Do, Do, Fa, Sol, Do, Fa, Sol y Do.
-7. **Ejercicio:** `tres-acordes.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-8. **Canción:** `tres-acordes.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
-9. **Bit:** Un regalo más: la progresión del Canon de Pachelbel. Se escribió hace más de trescientos años. Ocho acordes que muchísimas canciones siguen usando. La izquierda toca la fundamental.
-10. **Ejercicio:** `progresion-canon.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-11. **Cápsula:** `capsulas/tres-acordes.md` (239 palabras)
-12. **Bit:** ¡Terminaste la Unidad 9! Ahora tengo un teclado flotante propio. En la Unidad 10 vamos a ponerle expresión a la música.
+6. **Bit:** La canción de la unidad se llama **Tres acordes**. La derecha toca la melodía. La izquierda toca un acorde por compás. Son Do, Do, Fa, Sol, Do, Fa, Sol y Do. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo.
+7. **Ejercicio:** `tres-acordes.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %, se puede saltar
+8. **Ejercicio:** `tres-acordes.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %, se puede saltar
+9. **Ejercicio:** `tres-acordes.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+10. **Ejercicio:** `tres-acordes.musicxml` a 55 BPM, modo tiempo, mano ambas, mínimo 80 %, se puede saltar
+11. **Canción:** `tres-acordes.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+12. **Bit:** Un regalo más: la progresión del Canon de Pachelbel. Se escribió hace más de trescientos años. Ocho acordes que muchísimas canciones siguen usando. La izquierda toca la fundamental.
+13. **Ejercicio:** `progresion-canon.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+14. **Cápsula:** `capsulas/tres-acordes.md` (239 palabras)
+15. **Bit:** ¡Terminaste la Unidad 9! Ahora tengo un teclado flotante propio. En la Unidad 10 vamos a ponerle expresión a la música.
 
 ## Unidad 10 · Expresión
 
@@ -700,7 +716,7 @@
 8. **Ejercicio:** `u10-l03-dinamica.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
 9. **Bit:** ¡Tu música ya tiene volumen propio! En la siguiente lección leerás los signos que repiten partes de la partitura.
 
-### u10-l04 · Signos de repetición (17 min)
+### u10-l04 · Signos de repetición (20 min)
 
 **Objetivos:** Leer la barra de repetición; Tocar La despedida de Bit con matices, staccato y repetición.
 
@@ -709,11 +725,14 @@
 3. **Bit:** Si no hay barra de inicio, regresas al principio de la pieza. El cursor de la partitura te lleva solo: síguelo cuando regrese.
 4. **Quiz:** La barra de repetición cierra el compás 4 y no hay barra de inicio. ¿Qué tocas? → **Los compases 1 a 4 dos veces y luego sigues** ✓ / Solo el compás 4 dos veces / Toda la pieza dos veces
 5. **Ejercicio:** `u10-l04-repeticion.musicxml` a 72 BPM, modo espera, mano der, mínimo 80 %
-6. **Bit:** Llegamos a la pieza final: **La despedida de Bit**. Junta todo: matices, staccato y una repetición. Empieza medio fuerte y termina suave.
-7. **Ejercicio:** `despedida-de-bit.musicxml` a 66 BPM, modo espera, mano ambas, mínimo 80 %
-8. **Canción:** `despedida-de-bit.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
-9. **Cápsula:** `capsulas/director-de-orquesta.md` (233 palabras)
-10. **Bit:** ¡Terminaste las diez unidades! Ahora soy Bit versión diez, completo. Ya lees partituras, tocas con las dos manos y le pones expresión. Sigue tocando todos los días.
+6. **Bit:** Llegamos a la pieza final: **La despedida de Bit**. Junta todo: matices, staccato y una repetición. Empieza medio fuerte y termina suave. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo.
+7. **Ejercicio:** `despedida-de-bit.musicxml` a 66 BPM, modo espera, mano der, mínimo 80 %, se puede saltar
+8. **Ejercicio:** `despedida-de-bit.musicxml` a 66 BPM, modo espera, mano izq, mínimo 80 %, se puede saltar
+9. **Ejercicio:** `despedida-de-bit.musicxml` a 66 BPM, modo espera, mano ambas, mínimo 80 %
+10. **Ejercicio:** `despedida-de-bit.musicxml` a 60 BPM, modo tiempo, mano ambas, mínimo 80 %, se puede saltar
+11. **Canción:** `despedida-de-bit.musicxml` a 80 BPM, modo tiempo, mano ambas, mínimo 80 %
+12. **Cápsula:** `capsulas/director-de-orquesta.md` (233 palabras)
+13. **Bit:** ¡Terminaste las diez unidades! Ahora soy Bit versión diez, completo. Ya lees partituras, tocas con las dos manos y le pones expresión. Sigue tocando todos los días.
 
 ## Unidad extra (se abre al terminar la Unidad 9) · Acordes para acompañar canciones
 
@@ -787,7 +806,7 @@
 9. **Ejercicio:** `ua-l04-ranchera.musicxml` a 90 BPM, modo tiempo, mano ambas, mínimo 80 %
 10. **Bit:** ¡Tres estilos con los mismos acordes! En la última lección vas a leer cifrado arriba de una letra.
 
-### ua-l05 · Leer cifrado de canciones (16 min)
+### ua-l05 · Leer cifrado de canciones (19 min)
 
 **Objetivos:** Seguir el cifrado escrito arriba de una letra; Tocar Canta con Bit con melodía y acordes.
 
@@ -799,11 +818,14 @@
    Pista: F es Fa mayor: Fa, La y Do.
 6. **Pruébalo:** Ahora toca Am. → _juntas: La, Do, Mi_  
    Pista: Am es La menor: La, Do y Mi.
-7. **Bit:** Esta es la canción de la unidad: **Canta con Bit**. La izquierda sigue el cifrado C, G, Am y F, uno por compás. La derecha toca la melodía en la posición de Do. Si quieres, canta mientras tocas.
-8. **Ejercicio:** `canta-con-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
-9. **Canción:** `canta-con-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
-10. **Cápsula:** `capsulas/cuatro-acordes.md` (198 palabras)
-11. **Bit:** ¡Terminaste la unidad de acordes! Con cuatro acordes y un buen ritmo ya puedes acompañar canciones. Para practicar las tuyas, prueba MP3 a piano en Herramientas.
+7. **Bit:** Esta es la canción de la unidad: **Canta con Bit**. La izquierda sigue el cifrado C, G, Am y F, uno por compás. La derecha toca la melodía en la posición de Do. Si quieres, canta mientras tocas. Practica cada mano sola y luego júntalas. Si un paso ya te sale, puedes saltarlo.
+8. **Ejercicio:** `canta-con-bit.musicxml` a 60 BPM, modo espera, mano der, mínimo 80 %, se puede saltar
+9. **Ejercicio:** `canta-con-bit.musicxml` a 60 BPM, modo espera, mano izq, mínimo 80 %, se puede saltar
+10. **Ejercicio:** `canta-con-bit.musicxml` a 60 BPM, modo espera, mano ambas, mínimo 80 %
+11. **Ejercicio:** `canta-con-bit.musicxml` a 55 BPM, modo tiempo, mano ambas, mínimo 80 %, se puede saltar
+12. **Canción:** `canta-con-bit.musicxml` a 72 BPM, modo tiempo, mano ambas, mínimo 80 %
+13. **Cápsula:** `capsulas/cuatro-acordes.md` (198 palabras)
+14. **Bit:** ¡Terminaste la unidad de acordes! Con cuatro acordes y un buen ritmo ya puedes acompañar canciones. Para practicar las tuyas, prueba MP3 a piano en Canciones.
 
 ## Material pendiente
 

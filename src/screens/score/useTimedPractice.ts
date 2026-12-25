@@ -21,6 +21,8 @@ export type TimedOptions = {
   score: ParsedScore | null;
   /** Tempo original de la partitura (negras por minuto). */
   tempo: number;
+  /** El tempo es el de la pieza; una lección puede pedirla más despacio. */
+  fullTempo: boolean;
   speed: number;
   hands: Hands;
   from: number;
@@ -40,7 +42,13 @@ export type TimedOptions = {
   onResult?: (outcome: PracticeOutcome) => void;
 };
 
-export type PracticeOutcome = { precision: number; stars: number; passed: boolean };
+export type PracticeOutcome = {
+  precision: number;
+  stars: number;
+  passed: boolean;
+  /** Se tocó algo, aunque nada haya caído a tiempo. */
+  played: boolean;
+};
 
 export type TimedResult = {
   grade: GradeResult;
@@ -213,7 +221,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       modo: 'tiempo',
       manos: opts.hands,
       // Solo cuenta como la pieza completa si fue entera, con ambas manos y al tempo original
-      completa: current.isFullRun && current.speed === 100,
+      completa: current.isFullRun && current.speed === 100 && opts.fullTempo,
       cancion: opts.cancion,
       precision: final.precision,
       estrellas: final.stars,
@@ -224,7 +232,7 @@ export function useTimedPractice(options: TimedOptions, viewer: RefObject<ScoreV
       show();
     });
     busy.current = false;
-    opts.onResult?.({ precision: final.precision, stars: final.stars, passed: final.precision * 100 >= opts.minimo });
+    opts.onResult?.({ precision: final.precision, stars: final.stars, passed: final.precision * 100 >= opts.minimo, played: current.played.length > 0 });
     setPhase('done');
   };
 

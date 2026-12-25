@@ -265,6 +265,10 @@
   html[data-efectos='ligeros'] :is(.adorno, .tarjeta, .texto-neon, .animate-latido, .animate-parpadeo, .animate-flotar) {
     animation: none !important;
   }
+  /* Mientras se toca, el fondo se detiene donde va (src/ui/effects.ts) */
+  html[data-tocando] .adorno {
+    animation-play-state: paused !important;
+  }
   html[data-efectos='ligeros'] .resplandor {
     filter: none !important;
   }

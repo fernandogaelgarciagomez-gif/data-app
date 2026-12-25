@@ -62,6 +62,15 @@ export function lessonStars(stepStars: number[]): number {
   return stepStars.length === 0 ? 3 : Math.min(...stepStars);
 }
 
+/** Lo que saca una lección. Los pasos que se pueden saltar no cuentan: tocarlos nunca da menos estrellas que saltarlos. */
+export function lessonGrade(steps: { tipo: string; opcional?: boolean }[], results: Record<number, { stars?: number; precision?: number }>): { stars: number; precision: number } {
+  const graded = Object.entries(results).flatMap(([index, result]) => (result.stars === undefined || steps[Number(index)]?.opcional ? [] : [{ stars: result.stars, precision: result.precision ?? 0 }]));
+  return {
+    stars: lessonStars(graded.map((result) => result.stars)),
+    precision: graded.length ? graded.reduce((sum, result) => sum + result.precision, 0) / graded.length : 1,
+  };
+}
+
 export type UnitInfo = { id: number; lecciones: string[]; extra?: boolean; despuesDe?: number };
 
 const isComplete = (unit: UnitInfo, completed: Set<string>) => unit.lecciones.length > 0 && unit.lecciones.every((id) => completed.has(id));

@@ -2,7 +2,7 @@
   "id": "u06-l04",
   "unidad": 6,
   "titulo": "Repaso y Minueto en Sol",
-  "duracionMin": 18,
+  "duracionMin": 19,
   "objetivos": [
     "Repasar legato, ligaduras, acentos y alteraciones",
     "Leer a primera vista en la posición de Sol",
@@ -49,7 +49,7 @@
     },
     {
       "tipo": "explicacion",
-      "texto": "Ahora, la canción de la unidad: el **Minueto en Sol**. Un **minueto** es un baile elegante en tres tiempos. En esta versión la mano sale un poco de la posición. Sigue los números de los dedos."
+      "texto": "Ahora, la canción de la unidad: el **Minueto en Sol**. Un **minueto** es un baile elegante en tres tiempos. En esta versión la mano sale un poco de la posición. Sigue los números de los dedos. Primero sin prisa, luego despacio con el metrónomo y al final a su velocidad."
     },
     {
       "tipo": "ejercicio",
@@ -58,6 +58,15 @@
       "modo": "espera",
       "manos": "der",
       "minimo": 80
+    },
+    {
+      "tipo": "ejercicio",
+      "partitura": "minueto-en-sol.musicxml",
+      "tempo": 55,
+      "modo": "tiempo",
+      "manos": "der",
+      "minimo": 80,
+      "opcional": true
     },
     {
       "tipo": "cancion",

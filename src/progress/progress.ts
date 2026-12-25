@@ -2,6 +2,9 @@
 // La pantalla lee el estado de useProgressStore; las funciones de aquí escriben en la base y lo refrescan.
 import { create } from 'zustand';
 import { readStored, writeStored } from '../state/storage';
+import { readDrafts, replaceDrafts, type SavedDraft } from './lessonDraft';
+import { readSongList, writeSongList } from './songLists';
+import { readAutoLessons, replaceAutoLessons, type SavedAutoLesson } from './autoLessonStore';
 import { db, type Attempt, type ImportedScore, type LessonProgress, type PracticeDay, type Profile } from './db';
 import { ACHIEVEMENTS, activityGap, completedUnits, earnedAchievements, localDay, streakDays, type AchievementId, type UnitInfo } from './rules';
 import { UserError, userMessage } from '../errors';
@@ -174,6 +177,10 @@ export async function deleteProfile(id: number): Promise<void> {
     await db.sesiones.where('perfilId').equals(id).delete();
     await db.biblioteca.where('perfilId').equals(id).delete();
   });
+  replaceDrafts(id, []);
+  replaceAutoLessons(id, []);
+  writeSongList('favoritas', id, []);
+  writeSongList('recientes', id, []);
   const remaining = await db.perfiles.toArray();
   set({ profiles: remaining, needsPicker: false });
   if (get().profileId === id) await loadProfile(remaining[0].id!);
@@ -300,11 +307,21 @@ type Backup = {
   intentos: Omit<Attempt, 'perfilId' | 'id'>[];
   logros: { logroId: string; fecha: number }[];
   sesiones: Omit<PracticeDay, 'perfilId'>[];
-  /** Partituras importadas (desde la semana 6; los respaldos anteriores no la traen). */
-  biblioteca?: Omit<ImportedScore, 'perfilId' | 'id'>[];
+  /**
+   * Partituras importadas (desde la semana 6; los respaldos anteriores no la traen). `idAnterior` es su número en la
+   * computadora de origen: los resultados y el avance la nombran como `mia-<número>` (desde el 2026-12-23).
+   */
+  biblioteca?: (Omit<ImportedScore, 'perfilId' | 'id'> & { idAnterior?: number })[];
+  /** Avance de Aprender paso a paso (desde el 2026-12-23). */
+  pasoAPaso?: SavedAutoLesson[];
+  /** Lecciones a medias y canciones favoritas (desde el 2026-12-23). */
+  lecciones?: SavedDraft[];
+  favoritas?: { partituraId: string }[];
 };
 
 const BACKUP_LISTS = ['progreso', 'intentos', 'logros', 'sesiones'] as const;
+/** Las que un respaldo más viejo puede no traer. */
+const OPTIONAL_LISTS = ['biblioteca', 'pasoAPaso', 'lecciones', 'favoritas'] as const;
 
 /**
  * Revisa el archivo antes de tocar el progreso guardado: un archivo cualquiera, un respaldo cortado
@@ -324,7 +341,7 @@ export function parseBackup(json: string): Backup {
     throw new UserError('Este respaldo es de una versión más nueva de Data Piano. Actualiza la app y vuelve a importarlo.');
   }
   const isList = (value: unknown) => Array.isArray(value) && value.every((item) => typeof item === 'object' && item !== null);
-  const complete = BACKUP_LISTS.every((list) => isList(backup[list])) && (backup.biblioteca === undefined || isList(backup.biblioteca));
+  const complete = BACKUP_LISTS.every((list) => isList(backup[list])) && OPTIONAL_LISTS.every((list) => backup[list] === undefined || isList(backup[list]));
   if (backup.version !== 1 || !complete) throw new UserError('El respaldo está incompleto o dañado. Tu progreso no cambió.');
   return data as Backup;
 }
@@ -342,28 +359,66 @@ export async function exportProgress(): Promise<string> {
     intentos: (await db.intentos.where('perfilId').equals(perfilId).toArray()).map(strip),
     logros: (await db.logros.where('perfilId').equals(perfilId).toArray()).map(strip),
     sesiones: (await db.sesiones.where('perfilId').equals(perfilId).toArray()).map(strip),
-    biblioteca: (await db.biblioteca.where('perfilId').equals(perfilId).toArray()).map(strip),
+    biblioteca: (await db.biblioteca.where('perfilId').equals(perfilId).toArray()).map((score) => ({ ...strip(score), idAnterior: score.id })),
+    pasoAPaso: readAutoLessons(perfilId),
+    lecciones: readDrafts(perfilId),
+    favoritas: readSongList('favoritas', perfilId).map((partituraId) => ({ partituraId })),
   };
   return JSON.stringify(backup, null, 2);
+}
+
+/**
+ * Cambia las canciones del perfil por las del respaldo y devuelve cómo quedó el número de cada una (anterior → nuevo).
+ * Una canción que ya estaba aquí (misma fecha de alta) conserva su número; las demás reciben uno que nunca se ha usado,
+ * para que nada guardado apunte a otra canción.
+ */
+async function restoreLibrary(perfilId: number, scores: NonNullable<Backup['biblioteca']>): Promise<Map<number, number>> {
+  const ids = new Map<number, number>();
+  const mine = db.biblioteca.where('perfilId').equals(perfilId);
+  const here = await mine.toArray();
+  await mine.delete();
+  for (const { idAnterior, ...score } of scores) {
+    const sameDate = here.filter((item) => item.fecha === score.fecha);
+    const match = sameDate.find((item) => item.id === idAnterior) ?? sameDate[0];
+    if (match) here.splice(here.indexOf(match), 1);
+    const id = await db.biblioteca.add({ ...score, perfilId, ...(match && { id: match.id }) });
+    // Un respaldo viejo no trae el número: solo se conoce si la canción sigue en esta computadora
+    const before = idAnterior ?? match?.id;
+    if (before !== undefined) ids.set(before, id);
+  }
+  return ids;
+}
+
+/** Pasa al número nuevo lo que habla de una canción propia. Lo de una canción que no viene en el respaldo se quita. */
+function relink<T extends { partituraId: string }>(items: T[], ids: Map<number, number>): T[] {
+  return items.flatMap((item) => {
+    if (!item.partituraId?.startsWith('mia-')) return [item];
+    const id = ids.get(Number(item.partituraId.slice(4)));
+    return id === undefined ? [] : [{ ...item, partituraId: `mia-${id}` }];
+  });
 }
 
 /** Reemplaza el progreso del perfil activo con un respaldo. */
 export async function importProgress(json: string): Promise<void> {
   const backup = parseBackup(json);
   const perfilId = await activeProfile();
-  await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones, db.biblioteca], async () => {
+  const ids = await db.transaction('rw', [db.perfiles, db.progreso, db.intentos, db.logros, db.sesiones, db.biblioteca], async () => {
+    const restored = backup.biblioteca && (await restoreLibrary(perfilId, backup.biblioteca));
+    const attempts = restored ? relink(backup.intentos, restored) : backup.intentos;
     await db.progreso.where('perfilId').equals(perfilId).delete();
     await db.intentos.where('perfilId').equals(perfilId).delete();
     await db.logros.where('perfilId').equals(perfilId).delete();
     await db.sesiones.where('perfilId').equals(perfilId).delete();
     await db.progreso.bulkAdd(backup.progreso.map((item) => ({ ...item, perfilId })));
-    await db.intentos.bulkAdd(backup.intentos.map((item) => ({ ...item, perfilId })));
+    await db.intentos.bulkAdd(attempts.map((item) => ({ ...item, perfilId })));
     await db.logros.bulkAdd(backup.logros.map((item) => ({ ...item, perfilId })));
     await db.sesiones.bulkAdd(backup.sesiones.map((item) => ({ ...item, perfilId })));
-    if (backup.biblioteca) {
-      await db.biblioteca.where('perfilId').equals(perfilId).delete();
-      await db.biblioteca.bulkAdd(backup.biblioteca.map((item) => ({ ...item, perfilId })));
-    }
+    return restored;
   });
+  const relinked = <T extends { partituraId: string }>(items: T[]) => (ids ? relink(items, ids) : items);
+  // Un respaldo anterior al 2026-12-23 no trae estas listas: se deja lo que hay
+  if (backup.pasoAPaso) replaceAutoLessons(perfilId, relinked(backup.pasoAPaso));
+  if (backup.lecciones) replaceDrafts(perfilId, backup.lecciones);
+  if (backup.favoritas) writeSongList('favoritas', perfilId, relinked(backup.favoritas).map((item) => item.partituraId));
   await loadProfile(perfilId);
 }

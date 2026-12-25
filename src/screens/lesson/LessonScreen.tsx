@@ -1,11 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { FitBox } from '../../ui/FitBox';
-import { Link, useNavigate, useParams } from 'react-router';
+import { FullscreenButton } from '../../ui/FullscreenButton';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { stopNarration } from '../../audio/narration';
 import { lessonNumber, loadLesson, loadUnits, type Lesson, type Step, type Unit } from '../../lessons/content';
 import type { Hands } from '../../practice/session';
+import { pendingStep, readLessonDraft, writeLessonDraft } from '../../progress/lessonDraft';
 import { completeLesson, toastError, useProgressStore } from '../../progress/progress';
-import { BIT_UPGRADES, completedUnits, isLessonOpen, lessonAfter, lessonStars } from '../../progress/rules';
+import { BIT_UPGRADES, completedUnits, isLessonOpen, lessonAfter, lessonGrade } from '../../progress/rules';
 import { loadLibrary, type ScoreEntry } from '../../score/library';
 import { useSettingsStore } from '../../state/settingsStore';
 import { AdvanceNotice, useAutoAdvance } from '../../ui/AutoAdvance';
@@ -15,11 +17,16 @@ import { LiveKeyboard } from '../../ui/LiveKeyboard';
 import { MiniBit } from '../../ui/MiniBit';
 import { Notice } from '../../ui/Notice';
 import { usePianoControl } from '../../ui/usePianoControl';
+import { whenIdle } from '../../ui/whenIdle';
+import { preloadStaff } from '../../score/LazyStaff';
 import { resultIntro, Stars } from '../score/ResultsPanel';
-import { ScorePractice } from '../score/ScorePractice';
 import { CapsuleStep, EarStep, ExplanationStep, PruebaloStep, QuizStep, ReadingStep } from './Steps';
 
 const HANDS: Record<string, Hands> = { der: 'right', izq: 'left', ambas: 'both' };
+
+// El visor de partituras pesa 1.4 MB: se descarga mientras el alumno lee los primeros pasos
+const loadPractice = () => import('../score/ScorePractice');
+const ScorePractice = lazy(() => loadPractice().then((m) => ({ default: m.ScorePractice })));
 
 const isScoreStep = (step: Step): step is Extract<Step, { tipo: 'ejercicio' | 'cancion' | 'ritmo' }> =>
   step.tipo === 'ejercicio' || step.tipo === 'cancion' || step.tipo === 'ritmo';
@@ -73,6 +80,47 @@ export function LessonScreen() {
     loadLibrary().then(setLibrary, () => setLibrary([]));
   }, [id]);
 
+  // Una lección a medias se abre en el primer paso sin hacer
+  const { profileId } = progress;
+  const draftKey = lesson && progress.ready && profileId !== null ? `${profileId}:${lesson.id}` : null;
+  const [openDraft, setOpenDraft] = useState<string | null>(null);
+  const [resumed, setResumed] = useState(false);
+  // De regreso de Aprender paso a paso: `?paso=` abre el paso de donde salió
+  const [search, setSearch] = useSearchParams();
+  useEffect(() => {
+    if (!lesson || draftKey === null || profileId === null) return;
+    const saved = readLessonDraft(profileId, lesson);
+    setResults(saved ?? {});
+    const pending = saved ? pendingStep(lesson, saved) : 0;
+    const asked = Number(search.get('paso')) - 1;
+    setIndex(Number.isInteger(asked) && asked >= 0 && asked < pending ? asked : pending);
+    if (search.has('paso')) setSearch({}, { replace: true });
+    setVisit((count) => count + 1);
+    setSolved(0);
+    setResumed(saved !== null);
+    setOpenDraft(draftKey);
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- `paso` solo se lee al abrir la lección
+  }, [lesson, draftKey, profileId]);
+  useEffect(() => {
+    if (!lesson || profileId === null || draftKey === null || openDraft !== draftKey) return;
+    writeLessonDraft(profileId, lesson, finished ? {} : results);
+  }, [lesson, profileId, draftKey, openDraft, results, finished]);
+  const startOver = () => {
+    goTo(0);
+    setResults({});
+    setFinished(null);
+    setResumed(false);
+  };
+
+  // Lo que usan los pasos siguientes, en cuanto el navegador se desocupa: así al llegar ya está
+  useEffect(() => {
+    if (!lesson) return;
+    return whenIdle(() => {
+      preloadStaff();
+      if (lesson.pasos.some(isScoreStep)) loadPractice().catch(() => {});
+    });
+  }, [lesson]);
+
   useEffect(() => stopNarration, []);
 
   const completed = useMemo(
@@ -96,9 +144,7 @@ export function LessonScreen() {
   async function finish() {
     if (!lesson || finishing.current) return;
     finishing.current = true;
-    const graded = Object.values(results).filter((result) => result.stars !== undefined);
-    const stars = lessonStars(graded.map((result) => result.stars!));
-    const precision = graded.length ? graded.reduce((sum, result) => sum + (result.precision ?? 0), 0) / graded.length : 1;
+    const { stars, precision } = lessonGrade(lesson.pasos, results);
     const unitsBefore = completedUnits(units, completed);
     // Si no se pudo guardar, el alumno ve su resultado de todos modos y un aviso de que no quedó guardado
     await completeLesson(lesson.id, stars, precision).catch(toastError('No se pudo guardar tu avance de esta lección.'));
@@ -129,7 +175,7 @@ export function LessonScreen() {
     onLowest: () => !finished && readOnly && goTo(index),
   });
 
-  if (lesson === undefined || !progress.ready || units.length === 0) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
+  if (lesson === undefined || !progress.ready || units.length === 0 || (lesson && openDraft !== draftKey)) return <p className="font-datos text-sm text-texto-2">Cargando…</p>;
   if (lesson === null) {
     return (
       <Notice title="No encontramos esa lección." back={{ to: '/lecciones', label: 'Volver a las lecciones' }} />
@@ -157,6 +203,8 @@ export function LessonScreen() {
     markSolved();
   };
 
+  const optional = 'opcional' in step && step.opcional === true;
+
   const header = (
     <header className="space-y-2 acostado:space-y-1">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -177,6 +225,9 @@ export function LessonScreen() {
         >
           {narration ? '🔊 Voz de Bit' : '🔇 Voz apagada'}
         </button>
+        <span className="self-center">
+          <FullscreenButton />
+        </span>
       </div>
       <div className="flex items-center gap-3">
         <div className="flex h-1.5 flex-1 gap-1">
@@ -194,6 +245,11 @@ export function LessonScreen() {
         <span className="font-datos text-sm text-texto-2">
           Paso {index + 1} de {lesson.pasos.length}
         </span>
+        {resumed && (
+          <button type="button" onClick={startOver} className="font-datos text-sm text-texto-2 hover:text-primario" aria-label="Desde el principio" title="Sigues donde te quedaste. Empezar desde el principio">
+            ↺<span className="celular:hidden"> Desde el principio</span>
+          </button>
+        )}
       </div>
     </header>
   );
@@ -216,11 +272,7 @@ export function LessonScreen() {
               {nextId && <Button onClick={() => navigate(`/lecciones/${nextId}`)}>Siguiente lección: {lessonNumber(nextId)} →</Button>}
               <Button
                 variant="secondary"
-                onClick={() => {
-                  goTo(0);
-                  setResults({});
-                  setFinished(null);
-                }}
+                onClick={startOver}
               >
                 Repetir
               </Button>
@@ -240,6 +292,18 @@ export function LessonScreen() {
         ◀ Anterior
       </Button>
       {autoAdvance && <AdvanceNotice countdown={countdown} help={done ? (readOnly ? 'En el piano: la tecla más grave repite y la más aguda avanza.' : 'En el piano: la tecla más aguda avanza.') : ''} />}
+      <div className="flex gap-3 celular:gap-2">
+      {optional && !done && (
+        <Button
+          variant="secondary"
+          onClick={() => {
+            markDone();
+            goTo(index + 1);
+          }}
+        >
+          Saltar paso
+        </Button>
+      )}
       {last ? (
         <Button onClick={advance} disabled={!done}>
           Terminar lección ✓
@@ -249,15 +313,22 @@ export function LessonScreen() {
           Siguiente ▶
         </Button>
       )}
+      </div>
     </div>
   );
 
   if (isScoreStep(step)) {
     const entry = library.find((item) => item.archivo === step.partitura);
+    const samePiece = lesson.pasos.filter((item) => 'partitura' in item && item.partitura === step.partitura);
+    const isSong = samePiece.some((item) => item.tipo === 'cancion');
+    // Una pieza a dos manos que en este paso se toca con una sola
+    const oneHand = step.tipo !== 'ritmo' && step.manos !== 'ambas' && samePiece.some((item) => 'manos' in item && item.manos === 'ambas') ? step.manos : undefined;
+    const detail = oneHand ? `solo la mano ${oneHand === 'der' ? 'derecha' : 'izquierda'} · ` : optional ? `despacio, a ${step.tempo} BPM · ` : '';
     return (
       <div className="flex min-h-0 flex-1 flex-col gap-3 celular:gap-2">
         {header}
         {entry ? (
+          <Suspense fallback={<p className="flex-1 font-datos text-sm text-texto-2">Cargando partitura…</p>}>
           <ScorePractice
             key={`${lesson.id}-${visit}`}
             entry={entry}
@@ -267,14 +338,16 @@ export function LessonScreen() {
             minimo={step.minimo ?? 80}
             leccionId={lesson.id}
             cancion={step.tipo === 'cancion'}
+            lessonHelp={{ isSong, stepByStep: step.tipo === 'ritmo' ? undefined : `/partituras/${entry.id}/leccion?volver=${lesson.id}&paso=${index + 1}` }}
             onResult={(outcome) => outcome.passed && solve({ stars: outcome.stars, precision: outcome.precision })}
             header={
               <p className="text-sm text-texto-2">
                 <span className="etiqueta mr-2">{step.tipo === 'cancion' ? 'Canción' : step.tipo === 'ritmo' ? 'Ritmo' : 'Ejercicio'}</span>
-                {entry.titulo} · necesitas {step.minimo ?? 80} %{done && results[index].stars !== undefined && <span className="ml-2 text-ok">✓ Superado</span>}
+                {entry.titulo} · {detail}necesitas {step.minimo ?? 80} %{done && results[index].stars !== undefined && <span className="ml-2 text-ok">✓ Superado</span>}
               </p>
             }
           />
+          </Suspense>
         ) : (
           <p className="text-error">Falta la partitura {step.partitura}.</p>
         )}

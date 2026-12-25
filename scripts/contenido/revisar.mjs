@@ -88,7 +88,7 @@ for (const u of unidades) {
           break;
         case 'ejercicio': case 'cancion': case 'ritmo':
           if (!existsSync(join(dir, 'partituras', p.partitura))) problemas.push(`${id}: falta partituras/${p.partitura}`);
-          md.push(`${i + 1}. **${p.tipo === 'cancion' ? 'Canción' : p.tipo === 'ritmo' ? 'Ritmo' : 'Ejercicio'}:** \`${p.partitura}\` a ${p.tempo} BPM${p.modo ? `, modo ${p.modo}` : ''}${p.tecla ? `, con la tecla ${es(p.tecla)}` : ''}${p.manos ? `, mano ${p.manos}` : ''}, mínimo ${p.minimo ?? 80} %`);
+          md.push(`${i + 1}. **${p.tipo === 'cancion' ? 'Canción' : p.tipo === 'ritmo' ? 'Ritmo' : 'Ejercicio'}:** \`${p.partitura}\` a ${p.tempo} BPM${p.modo ? `, modo ${p.modo}` : ''}${p.tecla ? `, con la tecla ${es(p.tecla)}` : ''}${p.manos ? `, mano ${p.manos}` : ''}, mínimo ${p.minimo ?? 80} %${p.opcional ? ', se puede saltar' : ''}`);
           break;
         case 'lectura':
           revisarNotas(id, p.rango);

@@ -14,6 +14,7 @@ Regla del proyecto: cada vez que se trabaja en él se actualizan la documentaci�
 | `graficas_bitacora.py` | Dibuja las gráficas y los diagramas de la bitácora en `bitacora/graficas/` (línea de tiempo, arquitectura, pruebas, cambios por día, etc.). Lo llama `bitacora.py` |
 | `indice.ps1` | Abre un .docx en Word, actualiza el índice, dice cuántas páginas tiene y lo guarda |
 | `capturas.spec.ts.txt` | Prueba temporal de Playwright que toma las capturas de `manuales/capturas/` |
+| `capturas_celular.mjs` | Toma las capturas 20 (Efectos) y 21 (en un celular) del manual de usuario, con la app ya compilada |
 
 ## Manuales
 

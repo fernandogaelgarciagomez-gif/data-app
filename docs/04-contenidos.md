@@ -25,6 +25,8 @@
 | 9–10 | Borrador listo (2026-10-29): 8 lecciones, 11 partituras y 2 cápsulas (los tres acordes; el director de orquesta). Pasan la revisión automática de redacción. Con esto, las 10 unidades tienen borrador |
 | Extra · Acordes | Borrador listo (2026-10-31): 5 lecciones (A.1–A.5), 10 partituras, la canción Canta con Bit y la cápsula de los cuatro acordes. Es opcional: se abre al terminar la Unidad 9 y no bloquea la 10. Pasa la revisión automática de redacción |
 
+**Canciones de las lecciones (2026-12-23):** las 10 tienen ahora una pasada despacio con el pulso, y las 6 a dos manos, cada mano por separado antes de juntarlas (`modulos/05-lecciones.md`). Falta que el maestro revise el orden y las velocidades.
+
 ## Unidades y lecciones
 
 ### Unidad 1 · El teclado y el sonido

@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useSettingsStore } from '../state/settingsStore';
 import { BottomNav } from './BottomNav';
 import { ConnectionBadge } from './ConnectionBadge';
-import { useLightEffects, useSlowStore, watchSpeed } from './effects';
+import { pauseWhilePlaying, useLightEffects, useSlowStore, watchSpeed } from './effects';
 import { ErrorBoundary } from './ErrorBoundary';
+import { keepAwake } from './keepAwake';
 import { KeyboardLostBanner } from './KeyboardLostBanner';
 import { SoundBlockedBanner } from './SoundBlockedBanner';
 import { ProfileBadge } from './ProfileBadge';
@@ -64,6 +65,7 @@ function useEffectsLevel() {
     if (light) document.documentElement.dataset.efectos = 'ligeros';
     else delete document.documentElement.dataset.efectos;
   }, [light]);
+  useEffect(() => pauseWhilePlaying(), []);
   useEffect(() => (watching ? watchSpeed(() => useSlowStore.setState({ slow: true })) : undefined), [watching]);
 }
 
@@ -145,12 +147,20 @@ function SettingsLink() {
 }
 
 export function AppShell() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const section = pathname.split('/')[1] ?? '';
   // Modo exposición: sin pestañas, para que una visita no se salga a otra pantalla
   const kiosk = section === 'exposicion';
   // Dentro de una lección o una canción: en un celular, ese espacio es para tocar (la pantalla ya trae cómo regresar)
   const inside = pathname.split('/').filter(Boolean).length > 1;
+  // Tocar libre acostado también necesita el alto; se sale con las pestañas de Ejercicios
+  const playing = inside || (section === 'ejercicios' && new URLSearchParams(search).get('vista') === 'libre');
+  // Donde se toca, la pantalla no se apaga; al salir de ahí también se deja la pantalla completa
+  const practicing = kiosk || inside || section === 'ejercicios' || section === 'metronomo';
+  useEffect(() => (practicing ? keepAwake() : undefined), [practicing]);
+  useEffect(() => {
+    if (!practicing && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+  }, [practicing]);
   useScreenSettings();
   useEffectsLevel();
   // El título de la pestaña del navegador dice en qué sección estás: se ve en el historial y lo anuncian los lectores de pantalla
@@ -172,7 +182,7 @@ export function AppShell() {
         Saltar al contenido
       </button>
 
-      {!kiosk && <header className={`relative z-30 shrink-0 border-b border-linea/70 bg-fondo/60 backdrop-blur-md ${inside ? 'acostado:hidden' : ''}`}>
+      {!kiosk && <header className={`relative z-30 shrink-0 border-b border-linea/70 bg-fondo/60 backdrop-blur-md ${playing ? 'acostado:hidden' : ''}`}>
         <div className="mx-auto flex max-w-[84rem] items-center gap-4 px-4 pt-3 celular:gap-3 celular:pt-2">
           <Link to="/" className="group flex items-center gap-2 pb-3 celular:pb-2" aria-label="Data Piano, inicio">
             <span className="relative flex size-7 items-center justify-center">
@@ -212,7 +222,9 @@ export function AppShell() {
         className="mx-auto flex min-h-0 w-full max-w-[84rem] flex-1 flex-col px-4 py-4 outline-none celular:px-3 celular:py-2 animate-entrar"
       >
         <ErrorBoundary resetKey={pathname}>
-          <Outlet />
+          <Suspense fallback={<p className="font-datos text-sm text-texto-2">Cargando…</p>}>
+            <Outlet />
+          </Suspense>
         </ErrorBoundary>
       </main>
       {!kiosk && !inside && <BottomNav />}

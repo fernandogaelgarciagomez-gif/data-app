@@ -38,6 +38,7 @@ const BLOCKED_AFTER_MS = 500;
 export function unlockAudio(): Promise<void> {
   if (prepared && Tone.getContext().state === 'running') return Promise.resolve();
   const timer = window.setTimeout(() => useAudioStore.setState({ blocked: true }), BLOCKED_AFTER_MS);
+  applyVolume();
   return Tone.start().then(() => {
     window.clearTimeout(timer);
     useAudioStore.setState({ blocked: false });
@@ -81,6 +82,17 @@ export function pianoNoteOff(midi: number): void {
 
 /** Volumen general de la laptop, de 0 a 100. */
 export function setLaptopVolume(percent: number): void {
+  volume = percent;
+  if (volumeApplied) applyVolume();
+}
+
+// Tocar el volumen crea el audio del navegador, que es lento: al abrir la app solo se recuerda, y se aplica al primer sonido
+let volume = 80;
+let volumeApplied = false;
+
+function applyVolume(): void {
+  volumeApplied = true;
+  const percent = volume;
   const destination = Tone.getDestination();
   destination.mute = percent <= 0;
   destination.volume.value = percent <= 0 ? -Infinity : 20 * Math.log10(percent / 100);

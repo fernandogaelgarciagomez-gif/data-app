@@ -31,6 +31,8 @@ export type BitSceneOptions = {
 };
 
 export type BitScene = {
+  /** Se cumple cuando ya se puede dibujar sin trabar la página. */
+  ready: Promise<void>;
   /** En un equipo lento: menos cuadros por segundo y menos resolución. */
   setLight(on: boolean): void;
   setLevel(level: number): void;
@@ -489,16 +491,24 @@ export function createBitScene(canvas: HTMLCanvasElement, options: BitSceneOptio
 
   // Solo se dibuja cuando se ve: ahorra batería en la laptop
   let onScreen = true;
-  const updateLoop = () => renderer.setAnimationLoop(onScreen && !document.hidden ? frame : null);
+  let compiled = false;
+  let disposed = false;
+  const updateLoop = () => renderer.setAnimationLoop(compiled && !disposed && onScreen && !document.hidden ? frame : null);
   const intersection = new IntersectionObserver(([entry]) => {
     onScreen = entry.isIntersecting;
     updateLoop();
   });
   intersection.observe(canvas);
   document.addEventListener('visibilitychange', updateLoop);
-  updateLoop();
+  // Los materiales se preparan aparte; dibujar de golpe congelaba la página
+  const start = () => {
+    compiled = true;
+    updateLoop();
+  };
+  const ready = renderer.compileAsync(scene, camera).then(start, start);
 
   return {
+    ready,
     setLight(on) {
       minFrame = 1 / (on ? 15 : 30);
       renderer.setPixelRatio(on ? 1 : Math.min(window.devicePixelRatio, 2));
@@ -540,6 +550,7 @@ export function createBitScene(canvas: HTMLCanvasElement, options: BitSceneOptio
       talking = on;
     },
     dispose() {
+      disposed = true;
       renderer.setAnimationLoop(null);
       intersection.disconnect();
       resizeObserver.disconnect();

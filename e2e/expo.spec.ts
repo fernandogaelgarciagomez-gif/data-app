@@ -6,6 +6,7 @@ const HIGHEST = 96;
 const LOWEST = 36;
 
 test('modo exposición: una visita elige, toca solo con el piano y pasa a la siguiente persona, sin tocar el progreso', async ({ page }) => {
+  await flatBit(page);
   await page.goto('/');
   await page.getByRole('link', { name: 'Modo exposición' }).click();
   await page.getByRole('button', { name: /Elige tu nivel/ }).click();
@@ -22,6 +23,8 @@ test('modo exposición: una visita elige, toca solo con el piano y pasa a la sig
 
   const notes = notesOf(`${FOLDER}/u02-l02-escalera.musicxml`);
   const play = async () => {
+    // Al repetir, la partitura se vuelve a cargar y hasta entonces no recibe notas
+    await expect(page.getByText('Toca: Do4')).toBeVisible();
     for (const [index, note] of notes.entries()) {
       await expect(page.locator('dt', { hasText: 'Correctas' }).locator('+ dd')).toHaveText(String(index));
       await tap(page, note.midi);

@@ -5,6 +5,8 @@ import { figureFor, isSharp, splitByClef, vexKey, type Chord } from './liveNotes
 const INK = '#ece6ff';
 const LAST = '#ff4fd8';
 const HEIGHT = 250;
+/** Más chico que esto las notas ya no se distinguen. */
+const MIN_SCALE = 0.35;
 
 function notesFor(chords: Chord[], clef: 'treble' | 'bass', lastId: number | undefined, rhythm: number[] | undefined) {
   return chords.map((chord, index) => {
@@ -29,10 +31,11 @@ function notesFor(chords: Chord[], clef: 'treble' | 'bass', lastId: number | und
 /**
  * Gran pentagrama (Sol arriba, Fa abajo) que muestra las últimas notas tocadas.
  * `rhythm`: duración de cada acorde en negras (modo libre con metrónomo); sin él, solo cabezas de nota.
+ * `fit`: se encoge para caber en el alto que le deje su contenedor (en un celular).
  */
-export function LiveStaff({ chords, rhythm }: { chords: Chord[]; rhythm?: number[] }) {
+export function LiveStaff({ chords, rhythm, fit = false }: { chords: Chord[]; rhythm?: number[]; fit?: boolean }) {
   const container = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
+  const [size, setSize] = useState({ width: 0, scale: 1 });
   const [fontReady, setFontReady] = useState(false);
 
   useEffect(() => {
@@ -43,19 +46,24 @@ export function LiveStaff({ chords, rhythm }: { chords: Chord[]; rhythm?: number
     );
     const element = container.current;
     if (!element) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)));
+    const observer = new ResizeObserver(([entry]) => {
+      const scale = fit ? Math.min(1, Math.max(MIN_SCALE, entry.contentRect.height / HEIGHT)) : 1;
+      setSize({ width: Math.floor(entry.contentRect.width / scale), scale });
+    });
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [fit]);
 
+  const { width, scale } = size;
   useEffect(() => {
     const element = container.current;
     if (!element || width < 200 || !fontReady) return;
     element.innerHTML = '';
 
     const renderer = new Renderer(element, Renderer.Backends.SVG);
-    renderer.resize(width, HEIGHT);
+    renderer.resize(width * scale, HEIGHT * scale);
     const ctx = renderer.getContext();
+    ctx.scale(scale, scale);
     ctx.setFillStyle(INK);
     ctx.setStrokeStyle(INK);
 
@@ -77,7 +85,7 @@ export function LiveStaff({ chords, rhythm }: { chords: Chord[]; rhythm?: number
     new Formatter().joinVoices([trebleVoice]).joinVoices([bassVoice]).format([trebleVoice, bassVoice], available);
     trebleVoice.draw(ctx, treble);
     bassVoice.draw(ctx, bass);
-  }, [chords, rhythm, width, fontReady]);
+  }, [chords, rhythm, width, scale, fontReady]);
 
-  return <div ref={container} className="w-full" style={{ height: HEIGHT }} aria-hidden="true" />;
+  return <div ref={container} className={`w-full ${fit ? 'h-full overflow-hidden' : ''}`} style={fit ? undefined : { height: HEIGHT }} aria-hidden="true" />;
 }
