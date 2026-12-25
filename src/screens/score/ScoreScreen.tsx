@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { grantAchievement } from '../../progress/progress';
+import { grantAchievement, useProgressStore } from '../../progress/progress';
+import { dueIn } from '../../progress/reviewStore';
+import { localDay } from '../../progress/rules';
 import { useRememberSong } from '../../progress/activeSongLists';
 import { useHardMeasures } from '../../progress/useHardMeasures';
 import { Button } from '../../ui/Button';
@@ -19,6 +21,9 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
   const [explaining, setExplaining] = useState(false);
   const [measures, setMeasures] = useState<number[] | null>(null);
   const hard = useHardMeasures(entry?.id, measures)?.length ?? 0;
+  const profileId = useProgressStore((state) => state.profileId);
+  const songId = entry?.id;
+  const due = useMemo(() => (songId && profileId !== null ? dueIn(profileId, songId, localDay(Date.now())).length : 0), [songId, profileId]);
   const base = imported ? `/partituras/mias/${id}` : `/partituras/${id}`;
 
   useEffect(() => {
@@ -52,6 +57,16 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
           </span>
           <p className="text-sm text-texto-2 celular:hidden">{subtitle}</p>
           <div className="ml-auto flex flex-wrap gap-2 celular:gap-1">
+            {due > 0 && (
+              <Link
+                to={`${base}/repaso`}
+                title="Toca de memoria las partes que ya te sabías"
+                aria-label={`Repaso del día: ${due}`}
+                className="inline-flex items-center rounded-md border border-acento/60 bg-acento/10 px-3 py-1.5 celular:px-2 text-sm text-acento hover:border-acento"
+              >
+                🧠<span className="celular:hidden">&nbsp;Repaso del día</span>&nbsp;({due})
+              </Link>
+            )}
             {hard > 0 && (
               <Link
                 to={`${base}/dificiles`}
@@ -69,8 +84,9 @@ export function ScoreScreen({ imported = false }: { imported?: boolean }) {
             >
               🎓 Aprender paso a paso
             </Link>
-            <Button variant="secondary" className="px-3! py-1.5! celular:px-2!" onClick={() => setExplaining(!explaining)} aria-pressed={explaining}>
-              ℹ Explicación
+            <Button variant="secondary" className="px-3! py-1.5! celular:px-2!" onClick={() => setExplaining(!explaining)} aria-pressed={explaining} aria-label="ℹ Explicación">
+              {/* Con los dos avisos no cabe todo en un renglón del celular */}
+              ℹ<span className={due > 0 && hard > 0 ? 'celular:hidden' : ''}>Explicación</span>
             </Button>
             {imported && entry.xml && (
               <details className="relative">

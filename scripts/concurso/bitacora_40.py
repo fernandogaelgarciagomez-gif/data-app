@@ -410,6 +410,9 @@ dia('Jueves 24 de diciembre de 2026 · Practicar solo lo que cuesta')
 sesion('Mis compases difíciles', 'hora: ____',
     'Cuando una canción se me complica, casi siempre me trabo en el mismo compás y acabo repitiendo todo. Ahora la app recuerda en qué compases fallo y pone un botón en la canción. Al presionarlo arma una práctica corta con los tres más difíciles; cada uno se toca con el compás anterior y el siguiente, primero a mi ritmo, luego despacio con el pulso y al final a su velocidad. Un compás sale de la lista cuando me sale bien dos veces seguidas. Al principio salía con una sola vez y despacio, y eso no quería decir que ya lo supiera. Falta probarlo con mi teclado.',
     'captura de la lista de compases difíciles.')
+sesion('Ayer me salía', 'hora: ____',
+    'Muchas veces una parte me sale de memoria y al otro día ya no me acuerdo. Hice el Repaso del día: la app anota qué partes ya toqué de memoria y me las vuelve a pedir al día siguiente, luego a los 3 días y después cada semana. Si una no me sale, me la pide otra vez mañana. Aparece en la canción y en Inicio, y son cinco partes como máximo para que no se haga largo. Para probarlo sin esperar, una prueba automática le hace creer a la app que ya es mañana. Falta usarlo varios días de verdad para saber si esos plazos son buenos.',
+    'captura del Repaso del día.')
 asesor()
 
 B += [
@@ -432,7 +435,7 @@ PRUEBAS = [
     ['12 de diciembre', '594', '15', '100'],
     ['13 de diciembre', '607', '15', '106'],
     ['23 de diciembre', '663', '15', '140'],
-    ['24 de diciembre', '676', '15', '146'],
+    ['24 de diciembre', '693', '15', '152'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),

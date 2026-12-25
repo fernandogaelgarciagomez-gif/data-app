@@ -3,6 +3,7 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { UserError } from '../errors';
 import { autoLessonKey } from './autoLessonStore';
+import { readReview, recordReview } from './reviewStore';
 import { db } from './db';
 import { readSongList, writeSongList } from './songLists';
 import {
@@ -134,6 +135,7 @@ describe('progreso en IndexedDB', () => {
       await recordAttempt(attempt({ partituraId: `mia-${first}`, precision: 0.6 }));
       await recordAttempt(attempt({ partituraId: `mia-${second}`, precision: 0.9, compases: [1, 0.4], numeros: [4, 5], blancos: [5] }));
       localStorage.setItem(autoLessonKey(me, `mia-${second}`), JSON.stringify({ signature: 's', index: 4, results: {} }));
+      recordReview(me, `mia-${second}`, [{ from: 1, to: 4 }], true, '2026-12-24');
       writeSongList('favoritas', me, ['oda-alegria-facil', `mia-${second}`]);
       localStorage.setItem(`data:leccion:${me}:u01-l02`, JSON.stringify({ firma: 'x', resultados: { 0: {} } }));
       localStorage.setItem(autoLessonKey(me, 'oda-alegria-facil'), JSON.stringify({ signature: 'o', index: 2, results: {} }));
@@ -152,6 +154,7 @@ describe('progreso en IndexedDB', () => {
       expect((await songAttempts(`mia-${copy.id}`))[0]).toMatchObject({ compases: [1, 0.4], numeros: [4, 5], blancos: [5] });
       expect(JSON.parse(localStorage.getItem(autoLessonKey(other, `mia-${copy.id}`))!).index).toBe(4);
       expect(JSON.parse(localStorage.getItem(autoLessonKey(other, 'oda-alegria-facil'))!).index).toBe(2);
+      expect(readReview(other, `mia-${copy.id}`)).toEqual({ '1-4': { paso: 0, toca: '2026-12-25' } });
       expect(readSongList('favoritas', other)).toEqual(['oda-alegria-facil', `mia-${copy.id}`]);
       expect(localStorage.getItem(`data:leccion:${other}:u01-l02`)).toBe(localStorage.getItem(`data:leccion:${me}:u01-l02`));
       // Lo del perfil de origen no se toca
@@ -171,13 +174,15 @@ describe('progreso en IndexedDB', () => {
     });
 
     it('un respaldo anterior, sin números, liga lo que reconoce y nunca pone un resultado en otra canción', async () => {
-      const backup = JSON.parse(await exportProgress()) as { biblioteca: { idAnterior?: number }[]; pasoAPaso?: unknown };
+      const backup = JSON.parse(await exportProgress()) as { biblioteca: { idAnterior?: number }[]; pasoAPaso?: unknown; repasos?: unknown };
       for (const item of backup.biblioteca) delete item.idAnterior;
       delete backup.pasoAPaso;
+      delete backup.repasos;
       await db.biblioteca.delete(first);
       await importProgress(JSON.stringify(backup));
       expect(await results(me)).toEqual([['Segunda', 0.9]]);
       expect(localStorage.getItem(autoLessonKey(me, `mia-${second}`))).not.toBeNull();
+      expect(readReview(me, `mia-${second}`)).not.toEqual({});
     });
   });
 

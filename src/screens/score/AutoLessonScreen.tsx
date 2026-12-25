@@ -6,13 +6,15 @@ import { useEffect, useState } from 'react';
 import { fetchContent } from '../../fetchContent';
 import { Link, useParams, useSearchParams } from 'react-router';
 import { buildAutoLesson, carryIndex, carryResults, climb, entryFor, lessonSignature, locateStep, speedLadder, type AutoLesson, type LadderMove, type LadderState } from '../../practice/autoLesson';
+import { memoryParts } from '../../practice/review';
 import { lessonNumber } from '../../lessons/content';
 import { useProgressStore } from '../../progress/progress';
-import { lessonStars } from '../../progress/rules';
+import { lessonStars, localDay } from '../../progress/rules';
 import { scoreUrl } from '../../score/library';
 import { parseScore } from '../../score/timeline';
 import { useSettingsStore } from '../../state/settingsStore';
 import { autoLessonKey } from '../../progress/autoLessonStore';
+import { clearReview, dueIn, recordReview } from '../../progress/reviewStore';
 import { useRememberSong } from '../../progress/activeSongLists';
 import { readStored, writeStored } from '../../state/storage';
 import { AdvanceNotice, useAutoAdvance } from '../../ui/AutoAdvance';
@@ -189,6 +191,11 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
     // Si no tocó ninguna nota bien, quizá se levantó: no se sigue solo
     if (outcome.passed || (step.mode === 'tiempo' && outcome.precision > 0)) setSolved((count) => count + 1);
     if (next.move !== 'done') return;
+    // Lo que sale de memoria se vuelve a pedir otro día (Repaso del día)
+    if (step.memory && profileId !== null) {
+      const parts = memoryParts(saved.signature).filter((part) => part.from >= step.from && part.to <= step.to);
+      recordReview(profileId, entry.id, parts, true, localDay(Date.now()));
+    }
     setSaved((current) => {
       if (!current) return current;
       const before = current.results[index];
@@ -220,6 +227,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
 
   const restart = () => {
     if (doneCount > 0 && !window.confirm('¿Empezar de nuevo? Se borra tu avance en esta canción.')) return;
+    if (profileId !== null) clearReview(profileId, entry.id);
     setSaved({ ...saved, index: 0, results: {}, rung: 0 });
     openRung(BOTTOM, false);
     setFinished(null);
@@ -242,7 +250,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
             <h1 className="texto-neon font-titulo text-3xl font-bold">¡Ya tocas {entry.titulo}!</h1>
             <Stars count={finished.stars} />
             <p className="text-texto-2">
-              Superaste {doneCount} de {steps.length} pasos. Vuelve a tocarla de memoria otro día para que no se te olvide.
+              Superaste {doneCount} de {steps.length} pasos. En los próximos días te pediré de memoria lo que ya te sabes, para que no se te olvide.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <ButtonLink to={back}>{fromLesson ? 'Volver a la lección' : 'Volver a la partitura'}</ButtonLink>
@@ -260,6 +268,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
     const twoHands = steps.some((item) => item.kind === 'mano');
     const fullLadder = speedLadder(entry.tempo);
     const songLevels = levels.length - 1;
+    const due = profileId === null || fromLesson ? 0 : dueIn(profileId, entry.id, localDay(Date.now())).length;
     return (
       <div className="flex min-h-0 flex-1 flex-col gap-3">
         <header className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -268,6 +277,11 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
             <span className="texto-neon">Aprender paso a paso</span> · {entry.titulo}
           </h1>
           <div className="ml-auto flex flex-wrap gap-3">
+            {due > 0 && (
+              <ButtonLink variant="secondary" to={`${back}/repaso`}>
+                🧠 Repaso del día ({due})
+              </ButtonLink>
+            )}
             {doneCount > 0 && (
               <Button variant="secondary" onClick={restart}>
                 Empezar de nuevo

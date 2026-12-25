@@ -7,6 +7,8 @@ export type DailyTool = 'lectura' | 'ritmo' | 'escalas' | 'oido';
 export type DailyTask =
   /** Una partitura cuya última pasada completa salió floja. */
   | { kind: 'partitura'; key: string; scoreId: string; to: string; precision: number }
+  /** Partes de una canción que ya se sabía de memoria y hoy toca repasar (src/practice/review.ts). */
+  | { kind: 'repaso'; key: string; scoreId: string; to: string; parts: number }
   /** Una lección completada que quedó con menos de 3 estrellas, o que hace mucho no se toca. */
   | { kind: 'leccion'; key: string; lessonId: string; to: string; stars: number; reason: 'estrellas' | 'tiempo' }
   /** El ejercicio corto del día, de las herramientas que el alumno ya puede usar. */
@@ -79,8 +81,8 @@ export function toolOfTheDay(completed: Set<string>, now: number): DailyTool | n
 }
 
 /** Las tareas de hoy, en el orden en que conviene hacerlas: calentar con el ejercicio, repasar la lección y luego la pieza. */
-export function dailyTasks(input: { attempts: Attempt[]; lessons: LessonProgress[]; now: number }): DailyTask[] {
-  const { attempts, lessons, now } = input;
+export function dailyTasks(input: { attempts: Attempt[]; lessons: LessonProgress[]; now: number; review?: { scoreId: string; parts: number } }): DailyTask[] {
+  const { attempts, lessons, now, review } = input;
   const completed = new Set(lessons.filter((lesson) => lesson.completada).map((lesson) => lesson.leccionId));
   const tasks: DailyTask[] = [];
 
@@ -89,6 +91,12 @@ export function dailyTasks(input: { attempts: Attempt[]; lessons: LessonProgress
 
   const lesson = reviewLesson(lessons, now);
   if (lesson) tasks.push({ kind: 'leccion', key: `leccion:${lesson.lessonId}`, to: `/lecciones/${lesson.lessonId}`, ...lesson });
+
+  // Lo que se está por olvidar va antes que la pasada floja: siguen siendo tres tareas como máximo
+  if (review) {
+    tasks.push({ kind: 'repaso', key: `repaso:${review.scoreId}`, to: `${scorePath(review.scoreId)}/repaso`, ...review });
+    return tasks;
+  }
 
   const score = weakScore(attempts, now);
   if (score) tasks.push({ kind: 'partitura', key: `partitura:${score.scoreId}`, to: scorePath(score.scoreId), ...score });
