@@ -251,6 +251,12 @@ Primero:
 - [ ] Que Fer pruebe Mis compases difíciles con el PSR-E383: si 80 % y dos veces seguidas son buenos valores, y si tres compases es una práctica corta.
 - [x] Reiniciar la práctica o marcar "De memoria" antes de que cargara la partitura daba un error (2026-12-24). Podía pasar con internet o equipo lento; ya no.
 - [x] Sin 3D, el Bit de repuesto salía enorme en la práctica y tapaba la nota que toca (2026-12-24). Ahora se ajusta al espacio.
+- [x] **Memoria con niebla** (2026-12-27, `modulos/03-practica.md`): primero se ve la parte y dónde empieza, y al tocar se nubla.
+- [x] **Corregir en notas que caen** (2026-12-27, `modulos/06-importar.md`), con escuchar, deshacer, pasajes iguales y notas dudosas.
+- [x] **Notas perdidas al practicar una sola mano** (2026-12-27): en A mi ritmo, la app salta las posiciones donde solo toca la otra mano; si una nota llegaba durante ese salto, no la contaba. Lo destapó una prueba que fallaba 1 de cada 16 veces. Ahora la guarda hasta que el cursor llega.
+- [x] **La primera nota en una parte que no empieza la canción** (2026-12-27): si la partitura se dibujaba antes de que la app leyera sus notas, se iluminaba la tecla del compás 1; tocarla ahí contaba en otro lugar y la práctica se atoraba. Ahora no pide nada hasta saber qué parte toca, y lo que se toque mientras tanto espera.
+- [ ] Que Fer corrija con el editor nuevo una canción sacada de un video: si las notas dudosas son errores de verdad y cuántos se le escapan. Y que pruebe la niebla con el PSR-E383.
+- [ ] Recordar entre visitas las notas dudosas que ya se dieron por buenas: hoy vuelven a salir al abrir otra vez el editor.
 - [ ] **Empezar desde cualquier lado** ("si me equivoco, tengo que empezar desde el principio"): de memoria, arrancar en un compás al azar de los que ya se saben, para poder retomar al perderse.
 - [ ] **Escuchar la parte antes de tocarla** ("no sé cómo debe sonar"), con cada mano o las dos. Es el modo escuchar pendiente de `modulos/03-practica.md`; `src/practice/playback.ts` ya reproduce una partitura a un tempo.
 

@@ -39,7 +39,11 @@ test('video a partitura: lee un video de notas que caen, encuentra el teclado y 
   await expect(title).toHaveValue('escala cascada');
   await title.fill('Mi escala que cae');
 
-  await page.getByRole('button', { name: 'Guardar en Mis canciones y practicar →' }).click();
+  // De aquí se puede ir directo a corregir sobre las notas que caen
+  await page.getByRole('button', { name: 'Guardar y corregir en notas que caen' }).click();
+  await expect(page).toHaveURL(/\/partituras\/mias\/\d+\/editar$/);
+  await expect(page.locator('[data-nota]')).toHaveCount(8);
+  await page.getByRole('link', { name: '← Partitura' }).click();
   await expect(page).toHaveURL(/\/partituras\/mias\/\d+$/);
   await expect(page.getByText(/Importada de un video/)).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Mi escala que cae' })).toBeVisible();

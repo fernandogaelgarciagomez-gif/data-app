@@ -31,7 +31,7 @@ Bienvenida ─► Cuenta ─► Elegir perfil ─► Conexión ─► Inicio
 | Resultados | Precisión, estrellas, mapa de compases, sugerencia |
 | Biblioteca | Pestañas: Biblioteca (incluidas) y Mis canciones (importadas y grabadas); búsqueda; botón + Agregar canción |
 | Importar | Arrastrar archivo, elegir páginas, progreso |
-| Revisión | PDF vs. resultado, editor |
+| Revisión | PDF vs. resultado; editor en partitura o en notas que caen |
 | Herramientas | Tarjetas por herramienta |
 | Progreso | Gráficas, logros |
 | Ajustes | Teclado, sonido, latencia, nomenclatura, tema, ayudas, exportar progreso |

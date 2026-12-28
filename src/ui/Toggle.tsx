@@ -3,14 +3,16 @@ type ToggleProps<T extends string | number> = {
   value: T;
   options: { value: T; text: string }[];
   onChange: (value: T) => void;
+  /** Sin el letrero a la vista (los lectores de pantalla sí lo leen), para una fila de botones. */
+  bare?: boolean;
 };
 
 /** Grupo de botones donde solo uno está activo. */
-export function Toggle<T extends string | number>({ label, value, options, onChange }: ToggleProps<T>) {
+export function Toggle<T extends string | number>({ label, value, options, onChange, bare = false }: ToggleProps<T>) {
   return (
     // min-w-0: un fieldset no se encoge por debajo de su contenido y, con texto grande, se encimaba con el de al lado
-    <fieldset className="flex min-w-0 flex-col gap-1.5">
-      <legend className="etiqueta mb-1.5">{label}</legend>
+    <fieldset className={`flex flex-col gap-1.5 ${bare ? 'shrink-0' : 'min-w-0'}`}>
+      <legend className={bare ? 'sr-only' : 'etiqueta mb-1.5'}>{label}</legend>
       <div className="flex flex-wrap rounded-md border border-linea bg-fondo/40 p-0.5">
         {options.map((option) => (
           <button
