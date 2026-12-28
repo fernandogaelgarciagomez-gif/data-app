@@ -126,7 +126,7 @@ for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }
       await page.waitForTimeout(700);
       await shot('lista');
       await page.getByRole('button', { name: 'Empezar ▶' }).click();
-      await expect(page.getByText('Compás 1', { exact: true })).toBeVisible();
+      await expect(page.getByText('Empiezas aquí')).toBeVisible();
       await expect(page.getByText('Mi4', { exact: true }).first()).toBeVisible(); // con qué nota empieza
       for (const name of ['◀ Anterior', 'Saltar parte', 'Siguiente ▶']) await expect(page.getByRole('button', { name })).toBeInViewport({ ratio: 1 });
       await page.waitForTimeout(600);
