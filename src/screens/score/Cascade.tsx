@@ -1,23 +1,17 @@
-import { memo, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { memo, useEffect, useMemo, useRef, type RefObject } from 'react';
 import { noteName, type Naming } from '../../music/notes';
 import { blockHeight, blockState, cascadeBlocks, cascadePixelsPerBeat, easeBeat, isOwnHand, labelLayout, VERDICT_MARK, type CascadeBlock } from '../../practice/cascade';
 import type { Verdict } from '../../practice/grader';
 import type { Hands } from '../../practice/session';
 import type { ParsedScore } from '../../score/timeline';
 import { prefersReducedMotion, useSettingsStore } from '../../state/settingsStore';
-import { KnownTag } from '../../score/KnownTag';
+import { KnownTag, StartTag } from '../../score/KnownTag';
 import type { KeyRange } from '../../ui/keyboardRange';
+import { useKeyboardFrame } from '../../ui/useKeyboardFrame';
 import { layoutKeys } from '../../ui/VirtualKeyboard';
 
 const HAND_COLOR = { right: 'bg-primario', left: 'bg-secundario' } as const;
 const VERDICT_COLOR: Record<Verdict, string> = { 'on-time': 'bg-ok', late: 'bg-tarde', wrong: 'bg-error', missed: 'bg-omitida' };
-
-/** Posición sin transformaciones: el teclado entra con una animación y getBoundingClientRect lo mediría a medio camino. */
-function layoutLeft(element: HTMLElement): number {
-  let left = 0;
-  for (let node: HTMLElement | null = element; node; node = node.offsetParent as HTMLElement | null) left += node.offsetLeft + node.clientLeft;
-  return left;
-}
 
 type BlockProps = { block: CascadeBlock; pixelsPerBeat: number; columnsWidth: number; beat: number; own: boolean; naming: Naming; verdict?: Verdict };
 
@@ -76,34 +70,30 @@ type CascadeProps = {
   verdicts?: ReadonlyMap<string, Verdict>;
   /** La entrada, en negras de la partitura: se ve más tenue. */
   lead?: { startBeats: number; beats: number };
+  /** De memoria: si se ve la nota que empieza en ese tiempo. Las que no, se vuelven una franja: dicen cuándo, no cuál. */
+  visible?: (startBeats: number) => boolean;
+  /** Señala la primera nota. */
+  startHere?: boolean;
 };
 
 /** Las notas caen sobre el teclado (docs/modulos/03-practica.md): se mueve una sola capa, sin redibujar cada nota. */
-export function Cascade({ score, cursorBeat, beatNow, keyboard, range, hands, verdicts, lead }: CascadeProps) {
+export function Cascade({ score, cursorBeat, beatNow, keyboard, range, hands, verdicts, lead, visible, startHere = false }: CascadeProps) {
   const naming = useSettingsStore((state) => state.naming);
   const { low, high } = range;
   const keys = useMemo(() => layoutKeys(low, high), [low, high]);
   const { blocks, outOfRange } = useMemo(() => cascadeBlocks(score.notes, keys), [score.notes, keys]);
+  // De lo nublado solo queda el ritmo: una franja por cada momento en que hay que tocar
+  const bands = useMemo(() => {
+    const byStart = new Map<number, number>();
+    if (visible) for (const block of blocks) if (!visible(block.startBeats)) byStart.set(block.startBeats, Math.max(byStart.get(block.startBeats) ?? 0, block.durationBeats));
+    return [...byStart];
+  }, [blocks, visible]);
+  const first = startHere ? blocks.find((block) => blockState(block, cursorBeat) === 'current' && isOwnHand(block.hand, hands)) : undefined;
   const octaves = useMemo(() => keys.filter((key) => key.midi % 12 === 0), [keys]);
   const bothHands = useMemo(() => new Set(blocks.map((block) => block.hand)).size > 1, [blocks]);
 
-  const host = useRef<HTMLDivElement>(null);
+  const { host, frame } = useKeyboardFrame(keyboard);
   const track = useRef<HTMLDivElement>(null);
-  const [frame, setFrame] = useState({ left: 0, width: 0, height: 0 });
-
-  // Cada columna cae justo sobre su tecla, aunque la tarjeta y el teclado no midan exactamente lo mismo
-  useEffect(() => {
-    const element = host.current;
-    // El contenedor de las teclas: el marco del teclado es un poco más ancho que ellas
-    const target = keyboard.current?.querySelector<HTMLElement>('[data-midi]')?.parentElement;
-    if (!element || !target) return;
-    const measure = () => setFrame({ left: layoutLeft(target) - layoutLeft(element), width: target.offsetWidth, height: element.offsetHeight });
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    observer.observe(target);
-    return () => observer.disconnect();
-  }, [keyboard]);
 
   const beatsPerMeasure = score.measures[0]?.beats ?? 4;
   const shortest = useMemo(() => Math.min(...blocks.map((block) => block.durationBeats).filter((beats) => beats > 0)), [blocks]);
@@ -142,7 +132,16 @@ export function Cascade({ score, cursorBeat, beatNow, keyboard, range, hands, ve
             </div>
           ))}
           {pixelsPerBeat > 0 &&
-            blocks.map((block) => (
+            bands.map(([startBeats, durationBeats]) => (
+              <div
+                key={startBeats}
+                data-niebla
+                className="absolute inset-x-0 rounded-full bg-primario/30 blur-xs"
+                style={{ bottom: startBeats * pixelsPerBeat + 4, height: blockHeight(durationBeats, pixelsPerBeat) - 8 }}
+              />
+            ))}
+          {pixelsPerBeat > 0 &&
+            blocks.filter((block) => !visible || visible(block.startBeats)).map((block) => (
               <Block
                 key={block.id}
                 block={block}
@@ -154,6 +153,13 @@ export function Cascade({ score, cursorBeat, beatNow, keyboard, range, hands, ve
                 verdict={verdicts?.get(block.id)}
               />
             ))}
+          {first && pixelsPerBeat > 0 && (
+            <StartTag
+              className="z-30"
+              // A un lado de la nota, para no tapar la que sigue
+              style={{ bottom: first.startBeats * pixelsPerBeat + 8, ...(first.left < 60 ? { left: `calc(${first.left + first.width}% + 8px)` } : { right: `calc(${100 - first.left}% + 8px)` }) }}
+            />
+          )}
           {lead && pixelsPerBeat > 0 && (
             <div className="absolute inset-x-0 z-20 border-t-2 border-dashed border-acento/60 bg-fondo/50" style={{ bottom: lead.startBeats * pixelsPerBeat, height: lead.beats * pixelsPerBeat }}>
               <KnownTag className="right-1 top-1" />

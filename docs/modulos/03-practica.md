@@ -106,7 +106,7 @@ Fer importó una canción de unos 55 compases y la fila de pasos era tan larga q
 Cada parte nueva se empieza a tocar en el último compás de la anterior, que ya se sabe: así la mano ensaya cómo llega y no se pierde entre un compás y otro. Por ejemplo, la parte de los compases 5 a 8 empieza en el 4.
 
 - **Dónde:** en cada mano sola, en las dos juntas, con el metrónomo y de memoria; también al pasar de un nivel al siguiente. No en la primera parte, ni en Cambios de posición, Conecta, los cierres y Toda la canción.
-- **Cómo se ve:** más tenue y con la etiqueta "Ya te lo sabes", en la partitura y en las notas que caen. De memoria va tapado como los demás.
+- **Cómo se ve:** más tenue y con la etiqueta "Ya te lo sabes", en la partitura y en las notas que caen. De memoria se queda a la vista: solo se nubla lo nuevo (2026-12-27).
 - **No se califica:** si la nota no es, se avisa igual, pero ni los aciertos ni los errores de ese compás cuentan. La precisión, las estrellas, el mapa de compases y los compases en blanco salen solo de lo nuevo.
 - **Cuándo no sale:** si todavía no se supera con las dos manos un paso que incluya ese compás (quien entra directo a una parte empieza en lo nuevo), si esa mano no toca nada en él o si, por una repetición, no suena justo antes de la parte.
 - **Avance:** los pasos siguen siendo los mismos compases, así que lo guardado no cambia.
@@ -118,15 +118,19 @@ Cada parte nueva se empieza a tocar en el último compás de la anterior, que ya
 - La app no sugiere qué dedos usar: eso queda pendiente (`../18-backlog.md`). Las piezas cortas del contenido casi no tienen cambios difíciles; donde no hay, el paso no aparece.
 
 ### Tocar de memoria
-- Se tapan la partitura, las notas que caen y las teclas iluminadas. Queda en qué compás vas. Solo se dice la primera nota, para saber dónde empezar.
-- **En A mi ritmo:** si pasan 10 segundos sin tocar, si hay 3 equivocadas en el mismo lugar o si se presiona **💡 No me acuerdo**, la app da la nota que sigue. Cuenta como un error y el compás queda marcado; al final dice "Te quedaste en blanco en el compás 6. Repásalo desde el compás anterior". Las flechas no adelantan.
+- **Primero se ve (2026-12-27, pedido de Fer: solo con el número de compás no sabía dónde empezaba):** la parte aparece clara, con «Empiezas aquí» en la primera nota. Lo que no es de esa parte está nublado desde el principio.
+- **Luego se nubla:** al tocar la primera nota o, con el pulso, desde el conteo. Donde hay algo que tocar queda una marca borrosa: dice cuándo, no qué nota. Lo que se toca se va despejando. Un compás que se repite no se despeja hasta la última vez, porque se podría leer en la segunda vuelta.
+- **En las dos vistas:** en la partitura, y en las notas que caen, donde cada momento es una franja de lado a lado. Las notas nubladas no se difuminan: se quitan del dibujo, para que no se alcancen a leer.
+- **Avance:** una barra con un tramo por compás, sin números; en ámbar, donde hizo falta ayuda. Al terminar, **Ver dónde** los señala en la partitura.
+- Con el pulso y de memoria, el conteo no empieza solo: primero hay que poder verla.
+- **En A mi ritmo:** si pasan 10 segundos sin tocar, si hay 3 equivocadas en el mismo lugar o si se presiona **💡 No me acuerdo**, la app da la nota que sigue. Se despeja solo esa nota, cuenta como un error y el compás queda marcado; al final dice "Te quedaste en blanco en el compás 6. Repásalo desde el compás anterior". Las flechas no adelantan.
 - **Con el pulso:** no hay ayuda, porque la música no se detiene.
 
 ### Para pasar y avance guardado
 - **Para pasar:** 75 % en los pasos de una mano con metrónomo y en los cambios de posición, y 80 % en los demás. Cada paso se puede saltar. Al llegar a un paso con metrónomo, el conteo empieza solo en cuanto la partitura está dibujada; con el avance automático apagado espera a **Empezar** (2026-12-12: Fer vio que el metrónomo no iniciaba).
 - **Avance:** se guarda en este navegador, por perfil y partitura. Si los pasos cambian (al corregir la partitura o con una versión nueva de la app), se conserva el avance de los que siguen siendo los mismos y se retoma en el paso en que iba o, si ya no existe, en el primero de esos compases. También recuerda en qué velocidad iba la escalera. Al abrir, ofrece "Continuar: Nivel 1 · Parte 2, paso 3"; "Empezar de nuevo" pregunta antes de borrar. Al terminar: estrellas (las del peor paso superado, como en las lecciones) y Bit. Con el avance automático encendido, los pasos siguen solos (`05-lecciones.md`, "Sin soltar el piano").
 
-Código: `src/practice/autoLesson.ts` (niveles y pasos), `src/practice/moves.ts` (cambios de posición), `src/screens/score/AutoLessonScreen.tsx`, `LevelMap.tsx` (mapa), `MoveDrill.tsx` (ensayo de los cambios) y `MemoryCover.tsx` (la tapa). Pruebas: `autoLesson.test.ts`, `moves.test.ts`, `waitMode.test.ts` y `e2e/auto-lesson.spec.ts`. **Falta probar lo nuevo con el PSR-E383 y con la canción de Fer.** Las ideas que siguen están en `../18-backlog.md`, "Para aprender mejor una canción".
+Código: `src/practice/autoLesson.ts` (niveles y pasos), `src/practice/moves.ts` (cambios de posición), `src/screens/score/AutoLessonScreen.tsx`, `LevelMap.tsx` (mapa), `MoveDrill.tsx` (ensayo de los cambios), `src/practice/memoryFog.ts` (qué se nubla) y `MemoryBar.tsx` (el avance). Pruebas: `autoLesson.test.ts`, `moves.test.ts`, `memoryFog.test.ts`, `waitMode.test.ts` y `e2e/auto-lesson.spec.ts`. **Falta probar lo nuevo con el PSR-E383 y con la canción de Fer.** Las ideas que siguen están en `../18-backlog.md`, "Para aprender mejor una canción".
 
 ## Mis compases difíciles
 Pedido de Fer (2026-12-24), de la lista de ideas del 12 de diciembre: "siempre me trabo en el mismo compás y repito toda la parte".

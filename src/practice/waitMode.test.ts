@@ -99,7 +99,7 @@ describe('compás de entrada (modo espera)', () => {
   it('avanza y avisa, pero no suma aciertos ni errores', () => {
     const wrong = waitNoteOn(createWaitState(), [64], [62], 62, 1000, false);
     expect(wrong).toMatchObject({ wrong: true, state: { errors: 0, slips: 1, startedAt: 1000 } });
-    const right = waitNoteOn(waitHelp(wrong.state, false), [64], [64], 64, 1100, false);
+    const right = waitNoteOn(wrong.state, [64], [64], 64, 1100, false);
     expect(right).toMatchObject({ advance: true, state: { correct: 0, errors: 0 } });
   });
 

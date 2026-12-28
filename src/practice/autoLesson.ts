@@ -275,7 +275,7 @@ export function buildAutoLesson(score: ParsedScore, tempo: number): AutoLesson {
           kind: 'memoria',
           title: 'De memoria',
           entry,
-          detail: `Toca ${where} sin ver la partitura ni las teclas. Si te quedas en blanco, la app te da la nota.`,
+          detail: `Mira ${where} y luego tócalos sin ver: se nublan al empezar. Si te quedas en blanco, la app te da la nota.`,
           hands: 'both',
           mode: 'espera',
           memory: true,

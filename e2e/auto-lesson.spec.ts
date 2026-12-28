@@ -179,6 +179,26 @@ test('lección automática a dos manos: nota por nota con la mano izquierda solo
   await expect(passed(page).locator('dt', { hasText: 'Errores' }).locator('+ dd')).toHaveText('0');
 });
 
+test('con una mano, la nota que llega mientras se saltan las de la otra no se pierde', async ({ page }) => {
+  await page.goto('/partituras/martinillo/leccion');
+  await page.getByRole('button', { name: 'Empezar ▶' }).click();
+  await page.getByRole('button', { name: 'Saltar paso' }).click();
+  await page.getByRole('button', { name: 'Saltar paso' }).click();
+  await expect(page.getByText('Toca: Do3')).toBeVisible();
+  // En cuanto se cuenta la primera, antes de que el cursor llegue a la siguiente de la izquierda, toca otra vez
+  await page.evaluate(() => {
+    const count = [...document.querySelectorAll('dt')].find((term) => term.textContent === 'Correctas')!.nextElementSibling!;
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+      window.fakeMidi.send([0x90, 48, 80]);
+      window.fakeMidi.send([0x90, 48, 0]);
+    });
+    observer.observe(count, { childList: true, characterData: true, subtree: true });
+  });
+  await tap(page, 48);
+  await expect(page.locator('dt', { hasText: 'Correctas' }).locator('+ dd').first()).toHaveText('2');
+});
+
 test('mapa de niveles: una pestaña por nivel, se entra directo a cualquier parte y al volver marca lo hecho', async ({ page }) => {
   const notes = notesOf(SCORE);
   await page.goto('/partituras/oda-alegria-facil/leccion');
@@ -195,6 +215,32 @@ test('mapa de niveles: una pestaña por nivel, se entra directo a cualquier part
   await expect(passed(page)).toBeVisible();
   await page.getByRole('button', { name: '🗺 Niveles' }).click();
   await expect(part.getByText('1 de 3')).toBeVisible();
+});
+
+test('la primera tecla de una parte se ilumina hasta que ya cuenta: tocarla en ese instante no se pierde', async ({ page }) => {
+  const notes = inSection(notesOf(SCORE), SECTION_BEATS);
+  await page.goto('/partituras/oda-alegria-facil/leccion');
+  await expect(page.getByRole('region', { name: 'Parte 2' })).toBeVisible();
+  // La partitura se dibuja antes de que se lean sus notas (la segunda descarga tarda), y se toca en cuanto se ilumina una tecla
+  await page.evaluate((midi) => {
+    const original = window.fetch;
+    let requests = 0;
+    window.fetch = async (...args) => {
+      if (String(args[0]).endsWith('.musicxml') && ++requests === 2) await new Promise((resolve) => setTimeout(resolve, 2500));
+      return original(...args);
+    };
+    const observer = new MutationObserver(() => {
+      if (!document.querySelector('[role="group"] [data-expected]')) return;
+      observer.disconnect();
+      window.fakeMidi.send([0x90, midi, 80]);
+      window.fakeMidi.send([0x90, midi, 0]);
+    });
+    observer.observe(document.body, { childList: true, attributes: true, subtree: true });
+  }, notes[0].midi);
+  await page.getByRole('region', { name: 'Parte 2' }).getByRole('button', { name: 'Nota por nota' }).click();
+  await expect(page.locator('dt', { hasText: 'Correctas' }).locator('+ dd').first()).toHaveText('1');
+  for (const [index, note] of notes.slice(1).entries()) await tapInWait(page, note.midi, index + 2);
+  await expect(passed(page).locator('dt', { hasText: 'Errores' }).locator('+ dd')).toHaveText('0');
 });
 
 /** Oda a la alegría con la parte 1 ya superada. */
@@ -227,15 +273,16 @@ test('compás de entrada: la parte nueva empieza en el último compás aprendido
   for (const [index, note] of fresh.entries()) await tapInWait(page, note.midi, index + 1);
   await expect(passed(page).getByText('100%')).toBeVisible();
 
-  // De memoria, la entrada también va tapada
+  // De memoria, la entrada se queda a la vista y lo nuevo se nubla
   await page.getByRole('button', { name: '🗺 Niveles' }).click();
   await part.getByRole('button', { name: 'De memoria' }).click();
-  await expect(page.getByText('Compás 4', { exact: true })).toBeVisible();
-  await expect(page.getByText('Ya te lo sabes: no se califica')).toBeVisible();
+  await expect(page.getByText('Empiezas aquí')).toBeVisible();
+  await expect(page.getByText('Ya te lo sabes')).toBeVisible();
   for (let i = 0; i < 3; i++) await tap(page, 37);
-  await expect(page.getByText('Sigue: ')).toBeVisible();
+  await expect(page.getByText(/Esa fue .* Busca/)).toBeVisible();
+  await expect(page.getByRole('button', { name: '💡 No me acuerdo' })).toBeDisabled();
   for (const note of entry) await tapInWait(page, note.midi, 0);
-  await expect(page.getByText('Compás 5', { exact: true })).toBeVisible();
+  await expect(page.getByText('Sigue de memoria…')).toBeVisible();
   for (const [index, note] of fresh.entries()) await tapInWait(page, note.midi, index + 1);
   await expect(passed(page).getByText('100%')).toBeVisible();
   await expect(page.getByText(/Te quedaste en blanco/)).toHaveCount(0);
@@ -255,25 +302,62 @@ test('compás de entrada: con el metrónomo se toca, pero solo se califica lo nu
   await expect(passed(page).locator('dt', { hasText: 'Omitidas' }).locator('+ dd')).toHaveText('0');
 });
 
-test('de memoria: no se ve la partitura ni la nota; si te quedas en blanco la app la da y dice en qué compás', async ({ page }) => {
+test('de memoria: primero se ve, al tocar se nubla y se despeja lo tocado; si te quedas en blanco la app la da y dice en qué compás', async ({ page }) => {
   const notes = inSection(notesOf(SCORE), 0);
   await page.goto('/partituras/oda-alegria-facil/leccion');
   await page.getByRole('region', { name: 'Parte 1' }).getByRole('button', { name: 'De memoria' }).click();
   await step(page, 3);
   await expect(page.getByText('Empiezas en: Mi4')).toBeVisible();
-  await expect(page.getByText('Compás 1', { exact: true })).toBeVisible();
+  await expect(page.getByText('Empiezas aquí')).toBeVisible();
+  // El área nublada, en píxeles: antes de empezar, solo lo que no es de esta parte
+  const fogged = () => page.locator('[data-niebla]').evaluateAll((boxes) => boxes.reduce((sum, box) => sum + box.clientWidth * box.clientHeight, 0));
+  const shot = (name: string) => page.waitForTimeout(700).then(() => page.screenshot({ path: `.playwright/memoria/${name}.png` }));
+  const outside = await fogged();
+  await shot('1-antes');
   const help = page.getByRole('button', { name: '💡 No me acuerdo' });
   await expect(help).toBeDisabled();
-  for (let i = 0; i < 5; i++) await tapInWait(page, notes[i].midi, i + 1);
+  await tapInWait(page, notes[0].midi, 1);
+  await expect(page.getByText('Empiezas aquí')).toBeHidden();
+  const started = await fogged();
+  expect(started).toBeGreaterThan(outside);
+  for (let i = 1; i < 5; i++) await tapInWait(page, notes[i].midi, i + 1);
   await expect(page.getByText('Sigue de memoria…')).toBeVisible();
-  await expect(page.getByText('Compás 2', { exact: true })).toBeVisible();
+  expect(await fogged()).toBeLessThan(started);
+  await expect(page.getByRole('list', { name: 'Avance' }).locator('[aria-current]')).toHaveAccessibleName('Compás 2');
+  await shot('2-tocando');
   // Las flechas no adelantan: sería hacer trampa
   await page.keyboard.press('ArrowRight');
   await expect(page.getByText('Sigue de memoria…')).toBeVisible();
   await help.click();
   await expect(page.getByText(/Sigue: (Do|Re|Mi|Fa|Sol|La|Si)/)).toBeVisible();
+  await shot('3-ayuda');
   for (let i = 5; i < notes.length; i++) await tapInWait(page, notes[i].midi, i + 1);
   await expect(passed(page).getByText('Te quedaste en blanco en el compás 2.')).toBeVisible();
+  await page.getByRole('button', { name: 'Ver dónde' }).click();
+  await expect(page.locator('[data-blanco]')).toBeVisible();
+  await expect(page.locator('[data-niebla]')).toHaveCount(0);
+  await shot('4-donde');
+  await page.getByRole('button', { name: 'Volver al resultado' }).click();
+  await expect(passed(page)).toBeVisible();
+});
+
+test('de memoria con las notas que caen: lo nublado solo dice cuándo, no qué tecla', async ({ page }) => {
+  const notes = inSection(notesOf(SCORE), 0);
+  await page.goto('/partituras/oda-alegria-facil');
+  await page.getByLabel('De memoria (sin ver)').check();
+  await page.getByRole('combobox', { name: 'Vista' }).selectOption({ label: 'Notas que caen' });
+  const cascade = page.locator('[data-cascada]');
+  await expect(cascade.getByText('Empiezas aquí')).toBeVisible();
+  await expect(cascade.locator('[data-niebla]')).toHaveCount(0);
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: '.playwright/memoria/5-cascada-antes.png' });
+  await tapInWait(page, notes[0].midi, 1);
+  await expect(cascade.locator('[data-state="upcoming"], [data-state="current"]')).toHaveCount(0);
+  await expect(cascade.locator('[data-niebla]').first()).toBeAttached();
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: '.playwright/memoria/6-cascada-tocando.png' });
+  await page.getByRole('button', { name: '💡 No me acuerdo' }).click();
+  await expect(cascade.locator(`[data-state="current"][data-midi="${notes[1].midi}"]`)).toBeVisible();
 });
 
 test('de memoria: después de 10 segundos sin tocar, o de 3 equivocadas, la app da la nota sola', async ({ page }) => {

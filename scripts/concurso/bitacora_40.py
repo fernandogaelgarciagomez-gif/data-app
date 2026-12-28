@@ -415,6 +415,15 @@ sesion('Ayer me salía', 'hora: ____',
     'captura del Repaso del día.')
 asesor()
 
+dia('Domingo 27 de diciembre de 2026 · Memoria con niebla y corregir jugando')
+sesion('Tocar de memoria sin números', 'hora: ____',
+    'Al tocar de memoria la app tapaba todo y solo decía en qué compás iba. No me servía, porque yo no me acuerdo de una canción por números. Lo cambié: primero se ve la parte completa y un letrero dice dónde empiezo. Al tocar la primera nota se nubla lo que sigue, y se va despejando lo que ya toqué. Al principio solo lo hice borroso, pero los números de los dedos todavía se alcanzaban a leer, así que ahora las notas se quitan y en su lugar queda una mancha que dice cuándo tocar, pero no qué. Falta probarlo con mi teclado.',
+    'captura de la partitura nublada a la mitad.')
+sesion('Corregir donde caen las notas', 'hora: ____',
+    'Las canciones que saco de un video a veces traen notas mal, y corregirlas en la partitura cuesta trabajo si apenas la estás aprendiendo a leer. Ahora se corrigen en las notas que caen: arrastras la nota a su tecla, la estiras o tocas un hueco para agregar otra. Si ese pasaje se repite, la app ofrece arreglarlo en todos, y marca las notas que le parecen raras con una propuesta. Nunca cambia nada sola, porque también se puede equivocar. De paso salió un error viejo: alargar una nota recorría una mano y la otra no, y quedaban desfasadas. Falta medir cuántos errores encuentra en videos de verdad.',
+    'captura del editor con una nota dudosa.')
+asesor()
+
 B += [
     ('h1', 'Lo que falta (escríbelo el día que pase)'),
     ('table', ['Actividad', 'Qué anotar', 'Pega'], [
@@ -436,6 +445,7 @@ PRUEBAS = [
     ['13 de diciembre', '607', '15', '106'],
     ['23 de diciembre', '663', '15', '140'],
     ['24 de diciembre', '693', '15', '152'],
+    ['27 de diciembre', '710', '15', '162'],
 ]
 B += [
     ('h1', 'Anexo 1 · El proyecto en números'),

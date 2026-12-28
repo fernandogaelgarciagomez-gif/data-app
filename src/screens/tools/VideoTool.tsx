@@ -8,6 +8,7 @@ import { arrange } from '../../mp3/arrange';
 import { rootName } from '../../music/chords';
 import { noteName, type Naming } from '../../music/notes';
 import { useSettingsStore } from '../../state/settingsStore';
+import type { ReviewState } from '../editor/EditorScreen';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
 import { TitleField } from '../../ui/TitleField';
@@ -118,13 +119,16 @@ export function VideoTool() {
     }
   };
 
-  const save = async () => {
+  const save = async (then: 'practicar' | 'corregir') => {
     if (!result?.value || !reading) return;
     setSaving(true);
     try {
       const name = finalTitle(title, reading.name);
       const id = await saveImported(toMusicXml({ ...result.value.model, title: name }), 'video', name);
-      navigate(`/partituras/mias/${id}`);
+      if (then === 'corregir') {
+        const state: ReviewState = { vista: 'cascade' };
+        navigate(`/partituras/mias/${id}/editar`, { state });
+      } else navigate(`/partituras/mias/${id}`);
     } catch (error) {
       setMessage(userMessage(error, 'No se pudo guardar la partitura.'));
       setSaving(false);
@@ -139,7 +143,7 @@ export function VideoTool() {
       <Card title="Video a partitura · experimental">
         <p className="text-texto-2">
           Sube un video de notas que caen sobre un teclado (tipo Synthesia) y Bit lo convierte en una partitura que puedes practicar. La nota sale de la
-          tecla donde cae cada bloque, así que da igual si el video dice Do-Re-Mi o C-D-E. Puede tener errores: la puedes corregir en el editor.
+          tecla donde cae cada bloque, así que da igual si el video dice Do-Re-Mi o C-D-E. Puede tener errores: la puedes corregir ahí mismo, sobre las notas que caen.
         </p>
         <p className="mt-2 text-sm text-texto-2">
           Úsalo solo para tu práctica personal. El video se lee en tu computadora y no se sube a internet. Sube el archivo: los enlaces de YouTube o
@@ -301,8 +305,11 @@ export function VideoTool() {
               </dl>
               <div className="mt-5 flex flex-wrap items-end gap-3">
                 <TitleField value={title} placeholder={reading.name} onChange={setTitle} />
-                <Button onClick={save} disabled={saving}>
+                <Button onClick={() => void save('practicar')} disabled={saving}>
                   {saving ? 'Guardando…' : 'Guardar en Mis canciones y practicar →'}
+                </Button>
+                <Button variant="secondary" onClick={() => void save('corregir')} disabled={saving}>
+                  Guardar y corregir en notas que caen
                 </Button>
               </div>
             </>

@@ -308,7 +308,7 @@ export function AutoLessonScreen({ imported = false }: { imported?: boolean }) {
                     {twoHands ? 'Las dos manos juntas: nota por nota y subiendo' : 'Con el metrónomo, subiendo'} poco a poco: {fullLadder.map((speed) => Math.round(speed)).join(' → ')} BPM.
                   </li>
                   <li>Desde la segunda parte, empiezas en el último compás que ya te sabes, para que la mano aprenda a llegar. Ese compás no se califica.</li>
-                  <li>De memoria: sin ver la partitura ni las teclas. Si te quedas en blanco, la app te da la nota.</li>
+                  <li>De memoria: la miras con calma y, al tocar la primera nota, se nubla. Lo que tocas se va despejando. Si te quedas en blanco, la app te da la nota.</li>
                   <li>Conectada con lo anterior, de corrido. Al cerrar cada nivel tocas la canción desde el principio.</li>
                 </ol>
               </details>
